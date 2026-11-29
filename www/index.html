@@ -1,0 +1,2167 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>روزت رو بساز</title>
+  <style>
+    :root {
+      --bg: #0b0c12;
+      --surface: #141521;
+      --surface-hover: #1a1c2b;
+      --surface-2: #1c1e2e;
+      --nav-bg: rgba(20, 22, 34, 0.88);
+      --text: #f3f4f8;
+      --text-muted: #8b8ea3;
+      --border: rgba(255, 255, 255, 0.07);
+      --accent: #818cf8;
+      --accent-soft: rgba(129, 140, 248, 0.16);
+      --box1: #facc15;
+      --box1-glow: rgba(250, 204, 21, 0.035);
+      --box2: #fb923c;
+      --box2-glow: rgba(251, 146, 60, 0.035);
+      --box3: #818cf8;
+      --box3-glow: rgba(129, 140, 248, 0.04);
+      --danger: #ef4444;
+      --sky-top: #0c0e1c;
+      --sky-mid: #161830;
+      --mountain-1: #181a30;
+      --mountain-2: #111322;
+      --trees: #0b0c12;
+      --moon-color: #d6d9ec;
+      --moon-glow: rgba(165, 170, 225, 0.25);
+      --stars-opacity: 0.7;
+    }
+
+    [data-theme="amoled"] {
+      --bg: #000000;
+      --surface: #0b0b10;
+      --surface-hover: #12121a;
+      --surface-2: #14141d;
+      --nav-bg: rgba(14, 14, 20, 0.94);
+      --text: #ffffff;
+      --text-muted: #7f8296;
+      --border: rgba(255, 255, 255, 0.09);
+      --sky-top: #000000;
+      --sky-mid: #0b0c18;
+      --mountain-1: #111220;
+      --mountain-2: #080910;
+      --trees: #000000;
+    }
+
+    [data-theme="light"] {
+      --bg: #f3f5fa;
+      --surface: #ffffff;
+      --surface-hover: #f8f9fc;
+      --surface-2: #edf0f7;
+      --nav-bg: rgba(255, 255, 255, 0.9);
+      --text: #141624;
+      --text-muted: #646a82;
+      --border: rgba(20, 22, 36, 0.08);
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.12);
+      --box1: #eab308;
+      --box1-glow: rgba(234, 179, 8, 0.035);
+      --box2: #ea580c;
+      --box2-glow: rgba(234, 88, 12, 0.035);
+      --box3: #6366f1;
+      --box3-glow: rgba(99, 102, 241, 0.04);
+      --sky-top: #dbe4ff;
+      --sky-mid: #eef2ff;
+      --mountain-1: #c7d2fe;
+      --mountain-2: #dde4fb;
+      --trees: #f3f5fa;
+      --moon-color: #fbbf24;
+      --moon-glow: rgba(251, 191, 36, 0.35);
+      --stars-opacity: 0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: Vazirmatn, IRANSans, 'Segoe UI', Tahoma, system-ui, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+      padding-bottom: 110px;
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .hero-bg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 310px;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .hero-bg svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .app-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding: 20px 20px 10px;
+      direction: ltr;
+    }
+
+    .date-block {
+      text-align: left;
+      direction: rtl;
+    }
+
+    .date-num {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.5px;
+      line-height: 1.3;
+    }
+
+    .date-day {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      opacity: 0.85;
+    }
+
+    .menu-btn {
+      width: 40px;
+      height: 40px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.15s, color 0.2s;
+    }
+
+    .menu-btn:active {
+      transform: scale(0.9);
+      color: var(--text);
+    }
+
+    .hero-title {
+      text-align: center;
+      padding: 36px 20px 44px;
+    }
+
+    .hero-title h1 {
+      font-size: 1.85rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .hero-title p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .view {
+      display: none;
+      animation: fadeUp 0.22s ease;
+    }
+
+    .view.active {
+      display: block;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .boxes-container {
+      padding: 0 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .box-card {
+      position: relative;
+      background: linear-gradient(90deg, var(--box-glow) 0%, var(--surface) 42%);
+      border: 1px solid var(--border);
+      border-left: 8px solid var(--box-color);
+      border-radius: 24px;
+      padding: 20px 20px 20px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: ltr;
+      cursor: pointer;
+      transition: transform 0.16s ease, border-color 0.2s ease;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    }
+
+    [data-theme="light"] .box-card {
+      box-shadow: 0 6px 20px rgba(20, 22, 36, 0.06);
+    }
+
+    .box-card:active {
+      transform: scale(0.98);
+    }
+
+    .box-left {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .box-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 15px;
+      background: var(--box-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--box-color);
+      flex-shrink: 0;
+    }
+
+    .box-info {
+      text-align: right;
+      direction: rtl;
+    }
+
+    .box-name {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .box-time {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      direction: ltr;
+      display: inline-block;
+    }
+
+    .box-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text-muted);
+    }
+
+    .box-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--box-color);
+      display: none;
+    }
+
+    .box-badge.show {
+      display: inline-block;
+    }
+
+    .detail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 20px 14px;
+    }
+
+    .back-btn {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .optional-pill {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+
+    .detail-banner {
+      margin: 8px 20px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 8px solid var(--active-box-color, var(--accent));
+      border-radius: 22px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      direction: ltr;
+    }
+
+    .detail-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .detail-banner-icon {
+      color: var(--active-box-color, var(--accent));
+    }
+
+    .detail-progress {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--active-box-color, var(--accent));
+      background: var(--surface-2);
+      padding: 5px 12px;
+      border-radius: 99px;
+    }
+
+    .detail-body {
+      padding: 0 20px;
+    }
+
+    .add-task-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    input[type="text"], textarea {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input[type="text"]:focus, textarea:focus {
+      border-color: var(--active-box-color, var(--accent));
+    }
+
+    .btn-icon-add {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
+      border: none;
+      background: var(--active-box-color, var(--accent));
+      color: #0b0c12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.15s;
+    }
+
+    .btn-icon-add:active {
+      transform: scale(0.93);
+    }
+
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .task-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .check-btn {
+      width: 23px;
+      height: 23px;
+      border-radius: 8px;
+      border: 2px solid var(--text-muted);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      color: #0b0c12;
+      transition: all 0.18s ease;
+    }
+
+    .task-item.done .check-btn {
+      background: var(--active-box-color, var(--accent));
+      border-color: var(--active-box-color, var(--accent));
+    }
+
+    .task-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .task-text {
+      font-size: 0.92rem;
+      cursor: pointer;
+      word-break: break-word;
+      display: block;
+    }
+
+    .task-item.done .task-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .task-cat-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 5px;
+    }
+
+    .task-cat-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      padding: 1px 8px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: color 0.18s, background 0.18s;
+    }
+
+    .del-btn:hover {
+      color: var(--danger);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .edit-btn:hover {
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* یادداشت‌ها */
+    .notes-wrap, .subpage-wrap {
+      padding: 6px 20px 0;
+    }
+
+    .notes-header-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .page-heading {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .notes-count-badge {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .page-sub {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .note-editor {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 14px 16px 12px;
+      margin-bottom: 20px;
+      transition: border-color 0.2s;
+    }
+
+    .note-editor:focus-within {
+      border-color: rgba(129, 140, 248, 0.45);
+    }
+
+    .note-editor textarea {
+      background: transparent;
+      border: none;
+      padding: 2px 0;
+      min-height: 82px;
+      resize: none;
+      line-height: 1.75;
+      font-size: 0.92rem;
+    }
+
+    .note-editor textarea:focus {
+      border-color: transparent;
+    }
+
+    .note-editor-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .note-editor-hint {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .btn-note-save {
+      background: var(--accent);
+      color: #0b0c12;
+      border: none;
+      padding: 8px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.2s;
+    }
+
+    [data-theme="light"] .btn-note-save {
+      color: #ffffff;
+    }
+
+    .btn-note-save:active {
+      transform: scale(0.95);
+    }
+
+    .note-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+
+    .note-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .note-date-pill {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      background: var(--surface-2);
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+
+    .note-actions {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .note-body {
+      font-size: 0.93rem;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    .note-inline-edit textarea {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      min-height: 90px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+      line-height: 1.75;
+    }
+
+    .note-inline-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .empty-msg {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+      padding: 28px 12px;
+    }
+
+    /* دسته‌بندی‌ها */
+    .cat-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .cat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.8rem;
+    }
+
+    .cat-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    .cat-pill-del {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 0.95rem;
+      line-height: 1;
+      padding: 0 2px;
+    }
+
+    .cat-task-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 15px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      transition: background 0.18s;
+    }
+
+    .cat-task-card:active {
+      background: var(--surface-hover);
+    }
+
+    .cat-task-title {
+      font-size: 0.9rem;
+      margin-bottom: 2px;
+    }
+
+    .cat-task-meta {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .cat-chips-group {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 5px;
+      max-width: 55%;
+    }
+
+    .cat-assign-chip {
+      font-size: 0.72rem;
+      padding: 3px 9px;
+      border-radius: 99px;
+      background: var(--surface-2);
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .cat-assign-chip.assigned {
+      font-weight: 600;
+    }
+
+    /* آمار */
+    .period-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+    }
+
+    .period-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      padding: 9px 6px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .period-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .flow-summary {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-around;
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .flow-stat-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+    }
+
+    .flow-stat-lbl {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .cat-stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .cat-stat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+    }
+
+    .cat-stat-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .cat-stat-overall {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .mini-bars {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      height: 86px;
+      direction: ltr;
+      margin-bottom: 10px;
+    }
+
+    .mini-bar-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    .mini-bar-track {
+      width: 100%;
+      max-width: 14px;
+      height: 62px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      transition: transform 0.15s;
+    }
+
+    .mini-bar-col.active-slot .mini-bar-track {
+      box-shadow: 0 0 0 2px var(--text);
+      transform: scaleY(1.04);
+    }
+
+    .mini-bar-fill {
+      width: 100%;
+      border-radius: 99px;
+      transition: height 0.3s ease;
+    }
+
+    .mini-bar-lbl {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .mini-bar-col.active-slot .mini-bar-lbl {
+      color: var(--text);
+      font-weight: 700;
+    }
+
+    .month-matrix {
+      display: grid;
+      grid-template-columns: repeat(10, 1fr);
+      gap: 6px;
+      direction: ltr;
+      margin-bottom: 10px;
+    }
+
+    .matrix-cell {
+      aspect-ratio: 1;
+      border-radius: 7px;
+      background: var(--surface-2);
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+
+    .matrix-cell.active-slot {
+      box-shadow: 0 0 0 2px var(--text);
+      transform: scale(1.1);
+    }
+
+    .slot-readout {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      padding-top: 11px;
+      border-top: 1px solid var(--border);
+      min-height: 32px;
+    }
+
+    .readout-sep {
+      opacity: 0.45;
+    }
+
+    .readout-val {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* نوار پایین (داک کپسولی شناور) */
+    .bottom-nav-wrap {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 56px);
+      max-width: 340px;
+      z-index: 30;
+    }
+
+    .bottom-nav {
+      position: relative;
+      background: var(--nav-bg);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-radius: 99px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      direction: ltr;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    }
+
+    [data-theme="light"] .bottom-nav {
+      box-shadow: 0 12px 30px rgba(20, 22, 36, 0.12);
+    }
+
+    .nav-pill-bg {
+      position: absolute;
+      top: 6px;
+      bottom: 6px;
+      left: 6px;
+      width: calc(50% - 6px);
+      background: var(--accent-soft);
+      border: 1px solid rgba(129, 140, 248, 0.28);
+      border-radius: 99px;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
+    }
+
+    .bottom-nav[data-active="notes"] .nav-pill-bg {
+      transform: translateX(100%);
+    }
+
+    .nav-item {
+      position: relative;
+      z-index: 1;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      padding: 11px 12px;
+      border-radius: 99px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: color 0.25s ease, transform 0.15s ease;
+    }
+
+    .nav-item:active {
+      transform: scale(0.96);
+    }
+
+    .nav-item.active {
+      color: var(--accent);
+    }
+
+    /* منوی همبرگری */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      z-index: 50;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: 290px;
+      max-width: 84vw;
+      background: var(--surface);
+      border-left: 1px solid var(--border);
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      padding: 22px 16px;
+      overflow-y: auto;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-header h2 {
+      font-size: 1rem;
+    }
+
+    .drawer-item {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid transparent;
+      color: var(--text);
+      padding: 13px 14px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .drawer-item-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .drawer-sub-tag {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .theme-accordion {
+      display: none;
+      flex-direction: column;
+      gap: 7px;
+      padding: 2px 4px 12px;
+    }
+
+    .theme-accordion.open {
+      display: flex;
+    }
+
+    .theme-btn {
+      background: var(--bg);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      padding: 11px 13px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .theme-btn.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .theme-dot {
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+    }
+
+    .drawer-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 6px 0 14px;
+    }
+
+    .drawer-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-right: 4px;
+    }
+
+    .drawer-footer {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* مودال‌ها */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-overlay.show {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 22px 18px;
+      width: 100%;
+      max-width: 360px;
+      max-height: 85vh;
+      overflow-y: auto;
+    }
+
+    .modal-box h2 {
+      font-size: 1rem;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .modal-box p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .modal-cat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .modal-cat-opt {
+      background: var(--surface-2);
+      border: 1.5px solid transparent;
+      color: var(--text);
+      padding: 11px 14px;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-cat-opt.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .modal-new-cat-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .modal-new-cat-row input {
+      background: var(--surface-2);
+      padding: 10px 13px;
+      font-size: 0.85rem;
+    }
+
+    .btn-small {
+      background: var(--accent);
+      color: #0b0c12;
+      border: none;
+      padding: 0 14px;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    [data-theme="light"] .btn-small {
+      color: #ffffff;
+    }
+
+    .modal-done-btn {
+      width: 100%;
+      margin-top: 14px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 10px;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- پس‌زمینه شب و کوهستان -->
+  <div class="hero-bg" id="hero-bg">
+    <svg viewBox="0 0 420 310" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--sky-top)" />
+          <stop offset="60%" stop-color="var(--sky-mid)" />
+          <stop offset="100%" stop-color="var(--bg)" />
+        </linearGradient>
+        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="var(--moon-glow)" />
+          <stop offset="100%" stop-color="transparent" />
+        </radialGradient>
+        <linearGradient id="fadeBottom" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="var(--bg)" stop-opacity="0" />
+          <stop offset="100%" stop-color="var(--bg)" stop-opacity="1" />
+        </linearGradient>
+      </defs>
+      <rect width="420" height="310" fill="url(#skyGrad)" />
+      <g fill="#ffffff" opacity="var(--stars-opacity)">
+        <circle cx="52" cy="44" r="1" /><circle cx="118" cy="28" r="1.2" /><circle cx="174" cy="68" r="0.9" />
+        <circle cx="240" cy="36" r="1.1" /><circle cx="305" cy="52" r="0.8" /><circle cx="88" cy="96" r="0.9" />
+        <circle cx="215" cy="98" r="1" /><circle cx="282" cy="84" r="1.1" /><circle cx="385" cy="115" r="0.9" />
+      </g>
+      <circle cx="332" cy="122" r="58" fill="url(#moonGlow)" />
+      <circle cx="332" cy="122" r="20" fill="var(--moon-color)" opacity="0.9" />
+      <path d="M-10,235 L68,158 L128,195 L198,136 L274,194 L348,154 L430,220 L430,310 L-10,310 Z" fill="var(--mountain-1)" />
+      <path d="M-10,255 L48,194 L112,228 L175,172 L248,224 L318,178 L385,222 L430,202 L430,310 L-10,310 Z" fill="var(--mountain-2)" />
+      <path d="M0,258 L8,236 L16,258 L24,232 L32,258 L42,240 L50,258 L62,244 L70,258 L350,258 L360,240 L370,258 L380,234 L390,258 L402,238 L412,258 L420,242 L420,310 L0,310 Z" fill="var(--trees)" opacity="0.85" />
+      <rect y="210" width="420" height="100" fill="url(#fadeBottom)" />
+    </svg>
+  </div>
+
+  <div class="app-content">
+    <header class="top-bar" id="main-top-bar">
+      <div class="date-block">
+        <div class="date-num" id="date-num"></div>
+        <div class="date-day" id="date-day"></div>
+      </div>
+      <button class="menu-btn" onclick="toggleDrawer(true)" aria-label="منو">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </header>
+
+    <!-- ویو ۱: خانه -->
+    <section id="view-home" class="view active">
+      <div class="hero-title">
+        <h1>روزت رو بساز.</h1>
+        <p>فقط روی همین سه بازه تمرکز کن.</p>
+      </div>
+
+      <div class="boxes-container">
+        <div class="box-card" style="--box-color: var(--box1); --box-glow: var(--box1-glow);" onclick="openBox('box1')">
+          <div class="box-left">
+            <div class="box-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="12" cy="12" r="4.5"></circle>
+                <line x1="12" y1="2.5" x2="12" y2="4.5"></line><line x1="12" y1="19.5" x2="12" y2="21.5"></line>
+                <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+                <line x1="2.5" y1="12" x2="4.5" y2="12"></line><line x1="19.5" y1="12" x2="21.5" y2="12"></line>
+                <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+              </svg>
+            </div>
+            <div class="box-info">
+              <div class="box-name">باکس اول</div>
+              <div class="box-time">۰۹:۰۰ – ۱۵:۰۰</div>
+            </div>
+          </div>
+          <div class="box-right">
+            <span class="box-badge" id="badge-box1"></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </div>
+
+        <div class="box-card" style="--box-color: var(--box2); --box-glow: var(--box2-glow);" onclick="openBox('box2')">
+          <div class="box-left">
+            <div class="box-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M7 15a5 5 0 0 1 10 0" fill="currentColor"></path>
+                <line x1="12" y1="5" x2="12" y2="7"></line><line x1="5.6" y1="8.6" x2="7" y2="10"></line>
+                <line x1="18.4" y1="8.6" x2="17" y2="10"></line><line x1="3" y1="15" x2="5" y2="15"></line>
+                <line x1="19" y1="15" x2="21" y2="15"></line><line x1="4" y1="18.5" x2="20" y2="18.5" stroke-dasharray="3 3"></line>
+              </svg>
+            </div>
+            <div class="box-info">
+              <div class="box-name">باکس دوم</div>
+              <div class="box-time">۱۵:۰۰ – ۲۱:۰۰</div>
+            </div>
+          </div>
+          <div class="box-right">
+            <span class="box-badge" id="badge-box2"></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </div>
+
+        <div class="box-card" style="--box-color: var(--box3); --box-glow: var(--box3-glow);" onclick="openBox('box3')">
+          <div class="box-left">
+            <div class="box-icon">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </div>
+            <div class="box-info">
+              <div class="box-name">باکس سوم</div>
+              <div class="box-time">۲۱:۰۰ – ۰۰:۰۰</div>
+            </div>
+          </div>
+          <div class="box-right">
+            <span class="box-badge" id="badge-box3"></span>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ویو ۲: جزئیات یک باکس -->
+    <section id="view-box-detail" class="view">
+      <div class="detail-header">
+        <button class="back-btn" onclick="closeSubView()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          بازگشت
+        </button>
+      </div>
+
+      <div class="detail-banner" id="detail-banner">
+        <div class="detail-banner-left">
+          <div class="detail-banner-icon" id="detail-icon"></div>
+          <div class="box-info">
+            <div class="box-name" id="detail-title"></div>
+            <div class="box-time" id="detail-time"></div>
+          </div>
+        </div>
+        <span class="detail-progress" id="detail-progress">۰/۰</span>
+      </div>
+
+      <div class="detail-body">
+        <div class="add-task-row">
+          <input type="text" id="detail-task-input" placeholder="تسک جدید برای این بازه...">
+          <button class="btn-icon-add" onclick="addTaskToCurrentBox()" aria-label="افزودن">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+          </button>
+        </div>
+        <ul class="task-list" id="detail-task-list"></ul>
+      </div>
+    </section>
+
+    <!-- ویو ۳: یادداشت‌ها -->
+    <section id="view-notes" class="view">
+      <div class="notes-wrap">
+        <div class="notes-header-row">
+          <h2 class="page-heading" style="margin-bottom: 0;">یادداشت‌ها</h2>
+          <span class="notes-count-badge" id="notes-count">۰ یادداشت</span>
+        </div>
+
+        <div class="note-editor">
+          <textarea id="note-input" placeholder="هر چی تو ذهنته، همین‌جا خالی کن..."></textarea>
+          <div class="note-editor-footer">
+            <span class="note-editor-hint" id="note-today-hint"></span>
+            <button class="btn-note-save" onclick="addNote()">ثبت</button>
+          </div>
+        </div>
+
+        <div id="notes-list"></div>
+      </div>
+    </section>
+
+    <!-- ویو ۴: دسته‌بندی‌ها -->
+    <section id="view-categories" class="view">
+      <div class="detail-header">
+        <button class="back-btn" onclick="closeSubView()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          بازگشت
+        </button>
+      </div>
+      <div class="subpage-wrap">
+        <h2 class="page-heading">دسته‌بندی‌ها</h2>
+        <p class="page-sub">روی هر تسک بزن تا به یک یا چند دسته‌بندی وصلش کنی.</p>
+        <div class="cat-pills-wrap" id="cat-pills-wrap"></div>
+        <div id="cat-tasks-list"></div>
+      </div>
+    </section>
+
+    <!-- ویو ۵: آمار عملکرد -->
+    <section id="view-stats" class="view">
+      <div class="detail-header">
+        <button class="back-btn" onclick="closeSubView()">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          بازگشت
+        </button>
+        <span class="optional-pill">بخش اختیاری</span>
+      </div>
+      <div class="subpage-wrap">
+        <h2 class="page-heading">آمار عملکرد</h2>
+        <p class="page-sub">روی هر روز یا ماه بزن تا عملکرد دقیقش رو ببینی.</p>
+
+        <div class="period-tabs">
+          <button class="period-btn active" data-period="week" onclick="setStatsPeriod('week', this)">هفتگی</button>
+          <button class="period-btn" data-period="month" onclick="setStatsPeriod('month', this)">ماهانه</button>
+          <button class="period-btn" data-period="year" onclick="setStatsPeriod('year', this)">سالانه</button>
+        </div>
+
+        <div class="flow-summary" id="flow-summary"></div>
+        <div id="chart-container"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- نوار پایین (داک کپسولی شناور) -->
+  <div class="bottom-nav-wrap" id="bottom-nav-wrap">
+    <nav class="bottom-nav" id="bottom-nav" data-active="home">
+      <div class="nav-pill-bg"></div>
+      <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5L12 3z"></path></svg>
+        <span>خانه</span>
+      </button>
+      <button class="nav-item" id="nav-notes" onclick="switchTab('notes')">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="3" width="16" height="18" rx="2.5"></rect>
+          <line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="13" y2="16"></line>
+        </svg>
+        <span>یادداشت‌ها</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- منوی همبرگری -->
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <h2>منو</h2>
+      <button class="del-btn" onclick="toggleDrawer(false)" aria-label="بستن">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <button class="drawer-item" onclick="toggleThemeAccordion()">
+      <span class="drawer-item-right">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+        انتخاب تم
+      </span>
+      <svg id="theme-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="transition: transform 0.2s;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+    </button>
+
+    <div class="theme-accordion" id="theme-accordion">
+      <button class="theme-btn" data-set-theme="dark" onclick="setTheme('dark')">
+        <span>شب (پیش‌فرض)</span>
+        <span class="theme-dot" style="background: #141521;"></span>
+      </button>
+      <button class="theme-btn" data-set-theme="amoled" onclick="setTheme('amoled')">
+        <span>سیاه مطلق (AMOLED)</span>
+        <span class="theme-dot" style="background: #000000;"></span>
+      </button>
+      <button class="theme-btn" data-set-theme="light" onclick="setTheme('light')">
+        <span>روشن</span>
+        <span class="theme-dot" style="background: #f3f5fa;"></span>
+      </button>
+    </div>
+
+    <div class="drawer-divider"></div>
+    <div class="drawer-hint">امکانات اختیاری</div>
+
+    <button class="drawer-item" onclick="openSubPage('categories')">
+      <span class="drawer-item-right">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+        دسته‌بندی‌ها
+      </span>
+      <span class="drawer-sub-tag">دلخواه</span>
+    </button>
+
+    <button class="drawer-item" onclick="openSubPage('stats')">
+      <span class="drawer-item-right">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        آمار عملکرد
+      </span>
+      <span class="drawer-sub-tag">دلخواه</span>
+    </button>
+
+    <div class="drawer-footer">کاملاً آفلاین و متن‌باز</div>
+  </aside>
+
+  <!-- مودال انتخاب تم اولیه -->
+  <div class="modal-overlay" id="theme-modal">
+    <div class="modal-box">
+      <h2>تم برنامه رو انتخاب کن</h2>
+      <p>بعداً از منوی بالا سمت راست می‌تونی عوضش کنی.</p>
+      <div class="modal-cat-list">
+        <button class="theme-btn" onclick="chooseInitialTheme('dark')">
+          <span>شب (پیش‌فرض)</span><span class="theme-dot" style="background: #141521;"></span>
+        </button>
+        <button class="theme-btn" onclick="chooseInitialTheme('amoled')">
+          <span>سیاه مطلق (AMOLED)</span><span class="theme-dot" style="background: #000000;"></span>
+        </button>
+        <button class="theme-btn" onclick="chooseInitialTheme('light')">
+          <span>روشن</span><span class="theme-dot" style="background: #f3f5fa;"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال انتخاب چندتایی دسته‌بندی -->
+  <div class="modal-overlay" id="cat-modal" onclick="if(event.target===this) closeCatModal()">
+    <div class="modal-box">
+      <h2>انتخاب دسته‌بندی‌ها</h2>
+      <p id="cat-modal-task-name"></p>
+      <div class="modal-cat-list" id="cat-modal-options"></div>
+      <div class="modal-new-cat-row">
+        <input type="text" id="new-cat-input" placeholder="اسم دسته‌بندی جدید...">
+        <button class="btn-small" onclick="createAndAssignCategory()">ساخت</button>
+      </div>
+      <button class="modal-done-btn" onclick="closeCatModal()">تایید</button>
+    </div>
+  </div>
+
+  <script>
+    const DB_NAME = 'DailyBoxAppDB';
+    const DB_VERSION = 2;
+    let db;
+    let currentBoxId = null;
+    let selectedTaskForCat = null;
+    let editingNoteId = null;
+    let currentStatsPeriod = 'week';
+
+    const CAT_COLORS = ['#818cf8', '#facc15', '#fb923c', '#10b981', '#38bdf8', '#f43f7e', '#c084fc'];
+
+    const BOX_META = {
+      box1: {
+        title: 'باکس اول', time: '۰۹:۰۰ – ۱۵:۰۰', colorVar: 'var(--box1)',
+        icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"></circle><line x1="12" y1="2.5" x2="12" y2="4.5"></line><line x1="12" y1="19.5" x2="12" y2="21.5"></line><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line><line x1="2.5" y1="12" x2="4.5" y2="12"></line><line x1="19.5" y1="12" x2="21.5" y2="12"></line><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line></svg>`
+      },
+      box2: {
+        title: 'باکس دوم', time: '۱۵:۰۰ – ۲۱:۰۰', colorVar: 'var(--box2)',
+        icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a5 5 0 0 1 10 0" fill="currentColor"></path><line x1="12" y1="5" x2="12" y2="7"></line><line x1="5.6" y1="8.6" x2="7" y2="10"></line><line x1="18.4" y1="8.6" x2="17" y2="10"></line><line x1="3" y1="15" x2="5" y2="15"></line><line x1="19" y1="15" x2="21" y2="15"></line><line x1="4" y1="18.5" x2="20" y2="18.5" stroke-dasharray="3 3"></line></svg>`
+      },
+      box3: {
+        title: 'باکس سوم', time: '۲۱:۰۰ – ۰۰:۰۰', colorVar: 'var(--box3)',
+        icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`
+      }
+    };
+
+    const toFaNum = (n) => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    const localDayKey = (d) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
+    const localMonthKey = (d) => `${d.getFullYear()}-${d.getMonth()}`;
+    const getTaskCatIds = (t) => Array.isArray(t.categoryIds) ? t.categoryIds : (t.categoryId ? [t.categoryId] : []);
+
+    const now = new Date();
+    document.getElementById('date-num').textContent = new Intl.DateTimeFormat('fa-IR', {
+      year: 'numeric', month: '2-digit', day: '2-digit'
+    }).format(now);
+    document.getElementById('date-day').textContent = new Intl.DateTimeFormat('fa-IR', {
+      weekday: 'long'
+    }).format(now);
+    document.getElementById('note-today-hint').textContent = new Intl.DateTimeFormat('fa-IR', {
+      day: 'numeric', month: 'long', year: 'numeric'
+    }).format(now);
+
+    function initDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = (e) => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains('settings')) d.createObjectStore('settings', { keyPath: 'key' });
+          if (!d.objectStoreNames.contains('tasks')) d.createObjectStore('tasks', { keyPath: 'id', autoIncrement: true });
+          if (!d.objectStoreNames.contains('notes')) d.createObjectStore('notes', { keyPath: 'id', autoIncrement: true });
+          if (!d.objectStoreNames.contains('categories')) d.createObjectStore('categories', { keyPath: 'id', autoIncrement: true });
+        };
+        req.onsuccess = (e) => { db = e.target.result; resolve(db); };
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    const dbOp = (store, mode, fn) => new Promise((resolve, reject) => {
+      const tx = db.transaction(store, mode);
+      const req = fn(tx.objectStore(store));
+      req.onsuccess = () => resolve(req.result);
+      req.onerror = () => reject(req.error);
+    });
+
+    const dbGet = (s, k) => dbOp(s, 'readonly', st => st.get(k));
+    const dbGetAll = (s) => dbOp(s, 'readonly', st => st.getAll());
+    const dbPut = (s, d) => dbOp(s, 'readwrite', st => st.put(d));
+    const dbAdd = (s, d) => dbOp(s, 'readwrite', st => st.add(d));
+    const dbDelete = (s, k) => dbOp(s, 'readwrite', st => st.delete(k));
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('drawer').classList.toggle('open', open);
+      document.getElementById('drawer-backdrop').classList.toggle('open', open);
+    }
+
+    function toggleThemeAccordion() {
+      const acc = document.getElementById('theme-accordion');
+      const chev = document.getElementById('theme-chevron');
+      const isOpen = acc.classList.toggle('open');
+      chev.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
+    }
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        toggleDrawer(false);
+        closeCatModal();
+      }
+    });
+
+    function applyThemeUI(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      document.querySelectorAll('#theme-accordion .theme-btn').forEach(btn => {
+        btn.classList.toggle('selected', btn.dataset.setTheme === theme);
+      });
+    }
+
+    async function setTheme(theme) {
+      applyThemeUI(theme);
+      await dbPut('settings', { key: 'theme', value: theme });
+    }
+
+    async function chooseInitialTheme(theme) {
+      await setTheme(theme);
+      document.getElementById('theme-modal').classList.remove('show');
+    }
+
+    function showView(viewId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById(viewId).classList.add('active');
+      const isMain = (viewId === 'view-home' || viewId === 'view-notes');
+      document.getElementById('hero-bg').style.display = (viewId === 'view-home') ? 'block' : 'none';
+      document.getElementById('main-top-bar').style.display = isMain ? 'flex' : 'none';
+      document.getElementById('bottom-nav-wrap').style.display = isMain ? 'block' : 'none';
+    }
+
+    function switchTab(tab) {
+      document.getElementById('bottom-nav').setAttribute('data-active', tab);
+      document.getElementById('nav-home').classList.toggle('active', tab === 'home');
+      document.getElementById('nav-notes').classList.toggle('active', tab === 'notes');
+      if (tab === 'home') {
+        currentBoxId = null;
+        showView('view-home');
+        renderBadges();
+      } else {
+        editingNoteId = null;
+        showView('view-notes');
+        renderNotes();
+      }
+    }
+
+    function openSubPage(page) {
+      toggleDrawer(false);
+      if (page === 'categories') {
+        showView('view-categories');
+        renderCategoriesView();
+      } else if (page === 'stats') {
+        showView('view-stats');
+        renderStatsView();
+      }
+    }
+
+    function closeSubView() {
+      currentBoxId = null;
+      switchTab('home');
+    }
+
+    function openBox(boxId) {
+      currentBoxId = boxId;
+      const meta = BOX_META[boxId];
+      const detailView = document.getElementById('view-box-detail');
+      detailView.style.setProperty('--active-box-color', meta.colorVar);
+      document.getElementById('detail-icon').innerHTML = meta.icon;
+      document.getElementById('detail-title').textContent = meta.title;
+      document.getElementById('detail-time').textContent = meta.time;
+      showView('view-box-detail');
+      renderCurrentBoxTasks();
+    }
+
+    async function renderBadges() {
+      const tasks = await dbGetAll('tasks');
+      ['box1', 'box2', 'box3'].forEach(boxId => {
+        const list = tasks.filter(t => t.box === boxId);
+        const done = list.filter(t => t.done).length;
+        const badge = document.getElementById('badge-' + boxId);
+        if (list.length > 0) {
+          badge.textContent = `${toFaNum(done)}/${toFaNum(list.length)}`;
+          badge.classList.add('show');
+        } else {
+          badge.classList.remove('show');
+        }
+      });
+    }
+
+    async function renderCurrentBoxTasks() {
+      if (!currentBoxId) return;
+      const [allTasks, categories] = await Promise.all([dbGetAll('tasks'), dbGetAll('categories')]);
+      const catMap = Object.fromEntries(categories.map(c => [c.id, c]));
+      const tasks = allTasks.filter(t => t.box === currentBoxId);
+      const doneCount = tasks.filter(t => t.done).length;
+      document.getElementById('detail-progress').textContent = `${toFaNum(doneCount)}/${toFaNum(tasks.length)}`;
+
+      const listEl = document.getElementById('detail-task-list');
+      if (tasks.length === 0) {
+        listEl.innerHTML = '<li class="empty-msg">هنوز تسکی برای این بازه ننوشتی.</li>';
+        return;
+      }
+
+      listEl.innerHTML = tasks.map(task => {
+        const cats = getTaskCatIds(task).map(id => catMap[id]).filter(Boolean);
+        return `
+          <li class="task-item ${task.done ? 'done' : ''}">
+            <button class="check-btn" onclick="toggleTask(${task.id}, ${!task.done})" aria-label="تیک">
+              ${task.done ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+            </button>
+            <div class="task-content" onclick="toggleTask(${task.id}, ${!task.done})">
+              <span class="task-text">${escapeHtml(task.text)}</span>
+              ${cats.length ? `<div class="task-cat-tags">${cats.map(c => `<span class="task-cat-tag" style="color:${c.color}">${escapeHtml(c.name)}</span>`).join('')}</div>` : ''}
+            </div>
+            <button class="del-btn" onclick="deleteTask(${task.id})" aria-label="حذف">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+            </button>
+          </li>
+        `;
+      }).join('');
+    }
+
+    async function addTaskToCurrentBox() {
+      if (!currentBoxId) return;
+      const input = document.getElementById('detail-task-input');
+      const text = input.value.trim();
+      if (!text) return;
+      await dbAdd('tasks', { box: currentBoxId, text, done: false, categoryIds: [], createdAt: Date.now() });
+      input.value = '';
+      renderCurrentBoxTasks();
+      renderBadges();
+    }
+
+    document.getElementById('detail-task-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addTaskToCurrentBox();
+    });
+
+    async function toggleTask(id, done) {
+      const task = await dbGet('tasks', id);
+      if (!task) return;
+      task.done = done;
+      await dbPut('tasks', task);
+      renderCurrentBoxTasks();
+      renderBadges();
+    }
+
+    async function deleteTask(id) {
+      await dbDelete('tasks', id);
+      renderCurrentBoxTasks();
+      renderBadges();
+    }
+
+    // یادداشت‌ها
+    async function renderNotes() {
+      const notes = await dbGetAll('notes');
+      document.getElementById('notes-count').textContent = `${toFaNum(notes.length)} یادداشت`;
+      const container = document.getElementById('notes-list');
+
+      if (notes.length === 0) {
+        container.innerHTML = '<div class="empty-msg">هنوز یادداشتی ثبت نکردی.</div>';
+        return;
+      }
+
+      notes.sort((a, b) => b.createdAt - a.createdAt);
+      container.innerHTML = notes.map(note => {
+        const dateStr = new Intl.DateTimeFormat('fa-IR', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        }).format(new Date(note.createdAt));
+
+        if (editingNoteId === note.id) {
+          return `
+            <div class="note-card note-inline-edit">
+              <div class="note-meta">
+                <span class="note-date-pill">${dateStr}</span>
+              </div>
+              <textarea id="edit-note-area-${note.id}">${escapeHtml(note.text)}</textarea>
+              <div class="note-inline-actions">
+                <button class="btn-ghost" onclick="cancelEditNote()">لغو</button>
+                <button class="btn-note-save" onclick="saveEditNote(${note.id})">ذخیره</button>
+              </div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="note-card">
+            <div class="note-meta">
+              <span class="note-date-pill">${dateStr}</span>
+              <div class="note-actions">
+                <button class="del-btn edit-btn" onclick="startEditNote(${note.id})" aria-label="ویرایش">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
+                </button>
+                <button class="del-btn" onclick="deleteNote(${note.id})" aria-label="حذف">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+                </button>
+              </div>
+            </div>
+            <div class="note-body">${escapeHtml(note.text)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function addNote() {
+      const input = document.getElementById('note-input');
+      const text = input.value.trim();
+      if (!text) return;
+      await dbAdd('notes', { text, createdAt: Date.now() });
+      input.value = '';
+      renderNotes();
+    }
+
+    function startEditNote(id) {
+      editingNoteId = id;
+      renderNotes();
+    }
+
+    function cancelEditNote() {
+      editingNoteId = null;
+      renderNotes();
+    }
+
+    async function saveEditNote(id) {
+      const area = document.getElementById('edit-note-area-' + id);
+      if (!area) return;
+      const text = area.value.trim();
+      if (!text) return;
+      const note = await dbGet('notes', id);
+      if (!note) return;
+      note.text = text;
+      await dbPut('notes', note);
+      editingNoteId = null;
+      renderNotes();
+    }
+
+    async function deleteNote(id) {
+      await dbDelete('notes', id);
+      renderNotes();
+    }
+
+    // دسته‌بندی‌ها
+    async function renderCategoriesView() {
+      const [tasks, categories] = await Promise.all([dbGetAll('tasks'), dbGetAll('categories')]);
+      const catMap = Object.fromEntries(categories.map(c => [c.id, c]));
+
+      document.getElementById('cat-pills-wrap').innerHTML = categories.map(c => `
+        <span class="cat-pill">
+          <span class="cat-pill-dot" style="background:${c.color}"></span>
+          <span>${escapeHtml(c.name)}</span>
+          <button class="cat-pill-del" onclick="deleteCategory(${c.id})" title="حذف دسته">×</button>
+        </span>
+      `).join('');
+
+      const listEl = document.getElementById('cat-tasks-list');
+      if (tasks.length === 0) {
+        listEl.innerHTML = '<div class="empty-msg">هنوز هیچ تسکی تو باکس‌ها ثبت نکردی.</div>';
+        return;
+      }
+
+      tasks.sort((a, b) => b.createdAt - a.createdAt);
+      listEl.innerHTML = tasks.map(t => {
+        const cats = getTaskCatIds(t).map(id => catMap[id]).filter(Boolean);
+        const boxName = BOX_META[t.box]?.title || '';
+        const chipsHtml = cats.length
+          ? cats.map(c => `<span class="cat-assign-chip assigned" style="color:${c.color}; background:${c.color}20">${escapeHtml(c.name)}</span>`).join('')
+          : `<span class="cat-assign-chip">+ دسته‌بندی</span>`;
+
+        return `
+          <div class="cat-task-card" onclick="openCatModal(${t.id})">
+            <div>
+              <div class="cat-task-title">${escapeHtml(t.text)}</div>
+              <div class="cat-task-meta">${boxName}</div>
+            </div>
+            <div class="cat-chips-group">${chipsHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function renderCatModalOptions() {
+      if (!selectedTaskForCat) return;
+      const [task, categories] = await Promise.all([dbGet('tasks', selectedTaskForCat), dbGetAll('categories')]);
+      if (!task) return;
+
+      const selectedIds = getTaskCatIds(task);
+      document.getElementById('cat-modal-task-name').textContent = `«${task.text}»`;
+      document.getElementById('cat-modal-options').innerHTML = categories.map(c => {
+        const isSelected = selectedIds.includes(c.id);
+        return `
+          <button class="modal-cat-opt ${isSelected ? 'selected' : ''}" onclick="toggleTaskCategory(${c.id})">
+            <span>${escapeHtml(c.name)}</span>
+            <span class="cat-pill-dot" style="background:${c.color}"></span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    async function openCatModal(taskId) {
+      selectedTaskForCat = taskId;
+      document.getElementById('new-cat-input').value = '';
+      await renderCatModalOptions();
+      document.getElementById('cat-modal').classList.add('show');
+    }
+
+    function closeCatModal() {
+      selectedTaskForCat = null;
+      document.getElementById('cat-modal').classList.remove('show');
+    }
+
+    async function toggleTaskCategory(catId) {
+      if (!selectedTaskForCat) return;
+      const task = await dbGet('tasks', selectedTaskForCat);
+      if (!task) return;
+
+      let ids = getTaskCatIds(task);
+      if (ids.includes(catId)) {
+        ids = ids.filter(id => id !== catId);
+      } else {
+        ids.push(catId);
+      }
+
+      task.categoryIds = ids;
+      delete task.categoryId;
+      await dbPut('tasks', task);
+      await renderCatModalOptions();
+      renderCategoriesView();
+    }
+
+    async function createAndAssignCategory() {
+      const input = document.getElementById('new-cat-input');
+      const name = input.value.trim();
+      if (!name) return;
+
+      const existing = await dbGetAll('categories');
+      const color = CAT_COLORS[existing.length % CAT_COLORS.length];
+      const newId = await dbAdd('categories', { name, color, createdAt: Date.now() });
+      input.value = '';
+      await toggleTaskCategory(newId);
+    }
+
+    document.getElementById('new-cat-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') createAndAssignCategory();
+    });
+
+    async function deleteCategory(catId) {
+      await dbDelete('categories', catId);
+      const tasks = await dbGetAll('tasks');
+      for (const t of tasks) {
+        const ids = getTaskCatIds(t);
+        if (ids.includes(catId)) {
+          t.categoryIds = ids.filter(id => id !== catId);
+          delete t.categoryId;
+          await dbPut('tasks', t);
+        }
+      }
+      renderCategoriesView();
+    }
+
+    // آمار عملکرد
+    function setStatsPeriod(period, btnEl) {
+      currentStatsPeriod = period;
+      document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
+      btnEl.classList.add('active');
+      renderStatsView();
+    }
+
+    function renderReadoutHtml(dateText, statText) {
+      return `<span>${escapeHtml(dateText)}</span><span class="readout-sep">-</span><span class="readout-val">${escapeHtml(statText)}</span>`;
+    }
+
+    function selectSlot(catId, el) {
+      const card = el.closest('.cat-stat-card');
+      card.querySelectorAll('.active-slot').forEach(s => s.classList.remove('active-slot'));
+      el.classList.add('active-slot');
+      document.getElementById('readout-' + catId).innerHTML = renderReadoutHtml(el.dataset.date, el.dataset.stat);
+    }
+
+    function buildSlots(period) {
+      const slots = [];
+      const today = new Date();
+      if (period === 'week') {
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+          const weekday = new Intl.DateTimeFormat('fa-IR', { weekday: 'short' }).format(d);
+          const full = new Intl.DateTimeFormat('fa-IR', { weekday: 'long', day: 'numeric', month: 'long' }).format(d);
+          slots.push({ key: localDayKey(d), short: weekday.slice(0, 2), full });
+        }
+      } else if (period === 'month') {
+        for (let i = 29; i >= 0; i--) {
+          const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+          const full = new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long' }).format(d);
+          slots.push({ key: localDayKey(d), short: '', full });
+        }
+      } else {
+        for (let i = 11; i >= 0; i--) {
+          const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
+          const mName = new Intl.DateTimeFormat('fa-IR', { month: 'long' }).format(d);
+          const full = new Intl.DateTimeFormat('fa-IR', { month: 'long', year: 'numeric' }).format(d);
+          slots.push({ key: localMonthKey(d), short: mName.slice(0, 2), full });
+        }
+      }
+      return slots;
+    }
+
+    async function renderStatsView() {
+      const [tasks, categories] = await Promise.all([dbGetAll('tasks'), dbGetAll('categories')]);
+      const daysMap = { week: 7, month: 30, year: 365 };
+      const cutoff = Date.now() - daysMap[currentStatsPeriod] * 24 * 60 * 60 * 1000;
+
+      const periodTasks = tasks.filter(t => (t.createdAt || 0) >= cutoff);
+      const totalDone = periodTasks.filter(t => t.done).length;
+      const overallPct = periodTasks.length ? Math.round((totalDone / periodTasks.length) * 100) : 0;
+
+      document.getElementById('flow-summary').innerHTML = `
+        <div>
+          <div class="flow-stat-val">${toFaNum(periodTasks.length)}</div>
+          <div class="flow-stat-lbl">کل تسک‌ها</div>
+        </div>
+        <div>
+          <div class="flow-stat-val">${toFaNum(totalDone)}</div>
+          <div class="flow-stat-lbl">انجام شده</div>
+        </div>
+        <div>
+          <div class="flow-stat-val" style="color: var(--accent);">${toFaNum(overallPct)}٪</div>
+          <div class="flow-stat-lbl">بازدهی کل</div>
+        </div>
+      `;
+
+      const container = document.getElementById('chart-container');
+      if (categories.length === 0) {
+        container.innerHTML = '<div class="empty-msg">هنوز دسته‌بندی‌ای نساختی. هر وقت خواستی از بخش «دسته‌بندی‌ها» اضافه کن.</div>';
+        return;
+      }
+
+      const slots = buildSlots(currentStatsPeriod);
+
+      container.innerHTML = categories.map(cat => {
+        const cTasks = periodTasks.filter(t => getTaskCatIds(t).includes(cat.id));
+        const cDone = cTasks.filter(t => t.done).length;
+        const cPct = cTasks.length ? Math.round((cDone / cTasks.length) * 100) : 0;
+
+        const bucket = {};
+        cTasks.forEach(t => {
+          const d = new Date(t.createdAt || Date.now());
+          const k = currentStatsPeriod === 'year' ? localMonthKey(d) : localDayKey(d);
+          if (!bucket[k]) bucket[k] = { total: 0, done: 0 };
+          bucket[k].total++;
+          if (t.done) bucket[k].done++;
+        });
+
+        let visualHtml = '';
+        let defaultReadoutHtml = '';
+
+        if (currentStatsPeriod === 'month') {
+          const cells = slots.map((s, idx) => {
+            const b = bucket[s.key] || { total: 0, done: 0 };
+            const pct = b.total ? Math.round((b.done / b.total) * 100) : 0;
+            const statText = b.total ? `${toFaNum(b.done)} از ${toFaNum(b.total)} (${toFaNum(pct)}٪)` : 'بدون تسک';
+            const bgStyle = b.total ? `background: ${cat.color}; opacity: ${0.28 + (pct / 100) * 0.72};` : '';
+            const isLast = idx === slots.length - 1;
+            if (isLast) defaultReadoutHtml = renderReadoutHtml(s.full, statText);
+
+            return `<div class="matrix-cell ${isLast ? 'active-slot' : ''}" style="${bgStyle}" data-date="${escapeHtml(s.full)}" data-stat="${escapeHtml(statText)}" onclick="selectSlot(${cat.id}, this)"></div>`;
+          }).join('');
+          visualHtml = `<div class="month-matrix">${cells}</div>`;
+        } else {
+          const bars = slots.map((s, idx) => {
+            const b = bucket[s.key] || { total: 0, done: 0 };
+            const pct = b.total ? Math.round((b.done / b.total) * 100) : 0;
+            const height = b.total ? Math.max(pct, 12) : 0;
+            const statText = b.total ? `${toFaNum(b.done)} از ${toFaNum(b.total)} (${toFaNum(pct)}٪)` : 'بدون تسک';
+            const isLast = idx === slots.length - 1;
+            if (isLast) defaultReadoutHtml = renderReadoutHtml(s.full, statText);
+
+            return `
+              <div class="mini-bar-col ${isLast ? 'active-slot' : ''}" data-date="${escapeHtml(s.full)}" data-stat="${escapeHtml(statText)}" onclick="selectSlot(${cat.id}, this)">
+                <div class="mini-bar-track">
+                  <div class="mini-bar-fill" style="height: ${height}%; background: ${cat.color};"></div>
+                </div>
+                <span class="mini-bar-lbl">${s.short}</span>
+              </div>
+            `;
+          }).join('');
+          visualHtml = `<div class="mini-bars">${bars}</div>`;
+        }
+
+        return `
+          <div class="cat-stat-card">
+            <div class="cat-stat-head">
+              <span class="cat-stat-title">
+                <span class="cat-pill-dot" style="background:${cat.color}"></span>
+                ${escapeHtml(cat.name)}
+              </span>
+              <span class="cat-stat-overall" style="color:${cat.color}">${toFaNum(cPct)}٪</span>
+            </div>
+            ${visualHtml}
+            <div class="slot-readout" id="readout-${cat.id}">${defaultReadoutHtml}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function startApp() {
+      await initDB();
+      const savedTheme = await dbGet('settings', 'theme');
+      if (savedTheme && savedTheme.value) {
+        applyThemeUI(savedTheme.value);
+      } else {
+        document.getElementById('theme-modal').classList.add('show');
+      }
+      renderBadges();
+      renderNotes();
+    }
+
+    startApp();
+  </script>
+</body>
+</html>
