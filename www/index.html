@@ -3,76 +3,63 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>روزت رو بساز</title>
+  <title>NOX</title>
   <style>
     :root {
-      --bg: #0b0c12;
-      --surface: #141521;
-      --surface-hover: #1a1c2b;
-      --surface-2: #1c1e2e;
-      --nav-bg: rgba(20, 22, 34, 0.88);
-      --text: #f3f4f8;
-      --text-muted: #8b8ea3;
-      --border: rgba(255, 255, 255, 0.07);
-      --accent: #818cf8;
-      --accent-soft: rgba(129, 140, 248, 0.16);
-      --box1: #facc15;
-      --box1-glow: rgba(250, 204, 21, 0.035);
-      --box2: #fb923c;
-      --box2-glow: rgba(251, 146, 60, 0.035);
-      --box3: #818cf8;
-      --box3-glow: rgba(129, 140, 248, 0.04);
+      --bg: #050508;
+      --surface: rgba(16, 17, 26, 0.78);
+      --surface-hover: rgba(24, 26, 40, 0.9);
+      --surface-2: #161724;
+      --nav-bg: rgba(13, 14, 22, 0.9);
+      --text: #f4f5f9;
+      --text-muted: #7d8199;
+      --border: rgba(255, 255, 255, 0.08);
+      --accent: #a855f7;
+      --accent-soft: rgba(168, 85, 247, 0.16);
+      --box1: #f59e0b;
+      --box1-soft: rgba(245, 158, 11, 0.14);
+      --box2: #a855f7;
+      --box2-soft: rgba(168, 85, 247, 0.16);
+      --box3: #38bdf8;
+      --box3-soft: rgba(56, 189, 248, 0.14);
       --danger: #ef4444;
-      --sky-top: #0c0e1c;
-      --sky-mid: #161830;
-      --mountain-1: #181a30;
-      --mountain-2: #111322;
-      --trees: #0b0c12;
-      --moon-color: #d6d9ec;
-      --moon-glow: rgba(165, 170, 225, 0.25);
-      --stars-opacity: 0.7;
+      --moon-outer: rgba(139, 92, 246, 0.22);
+      --moon-inner: rgba(226, 220, 255, 0.45);
+      --stars-opacity: 0.65;
     }
 
     [data-theme="amoled"] {
       --bg: #000000;
-      --surface: #0b0b10;
-      --surface-hover: #12121a;
-      --surface-2: #14141d;
-      --nav-bg: rgba(14, 14, 20, 0.94);
+      --surface: rgba(10, 10, 14, 0.85);
+      --surface-hover: rgba(18, 18, 25, 0.95);
+      --surface-2: #111118;
+      --nav-bg: rgba(8, 8, 12, 0.95);
       --text: #ffffff;
-      --text-muted: #7f8296;
+      --text-muted: #767a8f;
       --border: rgba(255, 255, 255, 0.09);
-      --sky-top: #000000;
-      --sky-mid: #0b0c18;
-      --mountain-1: #111220;
-      --mountain-2: #080910;
-      --trees: #000000;
+      --moon-outer: rgba(124, 58, 237, 0.18);
+      --moon-inner: rgba(210, 205, 250, 0.35);
     }
 
     [data-theme="light"] {
-      --bg: #f3f5fa;
-      --surface: #ffffff;
-      --surface-hover: #f8f9fc;
-      --surface-2: #edf0f7;
-      --nav-bg: rgba(255, 255, 255, 0.9);
-      --text: #141624;
-      --text-muted: #646a82;
-      --border: rgba(20, 22, 36, 0.08);
-      --accent: #6366f1;
-      --accent-soft: rgba(99, 102, 241, 0.12);
-      --box1: #eab308;
-      --box1-glow: rgba(234, 179, 8, 0.035);
-      --box2: #ea580c;
-      --box2-glow: rgba(234, 88, 12, 0.035);
-      --box3: #6366f1;
-      --box3-glow: rgba(99, 102, 241, 0.04);
-      --sky-top: #dbe4ff;
-      --sky-mid: #eef2ff;
-      --mountain-1: #c7d2fe;
-      --mountain-2: #dde4fb;
-      --trees: #f3f5fa;
-      --moon-color: #fbbf24;
-      --moon-glow: rgba(251, 191, 36, 0.35);
+      --bg: #f2f4fa;
+      --surface: rgba(255, 255, 255, 0.88);
+      --surface-hover: rgba(255, 255, 255, 0.98);
+      --surface-2: #e7ebf5;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --text: #141622;
+      --text-muted: #626780;
+      --border: rgba(20, 22, 34, 0.08);
+      --accent: #7c3aed;
+      --accent-soft: rgba(124, 58, 237, 0.14);
+      --box1: #d97706;
+      --box1-soft: rgba(217, 119, 6, 0.12);
+      --box2: #7c3aed;
+      --box2-soft: rgba(124, 58, 237, 0.12);
+      --box3: #0284c7;
+      --box3-soft: rgba(2, 132, 199, 0.12);
+      --moon-outer: rgba(251, 191, 36, 0.25);
+      --moon-inner: rgba(254, 240, 138, 0.65);
       --stars-opacity: 0;
     }
 
@@ -92,17 +79,18 @@
       min-height: 100vh;
       position: relative;
       overflow-x: hidden;
-      padding-bottom: 110px;
+      padding-bottom: 112px;
       line-height: 1.6;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
+    /* اتمسفر بالای صفحه مطابق طرح */
     .hero-bg {
       position: absolute;
       top: 0;
       left: 0;
       right: 0;
-      height: 310px;
+      height: 360px;
       z-index: 0;
       pointer-events: none;
       overflow: hidden;
@@ -114,16 +102,31 @@
       display: block;
     }
 
+    /* هاله نوری ملایم پایین صفحه */
+    .bottom-horizon {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 140px;
+      background: radial-gradient(ellipse at 50% 115%, var(--box2-soft) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
     .app-content {
       position: relative;
       z-index: 2;
     }
 
+    /* هدر بالا: تاریخ سمت چپ، منوی همبرگری سمت راست */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding: 20px 20px 10px;
+      padding: 22px 22px 10px;
       direction: ltr;
     }
 
@@ -132,18 +135,28 @@
       direction: rtl;
     }
 
-    .date-num {
+    .date-line {
+      display: flex;
+      align-items: center;
+      gap: 8px;
       font-size: 0.92rem;
-      font-weight: 600;
-      color: var(--text-muted);
-      letter-spacing: 0.5px;
-      line-height: 1.3;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.35;
+    }
+
+    .date-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      flex-shrink: 0;
     }
 
     .date-day {
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       color: var(--text-muted);
-      opacity: 0.85;
+      padding-right: 14px;
     }
 
     .menu-btn {
@@ -151,39 +164,56 @@
       height: 40px;
       border: none;
       background: transparent;
-      color: var(--text-muted);
+      color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.15s, color 0.2s;
+      transition: transform 0.15s, opacity 0.2s;
     }
 
     .menu-btn:active {
       transform: scale(0.9);
-      color: var(--text);
+      opacity: 0.75;
     }
 
+    /* تیتر اصلی با خط عمودی سمت چپ مطابق طرح */
     .hero-title {
-      text-align: center;
-      padding: 36px 20px 44px;
+      padding: 28px 24px 36px;
+      text-align: right;
     }
 
-    .hero-title h1 {
-      font-size: 1.85rem;
-      font-weight: 800;
+    .hero-heading-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
       margin-bottom: 6px;
+    }
+
+    .hero-heading-row h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
       letter-spacing: -0.3px;
+      line-height: 1.25;
+    }
+
+    .hero-bar {
+      width: 4px;
+      height: 30px;
+      border-radius: 99px;
+      background: var(--box2);
+      flex-shrink: 0;
     }
 
     .hero-title p {
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
     }
 
+    /* ویوها */
     .view {
       display: none;
-      animation: fadeUp 0.22s ease;
+      animation: fadeUp 0.2s ease;
     }
 
     .view.active {
@@ -191,82 +221,91 @@
     }
 
     @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(8px); }
+      from { opacity: 0; transform: translateY(7px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
+    /* چیدمان باکس‌ها همراه با تایم‌لاین عمودی سمت چپ (در RTL) مطابق طرح */
+    .boxes-stage {
+      position: relative;
+      padding: 0 20px 0 38px;
+    }
+
+    .timeline-rail {
+      position: absolute;
+      top: 38px;
+      bottom: 38px;
+      left: 19px;
+      width: 2px;
+      background: linear-gradient(180deg, var(--box1) 0%, var(--box2) 50%, var(--box3) 100%);
+      opacity: 0.45;
+      pointer-events: none;
+    }
+
     .boxes-container {
-      padding: 0 20px;
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 18px;
+    }
+
+    .box-row {
+      position: relative;
+    }
+
+    .timeline-node {
+      position: absolute;
+      left: -23px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--box-color);
+      box-shadow: 0 0 10px var(--box-color);
+      pointer-events: none;
     }
 
     .box-card {
       position: relative;
-      background: linear-gradient(90deg, var(--box-glow) 0%, var(--surface) 42%);
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-left: 8px solid var(--box-color);
-      border-radius: 24px;
-      padding: 20px 20px 20px 18px;
+      border-radius: 26px;
+      padding: 18px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      direction: ltr;
       cursor: pointer;
-      transition: transform 0.16s ease, border-color 0.2s ease;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
     }
 
-    [data-theme="light"] .box-card {
-      box-shadow: 0 6px 20px rgba(20, 22, 36, 0.06);
+    /* هاله رنگی گوشه کارت مطابق طرح */
+    .box-card::before {
+      content: '';
+      position: absolute;
+      top: -28px;
+      left: -28px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--box-soft) 0%, transparent 72%);
+      pointer-events: none;
     }
 
     .box-card:active {
       transform: scale(0.98);
+      background: var(--surface-hover);
     }
 
     .box-left {
       display: flex;
       align-items: center;
-      gap: 18px;
-    }
-
-    .box-icon {
-      width: 46px;
-      height: 46px;
-      border-radius: 15px;
-      background: var(--box-glow);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--box-color);
-      flex-shrink: 0;
-    }
-
-    .box-info {
-      text-align: right;
-      direction: rtl;
-    }
-
-    .box-name {
-      font-size: 1.06rem;
-      font-weight: 700;
-      margin-bottom: 2px;
-    }
-
-    .box-time {
-      font-size: 0.82rem;
+      gap: 12px;
       color: var(--text-muted);
-      direction: ltr;
-      display: inline-block;
-    }
-
-    .box-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      color: var(--text-muted);
+      z-index: 1;
     }
 
     .box-badge {
@@ -283,6 +322,39 @@
       display: inline-block;
     }
 
+    .box-right {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      z-index: 1;
+    }
+
+    .box-info {
+      text-align: right;
+    }
+
+    .box-name {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .box-time {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .box-icon {
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--box-color);
+      flex-shrink: 0;
+    }
+
+    /* صفحات فرعی */
     .detail-header {
       display: flex;
       align-items: center;
@@ -318,16 +390,14 @@
       margin: 8px 20px 18px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-left: 8px solid var(--active-box-color, var(--accent));
       border-radius: 22px;
       padding: 18px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      direction: ltr;
     }
 
-    .detail-banner-left {
+    .detail-banner-right {
       display: flex;
       align-items: center;
       gap: 14px;
@@ -358,7 +428,7 @@
 
     input[type="text"], textarea {
       width: 100%;
-      background: var(--surface);
+      background: var(--surface-2);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 13px 16px;
@@ -379,7 +449,7 @@
       border-radius: 16px;
       border: none;
       background: var(--active-box-color, var(--accent));
-      color: #0b0c12;
+      color: #090a0f;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -420,7 +490,7 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      color: #0b0c12;
+      color: #090a0f;
       transition: all 0.18s ease;
     }
 
@@ -489,7 +559,7 @@
 
     /* یادداشت‌ها */
     .notes-wrap, .subpage-wrap {
-      padding: 6px 20px 0;
+      padding: 8px 20px 0;
     }
 
     .notes-header-row {
@@ -530,7 +600,7 @@
     }
 
     .note-editor:focus-within {
-      border-color: rgba(129, 140, 248, 0.45);
+      border-color: var(--accent);
     }
 
     .note-editor textarea {
@@ -563,7 +633,7 @@
 
     .btn-note-save {
       background: var(--accent);
-      color: #0b0c12;
+      color: #ffffff;
       border: none;
       padding: 8px 18px;
       border-radius: 12px;
@@ -571,11 +641,7 @@
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s, opacity 0.2s;
-    }
-
-    [data-theme="light"] .btn-note-save {
-      color: #ffffff;
+      transition: transform 0.15s;
     }
 
     .btn-note-save:active {
@@ -616,7 +682,6 @@
       line-height: 1.8;
       white-space: pre-wrap;
       word-break: break-word;
-      color: var(--text);
     }
 
     .note-inline-edit textarea {
@@ -911,14 +976,14 @@
       font-weight: 600;
     }
 
-    /* نوار پایین (داک کپسولی شناور) */
+    /* نوار پایین شناور مطابق طرح (چپ: خانه، راست: یادداشت‌ها) */
     .bottom-nav-wrap {
       position: fixed;
-      bottom: 20px;
+      bottom: 18px;
       left: 50%;
       transform: translateX(-50%);
-      width: calc(100% - 56px);
-      max-width: 340px;
+      width: calc(100% - 36px);
+      max-width: 440px;
       z-index: 30;
     }
 
@@ -928,67 +993,50 @@
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid var(--border);
-      border-radius: 99px;
-      padding: 6px;
+      border-radius: 26px;
+      padding: 6px 8px 10px;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      direction: ltr;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-    }
-
-    [data-theme="light"] .bottom-nav {
-      box-shadow: 0 12px 30px rgba(20, 22, 36, 0.12);
-    }
-
-    .nav-pill-bg {
-      position: absolute;
-      top: 6px;
-      bottom: 6px;
-      left: 6px;
-      width: calc(50% - 6px);
-      background: var(--accent-soft);
-      border: 1px solid rgba(129, 140, 248, 0.28);
-      border-radius: 99px;
-      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-      z-index: 0;
-    }
-
-    .bottom-nav[data-active="notes"] .nav-pill-bg {
-      transform: translateX(100%);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
     }
 
     .nav-item {
       position: relative;
-      z-index: 1;
       background: none;
       border: none;
       color: var(--text-muted);
-      padding: 11px 12px;
-      border-radius: 99px;
+      padding: 10px 8px 8px;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
+      gap: 5px;
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
-      transition: color 0.25s ease, transform 0.15s ease;
-    }
-
-    .nav-item:active {
-      transform: scale(0.96);
+      transition: color 0.2s ease;
     }
 
     .nav-item.active {
-      color: var(--accent);
+      color: var(--text);
+    }
+
+    .nav-item.active::after {
+      content: '';
+      position: absolute;
+      bottom: -4px;
+      width: 56px;
+      height: 3px;
+      border-radius: 99px;
+      background: var(--box2);
+      box-shadow: 0 0 10px var(--box2);
     }
 
     /* منوی همبرگری */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.6);
+      background: rgba(0, 0, 0, 0.65);
       backdrop-filter: blur(4px);
       opacity: 0;
       pointer-events: none;
@@ -1008,7 +1056,7 @@
       height: 100%;
       width: 290px;
       max-width: 84vw;
-      background: var(--surface);
+      background: #0d0e16;
       border-left: 1px solid var(--border);
       transform: translateX(100%);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1017,6 +1065,10 @@
       flex-direction: column;
       padding: 22px 16px;
       overflow-y: auto;
+    }
+
+    [data-theme="light"] .drawer {
+      background: #ffffff;
     }
 
     .drawer.open {
@@ -1131,7 +1183,7 @@
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.78);
+      background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(8px);
       display: none;
       align-items: center;
@@ -1145,7 +1197,7 @@
     }
 
     .modal-box {
-      background: var(--surface);
+      background: #12131d;
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 22px 18px;
@@ -1153,6 +1205,10 @@
       max-width: 360px;
       max-height: 85vh;
       overflow-y: auto;
+    }
+
+    [data-theme="light"] .modal-box {
+      background: #ffffff;
     }
 
     .modal-box h2 {
@@ -1210,7 +1266,7 @@
 
     .btn-small {
       background: var(--accent);
-      color: #0b0c12;
+      color: #ffffff;
       border: none;
       padding: 0 14px;
       border-radius: 13px;
@@ -1219,10 +1275,6 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-    }
-
-    [data-theme="light"] .btn-small {
-      color: #ffffff;
     }
 
     .modal-done-btn {
@@ -1242,43 +1294,58 @@
 </head>
 <body>
 
-  <!-- پس‌زمینه شب و کوهستان -->
+  <!-- اتمسفر بالای صفحه (هاله ماه، کوهستان محو و ستاره‌ها) -->
   <div class="hero-bg" id="hero-bg">
-    <svg viewBox="0 0 420 310" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
+    <svg viewBox="0 0 420 360" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
       <defs>
-        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="var(--sky-top)" />
-          <stop offset="60%" stop-color="var(--sky-mid)" />
-          <stop offset="100%" stop-color="var(--bg)" />
-        </linearGradient>
-        <radialGradient id="moonGlow" cx="50%" cy="50%" r="50%">
-          <stop offset="0%" stop-color="var(--moon-glow)" />
-          <stop offset="100%" stop-color="transparent" />
+        <radialGradient id="moonArcGrad" cx="84%" cy="6%" r="62%">
+          <stop offset="0%" stop-color="var(--moon-inner)" stop-opacity="0.55" />
+          <stop offset="48%" stop-color="var(--moon-outer)" stop-opacity="0.45" />
+          <stop offset="82%" stop-color="var(--bg)" stop-opacity="0.1" />
+          <stop offset="100%" stop-color="var(--bg)" stop-opacity="0" />
         </radialGradient>
-        <linearGradient id="fadeBottom" x1="0" y1="0" x2="0" y2="1">
+        <linearGradient id="mtnFade" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#2c244d" stop-opacity="0.32" />
+          <stop offset="100%" stop-color="var(--bg)" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="bottomFade" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0%" stop-color="var(--bg)" stop-opacity="0" />
           <stop offset="100%" stop-color="var(--bg)" stop-opacity="1" />
         </linearGradient>
       </defs>
-      <rect width="420" height="310" fill="url(#skyGrad)" />
+
+      <rect width="420" height="360" fill="var(--bg)" />
+      <circle cx="355" cy="18" r="245" fill="url(#moonArcGrad)" />
+
+      <!-- ستاره‌های ریز -->
       <g fill="#ffffff" opacity="var(--stars-opacity)">
-        <circle cx="52" cy="44" r="1" /><circle cx="118" cy="28" r="1.2" /><circle cx="174" cy="68" r="0.9" />
-        <circle cx="240" cy="36" r="1.1" /><circle cx="305" cy="52" r="0.8" /><circle cx="88" cy="96" r="0.9" />
-        <circle cx="215" cy="98" r="1" /><circle cx="282" cy="84" r="1.1" /><circle cx="385" cy="115" r="0.9" />
+        <circle cx="48" cy="112" r="0.9" />
+        <circle cx="104" cy="64" r="1" />
+        <circle cx="152" cy="142" r="0.8" />
+        <circle cx="212" cy="52" r="1.1" />
+        <circle cx="244" cy="128" r="0.85" />
+        <circle cx="288" cy="172" r="0.9" />
+        <circle cx="332" cy="134" r="1" />
+        <circle cx="76" cy="192" r="0.8" />
+        <circle cx="188" cy="198" r="0.75" />
       </g>
-      <circle cx="332" cy="122" r="58" fill="url(#moonGlow)" />
-      <circle cx="332" cy="122" r="20" fill="var(--moon-color)" opacity="0.9" />
-      <path d="M-10,235 L68,158 L128,195 L198,136 L274,194 L348,154 L430,220 L430,310 L-10,310 Z" fill="var(--mountain-1)" />
-      <path d="M-10,255 L48,194 L112,228 L175,172 L248,224 L318,178 L385,222 L430,202 L430,310 L-10,310 Z" fill="var(--mountain-2)" />
-      <path d="M0,258 L8,236 L16,258 L24,232 L32,258 L42,240 L50,258 L62,244 L70,258 L350,258 L360,240 L370,258 L380,234 L390,258 L402,238 L412,258 L420,242 L420,310 L0,310 Z" fill="var(--trees)" opacity="0.85" />
-      <rect y="210" width="420" height="100" fill="url(#fadeBottom)" />
+
+      <!-- سیلوئت کوهستان بسیار لطیف -->
+      <path d="M-10,235 L78,162 L148,198 L228,138 L314,192 L378,158 L430,198 L430,360 L-10,360 Z" fill="url(#mtnFade)" />
+      <rect y="180" width="420" height="180" fill="url(#bottomFade)" />
     </svg>
   </div>
 
+  <div class="bottom-horizon"></div>
+
   <div class="app-content">
+    <!-- هدر بالا: تاریخ چپ، منوی همبرگری راست -->
     <header class="top-bar" id="main-top-bar">
       <div class="date-block">
-        <div class="date-num" id="date-num"></div>
+        <div class="date-line">
+          <span class="date-dot"></span>
+          <span id="date-num"></span>
+        </div>
         <div class="date-day" id="date-day"></div>
       </div>
       <button class="menu-btn" onclick="toggleDrawer(true)" aria-label="منو">
@@ -1293,67 +1360,85 @@
     <!-- ویو ۱: خانه -->
     <section id="view-home" class="view active">
       <div class="hero-title">
-        <h1>روزت رو بساز.</h1>
-        <p>فقط روی همین سه بازه تمرکز کن.</p>
+        <div class="hero-heading-row">
+          <h1>روزت رو بساز.</h1>
+          <span class="hero-bar"></span>
+        </div>
+        <p>سه بازه مشخص، برای یک روز متمرکز.</p>
       </div>
 
-      <div class="boxes-container">
-        <div class="box-card" style="--box-color: var(--box1); --box-glow: var(--box1-glow);" onclick="openBox('box1')">
-          <div class="box-left">
-            <div class="box-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-                <circle cx="12" cy="12" r="4.5"></circle>
-                <line x1="12" y1="2.5" x2="12" y2="4.5"></line><line x1="12" y1="19.5" x2="12" y2="21.5"></line>
-                <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
-                <line x1="2.5" y1="12" x2="4.5" y2="12"></line><line x1="19.5" y1="12" x2="21.5" y2="12"></line>
-                <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
-              </svg>
-            </div>
-            <div class="box-info">
-              <div class="box-name">باکس اول</div>
-              <div class="box-time">۰۹:۰۰ – ۱۵:۰۰</div>
+      <div class="boxes-stage">
+        <div class="timeline-rail"></div>
+        <div class="boxes-container">
+          <!-- باکس اول -->
+          <div class="box-row" style="--box-color: var(--box1);">
+            <span class="timeline-node"></span>
+            <div class="box-card" style="--box-color: var(--box1); --box-soft: var(--box1-soft);" onclick="openBox('box1')">
+              <div class="box-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span class="box-badge" id="badge-box1"></span>
+              </div>
+              <div class="box-right">
+                <div class="box-info">
+                  <div class="box-name">باکس اول</div>
+                  <div class="box-time">۰۹:۰۰ تا ۱۵:۰۰</div>
+                </div>
+                <div class="box-icon">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="4.5"></circle>
+                    <line x1="12" y1="2.5" x2="12" y2="4.5"></line><line x1="12" y1="19.5" x2="12" y2="21.5"></line>
+                    <line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line>
+                    <line x1="2.5" y1="12" x2="4.5" y2="12"></line><line x1="19.5" y1="12" x2="21.5" y2="12"></line>
+                    <line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line>
+                  </svg>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="box-right">
-            <span class="box-badge" id="badge-box1"></span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </div>
-        </div>
 
-        <div class="box-card" style="--box-color: var(--box2); --box-glow: var(--box2-glow);" onclick="openBox('box2')">
-          <div class="box-left">
-            <div class="box-icon">
-              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M7 15a5 5 0 0 1 10 0" fill="currentColor"></path>
-                <line x1="12" y1="5" x2="12" y2="7"></line><line x1="5.6" y1="8.6" x2="7" y2="10"></line>
-                <line x1="18.4" y1="8.6" x2="17" y2="10"></line><line x1="3" y1="15" x2="5" y2="15"></line>
-                <line x1="19" y1="15" x2="21" y2="15"></line><line x1="4" y1="18.5" x2="20" y2="18.5" stroke-dasharray="3 3"></line>
-              </svg>
-            </div>
-            <div class="box-info">
-              <div class="box-name">باکس دوم</div>
-              <div class="box-time">۱۵:۰۰ – ۲۱:۰۰</div>
+          <!-- باکس دوم -->
+          <div class="box-row" style="--box-color: var(--box2);">
+            <span class="timeline-node"></span>
+            <div class="box-card" style="--box-color: var(--box2); --box-soft: var(--box2-soft);" onclick="openBox('box2')">
+              <div class="box-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span class="box-badge" id="badge-box2"></span>
+              </div>
+              <div class="box-right">
+                <div class="box-info">
+                  <div class="box-name">باکس دوم</div>
+                  <div class="box-time">۱۵:۰۰ تا ۲۱:۰۰</div>
+                </div>
+                <div class="box-icon">
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 15a5 5 0 0 1 10 0" fill="currentColor"></path>
+                    <line x1="12" y1="5" x2="12" y2="7"></line><line x1="5.6" y1="8.6" x2="7" y2="10"></line>
+                    <line x1="18.4" y1="8.6" x2="17" y2="10"></line><line x1="3" y1="15" x2="5" y2="15"></line>
+                    <line x1="19" y1="15" x2="21" y2="15"></line><line x1="4" y1="18.5" x2="20" y2="18.5" stroke-dasharray="3 3"></line>
+                  </svg>
+                </div>
+              </div>
             </div>
           </div>
-          <div class="box-right">
-            <span class="box-badge" id="badge-box2"></span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </div>
-        </div>
 
-        <div class="box-card" style="--box-color: var(--box3); --box-glow: var(--box3-glow);" onclick="openBox('box3')">
-          <div class="box-left">
-            <div class="box-icon">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+          <!-- باکس سوم -->
+          <div class="box-row" style="--box-color: var(--box3);">
+            <span class="timeline-node"></span>
+            <div class="box-card" style="--box-color: var(--box3); --box-soft: var(--box3-soft);" onclick="openBox('box3')">
+              <div class="box-left">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                <span class="box-badge" id="badge-box3"></span>
+              </div>
+              <div class="box-right">
+                <div class="box-info">
+                  <div class="box-name">باکس سوم</div>
+                  <div class="box-time">۲۱:۰۰ تا ۲۴:۰۰</div>
+                </div>
+                <div class="box-icon">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </div>
+              </div>
             </div>
-            <div class="box-info">
-              <div class="box-name">باکس سوم</div>
-              <div class="box-time">۲۱:۰۰ – ۰۰:۰۰</div>
-            </div>
-          </div>
-          <div class="box-right">
-            <span class="box-badge" id="badge-box3"></span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           </div>
         </div>
       </div>
@@ -1362,14 +1447,14 @@
     <!-- ویو ۲: جزئیات یک باکس -->
     <section id="view-box-detail" class="view">
       <div class="detail-header">
-        <button class="back-btn" onclick="closeSubView()">
+        <button class="back-btn" onclick="goBack()">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           بازگشت
         </button>
       </div>
 
       <div class="detail-banner" id="detail-banner">
-        <div class="detail-banner-left">
+        <div class="detail-banner-right">
           <div class="detail-banner-icon" id="detail-icon"></div>
           <div class="box-info">
             <div class="box-name" id="detail-title"></div>
@@ -1413,7 +1498,7 @@
     <!-- ویو ۴: دسته‌بندی‌ها -->
     <section id="view-categories" class="view">
       <div class="detail-header">
-        <button class="back-btn" onclick="closeSubView()">
+        <button class="back-btn" onclick="goBack()">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           بازگشت
         </button>
@@ -1429,7 +1514,7 @@
     <!-- ویو ۵: آمار عملکرد -->
     <section id="view-stats" class="view">
       <div class="detail-header">
-        <button class="back-btn" onclick="closeSubView()">
+        <button class="back-btn" onclick="goBack()">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           بازگشت
         </button>
@@ -1451,16 +1536,15 @@
     </section>
   </div>
 
-  <!-- نوار پایین (داک کپسولی شناور) -->
+  <!-- نوار پایین: چپ خانه، راست یادداشت‌ها -->
   <div class="bottom-nav-wrap" id="bottom-nav-wrap">
-    <nav class="bottom-nav" id="bottom-nav" data-active="home">
-      <div class="nav-pill-bg"></div>
+    <nav class="bottom-nav">
       <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5L12 3z"></path></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5L12 3z"></path></svg>
         <span>خانه</span>
       </button>
       <button class="nav-item" id="nav-notes" onclick="switchTab('notes')">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
           <rect x="4" y="3" width="16" height="18" rx="2.5"></rect>
           <line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="13" y2="16"></line>
         </svg>
@@ -1490,7 +1574,7 @@
     <div class="theme-accordion" id="theme-accordion">
       <button class="theme-btn" data-set-theme="dark" onclick="setTheme('dark')">
         <span>شب (پیش‌فرض)</span>
-        <span class="theme-dot" style="background: #141521;"></span>
+        <span class="theme-dot" style="background: #050508;"></span>
       </button>
       <button class="theme-btn" data-set-theme="amoled" onclick="setTheme('amoled')">
         <span>سیاه مطلق (AMOLED)</span>
@@ -1498,7 +1582,7 @@
       </button>
       <button class="theme-btn" data-set-theme="light" onclick="setTheme('light')">
         <span>روشن</span>
-        <span class="theme-dot" style="background: #f3f5fa;"></span>
+        <span class="theme-dot" style="background: #f2f4fa;"></span>
       </button>
     </div>
 
@@ -1521,7 +1605,7 @@
       <span class="drawer-sub-tag">دلخواه</span>
     </button>
 
-    <div class="drawer-footer">کاملاً آفلاین و متن‌باز</div>
+    <div class="drawer-footer">NOX • کاملاً آفلاین و متن‌باز</div>
   </aside>
 
   <!-- مودال انتخاب تم اولیه -->
@@ -1531,13 +1615,13 @@
       <p>بعداً از منوی بالا سمت راست می‌تونی عوضش کنی.</p>
       <div class="modal-cat-list">
         <button class="theme-btn" onclick="chooseInitialTheme('dark')">
-          <span>شب (پیش‌فرض)</span><span class="theme-dot" style="background: #141521;"></span>
+          <span>شب (پیش‌فرض)</span><span class="theme-dot" style="background: #050508;"></span>
         </button>
         <button class="theme-btn" onclick="chooseInitialTheme('amoled')">
           <span>سیاه مطلق (AMOLED)</span><span class="theme-dot" style="background: #000000;"></span>
         </button>
         <button class="theme-btn" onclick="chooseInitialTheme('light')">
-          <span>روشن</span><span class="theme-dot" style="background: #f3f5fa;"></span>
+          <span>روشن</span><span class="theme-dot" style="background: #f2f4fa;"></span>
         </button>
       </div>
     </div>
@@ -1561,24 +1645,25 @@
     const DB_NAME = 'DailyBoxAppDB';
     const DB_VERSION = 2;
     let db;
+    let currentView = 'view-home';
     let currentBoxId = null;
     let selectedTaskForCat = null;
     let editingNoteId = null;
     let currentStatsPeriod = 'week';
 
-    const CAT_COLORS = ['#818cf8', '#facc15', '#fb923c', '#10b981', '#38bdf8', '#f43f7e', '#c084fc'];
+    const CAT_COLORS = ['#f59e0b', '#a855f7', '#38bdf8', '#10b981', '#f43f7e', '#fb923c', '#818cf8'];
 
     const BOX_META = {
       box1: {
-        title: 'باکس اول', time: '۰۹:۰۰ – ۱۵:۰۰', colorVar: 'var(--box1)',
+        title: 'باکس اول', time: '۰۹:۰۰ تا ۱۵:۰۰', colorVar: 'var(--box1)',
         icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"></circle><line x1="12" y1="2.5" x2="12" y2="4.5"></line><line x1="12" y1="19.5" x2="12" y2="21.5"></line><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"></line><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"></line><line x1="2.5" y1="12" x2="4.5" y2="12"></line><line x1="19.5" y1="12" x2="21.5" y2="12"></line><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"></line><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"></line></svg>`
       },
       box2: {
-        title: 'باکس دوم', time: '۱۵:۰۰ – ۲۱:۰۰', colorVar: 'var(--box2)',
+        title: 'باکس دوم', time: '۱۵:۰۰ تا ۲۱:۰۰', colorVar: 'var(--box2)',
         icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a5 5 0 0 1 10 0" fill="currentColor"></path><line x1="12" y1="5" x2="12" y2="7"></line><line x1="5.6" y1="8.6" x2="7" y2="10"></line><line x1="18.4" y1="8.6" x2="17" y2="10"></line><line x1="3" y1="15" x2="5" y2="15"></line><line x1="19" y1="15" x2="21" y2="15"></line><line x1="4" y1="18.5" x2="20" y2="18.5" stroke-dasharray="3 3"></line></svg>`
       },
       box3: {
-        title: 'باکس سوم', time: '۲۱:۰۰ – ۰۰:۰۰', colorVar: 'var(--box3)',
+        title: 'باکس سوم', time: '۲۱:۰۰ تا ۲۴:۰۰', colorVar: 'var(--box3)',
         icon: `<svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`
       }
     };
@@ -1590,7 +1675,7 @@
 
     const now = new Date();
     document.getElementById('date-num').textContent = new Intl.DateTimeFormat('fa-IR', {
-      year: 'numeric', month: '2-digit', day: '2-digit'
+      day: 'numeric', month: 'long', year: 'numeric'
     }).format(now);
     document.getElementById('date-day').textContent = new Intl.DateTimeFormat('fa-IR', {
       weekday: 'long'
@@ -1633,6 +1718,59 @@
       return div.innerHTML;
     }
 
+    // مدیریت دکمه بکِ اندروید و مرورگر
+    function isDrawerOpen() {
+      return document.getElementById('drawer').classList.contains('open');
+    }
+
+    function isCatModalOpen() {
+      return document.getElementById('cat-modal').classList.contains('show');
+    }
+
+    function handleBackAction() {
+      if (isCatModalOpen()) {
+        closeCatModal();
+        return true;
+      }
+      if (isDrawerOpen()) {
+        toggleDrawer(false);
+        return true;
+      }
+      if (editingNoteId !== null) {
+        editingNoteId = null;
+        renderNotes();
+        return true;
+      }
+      if (currentView === 'view-box-detail' || currentView === 'view-categories' || currentView === 'view-stats') {
+        currentBoxId = null;
+        switchTab('home', false);
+        return true;
+      }
+      if (currentView === 'view-notes') {
+        switchTab('home', false);
+        return true;
+      }
+      return false;
+    }
+
+    window.addEventListener('popstate', () => {
+      if (!handleBackAction() && window.Capacitor?.Plugins?.App) {
+        window.Capacitor.Plugins.App.exitApp();
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const capApp = window.Capacitor?.Plugins?.App;
+      if (capApp && typeof capApp.addListener === 'function') {
+        capApp.addListener('backButton', () => {
+          const handled = handleBackAction();
+          if (!handled) {
+            capApp.exitApp();
+          }
+        });
+      }
+    });
+
     function toggleDrawer(open) {
       document.getElementById('drawer').classList.toggle('open', open);
       document.getElementById('drawer-backdrop').classList.toggle('open', open);
@@ -1646,10 +1784,7 @@
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        toggleDrawer(false);
-        closeCatModal();
-      }
+      if (e.key === 'Escape') handleBackAction();
     });
 
     function applyThemeUI(theme) {
@@ -1669,26 +1804,29 @@
       document.getElementById('theme-modal').classList.remove('show');
     }
 
-    function showView(viewId) {
+    function showView(viewId, push = true) {
+      currentView = viewId;
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(viewId).classList.add('active');
       const isMain = (viewId === 'view-home' || viewId === 'view-notes');
       document.getElementById('hero-bg').style.display = (viewId === 'view-home') ? 'block' : 'none';
       document.getElementById('main-top-bar').style.display = isMain ? 'flex' : 'none';
       document.getElementById('bottom-nav-wrap').style.display = isMain ? 'block' : 'none';
+      if (push && viewId !== 'view-home') {
+        history.pushState({ view: viewId }, '');
+      }
     }
 
-    function switchTab(tab) {
-      document.getElementById('bottom-nav').setAttribute('data-active', tab);
+    function switchTab(tab, push = true) {
       document.getElementById('nav-home').classList.toggle('active', tab === 'home');
       document.getElementById('nav-notes').classList.toggle('active', tab === 'notes');
       if (tab === 'home') {
         currentBoxId = null;
-        showView('view-home');
+        showView('view-home', false);
         renderBadges();
       } else {
         editingNoteId = null;
-        showView('view-notes');
+        showView('view-notes', push);
         renderNotes();
       }
     }
@@ -1696,17 +1834,20 @@
     function openSubPage(page) {
       toggleDrawer(false);
       if (page === 'categories') {
-        showView('view-categories');
+        showView('view-categories', true);
         renderCategoriesView();
       } else if (page === 'stats') {
-        showView('view-stats');
+        showView('view-stats', true);
         renderStatsView();
       }
     }
 
-    function closeSubView() {
-      currentBoxId = null;
-      switchTab('home');
+    function goBack() {
+      if (window.history.length > 1) {
+        window.history.back();
+      } else {
+        handleBackAction();
+      }
     }
 
     function openBox(boxId) {
@@ -1717,7 +1858,7 @@
       document.getElementById('detail-icon').innerHTML = meta.icon;
       document.getElementById('detail-title').textContent = meta.title;
       document.getElementById('detail-time').textContent = meta.time;
-      showView('view-box-detail');
+      showView('view-box-detail', true);
       renderCurrentBoxTasks();
     }
 
