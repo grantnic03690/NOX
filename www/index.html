@@ -15,61 +15,61 @@
 
     :root {
       --bg: #020205;
-      --surface: rgba(11, 11, 18, 0.74);
-      --surface-solid: #0b0b13;
-      --surface-hover: rgba(18, 19, 30, 0.88);
-      --surface-2: rgba(22, 23, 35, 0.85);
-      --nav-bg: rgba(9, 9, 15, 0.86);
+      --surface: rgba(12, 12, 20, 0.9);
+      --surface-solid: #0c0c14;
+      --surface-hover: #151624;
+      --surface-2: #161724;
+      --nav-bg: rgba(10, 10, 17, 0.96);
       --text: #f3f4f8;
       --text-muted: #797d94;
-      --border: rgba(255, 255, 255, 0.068);
+      --border: rgba(255, 255, 255, 0.075);
       --accent: #a855f7;
-      --accent-soft: rgba(168, 85, 247, 0.15);
+      --accent-soft: rgba(168, 85, 247, 0.16);
       --box1: #f7c96e;
-      --box1-rim: rgba(247, 201, 110, 0.28);
-      --box1-glow: rgba(247, 201, 110, 0.09);
+      --box1-rim: rgba(247, 201, 110, 0.3);
+      --box1-glow: rgba(247, 201, 110, 0.1);
       --box2: #a855f7;
-      --box2-rim: rgba(168, 85, 247, 0.32);
-      --box2-glow: rgba(168, 85, 247, 0.11);
+      --box2-rim: rgba(168, 85, 247, 0.34);
+      --box2-glow: rgba(168, 85, 247, 0.12);
       --box3: #5ec4ff;
-      --box3-rim: rgba(94, 196, 255, 0.28);
-      --box3-glow: rgba(94, 196, 255, 0.09);
+      --box3-rim: rgba(94, 196, 255, 0.3);
+      --box3-glow: rgba(94, 196, 255, 0.1);
       --danger: #ef4444;
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-fast: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     [data-theme="amoled"] {
       --bg: #000000;
-      --surface: rgba(7, 7, 11, 0.82);
-      --surface-solid: #07070b;
-      --surface-hover: rgba(14, 14, 21, 0.94);
-      --surface-2: rgba(16, 16, 24, 0.9);
-      --nav-bg: rgba(5, 5, 9, 0.92);
+      --surface: rgba(8, 8, 12, 0.94);
+      --surface-solid: #08080c;
+      --surface-hover: #12121b;
+      --surface-2: #11111a;
+      --nav-bg: rgba(6, 6, 10, 0.98);
       --text: #ffffff;
       --text-muted: #72768c;
-      --border: rgba(255, 255, 255, 0.075);
+      --border: rgba(255, 255, 255, 0.08);
     }
 
     [data-theme="light"] {
       --bg: #f2f4fa;
-      --surface: rgba(255, 255, 255, 0.92);
+      --surface: #ffffff;
       --surface-solid: #ffffff;
-      --surface-hover: #ffffff;
+      --surface-hover: #f7f8fc;
       --surface-2: #eaedf6;
-      --nav-bg: rgba(255, 255, 255, 0.94);
+      --nav-bg: #ffffff;
       --text: #141622;
       --text-muted: #626780;
-      --border: rgba(20, 22, 34, 0.085);
+      --border: rgba(20, 22, 34, 0.09);
       --accent: #7c3aed;
       --accent-soft: rgba(124, 58, 237, 0.12);
       --box1: #d97706;
-      --box1-rim: rgba(217, 119, 6, 0.25);
+      --box1-rim: rgba(217, 119, 6, 0.26);
       --box1-glow: rgba(217, 119, 6, 0.07);
       --box2: #7c3aed;
-      --box2-rim: rgba(124, 58, 237, 0.26);
+      --box2-rim: rgba(124, 58, 237, 0.28);
       --box2-glow: rgba(124, 58, 237, 0.08);
       --box3: #0284c7;
-      --box3-rim: rgba(2, 132, 199, 0.25);
+      --box3-rim: rgba(2, 132, 199, 0.26);
       --box3-glow: rgba(2, 132, 199, 0.07);
     }
 
@@ -92,10 +92,9 @@
       overflow-x: hidden;
       padding-bottom: 104px;
       line-height: 1.6;
-      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* تصویر پس‌زمینه اختصاصی NOX */
+    /* تصویر پس‌زمینه بدون بلور سنگین */
     .wallpaper-layer {
       position: fixed;
       inset: 0;
@@ -108,12 +107,12 @@
       background-repeat: no-repeat;
       z-index: 0;
       pointer-events: none;
-      transition: opacity 0.32s var(--ease-smooth), filter 0.32s var(--ease-smooth);
+      opacity: 1;
+      transition: opacity 0.16s linear;
     }
 
     .wallpaper-layer.dimmed {
-      opacity: 0.3;
-      filter: blur(8px);
+      opacity: 0.22;
     }
 
     [data-theme="light"] .wallpaper-layer {
@@ -188,12 +187,10 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.18s var(--ease-smooth), opacity 0.2s ease;
     }
 
     .menu-btn:active {
-      transform: scale(0.88);
-      opacity: 0.55;
+      opacity: 0.5;
     }
 
     /* تیتر اصلی */
@@ -216,7 +213,7 @@
       height: 34px;
       border-radius: 99px;
       background: linear-gradient(180deg, #c084fc 0%, #8b5cf6 100%);
-      box-shadow: 0 0 12px rgba(168, 85, 247, 0.65);
+      box-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
       flex-shrink: 0;
     }
 
@@ -236,15 +233,14 @@
       padding-left: 14px;
     }
 
-    /* ویوها */
+    /* ویوها - فقط fade خیلی سبک */
     .view {
       display: none;
-      will-change: opacity, transform;
     }
 
     .view.active {
       display: block;
-      animation: viewEnter 0.26s var(--ease-smooth) both;
+      animation: viewFade 0.14s ease-out both;
     }
 
     #view-home.active,
@@ -254,15 +250,9 @@
       flex-direction: column;
     }
 
-    @keyframes viewEnter {
-      from {
-        opacity: 0;
-        transform: translateY(10px) scale(0.992);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
+    @keyframes viewFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
     }
 
     /* تایم‌لاین و باکس‌ها */
@@ -309,7 +299,7 @@
       height: 8.5px;
       border-radius: 50%;
       background: var(--box-color);
-      box-shadow: 0 0 9px var(--box-color), 0 0 3px var(--box-color);
+      box-shadow: 0 0 6px var(--box-color);
       pointer-events: none;
     }
 
@@ -317,10 +307,8 @@
       position: relative;
       direction: ltr;
       background:
-        radial-gradient(circle at 92% 50%, var(--box-glow) 0%, transparent 34%),
+        radial-gradient(circle at 92% 50%, var(--box-glow) 0%, transparent 36%),
         var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-right-color: var(--box-rim);
       border-radius: 999px;
@@ -330,21 +318,11 @@
       justify-content: space-between;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.2s var(--ease-smooth), background-color 0.2s ease, border-color 0.2s ease;
-      box-shadow:
-        0 10px 26px rgba(0, 0, 0, 0.46),
-        inset -12px 0 22px -18px var(--box-rim);
-    }
-
-    [data-theme="light"] .box-card {
-      box-shadow: 0 6px 20px rgba(20, 22, 34, 0.06);
+      transition: transform 0.1s ease-out;
     }
 
     .box-card:active {
-      transform: scale(0.975);
-      background:
-        radial-gradient(circle at 92% 50%, var(--box-glow) 0%, transparent 36%),
-        var(--surface-hover);
+      transform: scale(0.985);
     }
 
     .box-left {
@@ -357,7 +335,7 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.032);
+      background: rgba(255, 255, 255, 0.035);
       color: var(--text-muted);
       display: flex;
       align-items: center;
@@ -409,7 +387,7 @@
     .box-sep {
       width: 1px;
       height: 30px;
-      background: rgba(255, 255, 255, 0.055);
+      background: rgba(255, 255, 255, 0.06);
       flex-shrink: 0;
     }
 
@@ -424,7 +402,6 @@
       align-items: center;
       justify-content: center;
       color: var(--box-color);
-      filter: drop-shadow(0 0 8px var(--box-rim));
       flex-shrink: 0;
     }
 
@@ -442,8 +419,6 @@
       align-items: center;
       gap: 6px;
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 8px 14px;
@@ -452,11 +427,9 @@
       font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.18s var(--ease-smooth), background 0.18s ease;
     }
 
     .back-btn:active {
-      transform: scale(0.95);
       background: var(--surface-hover);
     }
 
@@ -477,8 +450,6 @@
       background:
         radial-gradient(circle at 92% 50%, var(--active-box-glow, var(--accent-soft)) 0%, transparent 40%),
         var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-right-color: var(--active-box-rim, var(--border));
       border-radius: 26px;
@@ -496,7 +467,6 @@
 
     .detail-banner-icon {
       color: var(--active-box-color, var(--accent));
-      filter: drop-shadow(0 0 8px var(--active-box-rim, transparent));
       display: flex;
       align-items: center;
     }
@@ -518,8 +488,6 @@
     input[type="text"], textarea {
       width: 100%;
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 13px 16px;
@@ -527,7 +495,6 @@
       font-family: inherit;
       font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.2s ease;
     }
 
     input[type="text"]:focus, textarea:focus {
@@ -543,15 +510,12 @@
 
     .task-item {
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 13px 14px;
       display: flex;
       align-items: center;
       gap: 12px;
-      transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.18s var(--ease-smooth);
     }
 
     .check-btn {
@@ -566,11 +530,6 @@
       cursor: pointer;
       flex-shrink: 0;
       color: #06060a;
-      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s var(--ease-smooth);
-    }
-
-    .check-btn:active {
-      transform: scale(0.86);
     }
 
     .task-item.done .check-btn {
@@ -588,7 +547,6 @@
       cursor: pointer;
       word-break: break-word;
       display: block;
-      transition: color 0.2s ease;
     }
 
     .task-item.done .task-text {
@@ -624,24 +582,19 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: color 0.18s ease, background 0.18s ease, transform 0.15s var(--ease-smooth);
     }
 
     .del-btn:active {
-      transform: scale(0.88);
-    }
-
-    .del-btn:hover {
       color: var(--danger);
-      background: rgba(239, 68, 68, 0.12);
+      background: rgba(239, 68, 68, 0.14);
     }
 
-    /* دکمه شناور نوشتن تسک داخل صفحه باکس */
+    /* دکمه شناور نوشتن تسک */
     .fab-new-task {
       position: fixed;
       bottom: 26px;
       left: 50%;
-      transform: translate(-50%, 20px) scale(0.92);
+      transform: translateX(-50%);
       height: 52px;
       padding: 0 24px;
       border-radius: 999px;
@@ -656,20 +609,19 @@
       gap: 8px;
       cursor: pointer;
       z-index: 32;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
       opacity: 0;
       pointer-events: none;
-      transition: transform 0.26s var(--ease-smooth), opacity 0.22s ease;
+      transition: opacity 0.14s ease-out;
     }
 
     .fab-new-task.visible {
       opacity: 1;
-      transform: translate(-50%, 0) scale(1);
       pointer-events: auto;
     }
 
     .fab-new-task:active {
-      transform: translate(-50%, 0) scale(0.94);
+      opacity: 0.85;
     }
 
     /* صفحه یادداشت‌ها */
@@ -712,14 +664,11 @@
       border-radius: 50%;
       border: 1px solid var(--border);
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       color: var(--text-muted);
       display: none;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.18s var(--ease-smooth);
     }
 
     .search-icon-btn.visible {
@@ -732,22 +681,14 @@
       background: var(--accent-soft);
     }
 
-    .search-icon-btn:active {
-      transform: scale(0.9);
-    }
-
     .notes-search-wrap {
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      margin-bottom: 0;
-      transition: max-height 0.26s var(--ease-smooth), opacity 0.22s ease, margin-bottom 0.26s var(--ease-smooth);
+      display: none;
+      margin-bottom: 14px;
     }
 
     .notes-search-wrap.open {
-      max-height: 64px;
-      opacity: 1;
-      margin-bottom: 14px;
+      display: block;
+      animation: viewFade 0.12s ease-out;
     }
 
     .notes-search-box {
@@ -808,7 +749,6 @@
       font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
-      transition: all 0.2s ease;
     }
 
     .note-filter-chip.active {
@@ -825,18 +765,14 @@
 
     .note-card {
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 15px 16px;
       margin-bottom: 11px;
       cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s var(--ease-smooth);
     }
 
     .note-card:active {
-      transform: scale(0.985);
       background: var(--surface-hover);
     }
 
@@ -919,21 +855,19 @@
       gap: 8px;
       cursor: pointer;
       z-index: 32;
-      box-shadow: 0 10px 28px rgba(124, 58, 237, 0.42);
+      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
       opacity: 0;
-      transform: translateY(18px) scale(0.92);
       pointer-events: none;
-      transition: transform 0.26s var(--ease-smooth), opacity 0.22s ease;
+      transition: opacity 0.14s ease-out;
     }
 
     .fab-new-note.visible {
       opacity: 1;
-      transform: translateY(0) scale(1);
       pointer-events: auto;
     }
 
     .fab-new-note:active {
-      transform: scale(0.93);
+      opacity: 0.85;
     }
 
     /* صفحه اختصاصی ایجاد/ویرایش نوت */
@@ -953,11 +887,10 @@
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.18s var(--ease-smooth);
     }
 
     .btn-note-save:active {
-      transform: scale(0.93);
+      opacity: 0.85;
     }
 
     .note-editor-page {
@@ -970,8 +903,6 @@
 
     .note-editor-surface {
       background: var(--surface);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
       border-radius: 26px;
       padding: 18px 18px 16px;
@@ -982,7 +913,6 @@
 
     .note-title-input {
       background: transparent !important;
-      backdrop-filter: none !important;
       border: none !important;
       border-radius: 0 !important;
       padding: 4px 0 12px !important;
@@ -1019,7 +949,6 @@
       font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
 
     [data-theme="light"] .note-cat-trigger {
@@ -1033,7 +962,6 @@
 
     .note-body-input {
       background: transparent !important;
-      backdrop-filter: none !important;
       border: none !important;
       border-radius: 0 !important;
       padding: 4px 0 !important;
@@ -1070,8 +998,6 @@
       align-items: center;
       gap: 7px;
       background: var(--surface);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       padding: 6px 12px;
       border-radius: 999px;
@@ -1097,8 +1023,6 @@
 
     .cat-task-card {
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 13px 15px;
@@ -1108,12 +1032,10 @@
       justify-content: space-between;
       gap: 12px;
       cursor: pointer;
-      transition: background 0.18s ease, transform 0.18s var(--ease-smooth);
     }
 
     .cat-task-card:active {
       background: var(--surface-hover);
-      transform: scale(0.985);
     }
 
     .cat-task-title {
@@ -1155,8 +1077,6 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       padding: 5px;
       border-radius: 999px;
@@ -1173,7 +1093,6 @@
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
     .period-btn.active {
@@ -1183,8 +1102,6 @@
 
     .flow-summary {
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 22px;
       padding: 14px 16px;
@@ -1206,8 +1123,6 @@
 
     .cat-stat-card {
       background: var(--surface);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 24px;
       padding: 16px;
@@ -1262,7 +1177,6 @@
       display: flex;
       align-items: flex-end;
       overflow: hidden;
-      transition: transform 0.2s var(--ease-smooth), box-shadow 0.2s ease;
     }
 
     [data-theme="light"] .mini-bar-track {
@@ -1271,20 +1185,17 @@
 
     .mini-bar-col.active-slot .mini-bar-track {
       box-shadow: 0 0 0 2px var(--text);
-      transform: scaleY(1.04);
     }
 
     .mini-bar-fill {
       width: 100%;
       border-radius: 99px;
-      transition: height 0.32s var(--ease-smooth);
     }
 
     .mini-bar-lbl {
       font-size: 0.66rem;
       color: var(--text-muted);
       white-space: nowrap;
-      transition: color 0.18s ease;
     }
 
     .mini-bar-col.active-slot .mini-bar-lbl {
@@ -1305,7 +1216,6 @@
       border-radius: 7px;
       background: rgba(255, 255, 255, 0.05);
       cursor: pointer;
-      transition: transform 0.18s var(--ease-smooth), box-shadow 0.18s ease;
     }
 
     [data-theme="light"] .matrix-cell {
@@ -1314,7 +1224,6 @@
 
     .matrix-cell.active-slot {
       box-shadow: 0 0 0 2px var(--text);
-      transform: scale(1.1);
     }
 
     .slot-readout {
@@ -1338,21 +1247,20 @@
       font-weight: 600;
     }
 
-    /* نوار پایین کپسولی */
+    /* نوار پایین کپسولی - فوق‌سبک */
     .bottom-nav-wrap {
       position: fixed;
       bottom: 22px;
       left: 50%;
-      transform: translate(-50%, 0);
+      transform: translateX(-50%);
       width: calc(100% - 40px);
       max-width: 432px;
       z-index: 30;
       opacity: 1;
-      transition: transform 0.26s var(--ease-smooth), opacity 0.22s ease;
+      transition: opacity 0.14s ease-out;
     }
 
     .bottom-nav-wrap.nav-hidden {
-      transform: translate(-50%, 26px);
       opacity: 0;
       pointer-events: none;
     }
@@ -1361,36 +1269,42 @@
       position: relative;
       direction: ltr;
       background: var(--nav-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
     }
 
     [data-theme="light"] .bottom-nav {
-      box-shadow: 0 10px 28px rgba(20, 22, 34, 0.1);
+      box-shadow: 0 6px 20px rgba(20, 22, 34, 0.1);
     }
 
     .nav-indicator {
       position: absolute;
       bottom: -1px;
-      left: 25%;
-      transform: translateX(-50%);
+      left: 0;
+      width: 50%;
+      height: 3px;
+      display: flex;
+      justify-content: center;
+      pointer-events: none;
+      transform: translateX(0);
+      transition: transform 0.18s var(--ease-fast);
+    }
+
+    .nav-indicator::after {
+      content: '';
       width: 76px;
       height: 2.8px;
       border-radius: 99px;
       background: #a855f7;
-      box-shadow: 0 0 12px #a855f7, 0 0 4px #c084fc;
-      pointer-events: none;
-      transition: left 0.3s var(--ease-smooth);
+      box-shadow: 0 0 8px #a855f7;
     }
 
     .bottom-nav[data-active="notes"] .nav-indicator {
-      left: 75%;
+      transform: translateX(100%);
     }
 
     .nav-item {
@@ -1408,28 +1322,21 @@
       font-size: 0.87rem;
       font-weight: 600;
       cursor: pointer;
-      transition: color 0.22s ease, transform 0.16s var(--ease-smooth);
-    }
-
-    .nav-item:active {
-      transform: scale(0.95);
     }
 
     .nav-item.active {
       color: #a855f7;
     }
 
-    /* منوی همبرگری */
+    /* منوی همبرگری - بدون بلور، فقط transform */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.68);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      background: rgba(0, 0, 0, 0.65);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.26s ease, visibility 0.26s ease;
+      transition: opacity 0.16s linear, visibility 0.16s linear;
       z-index: 50;
     }
 
@@ -1446,12 +1353,10 @@
       height: 100%;
       width: 294px;
       max-width: 85vw;
-      background: rgba(8, 8, 14, 0.96);
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      background: #0a0a12;
       border-left: 1px solid var(--border);
       transform: translateX(100%);
-      transition: transform 0.3s var(--ease-smooth);
+      transition: transform 0.18s var(--ease-fast);
       z-index: 60;
       display: flex;
       flex-direction: column;
@@ -1484,7 +1389,7 @@
 
     .drawer-item {
       width: 100%;
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 13px 14px;
@@ -1498,12 +1403,7 @@
       justify-content: space-between;
       gap: 10px;
       margin-bottom: 10px;
-      transition: border-color 0.2s ease, background 0.2s ease, transform 0.16s var(--ease-smooth);
       text-align: right;
-    }
-
-    .drawer-item:active {
-      transform: scale(0.98);
     }
 
     [data-theme="light"] .drawer-item {
@@ -1538,7 +1438,7 @@
       border: 1px solid var(--border);
       position: relative;
       flex-shrink: 0;
-      transition: background-color 0.22s ease, border-color 0.22s ease;
+      transition: background-color 0.15s ease;
     }
 
     [data-theme="light"] .toggle-switch {
@@ -1554,7 +1454,7 @@
       height: 18px;
       border-radius: 50%;
       background: var(--text-muted);
-      transition: transform 0.24s var(--ease-smooth), background-color 0.22s ease;
+      transition: transform 0.15s var(--ease-fast);
     }
 
     .toggle-switch.on {
@@ -1574,20 +1474,14 @@
     }
 
     .theme-accordion {
-      max-height: 0;
-      opacity: 0;
-      overflow: hidden;
-      display: flex;
+      display: none;
       flex-direction: column;
       gap: 7px;
-      padding: 0 4px;
-      transition: max-height 0.28s var(--ease-smooth), opacity 0.22s ease, padding 0.28s var(--ease-smooth);
+      padding: 2px 4px 12px;
     }
 
     .theme-accordion.open {
-      max-height: 200px;
-      opacity: 1;
-      padding: 2px 4px 12px;
+      display: flex;
     }
 
     .theme-btn {
@@ -1602,7 +1496,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
 
     .theme-btn.selected {
@@ -1632,7 +1525,7 @@
       padding-right: 4px;
     }
 
-    /* بخش بکاپ و بازیابی در پایین منو (کم‌رنگ و غیرمزاحم) */
+    /* بکاپ و بازیابی ته منو */
     .drawer-bottom-zone {
       margin-top: auto;
       padding-top: 14px;
@@ -1659,7 +1552,6 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
     }
 
     .drawer-subtle-btn:active {
@@ -1675,12 +1567,12 @@
       text-align: center;
     }
 
-    /* پیغام کوتاه (Toast) */
+    /* پیغام کوتاه */
     .toast {
       position: fixed;
       top: 22px;
       left: 50%;
-      transform: translate(-50%, -18px);
+      transform: translateX(-50%);
       background: var(--surface-solid);
       border: 1px solid var(--border);
       color: var(--text);
@@ -1691,22 +1583,18 @@
       z-index: 200;
       opacity: 0;
       pointer-events: none;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
-      transition: opacity 0.24s ease, transform 0.26s var(--ease-smooth);
+      transition: opacity 0.16s ease-out;
     }
 
     .toast.show {
       opacity: 1;
-      transform: translate(-50%, 0);
     }
 
-    /* مودال‌ها */
+    /* مودال‌ها - بدون بلور، فقط fade خیلی سریع */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
+      background: rgba(0, 0, 0, 0.78);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1715,7 +1603,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.22s ease, visibility 0.22s ease;
+      transition: opacity 0.14s ease-out, visibility 0.14s ease-out;
     }
 
     .modal-overlay.show {
@@ -1733,14 +1621,6 @@
       max-width: 365px;
       max-height: 85vh;
       overflow-y: auto;
-      transform: translateY(14px) scale(0.96);
-      opacity: 0;
-      transition: transform 0.26s var(--ease-smooth), opacity 0.22s ease;
-    }
-
-    .modal-overlay.show .modal-box {
-      transform: translateY(0) scale(1);
-      opacity: 1;
     }
 
     .modal-box h2 {
@@ -1784,7 +1664,6 @@
       font-family: inherit;
       font-size: 0.78rem;
       cursor: pointer;
-      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
     }
 
     [data-theme="light"] .modal-select-chip {
@@ -1809,11 +1688,6 @@
       font-size: 0.86rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.16s var(--ease-smooth);
-    }
-
-    .modal-actions-row button:active {
-      transform: scale(0.96);
     }
 
     .btn-modal-cancel {
@@ -1860,7 +1734,6 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
 
     [data-theme="light"] .modal-cat-opt {
@@ -1901,11 +1774,6 @@
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
-      transition: transform 0.16s var(--ease-smooth);
-    }
-
-    .btn-small:active {
-      transform: scale(0.94);
     }
 
     .modal-done-btn {
@@ -1920,15 +1788,10 @@
       font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background-color 0.18s ease;
     }
 
     [data-theme="light"] .modal-done-btn {
       background: var(--surface-2);
-    }
-
-    .modal-done-btn:active {
-      background: rgba(255, 255, 255, 0.09);
     }
   </style>
 </head>
@@ -2235,7 +2098,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
         انتخاب تم
       </span>
-      <svg id="theme-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      <svg id="theme-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
     </button>
 
     <div class="theme-accordion" id="theme-accordion">
@@ -2284,7 +2147,7 @@
       <span class="drawer-sub-tag">دلخواه</span>
     </button>
 
-    <!-- بکاپ و بازیابی در پایین‌ترین بخش منو -->
+    <!-- بکاپ و بازیابی -->
     <div class="drawer-bottom-zone">
       <div class="drawer-backup-row">
         <button class="drawer-subtle-btn" onclick="exportBackup()">
@@ -2395,7 +2258,6 @@
     let pendingRestoreData = null;
     let toastTimer = null;
 
-    // وضعیت بخش یادداشت‌ها
     let editingNoteId = null;
     let editorNoteCatId = null;
     let notesSearchOpen = false;
@@ -3008,7 +2870,7 @@
       document.getElementById('new-task-modal-box-name').textContent = `${meta.title} (${meta.time})`;
       await renderNewTaskCatChips();
       document.getElementById('new-task-modal').classList.add('show');
-      setTimeout(() => document.getElementById('new-task-name-input').focus(), 160);
+      setTimeout(() => document.getElementById('new-task-name-input').focus(), 100);
     }
 
     function closeNewTaskModal() {
@@ -3098,7 +2960,7 @@
         notesSearchOpen = true;
         document.getElementById('notes-search-wrap').classList.add('open');
         document.getElementById('notes-search-toggle').classList.add('active');
-        setTimeout(() => document.getElementById('notes-search-input').focus(), 140);
+        setTimeout(() => document.getElementById('notes-search-input').focus(), 80);
       }
     }
 
@@ -3266,7 +3128,7 @@
       await updateEditorCatTriggerUI();
       showView('view-note-editor');
       if (noteId === null) {
-        setTimeout(() => titleInput.focus(), 180);
+        setTimeout(() => titleInput.focus(), 100);
       }
     }
 
