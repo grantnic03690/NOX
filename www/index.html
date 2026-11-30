@@ -5,56 +5,72 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>NOX</title>
   <style>
+    @font-face {
+      font-family: 'Vazirmatn';
+      src: url('./Vazirmatn.woff2') format('woff2');
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
-      --bg: #030306;
-      --surface: #090a10;
-      --surface-hover: #10121c;
-      --surface-2: #12131d;
-      --nav-bg: rgba(8, 8, 14, 0.94);
+      --bg: #020205;
+      --surface: rgba(11, 11, 18, 0.74);
+      --surface-solid: #0b0b13;
+      --surface-hover: rgba(18, 19, 30, 0.88);
+      --surface-2: rgba(22, 23, 35, 0.85);
+      --nav-bg: rgba(9, 9, 15, 0.86);
       --text: #f3f4f8;
-      --text-muted: #767a91;
-      --border: rgba(255, 255, 255, 0.07);
+      --text-muted: #797d94;
+      --border: rgba(255, 255, 255, 0.068);
       --accent: #a855f7;
-      --accent-soft: rgba(168, 85, 247, 0.16);
-      --box1: #f6b64c;
-      --box1-glow: rgba(246, 182, 76, 0.14);
+      --accent-soft: rgba(168, 85, 247, 0.15);
+      --box1: #f7c96e;
+      --box1-rim: rgba(247, 201, 110, 0.28);
+      --box1-glow: rgba(247, 201, 110, 0.09);
       --box2: #a855f7;
-      --box2-glow: rgba(168, 85, 247, 0.18);
-      --box3: #5cc8ff;
-      --box3-glow: rgba(92, 200, 255, 0.14);
+      --box2-rim: rgba(168, 85, 247, 0.32);
+      --box2-glow: rgba(168, 85, 247, 0.11);
+      --box3: #5ec4ff;
+      --box3-rim: rgba(94, 196, 255, 0.28);
+      --box3-glow: rgba(94, 196, 255, 0.09);
       --danger: #ef4444;
-      --stars-opacity: 0.65;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     [data-theme="amoled"] {
       --bg: #000000;
-      --surface: #07070b;
-      --surface-hover: #0e0e16;
-      --surface-2: #101018;
-      --nav-bg: rgba(5, 5, 9, 0.96);
+      --surface: rgba(7, 7, 11, 0.82);
+      --surface-solid: #07070b;
+      --surface-hover: rgba(14, 14, 21, 0.94);
+      --surface-2: rgba(16, 16, 24, 0.9);
+      --nav-bg: rgba(5, 5, 9, 0.92);
       --text: #ffffff;
-      --text-muted: #70748a;
-      --border: rgba(255, 255, 255, 0.08);
+      --text-muted: #72768c;
+      --border: rgba(255, 255, 255, 0.075);
     }
 
     [data-theme="light"] {
       --bg: #f2f4fa;
-      --surface: #ffffff;
-      --surface-hover: #f8f9fd;
-      --surface-2: #e7ebf5;
+      --surface: rgba(255, 255, 255, 0.92);
+      --surface-solid: #ffffff;
+      --surface-hover: #ffffff;
+      --surface-2: #eaedf6;
       --nav-bg: rgba(255, 255, 255, 0.94);
       --text: #141622;
       --text-muted: #626780;
-      --border: rgba(20, 22, 34, 0.09);
+      --border: rgba(20, 22, 34, 0.085);
       --accent: #7c3aed;
-      --accent-soft: rgba(124, 58, 237, 0.13);
+      --accent-soft: rgba(124, 58, 237, 0.12);
       --box1: #d97706;
-      --box1-glow: rgba(217, 119, 6, 0.1);
+      --box1-rim: rgba(217, 119, 6, 0.25);
+      --box1-glow: rgba(217, 119, 6, 0.07);
       --box2: #7c3aed;
-      --box2-glow: rgba(124, 58, 237, 0.11);
+      --box2-rim: rgba(124, 58, 237, 0.26);
+      --box2-glow: rgba(124, 58, 237, 0.08);
       --box3: #0284c7;
-      --box3-glow: rgba(2, 132, 199, 0.1);
-      --stars-opacity: 0;
+      --box3-rim: rgba(2, 132, 199, 0.25);
+      --box3-glow: rgba(2, 132, 199, 0.07);
     }
 
     * {
@@ -65,68 +81,63 @@
     }
 
     body {
-      font-family: Vazirmatn, IRANSans, 'Segoe UI', Tahoma, system-ui, sans-serif;
+      font-family: 'Vazirmatn', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
       background-color: var(--bg);
       color: var(--text);
       max-width: 480px;
       margin: 0 auto;
       min-height: 100vh;
+      min-height: 100dvh;
       position: relative;
       overflow-x: hidden;
-      padding-bottom: 108px;
+      padding-bottom: 104px;
       line-height: 1.6;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    /* پس‌زمینه بالای صفحه: سیاره تاریک با لبه نازک نورانی + قله کوه مه‌آلود */
-    .hero-bg {
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 390px;
+    /* تصویر پس‌زمینه اختصاصی NOX */
+    .wallpaper-layer {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: var(--bg);
+      background-image: url('./bg.jpg');
+      background-position: center center;
+      background-size: cover;
+      background-repeat: no-repeat;
       z-index: 0;
       pointer-events: none;
-      overflow: hidden;
+      transition: opacity 0.32s var(--ease-smooth), filter 0.32s var(--ease-smooth);
     }
 
-    .hero-bg svg {
-      width: 100%;
-      height: 100%;
-      display: block;
+    .wallpaper-layer.dimmed {
+      opacity: 0.3;
+      filter: blur(8px);
     }
 
-    /* موج تیره پایین صفحه مطابق طرح */
-    .bottom-wave {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 480px;
-      height: 145px;
-      z-index: 1;
-      pointer-events: none;
-    }
-
-    .bottom-wave svg {
-      width: 100%;
-      height: 100%;
-      display: block;
+    [data-theme="light"] .wallpaper-layer {
+      background-image: none;
+      opacity: 0;
     }
 
     .app-content {
       position: relative;
       z-index: 2;
+      min-height: calc(100vh - 104px);
+      min-height: calc(100dvh - 104px);
+      display: flex;
+      flex-direction: column;
     }
 
-    /* هدر بالا: تاریخ سمت چپ، منوی سه‌خط سمت راست */
+    /* هدر بالا */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      padding: 24px 22px 10px;
+      padding: 24px 22px 8px;
       direction: ltr;
+      flex-shrink: 0;
     }
 
     .date-block {
@@ -139,9 +150,10 @@
       align-items: center;
       gap: 9px;
       font-size: 0.94rem;
-      font-weight: 600;
+      font-weight: 500;
       color: var(--text);
       line-height: 1.35;
+      letter-spacing: -0.1px;
     }
 
     .date-line span[id="date-num"] {
@@ -149,16 +161,16 @@
     }
 
     .date-dot {
-      width: 5px;
-      height: 5px;
+      width: 4.5px;
+      height: 4.5px;
       border-radius: 50%;
       background: var(--text);
-      opacity: 0.85;
+      opacity: 0.9;
       flex-shrink: 0;
     }
 
     .date-day {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       margin-top: 2px;
       direction: rtl;
@@ -166,97 +178,113 @@
     }
 
     .menu-btn {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border: none;
       background: transparent;
       color: var(--text);
-      opacity: 0.88;
+      opacity: 0.86;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.15s, opacity 0.2s;
+      transition: transform 0.18s var(--ease-smooth), opacity 0.2s ease;
     }
 
     .menu-btn:active {
-      transform: scale(0.9);
-      opacity: 0.6;
+      transform: scale(0.88);
+      opacity: 0.55;
     }
 
-    /* تیتر اصلی: دقیقاً چپ‌چین کنار خط بنفش مطابق طرح */
+    /* تیتر اصلی */
     .hero-title {
       direction: ltr;
-      padding: 62px 24px 36px;
+      padding: 64px 24px 16px;
+      flex-shrink: 0;
     }
 
     .hero-heading-row {
       display: flex;
       align-items: center;
       justify-content: flex-start;
-      gap: 18px;
+      gap: 20px;
       margin-bottom: 10px;
     }
 
     .hero-bar {
-      width: 3.5px;
+      width: 3px;
       height: 34px;
       border-radius: 99px;
-      background: #9353f8;
-      box-shadow: 0 0 10px rgba(147, 83, 248, 0.55);
+      background: linear-gradient(180deg, #c084fc 0%, #8b5cf6 100%);
+      box-shadow: 0 0 12px rgba(168, 85, 247, 0.65);
       flex-shrink: 0;
     }
 
     .hero-heading-row h1 {
-      font-size: 1.85rem;
-      font-weight: 800;
-      letter-spacing: -0.3px;
+      font-size: 1.92rem;
+      font-weight: 700;
+      letter-spacing: -0.4px;
       line-height: 1.25;
       direction: rtl;
     }
 
     .hero-title p {
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
       direction: rtl;
       text-align: left;
-      padding-left: 16px;
+      padding-left: 14px;
     }
 
     /* ویوها */
     .view {
       display: none;
-      animation: fadeUp 0.2s ease;
+      will-change: opacity, transform;
     }
 
     .view.active {
       display: block;
+      animation: viewEnter 0.26s var(--ease-smooth) both;
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    #view-home.active,
+    #view-note-editor.active {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* تایم‌لاین سمت راست و باکس‌های کپسولی دقیقاً مطابق طرح */
+    @keyframes viewEnter {
+      from {
+        opacity: 0;
+        transform: translateY(10px) scale(0.992);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    /* تایم‌لاین و باکس‌ها */
     .boxes-stage {
       position: relative;
       direction: ltr;
-      padding: 0 36px 0 22px;
+      margin: auto 0;
+      padding: 14px 34px 18px 22px;
     }
 
     .timeline-rail {
       position: absolute;
-      top: -12px;
-      bottom: -16px;
-      right: 19px;
+      top: 0;
+      bottom: 4px;
+      right: 17px;
       width: 1px;
       background: linear-gradient(
         180deg,
         transparent 0%,
-        rgba(246, 182, 76, 0.45) 18%,
+        rgba(247, 201, 110, 0.42) 18%,
         rgba(168, 85, 247, 0.5) 50%,
-        rgba(92, 200, 255, 0.45) 82%,
+        rgba(94, 196, 255, 0.42) 82%,
         transparent 100%
       );
       pointer-events: none;
@@ -265,7 +293,7 @@
     .boxes-container {
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 17px;
     }
 
     .box-row {
@@ -277,28 +305,35 @@
       right: -21px;
       top: 50%;
       transform: translateY(-50%);
-      width: 9px;
-      height: 9px;
+      width: 8.5px;
+      height: 8.5px;
       border-radius: 50%;
       background: var(--box-color);
-      box-shadow: 0 0 10px var(--box-color), 0 0 4px var(--box-color);
+      box-shadow: 0 0 9px var(--box-color), 0 0 3px var(--box-color);
       pointer-events: none;
     }
 
     .box-card {
       position: relative;
       direction: ltr;
-      background: radial-gradient(circle at 90% 50%, var(--box-glow) 0%, var(--surface) 44%);
+      background:
+        radial-gradient(circle at 92% 50%, var(--box-glow) 0%, transparent 34%),
+        var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 38px;
-      padding: 17px 18px 17px 14px;
+      border-right-color: var(--box-rim);
+      border-radius: 999px;
+      padding: 16px 20px 16px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.16s ease, border-color 0.2s ease;
-      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.42);
+      transition: transform 0.2s var(--ease-smooth), background-color 0.2s ease, border-color 0.2s ease;
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.46),
+        inset -12px 0 22px -18px var(--box-rim);
     }
 
     [data-theme="light"] .box-card {
@@ -306,7 +341,10 @@
     }
 
     .box-card:active {
-      transform: scale(0.98);
+      transform: scale(0.975);
+      background:
+        radial-gradient(circle at 92% 50%, var(--box-glow) 0%, transparent 36%),
+        var(--surface-hover);
     }
 
     .box-left {
@@ -316,10 +354,10 @@
     }
 
     .chevron-pill {
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.032);
       color: var(--text-muted);
       display: flex;
       align-items: center;
@@ -328,15 +366,16 @@
     }
 
     [data-theme="light"] .chevron-pill {
-      background: rgba(20, 22, 34, 0.04);
+      background: rgba(20, 22, 34, 0.045);
     }
 
     .box-badge {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
       border-radius: 99px;
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
       color: var(--box-color);
       display: none;
     }
@@ -359,18 +398,18 @@
     .box-name {
       font-size: 1.04rem;
       font-weight: 700;
-      margin-bottom: 2px;
+      margin-bottom: 1px;
     }
 
     .box-time {
-      font-size: 0.8rem;
+      font-size: 0.79rem;
       color: var(--text-muted);
     }
 
     .box-sep {
       width: 1px;
       height: 30px;
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.055);
       flex-shrink: 0;
     }
 
@@ -379,53 +418,70 @@
     }
 
     .box-icon {
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--box-color);
-      filter: drop-shadow(0 0 8px var(--box-glow));
+      filter: drop-shadow(0 0 8px var(--box-rim));
       flex-shrink: 0;
     }
 
-    /* صفحات فرعی */
+    /* هدر صفحات فرعی */
     .detail-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 18px 20px 14px;
+      padding: 20px 20px 14px;
+      gap: 10px;
     }
 
     .back-btn {
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 6px;
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 8px 14px;
-      border-radius: 14px;
+      border-radius: 999px;
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 600;
       cursor: pointer;
+      transition: transform 0.18s var(--ease-smooth), background 0.18s ease;
+    }
+
+    .back-btn:active {
+      transform: scale(0.95);
+      background: var(--surface-hover);
     }
 
     .optional-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
       font-size: 0.72rem;
       color: var(--text-muted);
       background: var(--surface);
       border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 99px;
+      padding: 4px 11px;
+      border-radius: 999px;
     }
 
     .detail-banner {
-      margin: 8px 20px 18px;
-      background: var(--surface);
+      margin: 6px 20px 18px;
+      background:
+        radial-gradient(circle at 92% 50%, var(--active-box-glow, var(--accent-soft)) 0%, transparent 40%),
+        var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-right-color: var(--active-box-rim, var(--border));
+      border-radius: 26px;
       padding: 18px 20px;
       display: flex;
       align-items: center;
@@ -440,61 +496,42 @@
 
     .detail-banner-icon {
       color: var(--active-box-color, var(--accent));
+      filter: drop-shadow(0 0 8px var(--active-box-rim, transparent));
+      display: flex;
+      align-items: center;
     }
 
     .detail-progress {
       font-size: 0.82rem;
       font-weight: 700;
       color: var(--active-box-color, var(--accent));
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
       padding: 5px 12px;
-      border-radius: 99px;
+      border-radius: 999px;
     }
 
     .detail-body {
-      padding: 0 20px;
-    }
-
-    .add-task-row {
-      display: flex;
-      gap: 10px;
-      margin-bottom: 18px;
+      padding: 0 20px 24px;
     }
 
     input[type="text"], textarea {
       width: 100%;
-      background: var(--surface-2);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       color: var(--text);
       padding: 13px 16px;
-      border-radius: 16px;
+      border-radius: 18px;
       font-family: inherit;
       font-size: 0.9rem;
       outline: none;
-      transition: border-color 0.2s;
+      transition: border-color 0.2s ease;
     }
 
     input[type="text"]:focus, textarea:focus {
       border-color: var(--active-box-color, var(--accent));
-    }
-
-    .btn-icon-add {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      border: none;
-      background: var(--active-box-color, var(--accent));
-      color: #090a0f;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      transition: transform 0.15s;
-    }
-
-    .btn-icon-add:active {
-      transform: scale(0.93);
     }
 
     .task-list {
@@ -506,27 +543,34 @@
 
     .task-item {
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 13px 14px;
       display: flex;
       align-items: center;
       gap: 12px;
+      transition: opacity 0.2s ease, border-color 0.2s ease, transform 0.18s var(--ease-smooth);
     }
 
     .check-btn {
       width: 23px;
       height: 23px;
       border-radius: 8px;
-      border: 2px solid var(--text-muted);
+      border: 1.8px solid var(--text-muted);
       background: transparent;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      color: #090a0f;
-      transition: all 0.18s ease;
+      color: #06060a;
+      transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.18s var(--ease-smooth);
+    }
+
+    .check-btn:active {
+      transform: scale(0.86);
     }
 
     .task-item.done .check-btn {
@@ -544,6 +588,7 @@
       cursor: pointer;
       word-break: break-word;
       display: block;
+      transition: color 0.2s ease;
     }
 
     .task-item.done .task-text {
@@ -555,16 +600,16 @@
       display: flex;
       flex-wrap: wrap;
       gap: 5px;
-      margin-top: 5px;
+      margin-top: 6px;
     }
 
     .task-cat-tag {
       display: inline-block;
-      font-size: 0.7rem;
+      font-size: 0.69rem;
       padding: 1px 8px;
       border-radius: 99px;
-      background: var(--surface-2);
-      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
     }
 
     .del-btn {
@@ -579,7 +624,11 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: color 0.18s, background 0.18s;
+      transition: color 0.18s ease, background 0.18s ease, transform 0.15s var(--ease-smooth);
+    }
+
+    .del-btn:active {
+      transform: scale(0.88);
     }
 
     .del-btn:hover {
@@ -587,36 +636,185 @@
       background: rgba(239, 68, 68, 0.12);
     }
 
-    .edit-btn:hover {
-      color: var(--accent);
-      background: var(--accent-soft);
+    /* دکمه شناور نوشتن تسک داخل صفحه باکس */
+    .fab-new-task {
+      position: fixed;
+      bottom: 26px;
+      left: 50%;
+      transform: translate(-50%, 20px) scale(0.92);
+      height: 52px;
+      padding: 0 24px;
+      border-radius: 999px;
+      border: none;
+      background: var(--fab-task-bg, var(--accent));
+      color: var(--fab-task-fg, #06060a);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      z-index: 32;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: transform 0.26s var(--ease-smooth), opacity 0.22s ease;
     }
 
-    /* یادداشت‌ها */
+    .fab-new-task.visible {
+      opacity: 1;
+      transform: translate(-50%, 0) scale(1);
+      pointer-events: auto;
+    }
+
+    .fab-new-task:active {
+      transform: translate(-50%, 0) scale(0.94);
+    }
+
+    /* صفحه یادداشت‌ها */
     .notes-wrap, .subpage-wrap {
-      padding: 8px 20px 0;
+      padding: 10px 20px 0;
     }
 
     .notes-header-row {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       margin-bottom: 14px;
+      gap: 10px;
+    }
+
+    .notes-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
     .page-heading {
       font-size: 1.4rem;
-      font-weight: 800;
+      font-weight: 700;
       margin-bottom: 6px;
     }
 
     .notes-count-badge {
-      font-size: 0.76rem;
+      font-size: 0.73rem;
       color: var(--text-muted);
       background: var(--surface);
       border: 1px solid var(--border);
       padding: 3px 10px;
-      border-radius: 99px;
+      border-radius: 999px;
+    }
+
+    .search-icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-muted);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, transform 0.18s var(--ease-smooth);
+    }
+
+    .search-icon-btn.visible {
+      display: inline-flex;
+    }
+
+    .search-icon-btn.active {
+      color: var(--accent);
+      border-color: rgba(168, 85, 247, 0.45);
+      background: var(--accent-soft);
+    }
+
+    .search-icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    .notes-search-wrap {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin-bottom: 0;
+      transition: max-height 0.26s var(--ease-smooth), opacity 0.22s ease, margin-bottom 0.26s var(--ease-smooth);
+    }
+
+    .notes-search-wrap.open {
+      max-height: 64px;
+      opacity: 1;
+      margin-bottom: 14px;
+    }
+
+    .notes-search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .notes-search-box input {
+      padding: 11px 16px 11px 38px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+    }
+
+    .search-clear-btn {
+      position: absolute;
+      left: 8px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .note-filter-bar {
+      display: none;
+      gap: 7px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 12px;
+      scrollbar-width: none;
+    }
+
+    .note-filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .note-filter-bar.visible {
+      display: flex;
+    }
+
+    .note-filter-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .note-filter-chip.active {
+      background: var(--accent-soft);
+      border-color: rgba(168, 85, 247, 0.45);
+      color: var(--accent);
     }
 
     .page-sub {
@@ -625,45 +823,124 @@
       margin-bottom: 18px;
     }
 
-    .note-editor {
+    .note-card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       border-radius: 22px;
-      padding: 14px 16px 12px;
-      margin-bottom: 20px;
-      transition: border-color 0.2s;
+      padding: 15px 16px;
+      margin-bottom: 11px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.18s var(--ease-smooth);
     }
 
-    .note-editor:focus-within {
-      border-color: var(--accent);
+    .note-card:active {
+      transform: scale(0.985);
+      background: var(--surface-hover);
     }
 
-    .note-editor textarea {
-      background: transparent;
-      border: none;
-      padding: 2px 0;
-      min-height: 82px;
-      resize: none;
-      line-height: 1.75;
-      font-size: 0.92rem;
+    .note-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
     }
 
-    .note-editor textarea:focus {
-      border-color: transparent;
+    .note-card-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.45;
+      word-break: break-word;
     }
 
-    .note-editor-footer {
+    .note-card-body {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      line-height: 1.72;
+      white-space: pre-wrap;
+      word-break: break-word;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .note-card-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-top: 10px;
-      padding-top: 10px;
+      gap: 8px;
+      margin-top: 11px;
+      padding-top: 9px;
       border-top: 1px solid var(--border);
     }
 
-    .note-editor-hint {
-      font-size: 0.74rem;
+    .note-foot-tags {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .note-date-pill {
+      font-size: 0.71rem;
       color: var(--text-muted);
+    }
+
+    .note-cat-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    /* دکمه شناور ایجاد نوت */
+    .fab-new-note {
+      position: fixed;
+      bottom: 92px;
+      left: max(22px, calc(50% - 216px));
+      height: 52px;
+      padding: 0 20px;
+      border-radius: 999px;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      z-index: 32;
+      box-shadow: 0 10px 28px rgba(124, 58, 237, 0.42);
+      opacity: 0;
+      transform: translateY(18px) scale(0.92);
+      pointer-events: none;
+      transition: transform 0.26s var(--ease-smooth), opacity 0.22s ease;
+    }
+
+    .fab-new-note.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .fab-new-note:active {
+      transform: scale(0.93);
+    }
+
+    /* صفحه اختصاصی ایجاد/ویرایش نوت */
+    .editor-actions-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .btn-note-save {
@@ -671,89 +948,116 @@
       color: #ffffff;
       border: none;
       padding: 8px 18px;
-      border-radius: 12px;
+      border-radius: 999px;
       font-family: inherit;
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      transition: transform 0.15s;
+      transition: transform 0.18s var(--ease-smooth);
     }
 
     .btn-note-save:active {
-      transform: scale(0.95);
+      transform: scale(0.93);
     }
 
-    .note-card {
+    .note-editor-page {
+      padding: 6px 20px 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .note-editor-surface {
       background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 15px 16px;
+      border-radius: 26px;
+      padding: 18px 18px 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .note-title-input {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 4px 0 12px !important;
+      font-size: 1.18rem !important;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .note-title-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.7;
+    }
+
+    .note-cat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
       margin-bottom: 12px;
     }
 
-    .note-meta {
-      display: flex;
-      justify-content: space-between;
+    .note-cat-trigger {
+      display: inline-flex;
       align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .note-date-pill {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-      background: var(--surface-2);
-      padding: 3px 10px;
-      border-radius: 99px;
-    }
-
-    .note-actions {
-      display: flex;
-      align-items: center;
-      gap: 2px;
-    }
-
-    .note-body {
-      font-size: 0.93rem;
-      line-height: 1.8;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .note-inline-edit textarea {
-      background: var(--surface-2);
+      gap: 7px;
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
-      min-height: 90px;
-      margin-bottom: 10px;
-      font-size: 0.9rem;
-      line-height: 1.75;
-    }
-
-    .note-inline-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-    }
-
-    .btn-ghost {
-      background: var(--surface-2);
       color: var(--text-muted);
-      border: none;
-      padding: 7px 14px;
-      border-radius: 10px;
+      padding: 5px 12px;
+      border-radius: 999px;
       font-family: inherit;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
       cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    [data-theme="light"] .note-cat-trigger {
+      background: var(--surface-2);
+    }
+
+    .note-editor-date {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+    }
+
+    .note-body-input {
+      background: transparent !important;
+      backdrop-filter: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 4px 0 !important;
+      flex: 1;
+      min-height: 260px;
+      resize: none;
+      font-size: 0.94rem !important;
+      line-height: 1.88;
     }
 
     .empty-msg {
       text-align: center;
       color: var(--text-muted);
       font-size: 0.84rem;
-      padding: 28px 12px;
+      padding: 42px 16px;
     }
 
     /* دسته‌بندی‌ها */
+    .quick-cat-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
     .cat-pills-wrap {
       display: flex;
       flex-wrap: wrap;
@@ -764,11 +1068,13 @@
     .cat-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
       background: var(--surface);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
       padding: 6px 12px;
-      border-radius: 99px;
+      border-radius: 999px;
       font-size: 0.8rem;
     }
 
@@ -776,6 +1082,7 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
+      flex-shrink: 0;
     }
 
     .cat-pill-del {
@@ -790,8 +1097,10 @@
 
     .cat-task-card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 18px;
       padding: 13px 15px;
       margin-bottom: 10px;
       display: flex;
@@ -799,11 +1108,12 @@
       justify-content: space-between;
       gap: 12px;
       cursor: pointer;
-      transition: background 0.18s;
+      transition: background 0.18s ease, transform 0.18s var(--ease-smooth);
     }
 
     .cat-task-card:active {
       background: var(--surface-hover);
+      transform: scale(0.985);
     }
 
     .cat-task-title {
@@ -827,14 +1137,16 @@
     .cat-assign-chip {
       font-size: 0.72rem;
       padding: 3px 9px;
-      border-radius: 99px;
-      background: var(--surface-2);
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
       color: var(--text-muted);
       white-space: nowrap;
     }
 
     .cat-assign-chip.assigned {
       font-weight: 600;
+      border-color: transparent;
     }
 
     /* آمار */
@@ -843,9 +1155,11 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
       padding: 5px;
-      border-radius: 16px;
+      border-radius: 999px;
       margin-bottom: 16px;
     }
 
@@ -853,13 +1167,13 @@
       background: none;
       border: none;
       color: var(--text-muted);
-      padding: 9px 6px;
-      border-radius: 12px;
+      padding: 8px 6px;
+      border-radius: 999px;
       font-family: inherit;
       font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.2s;
+      transition: background-color 0.22s ease, color 0.22s ease;
     }
 
     .period-btn.active {
@@ -869,8 +1183,10 @@
 
     .flow-summary {
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 14px 16px;
       display: flex;
       justify-content: space-around;
@@ -890,8 +1206,10 @@
 
     .cat-stat-card {
       background: var(--surface);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border);
-      border-radius: 22px;
+      border-radius: 24px;
       padding: 16px;
       margin-bottom: 14px;
     }
@@ -939,12 +1257,16 @@
       width: 100%;
       max-width: 14px;
       height: 62px;
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.05);
       border-radius: 99px;
       display: flex;
       align-items: flex-end;
       overflow: hidden;
-      transition: transform 0.15s;
+      transition: transform 0.2s var(--ease-smooth), box-shadow 0.2s ease;
+    }
+
+    [data-theme="light"] .mini-bar-track {
+      background: var(--surface-2);
     }
 
     .mini-bar-col.active-slot .mini-bar-track {
@@ -955,13 +1277,14 @@
     .mini-bar-fill {
       width: 100%;
       border-radius: 99px;
-      transition: height 0.3s ease;
+      transition: height 0.32s var(--ease-smooth);
     }
 
     .mini-bar-lbl {
       font-size: 0.66rem;
       color: var(--text-muted);
       white-space: nowrap;
+      transition: color 0.18s ease;
     }
 
     .mini-bar-col.active-slot .mini-bar-lbl {
@@ -980,9 +1303,13 @@
     .matrix-cell {
       aspect-ratio: 1;
       border-radius: 7px;
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.05);
       cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.15s;
+      transition: transform 0.18s var(--ease-smooth), box-shadow 0.18s ease;
+    }
+
+    [data-theme="light"] .matrix-cell {
+      background: var(--surface-2);
     }
 
     .matrix-cell.active-slot {
@@ -1011,15 +1338,23 @@
       font-weight: 600;
     }
 
-    /* نوار پایین کپسولی دقیقاً مطابق طرح (چپ: خانه، راست: یادداشت‌ها) */
+    /* نوار پایین کپسولی */
     .bottom-nav-wrap {
       position: fixed;
       bottom: 22px;
       left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 44px);
-      max-width: 430px;
+      transform: translate(-50%, 0);
+      width: calc(100% - 40px);
+      max-width: 432px;
       z-index: 30;
+      opacity: 1;
+      transition: transform 0.26s var(--ease-smooth), opacity 0.22s ease;
+    }
+
+    .bottom-nav-wrap.nav-hidden {
+      transform: translate(-50%, 26px);
+      opacity: 0;
+      pointer-events: none;
     }
 
     .bottom-nav {
@@ -1029,11 +1364,33 @@
       backdrop-filter: blur(18px);
       -webkit-backdrop-filter: blur(18px);
       border: 1px solid var(--border);
-      border-radius: 99px;
-      padding: 0 12px;
+      border-radius: 999px;
+      padding: 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
       box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="light"] .bottom-nav {
+      box-shadow: 0 10px 28px rgba(20, 22, 34, 0.1);
+    }
+
+    .nav-indicator {
+      position: absolute;
+      bottom: -1px;
+      left: 25%;
+      transform: translateX(-50%);
+      width: 76px;
+      height: 2.8px;
+      border-radius: 99px;
+      background: #a855f7;
+      box-shadow: 0 0 12px #a855f7, 0 0 4px #c084fc;
+      pointer-events: none;
+      transition: left 0.3s var(--ease-smooth);
+    }
+
+    .bottom-nav[data-active="notes"] .nav-indicator {
+      left: 75%;
     }
 
     .nav-item {
@@ -1048,41 +1405,37 @@
       justify-content: center;
       gap: 10px;
       font-family: inherit;
-      font-size: 0.88rem;
-      font-weight: 700;
+      font-size: 0.87rem;
+      font-weight: 600;
       cursor: pointer;
-      transition: color 0.2s ease;
+      transition: color 0.22s ease, transform 0.16s var(--ease-smooth);
+    }
+
+    .nav-item:active {
+      transform: scale(0.95);
     }
 
     .nav-item.active {
       color: #a855f7;
     }
 
-    .nav-item.active::after {
-      content: '';
-      position: absolute;
-      bottom: -1px;
-      width: 78px;
-      height: 3px;
-      border-radius: 99px;
-      background: #a855f7;
-      box-shadow: 0 0 12px #a855f7, 0 0 4px #c084fc;
-    }
-
     /* منوی همبرگری */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
-      backdrop-filter: blur(4px);
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       opacity: 0;
+      visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.25s ease;
+      transition: opacity 0.26s ease, visibility 0.26s ease;
       z-index: 50;
     }
 
     .drawer-backdrop.open {
       opacity: 1;
+      visibility: visible;
       pointer-events: auto;
     }
 
@@ -1091,17 +1444,20 @@
       top: 0;
       right: 0;
       height: 100%;
-      width: 290px;
-      max-width: 84vw;
-      background: #0b0c13;
+      width: 294px;
+      max-width: 85vw;
+      background: rgba(8, 8, 14, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
       border-left: 1px solid var(--border);
       transform: translateX(100%);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.3s var(--ease-smooth);
       z-index: 60;
       display: flex;
       flex-direction: column;
       padding: 22px 16px;
       overflow-y: auto;
+      will-change: transform;
     }
 
     [data-theme="light"] .drawer {
@@ -1123,30 +1479,92 @@
 
     .drawer-header h2 {
       font-size: 1rem;
+      letter-spacing: 0.4px;
     }
 
     .drawer-item {
       width: 100%;
-      background: var(--surface-2);
-      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
       color: var(--text);
       padding: 13px 14px;
-      border-radius: 14px;
+      border-radius: 16px;
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.87rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 10px;
       margin-bottom: 10px;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.2s ease, background 0.2s ease, transform 0.16s var(--ease-smooth);
+      text-align: right;
+    }
+
+    .drawer-item:active {
+      transform: scale(0.98);
+    }
+
+    [data-theme="light"] .drawer-item {
+      background: var(--surface-2);
     }
 
     .drawer-item-right {
       display: flex;
       align-items: center;
       gap: 10px;
+    }
+
+    .drawer-toggle-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .drawer-toggle-desc {
+      font-size: 0.69rem;
+      font-weight: 400;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* سوییچ رولینگ تسک */
+    .toggle-switch {
+      width: 42px;
+      height: 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid var(--border);
+      position: relative;
+      flex-shrink: 0;
+      transition: background-color 0.22s ease, border-color 0.22s ease;
+    }
+
+    [data-theme="light"] .toggle-switch {
+      background: rgba(20, 22, 34, 0.14);
+    }
+
+    .toggle-switch::after {
+      content: '';
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--text-muted);
+      transition: transform 0.24s var(--ease-smooth), background-color 0.22s ease;
+    }
+
+    .toggle-switch.on {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .toggle-switch.on::after {
+      transform: translateX(18px);
+      background: #ffffff;
     }
 
     .drawer-sub-tag {
@@ -1156,28 +1574,35 @@
     }
 
     .theme-accordion {
-      display: none;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      display: flex;
       flex-direction: column;
       gap: 7px;
-      padding: 2px 4px 12px;
+      padding: 0 4px;
+      transition: max-height 0.28s var(--ease-smooth), opacity 0.22s ease, padding 0.28s var(--ease-smooth);
     }
 
     .theme-accordion.open {
-      display: flex;
+      max-height: 200px;
+      opacity: 1;
+      padding: 2px 4px 12px;
     }
 
     .theme-btn {
-      background: var(--bg);
+      background: rgba(255, 255, 255, 0.025);
       color: var(--text);
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       padding: 11px 13px;
-      border-radius: 12px;
+      border-radius: 13px;
       font-family: inherit;
       font-size: 0.84rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
     }
 
     .theme-btn.selected {
@@ -1207,45 +1632,115 @@
       padding-right: 4px;
     }
 
-    .drawer-footer {
+    /* بخش بکاپ و بازیابی در پایین منو (کم‌رنگ و غیرمزاحم) */
+    .drawer-bottom-zone {
       margin-top: auto;
       padding-top: 14px;
+    }
+
+    .drawer-backup-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .drawer-subtle-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 8px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: color 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .drawer-subtle-btn:active {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .drawer-footer {
+      padding-top: 12px;
       border-top: 1px solid var(--border);
       font-size: 0.74rem;
       color: var(--text-muted);
       text-align: center;
     }
 
+    /* پیغام کوتاه (Toast) */
+    .toast {
+      position: fixed;
+      top: 22px;
+      left: 50%;
+      transform: translate(-50%, -18px);
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+      transition: opacity 0.24s ease, transform 0.26s var(--ease-smooth);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
     /* مودال‌ها */
     .modal-overlay {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.82);
+      background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(8px);
-      display: none;
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
       z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
     }
 
     .modal-overlay.show {
-      display: flex;
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
 
     .modal-box {
-      background: #10111a;
+      background: var(--surface-solid);
       border: 1px solid var(--border);
-      border-radius: 24px;
+      border-radius: 26px;
       padding: 22px 18px;
       width: 100%;
-      max-width: 360px;
+      max-width: 365px;
       max-height: 85vh;
       overflow-y: auto;
+      transform: translateY(14px) scale(0.96);
+      opacity: 0;
+      transition: transform 0.26s var(--ease-smooth), opacity 0.22s ease;
     }
 
-    [data-theme="light"] .modal-box {
-      background: #ffffff;
+    .modal-overlay.show .modal-box {
+      transform: translateY(0) scale(1);
+      opacity: 1;
     }
 
     .modal-box h2 {
@@ -1261,25 +1756,115 @@
       margin-bottom: 16px;
     }
 
+    .modal-field-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .modal-chips-scroll {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      max-height: 135px;
+      overflow-y: auto;
+      margin-bottom: 10px;
+    }
+
+    .modal-select-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.2px solid var(--border);
+      color: var(--text);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      cursor: pointer;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+
+    [data-theme="light"] .modal-select-chip {
+      background: var(--surface-2);
+    }
+
+    .modal-select-chip.selected {
+      font-weight: 700;
+    }
+
+    .modal-actions-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .modal-actions-row button {
+      flex: 1;
+      padding: 11px;
+      border-radius: 14px;
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.16s var(--ease-smooth);
+    }
+
+    .modal-actions-row button:active {
+      transform: scale(0.96);
+    }
+
+    .btn-modal-cancel {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+
+    [data-theme="light"] .btn-modal-cancel {
+      background: var(--surface-2);
+    }
+
+    .btn-modal-confirm {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+    }
+
     .modal-cat-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
       margin-bottom: 12px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .modal-cat-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .modal-cat-opt {
-      background: var(--surface-2);
-      border: 1.5px solid transparent;
+      flex: 1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1.2px solid var(--border);
       color: var(--text);
       padding: 11px 14px;
-      border-radius: 13px;
+      border-radius: 14px;
       font-family: inherit;
       font-size: 0.86rem;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+    }
+
+    [data-theme="light"] .modal-cat-opt {
+      background: var(--surface-2);
     }
 
     .modal-cat-opt.selected {
@@ -1296,110 +1881,66 @@
     }
 
     .modal-new-cat-row input {
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.04);
       padding: 10px 13px;
       font-size: 0.85rem;
+    }
+
+    [data-theme="light"] .modal-new-cat-row input {
+      background: var(--surface-2);
     }
 
     .btn-small {
       background: var(--accent);
       color: #ffffff;
       border: none;
-      padding: 0 14px;
-      border-radius: 13px;
+      padding: 0 15px;
+      border-radius: 14px;
       font-family: inherit;
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
       white-space: nowrap;
+      transition: transform 0.16s var(--ease-smooth);
+    }
+
+    .btn-small:active {
+      transform: scale(0.94);
     }
 
     .modal-done-btn {
       width: 100%;
       margin-top: 14px;
-      background: var(--surface-2);
+      background: rgba(255, 255, 255, 0.05);
       color: var(--text);
       border: 1px solid var(--border);
       padding: 10px;
-      border-radius: 13px;
+      border-radius: 14px;
       font-family: inherit;
       font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
+      transition: background-color 0.18s ease;
+    }
+
+    [data-theme="light"] .modal-done-btn {
+      background: var(--surface-2);
+    }
+
+    .modal-done-btn:active {
+      background: rgba(255, 255, 255, 0.09);
     }
   </style>
 </head>
 <body>
 
-  <!-- اتمسفر بالای صفحه: سیاره تاریک با لبه نازک نورانی + قله کوه و مه -->
-  <div class="hero-bg" id="hero-bg">
-    <svg viewBox="0 0 420 390" preserveAspectRatio="xMidYMin slice" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <radialGradient id="planetBody" cx="30%" cy="76%" r="72%">
-          <stop offset="0%" stop-color="#282342" stop-opacity="0.72" />
-          <stop offset="45%" stop-color="#0e0c1a" stop-opacity="0.96" />
-          <stop offset="100%" stop-color="#030306" stop-opacity="1" />
-        </radialGradient>
-        <radialGradient id="planetAtmo" cx="50%" cy="50%" r="50%">
-          <stop offset="76%" stop-color="#7c63c9" stop-opacity="0.22" />
-          <stop offset="90%" stop-color="#4c3582" stop-opacity="0.08" />
-          <stop offset="100%" stop-color="transparent" stop-opacity="0" />
-        </radialGradient>
-        <linearGradient id="mistCloud" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#2b2640" stop-opacity="0" />
-          <stop offset="50%" stop-color="#383254" stop-opacity="0.28" />
-          <stop offset="100%" stop-color="#2b2640" stop-opacity="0" />
-        </linearGradient>
-        <linearGradient id="mtnDark" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#0e0d19" stop-opacity="1" />
-          <stop offset="100%" stop-color="var(--bg)" stop-opacity="1" />
-        </linearGradient>
-        <filter id="softBlur"><feGaussianBlur stdDeviation="16" /></filter>
-        <filter id="rimSoft"><feGaussianBlur stdDeviation="2.5" /></filter>
-      </defs>
-
-      <rect width="420" height="390" fill="var(--bg)" />
-
-      <!-- هاله اتمسفر خیلی لطیف پشت سیاره -->
-      <circle cx="408" cy="-32" r="218" fill="url(#planetAtmo)" />
-
-      <!-- سیاره تاریک با لبه نازک نورانی -->
-      <circle cx="408" cy="-32" r="186" fill="url(#planetBody)" stroke="rgba(216, 204, 255, 0.36)" stroke-width="1.4" />
-      <circle cx="408" cy="-32" r="186" fill="none" stroke="rgba(168, 140, 250, 0.25)" stroke-width="4" filter="url(#rimSoft)" />
-
-      <!-- مه و ابر لطیف پشت قله -->
-      <ellipse cx="305" cy="205" rx="135" ry="26" fill="url(#mistCloud)" filter="url(#softBlur)" />
-      <ellipse cx="220" cy="238" rx="95" ry="18" fill="url(#mistCloud)" filter="url(#softBlur)" />
-
-      <!-- قله کوه تاریک سمت راست -->
-      <path d="M120,295 L238,242 L334,174 L430,226 L430,390 L120,390 Z" fill="url(#mtnDark)" />
-      <path d="M238,242 L334,174 L356,188" fill="none" stroke="rgba(200, 190, 240, 0.14)" stroke-width="1.2" />
-
-      <!-- ستاره‌های خیلی ریز -->
-      <g fill="#ffffff" opacity="var(--stars-opacity)">
-        <circle cx="52" cy="115" r="0.8" /><circle cx="118" cy="76" r="0.85" /><circle cx="176" cy="146" r="0.7" />
-        <circle cx="208" cy="58" r="0.9" /><circle cx="242" cy="132" r="0.75" /><circle cx="94" cy="184" r="0.7" />
-      </g>
-    </svg>
-  </div>
-
-  <!-- موج تیره پایین صفحه -->
-  <div class="bottom-wave">
-    <svg viewBox="0 0 420 145" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <linearGradient id="waveDark" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#1b1530" stop-opacity="0.55" />
-          <stop offset="65%" stop-color="#08070f" stop-opacity="0.85" />
-          <stop offset="100%" stop-color="var(--bg)" stop-opacity="1" />
-        </linearGradient>
-      </defs>
-      <path d="M0,48 Q115,12 225,46 T420,34 L420,145 L0,145 Z" fill="url(#waveDark)" />
-      <path d="M0,48 Q115,12 225,46 T420,34" fill="none" stroke="rgba(168, 85, 247, 0.14)" stroke-width="1.2" />
-    </svg>
-  </div>
+  <!-- لایه تصویر پس‌زمینه -->
+  <div class="wallpaper-layer" id="wallpaper-layer"></div>
+  <div class="toast" id="toast"></div>
+  <input type="file" id="restore-file-input" accept=".json,application/json" style="display: none;">
 
   <div class="app-content">
-    <!-- هدر بالا: تاریخ چپ، منوی سه‌خط راست -->
+    <!-- هدر بالا -->
     <header class="top-bar" id="main-top-bar">
       <div class="date-block">
         <div class="date-line">
@@ -1409,7 +1950,7 @@
         <div class="date-day" id="date-day"></div>
       </div>
       <button class="menu-btn" onclick="toggleDrawer(true)" aria-label="منو">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
           <line x1="3" y1="7" x2="21" y2="7"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
           <line x1="3" y1="17" x2="21" y2="17"></line>
@@ -1422,9 +1963,9 @@
       <div class="hero-title">
         <div class="hero-heading-row">
           <span class="hero-bar"></span>
-          <h1>روزت رو بساز.</h1>
+          <h1 id="hero-title-text">روزت رو بساز</h1>
         </div>
-        <p>سه بازه مشخص، برای یک روز متمرکز.</p>
+        <p id="hero-sub-text">سه بازه مشخص، برای یک روز متمرکز.</p>
       </div>
 
       <div class="boxes-stage">
@@ -1433,10 +1974,10 @@
           <!-- باکس اول -->
           <div class="box-row" style="--box-color: var(--box1);">
             <span class="timeline-node"></span>
-            <div class="box-card" style="--box-color: var(--box1); --box-glow: var(--box1-glow);" onclick="openBox('box1')">
+            <div class="box-card" style="--box-color: var(--box1); --box-rim: var(--box1-rim); --box-glow: var(--box1-glow);" onclick="openBox('box1')">
               <div class="box-left">
                 <div class="chevron-pill">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </div>
                 <span class="box-badge" id="badge-box1"></span>
               </div>
@@ -1447,12 +1988,12 @@
                 </div>
                 <span class="box-sep"></span>
                 <div class="box-icon">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
-                    <circle cx="12" cy="12" r="4.3"></circle>
-                    <line x1="12" y1="2.5" x2="12" y2="4.6"></line><line x1="12" y1="19.4" x2="12" y2="21.5"></line>
-                    <line x1="4.93" y1="4.93" x2="6.4" y2="6.4"></line><line x1="17.6" y1="17.6" x2="19.07" y2="19.07"></line>
-                    <line x1="2.5" y1="12" x2="4.6" y2="12"></line><line x1="19.4" y1="12" x2="21.5" y2="12"></line>
-                    <line x1="4.93" y1="19.07" x2="6.4" y2="17.6"></line><line x1="17.6" y1="6.4" x2="19.07" y2="4.93"></line>
+                  <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                    <circle cx="12" cy="12" r="4.2"></circle>
+                    <line x1="12" y1="2.4" x2="12" y2="4.6"></line><line x1="12" y1="19.4" x2="12" y2="21.6"></line>
+                    <line x1="4.93" y1="4.93" x2="6.45" y2="6.45"></line><line x1="17.55" y1="17.55" x2="19.07" y2="19.07"></line>
+                    <line x1="2.4" y1="12" x2="4.6" y2="12"></line><line x1="19.4" y1="12" x2="21.6" y2="12"></line>
+                    <line x1="4.93" y1="19.07" x2="6.45" y2="17.55"></line><line x1="17.55" y1="6.45" x2="19.07" y2="4.93"></line>
                   </svg>
                 </div>
               </div>
@@ -1462,10 +2003,10 @@
           <!-- باکس دوم -->
           <div class="box-row" style="--box-color: var(--box2);">
             <span class="timeline-node"></span>
-            <div class="box-card" style="--box-color: var(--box2); --box-glow: var(--box2-glow);" onclick="openBox('box2')">
+            <div class="box-card" style="--box-color: var(--box2); --box-rim: var(--box2-rim); --box-glow: var(--box2-glow);" onclick="openBox('box2')">
               <div class="box-left">
                 <div class="chevron-pill">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </div>
                 <span class="box-badge" id="badge-box2"></span>
               </div>
@@ -1476,11 +2017,11 @@
                 </div>
                 <span class="box-sep"></span>
                 <div class="box-icon">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M7 15a5 5 0 0 1 10 0" fill="currentColor"></path>
-                    <line x1="12" y1="5" x2="12" y2="7"></line><line x1="5.6" y1="8.6" x2="7" y2="10"></line>
-                    <line x1="18.4" y1="8.6" x2="17" y2="10"></line><line x1="3" y1="15" x2="21" y2="15"></line>
-                    <line x1="6" y1="18.5" x2="18" y2="18.5" opacity="0.6"></line>
+                  <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7.5 15a4.5 4.5 0 0 1 9 0" fill="currentColor"></path>
+                    <line x1="12" y1="5.2" x2="12" y2="7.2"></line><line x1="5.8" y1="8.8" x2="7.2" y2="10.2"></line>
+                    <line x1="18.2" y1="8.8" x2="16.8" y2="10.2"></line><line x1="3" y1="15" x2="21" y2="15"></line>
+                    <line x1="6.5" y1="18.3" x2="17.5" y2="18.3" opacity="0.55"></line>
                   </svg>
                 </div>
               </div>
@@ -1490,21 +2031,21 @@
           <!-- باکس سوم -->
           <div class="box-row" style="--box-color: var(--box3);">
             <span class="timeline-node"></span>
-            <div class="box-card" style="--box-color: var(--box3); --box-glow: var(--box3-glow);" onclick="openBox('box3')">
+            <div class="box-card" style="--box-color: var(--box3); --box-rim: var(--box3-rim); --box-glow: var(--box3-glow);" onclick="openBox('box3')">
               <div class="box-left">
                 <div class="chevron-pill">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </div>
                 <span class="box-badge" id="badge-box3"></span>
               </div>
               <div class="box-right">
                 <div class="box-info">
                   <div class="box-name">باکس سوم</div>
-                  <div class="box-time">۲۱:۰۰ تا ۲۴:۰۰</div>
+                  <div class="box-time">۲۱:۰۰ تا ۰۰:۰۰</div>
                 </div>
                 <span class="box-sep"></span>
                 <div class="box-icon">
-                  <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
                 </div>
               </div>
             </div>
@@ -1517,9 +2058,13 @@
     <section id="view-box-detail" class="view">
       <div class="detail-header">
         <button class="back-btn" onclick="goBack()">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           بازگشت
         </button>
+        <span class="optional-pill" id="detail-locked-pill" style="display: none;">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+          زمان بازه تموم شده
+        </span>
       </div>
 
       <div class="detail-banner" id="detail-banner">
@@ -1534,47 +2079,87 @@
       </div>
 
       <div class="detail-body">
-        <div class="add-task-row">
-          <input type="text" id="detail-task-input" placeholder="تسک جدید برای این بازه...">
-          <button class="btn-icon-add" onclick="addTaskToCurrentBox()" aria-label="افزودن">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-          </button>
-        </div>
         <ul class="task-list" id="detail-task-list"></ul>
       </div>
     </section>
 
-    <!-- ویو ۳: یادداشت‌ها -->
+    <!-- ویو ۳: لیست یادداشت‌ها -->
     <section id="view-notes" class="view">
       <div class="notes-wrap">
         <div class="notes-header-row">
-          <h2 class="page-heading" style="margin-bottom: 0;">یادداشت‌ها</h2>
-          <span class="notes-count-badge" id="notes-count">۰ یادداشت</span>
+          <div class="notes-title-group">
+            <h2 class="page-heading" style="margin-bottom: 0;">یادداشت‌ها</h2>
+            <span class="notes-count-badge" id="notes-count">۰</span>
+          </div>
+          <button class="search-icon-btn" id="notes-search-toggle" onclick="toggleNotesSearch()" aria-label="جستجو">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="7.5"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
         </div>
 
-        <div class="note-editor">
-          <textarea id="note-input" placeholder="هر چی تو ذهنته، همین‌جا خالی کن..."></textarea>
-          <div class="note-editor-footer">
-            <span class="note-editor-hint" id="note-today-hint"></span>
-            <button class="btn-note-save" onclick="addNote()">ثبت</button>
+        <div class="notes-search-wrap" id="notes-search-wrap">
+          <div class="notes-search-box">
+            <input type="text" id="notes-search-input" placeholder="جستجو در موضوع یا متن یادداشت‌ها..." oninput="onNotesSearchInput(this.value)">
+            <button class="search-clear-btn" onclick="clearOrCloseNotesSearch()" aria-label="بستن جستجو">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
           </div>
         </div>
 
+        <div class="note-filter-bar" id="note-filter-bar"></div>
         <div id="notes-list"></div>
       </div>
     </section>
 
-    <!-- ویو ۴: دسته‌بندی‌ها -->
+    <!-- ویو ۳.۵: صفحه ایجاد / ویرایش یادداشت -->
+    <section id="view-note-editor" class="view">
+      <div class="detail-header">
+        <button class="back-btn" onclick="goBack()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          بازگشت
+        </button>
+        <div class="editor-actions-left">
+          <button class="del-btn" id="editor-delete-btn" onclick="deleteEditingNote()" style="display: none;" aria-label="حذف یادداشت">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+          </button>
+          <button class="btn-note-save" onclick="saveNoteFromEditor()">ذخیره</button>
+        </div>
+      </div>
+
+      <div class="note-editor-page">
+        <div class="note-editor-surface">
+          <input type="text" id="editor-note-title" class="note-title-input" placeholder="موضوع یادداشت...">
+
+          <div class="note-cat-row">
+            <button class="note-cat-trigger" id="editor-cat-trigger" onclick="openNoteCatModal()">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+              <span id="editor-cat-label">دسته‌بندی (اختیاری)</span>
+            </button>
+            <span class="note-editor-date" id="editor-note-date"></span>
+          </div>
+
+          <textarea id="editor-note-body" class="note-body-input" placeholder="متن یادداشتت رو اینجا بنویس..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- ویو ۴: دسته‌بندی‌های تسک -->
     <section id="view-categories" class="view">
       <div class="detail-header">
         <button class="back-btn" onclick="goBack()">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           بازگشت
         </button>
       </div>
       <div class="subpage-wrap">
         <h2 class="page-heading">دسته‌بندی‌ها</h2>
-        <p class="page-sub">روی هر تسک بزن تا به یک یا چند دسته‌بندی وصلش کنی.</p>
+        <p class="page-sub">بدون محدودیت دسته‌بندی بساز و روی هر تسک بزن تا بهش وصلش کنی.</p>
+        <div class="quick-cat-row">
+          <input type="text" id="page-new-cat-input" placeholder="اسم دسته‌بندی جدید...">
+          <button class="btn-small" onclick="createCategoryFromPage()">ساخت</button>
+        </div>
         <div class="cat-pills-wrap" id="cat-pills-wrap"></div>
         <div id="cat-tasks-list"></div>
       </div>
@@ -1584,7 +2169,7 @@
     <section id="view-stats" class="view">
       <div class="detail-header">
         <button class="back-btn" onclick="goBack()">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           بازگشت
         </button>
         <span class="optional-pill">بخش اختیاری</span>
@@ -1605,15 +2190,28 @@
     </section>
   </div>
 
-  <!-- نوار پایین کپسولی: چپ خانه، راست یادداشت‌ها -->
+  <!-- دکمه شناور نوشتن تسک -->
+  <button class="fab-new-task" id="fab-new-task" onclick="openNewTaskModal()">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    <span>نوشتن تسک</span>
+  </button>
+
+  <!-- دکمه شناور ایجاد یادداشت -->
+  <button class="fab-new-note" id="fab-new-note" onclick="openNoteEditor(null)">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    <span>یادداشت جدید</span>
+  </button>
+
+  <!-- نوار پایین کپسولی -->
   <div class="bottom-nav-wrap" id="bottom-nav-wrap">
-    <nav class="bottom-nav">
+    <nav class="bottom-nav" id="bottom-nav" data-active="home">
+      <span class="nav-indicator"></span>
       <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
-        <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5L12 3z"></path></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5L12 3z"></path></svg>
         <span>خانه</span>
       </button>
       <button class="nav-item" id="nav-notes" onclick="switchTab('notes')">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <rect x="4" y="3" width="16" height="18" rx="2.5"></rect>
           <line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="13" y2="16"></line>
         </svg>
@@ -1622,28 +2220,28 @@
     </nav>
   </div>
 
-  <!-- منوی همبرگری -->
+  <!-- منوی همبرگری (تنظیمات) -->
   <div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-header">
-      <h2>منو</h2>
+      <h2>NOX</h2>
       <button class="del-btn" onclick="toggleDrawer(false)" aria-label="بستن">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
       </button>
     </div>
 
     <button class="drawer-item" onclick="toggleThemeAccordion()">
       <span class="drawer-item-right">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
         انتخاب تم
       </span>
-      <svg id="theme-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" style="transition: transform 0.2s;"><polyline points="6 9 12 15 18 9"></polyline></svg>
+      <svg id="theme-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" style="transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);"><polyline points="6 9 12 15 18 9"></polyline></svg>
     </button>
 
     <div class="theme-accordion" id="theme-accordion">
       <button class="theme-btn" data-set-theme="dark" onclick="setTheme('dark')">
         <span>شب (پیش‌فرض)</span>
-        <span class="theme-dot" style="background: #030306;"></span>
+        <span class="theme-dot" style="background: #0b0b13;"></span>
       </button>
       <button class="theme-btn" data-set-theme="amoled" onclick="setTheme('amoled')">
         <span>سیاه مطلق (AMOLED)</span>
@@ -1655,12 +2253,24 @@
       </button>
     </div>
 
+    <!-- رولینگ تسک -->
+    <button class="drawer-item" onclick="toggleRollingTasks()">
+      <span class="drawer-item-right">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+        <span class="drawer-toggle-text">
+          <span>رولینگ تسک</span>
+          <span class="drawer-toggle-desc">انتقال تسک‌های انجام‌نشده به باکس بعدی</span>
+        </span>
+      </span>
+      <span class="toggle-switch" id="rolling-toggle-switch"></span>
+    </button>
+
     <div class="drawer-divider"></div>
     <div class="drawer-hint">امکانات اختیاری</div>
 
     <button class="drawer-item" onclick="openSubPage('categories')">
       <span class="drawer-item-right">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
         دسته‌بندی‌ها
       </span>
       <span class="drawer-sub-tag">دلخواه</span>
@@ -1668,14 +2278,62 @@
 
     <button class="drawer-item" onclick="openSubPage('stats')">
       <span class="drawer-item-right">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
         آمار عملکرد
       </span>
       <span class="drawer-sub-tag">دلخواه</span>
     </button>
 
-    <div class="drawer-footer">NOX - کاملاً آفلاین و متن‌باز</div>
+    <!-- بکاپ و بازیابی در پایین‌ترین بخش منو -->
+    <div class="drawer-bottom-zone">
+      <div class="drawer-backup-row">
+        <button class="drawer-subtle-btn" onclick="exportBackup()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+          بکاپ
+        </button>
+        <button class="drawer-subtle-btn" onclick="triggerRestorePicker()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+          بازیابی
+        </button>
+      </div>
+      <div class="drawer-footer">NOX - کاملاً آفلاین و متن‌باز</div>
+    </div>
   </aside>
+
+  <!-- مودال تایید بازیابی بکاپ -->
+  <div class="modal-overlay" id="restore-confirm-modal" onclick="if(event.target===this) closeRestoreConfirmModal()">
+    <div class="modal-box">
+      <h2>بازیابی اطلاعات</h2>
+      <p id="restore-confirm-desc">اطلاعات فعلی با فایل بکاپ جایگزین می‌شه. مطمئنی؟</p>
+      <div class="modal-actions-row">
+        <button class="btn-modal-cancel" onclick="closeRestoreConfirmModal()">لغو</button>
+        <button class="btn-modal-confirm" onclick="confirmRestoreBackup()">بازیابی</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- مودال نوشتن تسک جدید -->
+  <div class="modal-overlay" id="new-task-modal" onclick="if(event.target===this) closeNewTaskModal()">
+    <div class="modal-box">
+      <h2>نوشتن تسک</h2>
+      <p id="new-task-modal-box-name"></p>
+
+      <input type="text" id="new-task-name-input" placeholder="اسم تسک..." style="margin-bottom: 14px;">
+
+      <span class="modal-field-label">دسته‌بندی (اختیاری)</span>
+      <div class="modal-chips-scroll" id="new-task-cat-chips"></div>
+
+      <div class="modal-new-cat-row">
+        <input type="text" id="new-task-quick-cat-input" placeholder="ساخت دسته‌بندی جدید...">
+        <button class="btn-small" onclick="createCatInNewTaskModal()">ساخت</button>
+      </div>
+
+      <div class="modal-actions-row">
+        <button class="btn-modal-cancel" onclick="closeNewTaskModal()">لغو</button>
+        <button class="btn-modal-confirm" onclick="submitNewTaskModal()">ثبت تسک</button>
+      </div>
+    </div>
+  </div>
 
   <!-- مودال انتخاب تم اولیه -->
   <div class="modal-overlay" id="theme-modal">
@@ -1684,7 +2342,7 @@
       <p>بعداً از منوی بالا سمت راست می‌تونی عوضش کنی.</p>
       <div class="modal-cat-list">
         <button class="theme-btn" onclick="chooseInitialTheme('dark')">
-          <span>شب (پیش‌فرض)</span><span class="theme-dot" style="background: #030306;"></span>
+          <span>شب (پیش‌فرض)</span><span class="theme-dot" style="background: #0b0b13;"></span>
         </button>
         <button class="theme-btn" onclick="chooseInitialTheme('amoled')">
           <span>سیاه مطلق (AMOLED)</span><span class="theme-dot" style="background: #000000;"></span>
@@ -1696,7 +2354,7 @@
     </div>
   </div>
 
-  <!-- مودال انتخاب چندتایی دسته‌بندی -->
+  <!-- مودال انتخاب چندتایی دسته‌بندی تسک -->
   <div class="modal-overlay" id="cat-modal" onclick="if(event.target===this) closeCatModal()">
     <div class="modal-box">
       <h2>انتخاب دسته‌بندی‌ها</h2>
@@ -1710,30 +2368,72 @@
     </div>
   </div>
 
+  <!-- مودال دسته‌بندی اختیاری یادداشت -->
+  <div class="modal-overlay" id="note-cat-modal" onclick="if(event.target===this) closeNoteCatModal()">
+    <div class="modal-box">
+      <h2>دسته‌بندی یادداشت</h2>
+      <p>کاملاً اختیاریه؛ می‌تونی بدون دسته نگهش داری.</p>
+      <div class="modal-cat-list" id="note-cat-options"></div>
+      <div class="modal-new-cat-row">
+        <input type="text" id="new-note-cat-input" placeholder="اسم دسته جدید...">
+        <button class="btn-small" onclick="createAndSelectNoteCategory()">ساخت</button>
+      </div>
+      <button class="modal-done-btn" onclick="closeNoteCatModal()">بستن</button>
+    </div>
+  </div>
+
   <script>
     const DB_NAME = 'DailyBoxAppDB';
-    const DB_VERSION = 2;
+    const DB_VERSION = 3;
     let db;
     let currentView = 'view-home';
     let currentBoxId = null;
     let selectedTaskForCat = null;
-    let editingNoteId = null;
+    let newTaskSelectedCatIds = [];
+    let rollingTasksEnabled = false;
     let currentStatsPeriod = 'week';
+    let pendingRestoreData = null;
+    let toastTimer = null;
 
-    const CAT_COLORS = ['#f6b64c', '#a855f7', '#5cc8ff', '#10b981', '#f43f7e', '#fb923c', '#818cf8'];
+    // وضعیت بخش یادداشت‌ها
+    let editingNoteId = null;
+    let editorNoteCatId = null;
+    let notesSearchOpen = false;
+    let notesSearchQuery = '';
+    let activeNoteCatFilter = null;
+
+    const HERO_PHRASES = [
+      { title: 'روزت رو بساز', sub: 'سه بازه مشخص، برای یک روز متمرکز.' },
+      { title: 'روزت رو ساده کن', sub: 'کمتر پراکنده شو، بیشتر پیش برو.' },
+      { title: 'آروم پیش برو', sub: 'لازم نیست همه‌چیز رو یک‌جا انجام بدی.' },
+      { title: 'ذهنت رو آزاد کن', sub: 'برنامه‌هات رو مشخص کن و با خیال راحت پیش برو.' },
+      { title: 'با هدف شروع کن', sub: 'بدون عجله، بدون فشار، فقط با تمرکز.' },
+      { title: 'روی امروز تمرکز کن', sub: 'فقط سه بازه تا یک روز هدفمند.' }
+    ];
+
+    const CAT_COLORS = ['#f7c96e', '#a855f7', '#5ec4ff', '#10b981', '#f43f7e', '#fb923c', '#818cf8'];
+
+    const BOX_END_NOX_HOUR = {
+      box1: 13,
+      box2: 19,
+      box3: 22
+    };
 
     const BOX_META = {
       box1: {
-        title: 'باکس اول', time: '۰۹:۰۰ تا ۱۵:۰۰', colorVar: 'var(--box1)',
-        icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.3"></circle><line x1="12" y1="2.5" x2="12" y2="4.6"></line><line x1="12" y1="19.4" x2="12" y2="21.5"></line><line x1="4.93" y1="4.93" x2="6.4" y2="6.4"></line><line x1="17.6" y1="17.6" x2="19.07" y2="19.07"></line><line x1="2.5" y1="12" x2="4.6" y2="12"></line><line x1="19.4" y1="12" x2="21.5" y2="12"></line><line x1="4.93" y1="19.07" x2="6.4" y2="17.6"></line><line x1="17.6" y1="6.4" x2="19.07" y2="4.93"></line></svg>`
+        title: 'باکس اول', time: '۰۹:۰۰ تا ۱۵:۰۰',
+        colorVar: 'var(--box1)', rimVar: 'var(--box1-rim)', glowVar: 'var(--box1-glow)', btnFg: '#06060a',
+        icon: `<svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><line x1="12" y1="2.4" x2="12" y2="4.6"></line><line x1="12" y1="19.4" x2="12" y2="21.6"></line><line x1="4.93" y1="4.93" x2="6.45" y2="6.45"></line><line x1="17.55" y1="17.55" x2="19.07" y2="19.07"></line><line x1="2.4" y1="12" x2="4.6" y2="12"></line><line x1="19.4" y1="12" x2="21.6" y2="12"></line><line x1="4.93" y1="19.07" x2="6.45" y2="17.55"></line><line x1="17.55" y1="6.45" x2="19.07" y2="4.93"></line></svg>`
       },
       box2: {
-        title: 'باکس دوم', time: '۱۵:۰۰ تا ۲۱:۰۰', colorVar: 'var(--box2)',
-        icon: `<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15a5 5 0 0 1 10 0" fill="currentColor"></path><line x1="12" y1="5" x2="12" y2="7"></line><line x1="5.6" y1="8.6" x2="7" y2="10"></line><line x1="18.4" y1="8.6" x2="17" y2="10"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="6" y1="18.5" x2="18" y2="18.5" opacity="0.6"></line></svg>`
+        title: 'باکس دوم', time: '۱۵:۰۰ تا ۲۱:۰۰',
+        colorVar: 'var(--box2)', rimVar: 'var(--box2-rim)', glowVar: 'var(--box2-glow)', btnFg: '#ffffff',
+        icon: `<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 15a4.5 4.5 0 0 1 9 0" fill="currentColor"></path><line x1="12" y1="5.2" x2="12" y2="7.2"></line><line x1="5.8" y1="8.8" x2="7.2" y2="10.2"></line><line x1="18.2" y1="8.8" x2="16.8" y2="10.2"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="6.5" y1="18.3" x2="17.5" y2="18.3" opacity="0.55"></line></svg>`
       },
       box3: {
-        title: 'باکس سوم', time: '۲۱:۰۰ تا ۲۴:۰۰', colorVar: 'var(--box3)',
-        icon: `<svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`
+        title: 'باکس سوم', time: '۲۱:۰۰ تا ۰۰:۰۰',
+        colorVar: 'var(--box3)', rimVar: 'var(--box3-rim)', glowVar: 'var(--box3-glow)', btnFg: '#06060a',
+        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`
       }
     };
 
@@ -1741,17 +2441,77 @@
     const localDayKey = (d) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
     const localMonthKey = (d) => `${d.getFullYear()}-${d.getMonth()}`;
     const getTaskCatIds = (t) => Array.isArray(t.categoryIds) ? t.categoryIds : (t.categoryId ? [t.categoryId] : []);
+    const normalizeFa = (s) => (s || '').toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').trim();
 
-    const now = new Date();
-    document.getElementById('date-num').textContent = new Intl.DateTimeFormat('fa-IR', {
-      day: 'numeric', month: 'long', year: 'numeric'
-    }).format(now);
-    document.getElementById('date-day').textContent = new Intl.DateTimeFormat('fa-IR', {
-      weekday: 'long'
-    }).format(now);
-    document.getElementById('note-today-hint').textContent = new Intl.DateTimeFormat('fa-IR', {
-      day: 'numeric', month: 'long', year: 'numeric'
-    }).format(now);
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    function hslToHex(h, s, l) {
+      l /= 100;
+      const a = s * Math.min(l, 1 - l) / 100;
+      const f = n => {
+        const k = (n + h / 30) % 12;
+        const color = l - a * Math.max(Math.min(k - 3, 9 - k, 1), -1);
+        return Math.round(255 * color).toString(16).padStart(2, '0');
+      };
+      return `#${f(0)}${f(8)}${f(4)}`;
+    }
+
+    function getCategoryColor(index) {
+      if (index < CAT_COLORS.length) return CAT_COLORS[index];
+      const hue = Math.round(((index * 137.508) + 38) % 360);
+      return hslToHex(hue, 76, 66);
+    }
+
+    function getNoxDayKey(dateObj = new Date()) {
+      const shifted = new Date(dateObj.getTime() - 2 * 60 * 60 * 1000);
+      return `${shifted.getFullYear()}-${String(shifted.getMonth() + 1).padStart(2, '0')}-${String(shifted.getDate()).padStart(2, '0')}`;
+    }
+
+    function getNoxHour(dateObj = new Date()) {
+      return (dateObj.getHours() - 2 + 24) % 24;
+    }
+
+    function isBoxExpired(boxId, dateObj = new Date()) {
+      const endHour = BOX_END_NOX_HOUR[boxId];
+      if (endHour === undefined) return false;
+      return getNoxHour(dateObj) >= endHour;
+    }
+
+    function formatFaDate(dateObj) {
+      return new Intl.DateTimeFormat('fa-IR', {
+        day: 'numeric', month: 'long', year: 'numeric'
+      }).format(dateObj);
+    }
+
+    function setRandomHeroPhrase() {
+      let lastIdx = -1;
+      try { lastIdx = parseInt(localStorage.getItem('nox_last_phrase'), 10); } catch {}
+      let idx;
+      do {
+        idx = Math.floor(Math.random() * HERO_PHRASES.length);
+      } while (idx === lastIdx && HERO_PHRASES.length > 1);
+      try { localStorage.setItem('nox_last_phrase', String(idx)); } catch {}
+      const picked = HERO_PHRASES[idx];
+      document.getElementById('hero-title-text').textContent = picked.title;
+      document.getElementById('hero-sub-text').textContent = picked.sub;
+    }
+
+    function updateDeviceDate() {
+      const deviceNow = new Date();
+      document.getElementById('date-num').textContent = formatFaDate(deviceNow);
+      document.getElementById('date-day').textContent = new Intl.DateTimeFormat('fa-IR', {
+        weekday: 'long'
+      }).format(deviceNow);
+    }
+
+    setRandomHeroPhrase();
+    updateDeviceDate();
 
     function initDB() {
       return new Promise((resolve, reject) => {
@@ -1762,6 +2522,7 @@
           if (!d.objectStoreNames.contains('tasks')) d.createObjectStore('tasks', { keyPath: 'id', autoIncrement: true });
           if (!d.objectStoreNames.contains('notes')) d.createObjectStore('notes', { keyPath: 'id', autoIncrement: true });
           if (!d.objectStoreNames.contains('categories')) d.createObjectStore('categories', { keyPath: 'id', autoIncrement: true });
+          if (!d.objectStoreNames.contains('noteCategories')) d.createObjectStore('noteCategories', { keyPath: 'id', autoIncrement: true });
         };
         req.onsuccess = (e) => { db = e.target.result; resolve(db); };
         req.onerror = (e) => reject(e.target.error);
@@ -1780,6 +2541,7 @@
     const dbPut = (s, d) => dbOp(s, 'readwrite', st => st.put(d));
     const dbAdd = (s, d) => dbOp(s, 'readwrite', st => st.add(d));
     const dbDelete = (s, k) => dbOp(s, 'readwrite', st => st.delete(k));
+    const dbClear = (s) => dbOp(s, 'readwrite', st => st.clear());
 
     function escapeHtml(text) {
       const div = document.createElement('div');
@@ -1787,7 +2549,236 @@
       return div.innerHTML;
     }
 
+    // ==================== بکاپ و بازیابی ====================
+    async function exportBackup() {
+      toggleDrawer(false);
+      try {
+        const [settings, tasks, notes, categories, noteCategories] = await Promise.all([
+          dbGetAll('settings'),
+          dbGetAll('tasks'),
+          dbGetAll('notes'),
+          dbGetAll('categories'),
+          dbGetAll('noteCategories')
+        ]);
+
+        const payload = {
+          app: 'NOX',
+          version: 1,
+          exportedAt: Date.now(),
+          data: { settings, tasks, notes, categories, noteCategories }
+        };
+
+        const jsonStr = JSON.stringify(payload, null, 2);
+        const d = new Date();
+        const fileName = `NOX-backup-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.json`;
+
+        const plugins = window.Capacitor && window.Capacitor.Plugins;
+        if (plugins && plugins.Filesystem && plugins.Share) {
+          const writeRes = await plugins.Filesystem.writeFile({
+            path: fileName,
+            data: jsonStr,
+            directory: 'CACHE',
+            encoding: 'utf8'
+          });
+          await plugins.Share.share({
+            title: 'بکاپ NOX',
+            url: writeRes.uri,
+            dialogTitle: 'انتخاب محل ذخیره بکاپ'
+          });
+          return;
+        }
+
+        if (window.showSaveFilePicker) {
+          const handle = await window.showSaveFilePicker({
+            suggestedName: fileName,
+            types: [{ description: 'NOX Backup', accept: { 'application/json': ['.json'] } }]
+          });
+          const writable = await handle.createWritable();
+          await writable.write(jsonStr);
+          await writable.close();
+          showToast('فایل بکاپ ذخیره شد');
+          return;
+        }
+
+        const blob = new Blob([jsonStr], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = fileName;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('فایل بکاپ آماده شد');
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;
+        showToast('ذخیره بکاپ انجام نشد');
+      }
+    }
+
+    function triggerRestorePicker() {
+      toggleDrawer(false);
+      const input = document.getElementById('restore-file-input');
+      input.value = '';
+      input.click();
+    }
+
+    document.getElementById('restore-file-input').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!parsed || parsed.app !== 'NOX' || !parsed.data) {
+            showToast('فایل انتخاب‌شده بکاپ معتبر NOX نیست');
+            return;
+          }
+          pendingRestoreData = parsed.data;
+          const tCount = (parsed.data.tasks || []).length;
+          const nCount = (parsed.data.notes || []).length;
+          document.getElementById('restore-confirm-desc').textContent =
+            `این بکاپ شامل ${toFaNum(tCount)} تسک و ${toFaNum(nCount)} یادداشت است. اطلاعات فعلی با این فایل جایگزین می‌شه.`;
+          document.getElementById('restore-confirm-modal').classList.add('show');
+        } catch {
+          showToast('خطا در خواندن فایل بکاپ');
+        }
+      };
+      reader.readAsText(file);
+    });
+
+    function closeRestoreConfirmModal() {
+      pendingRestoreData = null;
+      document.getElementById('restore-confirm-modal').classList.remove('show');
+    }
+
+    async function confirmRestoreBackup() {
+      if (!pendingRestoreData) return;
+      const data = pendingRestoreData;
+      closeRestoreConfirmModal();
+      try {
+        const stores = ['settings', 'tasks', 'notes', 'categories', 'noteCategories'];
+        for (const s of stores) {
+          await dbClear(s);
+          const items = Array.isArray(data[s]) ? data[s] : [];
+          for (const item of items) {
+            await dbPut(s, item);
+          }
+        }
+
+        const [savedTheme, savedRolling] = await Promise.all([
+          dbGet('settings', 'theme'),
+          dbGet('settings', 'rollingTasks')
+        ]);
+        if (savedTheme && savedTheme.value) applyThemeUI(savedTheme.value);
+        rollingTasksEnabled = !!(savedRolling && savedRolling.value === true);
+        updateRollingToggleUI();
+
+        await syncDayAndRolling();
+        switchTab('home');
+        renderBadges();
+        renderNotes();
+        showToast('اطلاعات با موفقیت بازیابی شد');
+      } catch {
+        showToast('خطا در بازیابی اطلاعات');
+      }
+    }
+
+    // ==================== ریست ساعت ۰۲:۰۰ و رولینگ تسک ====================
+    async function syncDayAndRolling() {
+      if (!db) return false;
+      const now = new Date();
+      const currentNoxDay = getNoxDayKey(now);
+      const noxHour = getNoxHour(now);
+      const tasks = await dbGetAll('tasks');
+      let changed = false;
+
+      for (const t of tasks) {
+        if (t.archived) continue;
+
+        const taskDay = t.noxDay || getNoxDayKey(new Date(t.createdAt || now.getTime()));
+        if (taskDay !== currentNoxDay) {
+          t.archived = true;
+          t.noxDay = taskDay;
+          await dbPut('tasks', t);
+          changed = true;
+          continue;
+        }
+
+        if (!t.noxDay) {
+          t.noxDay = taskDay;
+          await dbPut('tasks', t);
+        }
+
+        if (rollingTasksEnabled && !t.done) {
+          let targetBox = t.box;
+          if (targetBox === 'box1' && noxHour >= BOX_END_NOX_HOUR.box1) {
+            targetBox = 'box2';
+          }
+          if (targetBox === 'box2' && noxHour >= BOX_END_NOX_HOUR.box2) {
+            targetBox = 'box3';
+          }
+          if (targetBox !== t.box) {
+            t.box = targetBox;
+            await dbPut('tasks', t);
+            changed = true;
+          }
+        }
+      }
+
+      return changed;
+    }
+
+    async function runPeriodicSync() {
+      updateDeviceDate();
+      const changed = await syncDayAndRolling();
+      if (changed) {
+        renderBadges();
+        if (currentView === 'view-categories') renderCategoriesView();
+      }
+      if (currentView === 'view-box-detail' && currentBoxId) {
+        renderCurrentBoxTasks();
+      }
+    }
+
+    window.addEventListener('focus', runPeriodicSync);
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) runPeriodicSync();
+    });
+    setInterval(runPeriodicSync, 30000);
+
+    function updateRollingToggleUI() {
+      document.getElementById('rolling-toggle-switch').classList.toggle('on', rollingTasksEnabled);
+    }
+
+    async function toggleRollingTasks() {
+      rollingTasksEnabled = !rollingTasksEnabled;
+      updateRollingToggleUI();
+      await dbPut('settings', { key: 'rollingTasks', value: rollingTasksEnabled });
+      if (rollingTasksEnabled) {
+        const changed = await syncDayAndRolling();
+        if (changed) {
+          renderBadges();
+          if (currentView === 'view-box-detail') renderCurrentBoxTasks();
+          if (currentView === 'view-categories') renderCategoriesView();
+        }
+      }
+    }
+
+    // ==================== مدیریت دکمه Back ====================
     function handleBackAction() {
+      if (document.getElementById('restore-confirm-modal').classList.contains('show')) {
+        closeRestoreConfirmModal();
+        return true;
+      }
+      if (document.getElementById('new-task-modal').classList.contains('show')) {
+        closeNewTaskModal();
+        return true;
+      }
+      if (document.getElementById('note-cat-modal').classList.contains('show')) {
+        closeNoteCatModal();
+        return true;
+      }
       if (document.getElementById('cat-modal').classList.contains('show')) {
         closeCatModal();
         return true;
@@ -1796,9 +2787,13 @@
         toggleDrawer(false);
         return true;
       }
-      if (editingNoteId !== null) {
+      if (currentView === 'view-note-editor') {
         editingNoteId = null;
-        renderNotes();
+        switchTab('notes');
+        return true;
+      }
+      if (currentView === 'view-notes' && notesSearchOpen) {
+        closeNotesSearch();
         return true;
       }
       if (currentView !== 'view-home') {
@@ -1817,6 +2812,9 @@
           if (!handled) {
             capApp.exitApp();
           }
+        });
+        capApp.addListener('appStateChange', ({ isActive }) => {
+          if (isActive) runPeriodicSync();
         });
       }
     }
@@ -1859,27 +2857,33 @@
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(viewId).classList.add('active');
       const isMain = (viewId === 'view-home' || viewId === 'view-notes');
-      document.getElementById('hero-bg').style.display = (viewId === 'view-home') ? 'block' : 'none';
+      document.getElementById('wallpaper-layer').classList.toggle('dimmed', viewId !== 'view-home');
       document.getElementById('main-top-bar').style.display = isMain ? 'flex' : 'none';
-      document.getElementById('bottom-nav-wrap').style.display = isMain ? 'block' : 'none';
+      document.getElementById('bottom-nav-wrap').classList.toggle('nav-hidden', !isMain);
+      document.getElementById('fab-new-note').classList.toggle('visible', viewId === 'view-notes');
+      const canAddTask = (viewId === 'view-box-detail' && currentBoxId && !isBoxExpired(currentBoxId));
+      document.getElementById('fab-new-task').classList.toggle('visible', canAddTask);
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    function switchTab(tab) {
+    async function switchTab(tab) {
+      document.getElementById('bottom-nav').setAttribute('data-active', tab);
       document.getElementById('nav-home').classList.toggle('active', tab === 'home');
       document.getElementById('nav-notes').classList.toggle('active', tab === 'notes');
       if (tab === 'home') {
         currentBoxId = null;
+        await syncDayAndRolling();
         showView('view-home');
         renderBadges();
       } else {
-        editingNoteId = null;
         showView('view-notes');
         renderNotes();
       }
     }
 
-    function openSubPage(page) {
+    async function openSubPage(page) {
       toggleDrawer(false);
+      await syncDayAndRolling();
       if (page === 'categories') {
         showView('view-categories');
         renderCategoriesView();
@@ -1893,11 +2897,19 @@
       handleBackAction();
     }
 
-    function openBox(boxId) {
+    async function openBox(boxId) {
+      await syncDayAndRolling();
       currentBoxId = boxId;
       const meta = BOX_META[boxId];
       const detailView = document.getElementById('view-box-detail');
       detailView.style.setProperty('--active-box-color', meta.colorVar);
+      detailView.style.setProperty('--active-box-rim', meta.rimVar);
+      detailView.style.setProperty('--active-box-glow', meta.glowVar);
+
+      const fabTask = document.getElementById('fab-new-task');
+      fabTask.style.setProperty('--fab-task-bg', meta.colorVar);
+      fabTask.style.setProperty('--fab-task-fg', meta.btnFg);
+
       document.getElementById('detail-icon').innerHTML = meta.icon;
       document.getElementById('detail-title').textContent = meta.title;
       document.getElementById('detail-time').textContent = meta.time;
@@ -1906,7 +2918,7 @@
     }
 
     async function renderBadges() {
-      const tasks = await dbGetAll('tasks');
+      const tasks = (await dbGetAll('tasks')).filter(t => !t.archived);
       ['box1', 'box2', 'box3'].forEach(boxId => {
         const list = tasks.filter(t => t.box === boxId);
         const done = list.filter(t => t.done).length;
@@ -1922,15 +2934,27 @@
 
     async function renderCurrentBoxTasks() {
       if (!currentBoxId) return;
+      const expired = isBoxExpired(currentBoxId);
+
+      document.getElementById('detail-locked-pill').style.display = expired ? 'inline-flex' : 'none';
+      if (currentView === 'view-box-detail') {
+        document.getElementById('fab-new-task').classList.toggle('visible', !expired);
+      }
+      if (expired && document.getElementById('new-task-modal').classList.contains('show')) {
+        closeNewTaskModal();
+      }
+
       const [allTasks, categories] = await Promise.all([dbGetAll('tasks'), dbGetAll('categories')]);
       const catMap = Object.fromEntries(categories.map(c => [c.id, c]));
-      const tasks = allTasks.filter(t => t.box === currentBoxId);
+      const tasks = allTasks.filter(t => !t.archived && t.box === currentBoxId);
       const doneCount = tasks.filter(t => t.done).length;
       document.getElementById('detail-progress').textContent = `${toFaNum(doneCount)}/${toFaNum(tasks.length)}`;
 
       const listEl = document.getElementById('detail-task-list');
       if (tasks.length === 0) {
-        listEl.innerHTML = '<li class="empty-msg">هنوز تسکی برای این بازه ننوشتی.</li>';
+        listEl.innerHTML = expired
+          ? '<li class="empty-msg">زمان این بازه تموم شده و تسکی براش ثبت نشده.</li>'
+          : '<li class="empty-msg">هنوز تسکی برای این بازه ننوشتی.<br>از دکمه «نوشتن تسک» پایین اضافه کن.</li>';
         return;
       }
 
@@ -1945,27 +2969,105 @@
               <span class="task-text">${escapeHtml(task.text)}</span>
               ${cats.length ? `<div class="task-cat-tags">${cats.map(c => `<span class="task-cat-tag" style="color:${c.color}">${escapeHtml(c.name)}</span>`).join('')}</div>` : ''}
             </div>
-            <button class="del-btn" onclick="deleteTask(${task.id})" aria-label="حذف">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
-            </button>
+            ${expired ? '' : `
+              <button class="del-btn" onclick="deleteTask(${task.id})" aria-label="حذف">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+              </button>
+            `}
           </li>
         `;
       }).join('');
     }
 
-    async function addTaskToCurrentBox() {
-      if (!currentBoxId) return;
-      const input = document.getElementById('detail-task-input');
-      const text = input.value.trim();
-      if (!text) return;
-      await dbAdd('tasks', { box: currentBoxId, text, done: false, categoryIds: [], createdAt: Date.now() });
+    // ==================== مودال نوشتن تسک جدید ====================
+    async function renderNewTaskCatChips() {
+      const categories = await dbGetAll('categories');
+      const wrap = document.getElementById('new-task-cat-chips');
+      if (categories.length === 0) {
+        wrap.innerHTML = '<span style="font-size:0.75rem; color:var(--text-muted);">هنوز دسته‌بندی نساختی (دلخواه)</span>';
+        return;
+      }
+      wrap.innerHTML = categories.map(c => {
+        const sel = newTaskSelectedCatIds.includes(c.id);
+        const selStyle = sel ? `border-color:${c.color}; background:${c.color}22; color:${c.color};` : '';
+        return `
+          <button class="modal-select-chip ${sel ? 'selected' : ''}" style="${selStyle}" onclick="toggleNewTaskCat(${c.id})">
+            <span class="cat-pill-dot" style="background:${c.color}; width:7px; height:7px;"></span>
+            <span>${escapeHtml(c.name)}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    async function openNewTaskModal() {
+      if (!currentBoxId || isBoxExpired(currentBoxId)) return;
+      newTaskSelectedCatIds = [];
+      document.getElementById('new-task-name-input').value = '';
+      document.getElementById('new-task-quick-cat-input').value = '';
+      const meta = BOX_META[currentBoxId];
+      document.getElementById('new-task-modal-box-name').textContent = `${meta.title} (${meta.time})`;
+      await renderNewTaskCatChips();
+      document.getElementById('new-task-modal').classList.add('show');
+      setTimeout(() => document.getElementById('new-task-name-input').focus(), 160);
+    }
+
+    function closeNewTaskModal() {
+      document.getElementById('new-task-modal').classList.remove('show');
+    }
+
+    function toggleNewTaskCat(catId) {
+      if (newTaskSelectedCatIds.includes(catId)) {
+        newTaskSelectedCatIds = newTaskSelectedCatIds.filter(id => id !== catId);
+      } else {
+        newTaskSelectedCatIds.push(catId);
+      }
+      renderNewTaskCatChips();
+    }
+
+    async function createCatInNewTaskModal() {
+      const input = document.getElementById('new-task-quick-cat-input');
+      const name = input.value.trim();
+      if (!name) return;
+      const existing = await dbGetAll('categories');
+      const color = getCategoryColor(existing.length);
+      const newId = await dbAdd('categories', { name, color, createdAt: Date.now() });
       input.value = '';
+      newTaskSelectedCatIds.push(newId);
+      renderNewTaskCatChips();
+    }
+
+    document.getElementById('new-task-quick-cat-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') createCatInNewTaskModal();
+    });
+
+    async function submitNewTaskModal() {
+      if (!currentBoxId || isBoxExpired(currentBoxId)) {
+        closeNewTaskModal();
+        renderCurrentBoxTasks();
+        return;
+      }
+      const input = document.getElementById('new-task-name-input');
+      const text = input.value.trim();
+      if (!text) {
+        input.focus();
+        return;
+      }
+      await dbAdd('tasks', {
+        box: currentBoxId,
+        text,
+        done: false,
+        archived: false,
+        noxDay: getNoxDayKey(new Date()),
+        categoryIds: newTaskSelectedCatIds.slice(),
+        createdAt: Date.now()
+      });
+      closeNewTaskModal();
       renderCurrentBoxTasks();
       renderBadges();
     }
 
-    document.getElementById('detail-task-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') addTaskToCurrentBox();
+    document.getElementById('new-task-name-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitNewTaskModal();
     });
 
     async function toggleTask(id, done) {
@@ -1978,92 +3080,233 @@
     }
 
     async function deleteTask(id) {
+      const task = await dbGet('tasks', id);
+      if (!task || (!task.archived && isBoxExpired(task.box))) {
+        renderCurrentBoxTasks();
+        return;
+      }
       await dbDelete('tasks', id);
       renderCurrentBoxTasks();
       renderBadges();
     }
 
-    // یادداشت‌ها
-    async function renderNotes() {
-      const notes = await dbGetAll('notes');
-      document.getElementById('notes-count').textContent = `${toFaNum(notes.length)} یادداشت`;
-      const container = document.getElementById('notes-list');
+    // ==================== یادداشت‌ها ====================
+    function toggleNotesSearch() {
+      if (notesSearchOpen) {
+        closeNotesSearch();
+      } else {
+        notesSearchOpen = true;
+        document.getElementById('notes-search-wrap').classList.add('open');
+        document.getElementById('notes-search-toggle').classList.add('active');
+        setTimeout(() => document.getElementById('notes-search-input').focus(), 140);
+      }
+    }
 
-      if (notes.length === 0) {
-        container.innerHTML = '<div class="empty-msg">هنوز یادداشتی ثبت نکردی.</div>';
+    function closeNotesSearch() {
+      notesSearchOpen = false;
+      notesSearchQuery = '';
+      document.getElementById('notes-search-input').value = '';
+      document.getElementById('notes-search-wrap').classList.remove('open');
+      document.getElementById('notes-search-toggle').classList.remove('active');
+      renderNotes();
+    }
+
+    function clearOrCloseNotesSearch() {
+      const inp = document.getElementById('notes-search-input');
+      if (inp.value) {
+        inp.value = '';
+        notesSearchQuery = '';
+        renderNotes();
+        inp.focus();
+      } else {
+        closeNotesSearch();
+      }
+    }
+
+    function onNotesSearchInput(val) {
+      notesSearchQuery = val;
+      renderNotes();
+    }
+
+    function setNoteCatFilter(catId) {
+      activeNoteCatFilter = (activeNoteCatFilter === catId) ? null : catId;
+      renderNotes();
+    }
+
+    async function renderNotes() {
+      const [notes, noteCats] = await Promise.all([dbGetAll('notes'), dbGetAll('noteCategories')]);
+      const catMap = Object.fromEntries(noteCats.map(c => [c.id, c]));
+
+      document.getElementById('notes-count').textContent = toFaNum(notes.length);
+
+      const hasNotes = notes.length > 0;
+      const searchToggleBtn = document.getElementById('notes-search-toggle');
+      searchToggleBtn.classList.toggle('visible', hasNotes);
+
+      if (!hasNotes) {
+        notesSearchOpen = false;
+        notesSearchQuery = '';
+        activeNoteCatFilter = null;
+        document.getElementById('notes-search-input').value = '';
+        document.getElementById('notes-search-wrap').classList.remove('open');
+        searchToggleBtn.classList.remove('active');
+      }
+
+      const filterBar = document.getElementById('note-filter-bar');
+      if (hasNotes && noteCats.length > 0) {
+        filterBar.classList.add('visible');
+        filterBar.innerHTML = `
+          <button class="note-filter-chip ${activeNoteCatFilter === null ? 'active' : ''}" onclick="setNoteCatFilter(null)">همه</button>
+          ${noteCats.map(c => `
+            <button class="note-filter-chip ${activeNoteCatFilter === c.id ? 'active' : ''}" onclick="setNoteCatFilter(${c.id})">
+              <span class="cat-pill-dot" style="background:${c.color}"></span>
+              ${escapeHtml(c.name)}
+            </button>
+          `).join('')}
+        `;
+      } else {
+        filterBar.classList.remove('visible');
+        filterBar.innerHTML = '';
+        activeNoteCatFilter = null;
+      }
+
+      const container = document.getElementById('notes-list');
+      if (!hasNotes) {
+        container.innerHTML = '<div class="empty-msg">هنوز یادداشتی نداری.<br>از دکمه پایین اولین یادداشتت رو بساز.</div>';
         return;
       }
 
-      notes.sort((a, b) => b.createdAt - a.createdAt);
-      container.innerHTML = notes.map(note => {
-        const dateStr = new Intl.DateTimeFormat('fa-IR', {
-          day: 'numeric', month: 'long', year: 'numeric'
-        }).format(new Date(note.createdAt));
+      let filtered = notes.slice().sort((a, b) => (b.updatedAt || b.createdAt) - (a.updatedAt || a.createdAt));
 
-        if (editingNoteId === note.id) {
-          return `
-            <div class="note-card note-inline-edit">
-              <div class="note-meta">
-                <span class="note-date-pill">${dateStr}</span>
-              </div>
-              <textarea id="edit-note-area-${note.id}">${escapeHtml(note.text)}</textarea>
-              <div class="note-inline-actions">
-                <button class="btn-ghost" onclick="cancelEditNote()">لغو</button>
-                <button class="btn-note-save" onclick="saveEditNote(${note.id})">ذخیره</button>
-              </div>
-            </div>
-          `;
-        }
+      if (activeNoteCatFilter !== null) {
+        filtered = filtered.filter(n => n.categoryId === activeNoteCatFilter);
+      }
+
+      const q = normalizeFa(notesSearchQuery);
+      if (q) {
+        filtered = filtered.filter(n => {
+          const catName = (n.categoryId && catMap[n.categoryId]) ? catMap[n.categoryId].name : '';
+          return normalizeFa(n.title).includes(q) || normalizeFa(n.text).includes(q) || normalizeFa(catName).includes(q);
+        });
+      }
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-msg">یادداشتی با این فیلتر یا عبارت پیدا نشد.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(note => {
+        const dateStr = formatFaDate(new Date(note.createdAt));
+        const cat = note.categoryId ? catMap[note.categoryId] : null;
+        const hasTitle = note.title && note.title.trim().length > 0;
 
         return `
-          <div class="note-card">
-            <div class="note-meta">
-              <span class="note-date-pill">${dateStr}</span>
-              <div class="note-actions">
-                <button class="del-btn edit-btn" onclick="startEditNote(${note.id})" aria-label="ویرایش">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg>
-                </button>
-                <button class="del-btn" onclick="deleteNote(${note.id})" aria-label="حذف">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
-                </button>
-              </div>
+          <div class="note-card" onclick="openNoteEditor(${note.id})">
+            <div class="note-card-head">
+              <div class="note-card-title">${hasTitle ? escapeHtml(note.title) : 'بدون موضوع'}</div>
+              <button class="del-btn" onclick="event.stopPropagation(); deleteNote(${note.id})" aria-label="حذف">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+              </button>
             </div>
-            <div class="note-body">${escapeHtml(note.text)}</div>
+            ${note.text ? `<div class="note-card-body">${escapeHtml(note.text)}</div>` : ''}
+            <div class="note-card-foot">
+              <div class="note-foot-tags">
+                ${cat ? `<span class="note-cat-badge" style="color:${cat.color}; background:${cat.color}20"><span class="cat-pill-dot" style="background:${cat.color}; width:6px; height:6px;"></span>${escapeHtml(cat.name)}</span>` : ''}
+              </div>
+              <span class="note-date-pill">${dateStr}</span>
+            </div>
           </div>
         `;
       }).join('');
     }
 
-    async function addNote() {
-      const input = document.getElementById('note-input');
-      const text = input.value.trim();
-      if (!text) return;
-      await dbAdd('notes', { text, createdAt: Date.now() });
-      input.value = '';
-      renderNotes();
+    async function updateEditorCatTriggerUI() {
+      const labelEl = document.getElementById('editor-cat-label');
+      const triggerEl = document.getElementById('editor-cat-trigger');
+      if (editorNoteCatId) {
+        const cat = await dbGet('noteCategories', editorNoteCatId);
+        if (cat) {
+          labelEl.textContent = cat.name;
+          triggerEl.style.color = cat.color;
+          triggerEl.style.borderColor = cat.color + '66';
+          triggerEl.style.background = cat.color + '18';
+          return;
+        }
+        editorNoteCatId = null;
+      }
+      labelEl.textContent = 'دسته‌بندی (اختیاری)';
+      triggerEl.style.color = '';
+      triggerEl.style.borderColor = '';
+      triggerEl.style.background = '';
     }
 
-    function startEditNote(id) {
-      editingNoteId = id;
-      renderNotes();
+    async function openNoteEditor(noteId) {
+      editingNoteId = noteId;
+      const titleInput = document.getElementById('editor-note-title');
+      const bodyInput = document.getElementById('editor-note-body');
+      const dateEl = document.getElementById('editor-note-date');
+      const delBtn = document.getElementById('editor-delete-btn');
+
+      if (noteId !== null) {
+        const note = await dbGet('notes', noteId);
+        if (!note) return;
+        titleInput.value = note.title || '';
+        bodyInput.value = note.text || '';
+        editorNoteCatId = note.categoryId || null;
+        dateEl.textContent = formatFaDate(new Date(note.createdAt));
+        delBtn.style.display = 'flex';
+      } else {
+        titleInput.value = '';
+        bodyInput.value = '';
+        editorNoteCatId = null;
+        dateEl.textContent = formatFaDate(new Date());
+        delBtn.style.display = 'none';
+      }
+
+      await updateEditorCatTriggerUI();
+      showView('view-note-editor');
+      if (noteId === null) {
+        setTimeout(() => titleInput.focus(), 180);
+      }
     }
 
-    function cancelEditNote() {
+    async function saveNoteFromEditor() {
+      const title = document.getElementById('editor-note-title').value.trim();
+      const text = document.getElementById('editor-note-body').value.trim();
+      if (!title && !text) {
+        editingNoteId = null;
+        switchTab('notes');
+        return;
+      }
+
+      if (editingNoteId !== null) {
+        const note = await dbGet('notes', editingNoteId);
+        if (note) {
+          note.title = title;
+          note.text = text;
+          note.categoryId = editorNoteCatId;
+          note.updatedAt = Date.now();
+          await dbPut('notes', note);
+        }
+      } else {
+        await dbAdd('notes', {
+          title,
+          text,
+          categoryId: editorNoteCatId,
+          createdAt: Date.now(),
+          updatedAt: Date.now()
+        });
+      }
+
       editingNoteId = null;
-      renderNotes();
+      switchTab('notes');
     }
 
-    async function saveEditNote(id) {
-      const area = document.getElementById('edit-note-area-' + id);
-      if (!area) return;
-      const text = area.value.trim();
-      if (!text) return;
-      const note = await dbGet('notes', id);
-      if (!note) return;
-      note.text = text;
-      await dbPut('notes', note);
+    async function deleteEditingNote() {
+      if (editingNoteId === null) return;
+      await dbDelete('notes', editingNoteId);
       editingNoteId = null;
-      renderNotes();
+      switchTab('notes');
     }
 
     async function deleteNote(id) {
@@ -2071,9 +3314,86 @@
       renderNotes();
     }
 
-    // دسته‌بندی‌ها
+    // مودال دسته‌بندی نوت‌ها
+    async function renderNoteCatOptions() {
+      const cats = await dbGetAll('noteCategories');
+      const listEl = document.getElementById('note-cat-options');
+
+      const noneBtn = `
+        <button class="modal-cat-opt ${editorNoteCatId === null ? 'selected' : ''}" onclick="selectNoteCategory(null)">
+          <span>بدون دسته‌بندی</span>
+        </button>
+      `;
+
+      const catBtns = cats.map(c => `
+        <div class="modal-cat-row">
+          <button class="modal-cat-opt ${editorNoteCatId === c.id ? 'selected' : ''}" onclick="selectNoteCategory(${c.id})">
+            <span>${escapeHtml(c.name)}</span>
+            <span class="cat-pill-dot" style="background:${c.color}"></span>
+          </button>
+          <button class="del-btn" onclick="deleteNoteCategory(${c.id})" aria-label="حذف دسته">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+          </button>
+        </div>
+      `).join('');
+
+      listEl.innerHTML = noneBtn + catBtns;
+    }
+
+    async function openNoteCatModal() {
+      document.getElementById('new-note-cat-input').value = '';
+      await renderNoteCatOptions();
+      document.getElementById('note-cat-modal').classList.add('show');
+    }
+
+    function closeNoteCatModal() {
+      document.getElementById('note-cat-modal').classList.remove('show');
+    }
+
+    async function selectNoteCategory(catId) {
+      editorNoteCatId = catId;
+      await updateEditorCatTriggerUI();
+      closeNoteCatModal();
+    }
+
+    async function createAndSelectNoteCategory() {
+      const input = document.getElementById('new-note-cat-input');
+      const name = input.value.trim();
+      if (!name) return;
+      const existing = await dbGetAll('noteCategories');
+      const color = getCategoryColor(existing.length);
+      const newId = await dbAdd('noteCategories', { name, color, createdAt: Date.now() });
+      input.value = '';
+      await selectNoteCategory(newId);
+    }
+
+    document.getElementById('new-note-cat-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') createAndSelectNoteCategory();
+    });
+
+    async function deleteNoteCategory(catId) {
+      await dbDelete('noteCategories', catId);
+      const notes = await dbGetAll('notes');
+      for (const n of notes) {
+        if (n.categoryId === catId) {
+          n.categoryId = null;
+          await dbPut('notes', n);
+        }
+      }
+      if (editorNoteCatId === catId) {
+        editorNoteCatId = null;
+        await updateEditorCatTriggerUI();
+      }
+      if (activeNoteCatFilter === catId) {
+        activeNoteCatFilter = null;
+      }
+      await renderNoteCatOptions();
+    }
+
+    // ==================== دسته‌بندی‌های تسک ====================
     async function renderCategoriesView() {
-      const [tasks, categories] = await Promise.all([dbGetAll('tasks'), dbGetAll('categories')]);
+      const [allTasks, categories] = await Promise.all([dbGetAll('tasks'), dbGetAll('categories')]);
+      const tasks = allTasks.filter(t => !t.archived);
       const catMap = Object.fromEntries(categories.map(c => [c.id, c]));
 
       document.getElementById('cat-pills-wrap').innerHTML = categories.map(c => `
@@ -2086,7 +3406,7 @@
 
       const listEl = document.getElementById('cat-tasks-list');
       if (tasks.length === 0) {
-        listEl.innerHTML = '<div class="empty-msg">هنوز هیچ تسکی تو باکس‌ها ثبت نکردی.</div>';
+        listEl.innerHTML = '<div class="empty-msg">هنوز هیچ تسک فعالی تو باکس‌های امروز نداری.</div>';
         return;
       }
 
@@ -2109,6 +3429,21 @@
         `;
       }).join('');
     }
+
+    async function createCategoryFromPage() {
+      const input = document.getElementById('page-new-cat-input');
+      const name = input.value.trim();
+      if (!name) return;
+      const existing = await dbGetAll('categories');
+      const color = getCategoryColor(existing.length);
+      await dbAdd('categories', { name, color, createdAt: Date.now() });
+      input.value = '';
+      renderCategoriesView();
+    }
+
+    document.getElementById('page-new-cat-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') createCategoryFromPage();
+    });
 
     async function renderCatModalOptions() {
       if (!selectedTaskForCat) return;
@@ -2165,7 +3500,7 @@
       if (!name) return;
 
       const existing = await dbGetAll('categories');
-      const color = CAT_COLORS[existing.length % CAT_COLORS.length];
+      const color = getCategoryColor(existing.length);
       const newId = await dbAdd('categories', { name, color, createdAt: Date.now() });
       input.value = '';
       await toggleTaskCategory(newId);
@@ -2189,7 +3524,7 @@
       renderCategoriesView();
     }
 
-    // آمار عملکرد
+    // ==================== آمار عملکرد ====================
     function setStatsPeriod(period, btnEl) {
       currentStatsPeriod = period;
       document.querySelectorAll('.period-btn').forEach(b => b.classList.remove('active'));
@@ -2336,12 +3671,22 @@
     async function startApp() {
       setupHardwareBackButton();
       await initDB();
-      const savedTheme = await dbGet('settings', 'theme');
+
+      const [savedTheme, savedRolling] = await Promise.all([
+        dbGet('settings', 'theme'),
+        dbGet('settings', 'rollingTasks')
+      ]);
+
+      rollingTasksEnabled = !!(savedRolling && savedRolling.value === true);
+      updateRollingToggleUI();
+
       if (savedTheme && savedTheme.value) {
         applyThemeUI(savedTheme.value);
       } else {
         document.getElementById('theme-modal').classList.add('show');
       }
+
+      await syncDayAndRolling();
       renderBadges();
       renderNotes();
     }
