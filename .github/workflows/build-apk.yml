@@ -30,6 +30,12 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Generate Android app icon
+        run: |
+          mkdir -p assets
+          cp icon.png assets/icon-only.png
+          npx -y @capacitor/assets generate --android --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000'
+
       - name: Decode keystore
         run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/nox.keystore
 
