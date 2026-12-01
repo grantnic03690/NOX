@@ -1681,6 +1681,119 @@
       flex: 1;
     }
 
+    .cat-folder-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cat-folder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .cat-folder-card:active {
+      background: var(--surface-hover);
+    }
+
+    .cat-folder-right {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cat-folder-name {
+      font-size: 0.94rem;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .cat-folder-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .cat-folder-count {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-left: 2px;
+    }
+
+    .cat-detail-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .cat-detail-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+    }
+
+    /* حالت فقط‌خواندنی یادداشت */
+    .note-readonly-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.5;
+      padding: 4px 0 12px;
+      word-break: break-word;
+      user-select: text;
+    }
+
+    .note-readonly-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .note-readonly-body {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.9;
+      white-space: pre-wrap;
+      word-break: break-word;
+      user-select: text;
+      flex: 1;
+    }
+
+    .btn-note-edit {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-note-edit:active {
+      background: var(--surface-hover);
+    }
+
     .cat-pill {
       display: inline-flex;
       align-items: center;
@@ -2855,7 +2968,7 @@
       </div>
     </section>
 
-    <!-- ویو ۳.۵: صفحه ایجاد / ویرایش یادداشت -->
+    <!-- ویو ۳.۵: صفحه مشاهده / ویرایش یادداشت -->
     <section id="view-note-editor" class="view">
       <div class="detail-header">
         <button class="back-btn" onclick="goBack()">
@@ -2866,28 +2979,42 @@
           <button class="del-btn" id="editor-delete-btn" onclick="requestDeleteEditingNote()" style="display: none;" aria-label="حذف یادداشت">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
           </button>
-          <button class="btn-note-save" onclick="saveNoteFromEditor()">ذخیره</button>
+          <button class="btn-note-edit" id="editor-edit-btn" onclick="enableNoteEditMode()" style="display: none;">ویرایش</button>
+          <button class="btn-note-save" id="editor-save-btn" onclick="saveNoteFromEditor()">ذخیره</button>
         </div>
       </div>
 
       <div class="note-editor-page">
         <div class="note-editor-surface">
-          <input type="text" id="editor-note-title" class="note-title-input" placeholder="موضوع یادداشت...">
-
-          <div class="note-cat-row">
-            <button class="note-cat-trigger" id="editor-cat-trigger" onclick="openNoteCatModal()">
-              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-              <span id="editor-cat-label">دسته (اختیاری)</span>
-            </button>
-            <span class="note-editor-date" id="editor-note-date"></span>
+          <!-- حالت فقط‌خواندنی -->
+          <div id="note-readonly-view" style="display: none; flex: 1; flex-direction: column;">
+            <div class="note-readonly-title" id="readonly-note-title"></div>
+            <div class="note-readonly-meta">
+              <div id="readonly-note-cat"></div>
+              <span class="note-editor-date" id="readonly-note-date"></span>
+            </div>
+            <div class="note-readonly-body" id="readonly-note-body"></div>
           </div>
 
-          <textarea id="editor-note-body" class="note-body-input" placeholder="متن یادداشتت رو اینجا بنویس..."></textarea>
+          <!-- حالت نوشتن / ویرایش -->
+          <div id="note-edit-view" style="display: flex; flex: 1; flex-direction: column;">
+            <input type="text" id="editor-note-title" class="note-title-input" placeholder="موضوع یادداشت...">
+
+            <div class="note-cat-row">
+              <button class="note-cat-trigger" id="editor-cat-trigger" onclick="openNoteCatModal()">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
+                <span id="editor-cat-label">دسته (اختیاری)</span>
+              </button>
+              <span class="note-editor-date" id="editor-note-date"></span>
+            </div>
+
+            <textarea id="editor-note-body" class="note-body-input" placeholder="متن یادداشتت رو اینجا بنویس..."></textarea>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- ویو ۴: دسته‌بندی‌های تسک -->
+    <!-- ویو ۴: دسته‌بندی‌های تسک (مینیمال و بدون شلوغی) -->
     <section id="view-categories" class="view">
       <div class="detail-header">
         <button class="back-btn" onclick="goBack()">
@@ -2896,16 +3023,28 @@
         </button>
       </div>
       <div class="subpage-wrap">
-        <h2 class="page-heading">دسته‌بندی‌ها</h2>
-        <p class="page-sub">دسته‌بندی بساز و روش کلیک کن تا تسک‌های اون دسته رو راحت اضافه و مدیریت کنی.</p>
-        <div class="quick-cat-row">
-          <input type="text" id="page-new-cat-input" placeholder="اسم دسته‌بندی جدید...">
-          <button class="btn-small" onclick="createCategoryFromPage()">ساخت</button>
+        <!-- حالت لیست دسته‌بندی‌ها -->
+        <div id="cat-list-mode">
+          <h2 class="page-heading" style="margin-bottom: 14px;">دسته‌بندی‌ها</h2>
+          <div class="quick-cat-row">
+            <input type="text" id="page-new-cat-input" placeholder="اسم دسته‌بندی جدید...">
+            <button class="btn-small" onclick="createCategoryFromPage()">ساخت</button>
+          </div>
+          <div class="cat-folder-list" id="cat-folders-list"></div>
         </div>
-        <div class="cat-pills-wrap" id="cat-pills-wrap"></div>
-        <div id="cat-template-panel" style="display: none;"></div>
-        <div id="cat-tasks-list"></div>
-        <div class="pagination-bar" id="cat-pagination"></div>
+
+        <!-- حالت داخل یک دسته‌بندی -->
+        <div id="cat-detail-mode" style="display: none;">
+          <div class="cat-detail-head">
+            <div class="cat-detail-title" id="cat-detail-title"></div>
+            <span class="notes-count-badge" id="cat-detail-count">۰</span>
+          </div>
+          <div class="quick-cat-row">
+            <input type="text" id="cat-template-task-input" placeholder="نوشتن تسک جدید...">
+            <button class="btn-small" onclick="addTemplateTaskToCategory()">افزودن</button>
+          </div>
+          <div class="cat-template-list" id="cat-detail-tasks-list"></div>
+        </div>
       </div>
     </section>
 
@@ -3215,16 +3354,6 @@
     </div>
   </div>
 
-  <!-- مودال انتخاب چندتایی دسته‌بندی تسک -->
-  <div class="modal-overlay" id="cat-modal" onclick="if(event.target===this) closeCatModal()">
-    <div class="modal-box">
-      <h2>دسته‌بندی تسک</h2>
-      <p id="cat-modal-task-name"></p>
-      <div class="modal-cat-list" id="cat-modal-options"></div>
-      <button class="modal-done-btn" onclick="closeCatModal()">تایید</button>
-    </div>
-  </div>
-
   <!-- مودال دسته‌بندی اختیاری یادداشت -->
   <div class="modal-overlay" id="note-cat-modal" onclick="if(event.target===this) closeNoteCatModal()">
     <div class="modal-box">
@@ -3257,14 +3386,13 @@
 
     let editingNoteId = null;
     let editorNoteCatId = null;
+    let noteEditorReadOnly = false;
     let notesSearchOpen = false;
     let notesSearchQuery = '';
     let activeNoteCatFilter = null;
 
-    // وضعیت فیلتر و صفحه‌بندی بخش دسته‌بندی‌ها
-    let activeTaskCatFilter = null;
-    let categoriesPage = 1;
-    const CAT_TASKS_PER_PAGE = 20;
+    // وضعیت بخش دسته‌بندی‌ها (null = لیست دسته‌ها، id = داخل همان دسته)
+    let openedCategoryId = null;
 
     // وضعیت ورود اولیه و پورتال Spotlight واقعی
     // فازها: null | 'boxes' | 'notes' | 'menu_wait' | 'menu_guide' | 'settings_wait' | 'rolling' | 'backup'
@@ -3911,8 +4039,7 @@
         rollingTasksEnabled = !!(savedRolling && savedRolling.value === true);
         updateRollingToggleUI();
 
-        activeTaskCatFilter = null;
-        categoriesPage = 1;
+        openedCategoryId = null;
 
         await syncDayAndRolling();
         switchTab('home');
@@ -3940,8 +4067,7 @@
           ]);
           notesSearchQuery = '';
           activeNoteCatFilter = null;
-          activeTaskCatFilter = null;
-          categoriesPage = 1;
+          openedCategoryId = null;
           editingNoteId = null;
           editorNoteCatId = null;
           document.getElementById('notes-search-input').value = '';
@@ -4065,17 +4191,23 @@
         closeNoteCatModal();
         return true;
       }
-      if (document.getElementById('cat-modal').classList.contains('show')) {
-        closeCatModal();
-        return true;
-      }
       if (document.getElementById('drawer').classList.contains('open')) {
         toggleDrawer(false);
         return true;
       }
       if (currentView === 'view-note-editor') {
+        if (editingNoteId !== null && !noteEditorReadOnly) {
+          openNoteEditor(editingNoteId);
+          return true;
+        }
         editingNoteId = null;
+        noteEditorReadOnly = false;
         switchTab('notes');
+        return true;
+      }
+      if (currentView === 'view-categories' && openedCategoryId !== null) {
+        openedCategoryId = null;
+        renderCategoriesView();
         return true;
       }
       if (currentView === 'view-notes' && notesSearchOpen) {
@@ -4084,6 +4216,7 @@
       }
       if (currentView !== 'view-home') {
         currentBoxId = null;
+        openedCategoryId = null;
         switchTab('home');
         return true;
       }
@@ -4204,7 +4337,7 @@
       toggleDrawer(false);
       await syncDayAndRolling();
       if (page === 'categories') {
-        categoriesPage = 1;
+        openedCategoryId = null;
         showView('view-categories');
         renderCategoriesView();
       } else if (page === 'stats') {
@@ -4710,6 +4843,46 @@
       triggerEl.style.background = '';
     }
 
+    async function renderNoteReadonlyView(note) {
+      const titleEl = document.getElementById('readonly-note-title');
+      const bodyEl = document.getElementById('readonly-note-body');
+      const dateEl = document.getElementById('readonly-note-date');
+      const catEl = document.getElementById('readonly-note-cat');
+
+      const hasTitle = note.title && note.title.trim().length > 0;
+      titleEl.textContent = hasTitle ? note.title : 'بدون موضوع';
+      bodyEl.textContent = note.text || '';
+      dateEl.textContent = formatFaDate(new Date(note.createdAt));
+
+      if (note.categoryId) {
+        const cat = await dbGet('noteCategories', note.categoryId);
+        if (cat) {
+          catEl.innerHTML = `<span class="note-cat-badge" style="color:${cat.color}; background:${cat.color}20"><span class="cat-pill-dot" style="background:${cat.color}; width:6px; height:6px;"></span>${escapeHtml(cat.name)}</span>`;
+        } else {
+          catEl.innerHTML = '';
+        }
+      } else {
+        catEl.innerHTML = '';
+      }
+    }
+
+    function setNoteEditorMode(isReadOnly) {
+      noteEditorReadOnly = isReadOnly;
+      document.getElementById('note-readonly-view').style.display = isReadOnly ? 'flex' : 'none';
+      document.getElementById('note-edit-view').style.display = isReadOnly ? 'none' : 'flex';
+      document.getElementById('editor-edit-btn').style.display = isReadOnly ? 'inline-block' : 'none';
+      document.getElementById('editor-save-btn').style.display = isReadOnly ? 'none' : 'inline-block';
+    }
+
+    function enableNoteEditMode() {
+      setNoteEditorMode(false);
+      const bodyInput = document.getElementById('editor-note-body');
+      setTimeout(() => {
+        bodyInput.focus();
+        bodyInput.setSelectionRange(bodyInput.value.length, bodyInput.value.length);
+      }, 80);
+    }
+
     async function openNoteEditor(noteId) {
       editingNoteId = noteId;
       const titleInput = document.getElementById('editor-note-title');
@@ -4725,17 +4898,19 @@
         editorNoteCatId = note.categoryId || null;
         dateEl.textContent = formatFaDate(new Date(note.createdAt));
         delBtn.style.display = 'flex';
+        await renderNoteReadonlyView(note);
+        await updateEditorCatTriggerUI();
+        setNoteEditorMode(true);
+        showView('view-note-editor');
       } else {
         titleInput.value = '';
         bodyInput.value = '';
         editorNoteCatId = null;
         dateEl.textContent = formatFaDate(new Date());
         delBtn.style.display = 'none';
-      }
-
-      await updateEditorCatTriggerUI();
-      showView('view-note-editor');
-      if (noteId === null) {
+        await updateEditorCatTriggerUI();
+        setNoteEditorMode(false);
+        showView('view-note-editor');
         setTimeout(() => titleInput.focus(), 100);
       }
     }
@@ -4887,126 +5062,77 @@
       });
     }
 
-    // ==================== دسته‌بندی‌های تسک (نمایش همه تسک‌ها + فیلتر + صفحه‌بندی ۲۰تایی) ====================
-    function toggleTaskCatFilter(catId) {
-      activeTaskCatFilter = (activeTaskCatFilter === catId) ? null : catId;
-      categoriesPage = 1;
+    // ==================== دسته‌بندی‌های تسک (مینیمال و کم‌اصطکاک) ====================
+    function openCategoryDetail(catId) {
+      openedCategoryId = catId;
       renderCategoriesView();
-    }
-
-    function goToCategoriesPage(pageNum) {
-      categoriesPage = pageNum;
-      renderCategoriesView();
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     async function renderCategoriesView() {
-      const [allTasks, categories] = await Promise.all([dbGetAll('tasks'), dbGetAll('categories')]);
-      const catMap = Object.fromEntries(categories.map(c => [c.id, c]));
+      const categories = await dbGetAll('categories');
+      const listMode = document.getElementById('cat-list-mode');
+      const detailMode = document.getElementById('cat-detail-mode');
 
-      if (activeTaskCatFilter !== null && !catMap[activeTaskCatFilter]) {
-        activeTaskCatFilter = null;
+      if (openedCategoryId !== null) {
+        const activeCat = categories.find(c => c.id === openedCategoryId);
+        if (!activeCat) {
+          openedCategoryId = null;
+        } else {
+          listMode.style.display = 'none';
+          detailMode.style.display = 'block';
+
+          const tplTasks = Array.isArray(activeCat.tasks) ? activeCat.tasks : [];
+          document.getElementById('cat-detail-title').innerHTML = `
+            <span class="cat-pill-dot" style="background:${activeCat.color}; width:10px; height:10px;"></span>
+            <span>${escapeHtml(activeCat.name)}</span>
+          `;
+          document.getElementById('cat-detail-count').textContent = toFaNum(tplTasks.length);
+
+          const tasksListEl = document.getElementById('cat-detail-tasks-list');
+          if (tplTasks.length === 0) {
+            tasksListEl.innerHTML = '<div class="empty-msg">هنوز تسکی تو این دسته ننوشتی.</div>';
+          } else {
+            tasksListEl.innerHTML = tplTasks.map(item => `
+              <div class="cat-template-item">
+                <span class="cat-template-item-text">${escapeHtml(item.text)}</span>
+                <button class="del-btn" onclick="requestDeleteTemplateTask(${activeCat.id}, ${item.id})" aria-label="حذف تسک از دسته">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+                </button>
+              </div>
+            `).join('');
+          }
+          return;
+        }
       }
 
-      const pillsWrap = document.getElementById('cat-pills-wrap');
-      pillsWrap.innerHTML = categories.map(c => {
-        const isActive = activeTaskCatFilter === c.id;
-        return `
-          <span class="cat-pill ${isActive ? 'active-filter' : ''}" style="${isActive ? `border-color:${c.color}; background:${c.color}22;` : ''}" onclick="toggleTaskCatFilter(${c.id})">
-            <span class="cat-pill-dot" style="background:${c.color}"></span>
-            <span>${escapeHtml(c.name)}</span>
-            <button class="cat-pill-del" onclick="event.stopPropagation(); requestDeleteCategory(${c.id}, '${escapeHtml(c.name)}')" title="حذف دسته">×</button>
-          </span>
-        `;
-      }).join('');
+      listMode.style.display = 'block';
+      detailMode.style.display = 'none';
 
-      const templatePanel = document.getElementById('cat-template-panel');
-      if (activeTaskCatFilter !== null && catMap[activeTaskCatFilter]) {
-        const activeCat = catMap[activeTaskCatFilter];
-        const tplTasks = Array.isArray(activeCat.tasks) ? activeCat.tasks : [];
-        templatePanel.style.display = 'block';
-        templatePanel.innerHTML = `
-          <div class="cat-template-card">
-            <div class="cat-template-head">
-              <span class="cat-template-title">
-                <span class="cat-pill-dot" style="background:${activeCat.color}"></span>
-                تسک‌های دسته «${escapeHtml(activeCat.name)}»
-              </span>
-              <span class="notes-count-badge">${toFaNum(tplTasks.length)}</span>
-            </div>
-            <div class="quick-cat-row" style="margin-bottom: 0;">
-              <input type="text" id="cat-template-task-input" placeholder="نوشتن تسک جدید در این دسته..." onkeydown="if(event.key==='Enter') addTemplateTaskToCategory(${activeCat.id})">
-              <button class="btn-small" onclick="addTemplateTaskToCategory(${activeCat.id})">افزودن</button>
-            </div>
-            <div class="cat-template-list">
-              ${tplTasks.length ? tplTasks.map(item => `
-                <div class="cat-template-item">
-                  <span class="cat-template-item-text">${escapeHtml(item.text)}</span>
-                  <button class="del-btn" onclick="requestDeleteTemplateTask(${activeCat.id}, ${item.id})" aria-label="حذف تسک از دسته">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
-                  </button>
-                </div>
-              `).join('') : '<div style="font-size:0.78rem; color:var(--text-muted); text-align:center; padding: 10px 0 2px;">هنوز تسکی تو این دسته نساختی.</div>'}
-            </div>
-          </div>
-        `;
-      } else {
-        templatePanel.style.display = 'none';
-        templatePanel.innerHTML = '';
-      }
-
-      let filteredTasks = allTasks.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-      if (activeTaskCatFilter !== null) {
-        filteredTasks = filteredTasks.filter(t => getTaskCatIds(t).includes(activeTaskCatFilter));
-      }
-
-      const listEl = document.getElementById('cat-tasks-list');
-      const pagEl = document.getElementById('cat-pagination');
-
-      if (filteredTasks.length === 0) {
-        listEl.innerHTML = activeTaskCatFilter !== null
-          ? '<div class="empty-msg">تسکی با این دسته ثبت نشده.</div>'
-          : '<div class="empty-msg">هنوز هیچ تسکی در برنامه ثبت نشده.</div>';
-        pagEl.innerHTML = '';
+      const foldersEl = document.getElementById('cat-folders-list');
+      if (categories.length === 0) {
+        foldersEl.innerHTML = '<div class="empty-msg">هنوز دسته‌بندی نساختی.</div>';
         return;
       }
 
-      const totalPages = Math.max(1, Math.ceil(filteredTasks.length / CAT_TASKS_PER_PAGE));
-      if (categoriesPage > totalPages) categoriesPage = totalPages;
-      if (categoriesPage < 1) categoriesPage = 1;
-
-      const startIdx = (categoriesPage - 1) * CAT_TASKS_PER_PAGE;
-      const pageTasks = filteredTasks.slice(startIdx, startIdx + CAT_TASKS_PER_PAGE);
-
-      listEl.innerHTML = pageTasks.map(t => {
-        const cats = getTaskCatIds(t).map(id => catMap[id]).filter(Boolean);
-        const boxName = BOX_META[t.box]?.title || '';
-        const dateLabel = t.createdAt ? formatFaDate(new Date(t.createdAt)) : '';
-        const metaParts = [boxName, dateLabel].filter(Boolean).join(' • ');
-        const chipsHtml = cats.length
-          ? cats.map(c => `<span class="cat-assign-chip assigned" style="color:${c.color}; background:${c.color}20">${escapeHtml(c.name)}</span>`).join('')
-          : `<span class="cat-assign-chip">+ دسته</span>`;
-
+      foldersEl.innerHTML = categories.map(c => {
+        const count = Array.isArray(c.tasks) ? c.tasks.length : 0;
         return `
-          <div class="cat-task-card" onclick="openCatModal(${t.id})">
-            <div>
-              <div class="cat-task-title">${escapeHtml(t.text)}</div>
-              <div class="cat-task-meta">${escapeHtml(metaParts)}</div>
+          <div class="cat-folder-card" onclick="openCategoryDetail(${c.id})">
+            <div class="cat-folder-right">
+              <span class="cat-pill-dot" style="background:${c.color}; width:10px; height:10px;"></span>
+              <span class="cat-folder-name">${escapeHtml(c.name)}</span>
             </div>
-            <div class="cat-chips-group">${chipsHtml}</div>
+            <div class="cat-folder-left">
+              <span class="cat-folder-count">${toFaNum(count)} تسک</span>
+              <button class="del-btn" onclick="event.stopPropagation(); requestDeleteCategory(${c.id}, '${escapeHtml(c.name)}')" aria-label="حذف دسته">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+              </button>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </div>
           </div>
         `;
       }).join('');
-
-      if (totalPages > 1) {
-        let btns = '';
-        for (let p = 1; p <= totalPages; p++) {
-          btns += `<button type="button" class="page-num-btn ${p === categoriesPage ? 'active' : ''}" onclick="goToCategoriesPage(${p})">${toFaNum(p)}</button>`;
-        }
-        pagEl.innerHTML = btns;
-      } else {
-        pagEl.innerHTML = '';
-      }
     }
 
     async function createCategoryFromPage() {
@@ -5015,14 +5141,13 @@
       if (!name) return;
       const existing = await dbGetAll('categories');
       const color = getCategoryColor(existing.length);
-      const newId = await dbAdd('categories', { name, color, tasks: [], createdAt: Date.now() });
+      await dbAdd('categories', { name, color, tasks: [], createdAt: Date.now() });
       input.value = '';
-      activeTaskCatFilter = newId;
-      categoriesPage = 1;
       renderCategoriesView();
     }
 
-    async function addTemplateTaskToCategory(catId) {
+    async function addTemplateTaskToCategory() {
+      if (openedCategoryId === null) return;
       const input = document.getElementById('cat-template-task-input');
       if (!input) return;
       const text = input.value.trim();
@@ -5030,16 +5155,14 @@
         input.focus();
         return;
       }
-      const cat = await dbGet('categories', catId);
+      const cat = await dbGet('categories', openedCategoryId);
       if (!cat) return;
       if (!Array.isArray(cat.tasks)) cat.tasks = [];
       cat.tasks.unshift({ id: Date.now(), text });
       await dbPut('categories', cat);
+      input.value = '';
       renderCategoriesView();
-      setTimeout(() => {
-        const nextInp = document.getElementById('cat-template-task-input');
-        if (nextInp) nextInp.focus();
-      }, 40);
+      input.focus();
     }
 
     function requestDeleteTemplateTask(catId, itemId) {
@@ -5063,59 +5186,9 @@
       if (e.key === 'Enter') createCategoryFromPage();
     });
 
-    async function renderCatModalOptions() {
-      if (!selectedTaskForCat) return;
-      const [task, categories] = await Promise.all([dbGet('tasks', selectedTaskForCat), dbGetAll('categories')]);
-      if (!task) return;
-
-      const selectedIds = getTaskCatIds(task);
-      document.getElementById('cat-modal-task-name').textContent = `«${task.text}»`;
-      const optionsEl = document.getElementById('cat-modal-options');
-      if (categories.length === 0) {
-        optionsEl.innerHTML = '<div class="empty-msg" style="padding: 16px 8px;">هنوز دسته‌ای نساختی. از بخش «دسته‌بندی‌ها» می‌تونی دسته بسازی.</div>';
-        return;
-      }
-      optionsEl.innerHTML = categories.map(c => {
-        const isSelected = selectedIds.includes(c.id);
-        return `
-          <button class="modal-cat-opt ${isSelected ? 'selected' : ''}" onclick="toggleTaskCategory(${c.id})">
-            <span>${escapeHtml(c.name)}</span>
-            <span class="cat-pill-dot" style="background:${c.color}"></span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    async function openCatModal(taskId) {
-      selectedTaskForCat = taskId;
-      await renderCatModalOptions();
-      document.getElementById('cat-modal').classList.add('show');
-    }
-
-    function closeCatModal() {
-      selectedTaskForCat = null;
-      document.getElementById('cat-modal').classList.remove('show');
-    }
-
-    async function toggleTaskCategory(catId) {
-      if (!selectedTaskForCat) return;
-      const task = await dbGet('tasks', selectedTaskForCat);
-      if (!task) return;
-
-      let ids = getTaskCatIds(task);
-      if (ids.includes(catId)) {
-        ids = ids.filter(id => id !== catId);
-      } else {
-        ids.push(catId);
-      }
-
-      task.categoryIds = ids;
-      delete task.categoryId;
-      await dbPut('tasks', task);
-      await renderCatModalOptions();
-      renderCategoriesView();
-      if (currentView === 'view-box-detail') renderCurrentBoxTasks();
-    }
+    document.getElementById('cat-template-task-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') addTemplateTaskToCategory();
+    });
 
     function requestDeleteCategory(catId, catName = '') {
       openConfirmModal({
@@ -5134,9 +5207,8 @@
               await dbPut('tasks', t);
             }
           }
-          if (activeTaskCatFilter === catId) {
-            activeTaskCatFilter = null;
-            categoriesPage = 1;
+          if (openedCategoryId === catId) {
+            openedCategoryId = null;
           }
           renderCategoriesView();
           showToast('دسته پاک شد');
