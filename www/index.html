@@ -94,7 +94,7 @@
       line-height: 1.6;
     }
 
-    /* ویدیو اسپلش - سبک و بدون فشار به رم */
+    /* ویدیو اسپلش - بدون فریم خاکستریِ Play */
     #splash-overlay {
       position: fixed;
       inset: 0;
@@ -114,6 +114,11 @@
       height: 100%;
       object-fit: cover;
       display: block;
+      opacity: 0;
+    }
+
+    #splash-overlay video.ready {
+      opacity: 1;
     }
 
     /* تصویر پس‌زمینه */
@@ -2292,9 +2297,10 @@
     let activeNoteCatFilter = null;
 
     const MIN_SPLASH_MS = 3000;
-    const splashStartedAt = Date.now();
+    let videoPlayStartedAt = null;
     let appReady = false;
     let splashHidden = false;
+    let splashHideTimer = null;
 
     const HERO_PHRASES = [
       { title: 'روزت رو بساز', sub: 'سه بازه مشخص، برای یک روز متمرکز.' },
@@ -2337,11 +2343,41 @@
     const getTaskCatIds = (t) => Array.isArray(t.categoryIds) ? t.categoryIds : (t.categoryId ? [t.categoryId] : []);
     const normalizeFa = (s) => (s || '').toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').trim();
 
+    function setupSplashVideo() {
+      const vid = document.getElementById('splash-video');
+      if (!vid) return;
+
+      const onFrameReady = () => {
+        if (!videoPlayStartedAt) {
+          videoPlayStartedAt = Date.now();
+        }
+        vid.classList.add('ready');
+        maybeHideSplash();
+      };
+
+      vid.addEventListener('loadeddata', onFrameReady, { once: true });
+      vid.addEventListener('playing', onFrameReady, { once: true });
+      vid.addEventListener('error', () => {
+        if (!videoPlayStartedAt) videoPlayStartedAt = Date.now();
+        maybeHideSplash();
+      }, { once: true });
+
+      const playPromise = vid.play();
+      if (playPromise && typeof playPromise.catch === 'function') {
+        playPromise.catch(() => {
+          if (!videoPlayStartedAt) videoPlayStartedAt = Date.now();
+          maybeHideSplash();
+        });
+      }
+    }
+
     function maybeHideSplash() {
       if (!appReady || splashHidden) return;
-      const remaining = MIN_SPLASH_MS - (Date.now() - splashStartedAt);
+      const startTime = videoPlayStartedAt || Date.now();
+      const remaining = MIN_SPLASH_MS - (Date.now() - startTime);
       if (remaining > 0) {
-        setTimeout(maybeHideSplash, remaining);
+        clearTimeout(splashHideTimer);
+        splashHideTimer = setTimeout(maybeHideSplash, remaining);
         return;
       }
       splashHidden = true;
@@ -2360,6 +2396,8 @@
         }, 260);
       });
     }
+
+    setupSplashVideo();
 
     function showToast(msg) {
       const el = document.getElementById('toast');
