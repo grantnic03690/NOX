@@ -1730,20 +1730,166 @@
       margin-left: 2px;
     }
 
-    .cat-detail-head {
+    /* فضای اختصاصی داخل هر دسته‌بندی: مینیمال، تمیز و متفاوت از صفحه لیست دسته‌ها */
+    #cat-detail-mode {
+      padding-bottom: 96px;
+      animation: viewFade 0.18s ease-out both;
+    }
+
+    .cat-space-hero {
+      position: relative;
+      padding: 8px 6px 22px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .cat-space-hero-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cat-space-bar {
+      width: 3.5px;
+      height: 32px;
+      border-radius: 99px;
+      background: var(--cat-accent, var(--accent));
+      flex-shrink: 0;
+    }
+
+    .cat-space-title {
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .cat-space-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      padding-right: 18px;
+    }
+
+    .cat-space-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cat-space-item {
+      background:
+        radial-gradient(circle at 96% 50%, color-mix(in srgb, var(--cat-accent, var(--accent)) 10%, transparent) 0%, transparent 45%),
+        var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 14px;
+      gap: 12px;
+      animation: viewFade 0.16s ease-out both;
     }
 
-    .cat-detail-title {
+    .cat-space-item-right {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .cat-space-bullet {
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--cat-accent, var(--accent));
+      opacity: 0.85;
+      flex-shrink: 0;
+    }
+
+    .cat-space-text {
+      font-size: 0.91rem;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .cat-space-empty {
+      text-align: center;
+      padding: 54px 20px;
+      color: var(--text-muted);
+      font-size: 0.83rem;
+      line-height: 1.85;
+    }
+
+    .cat-space-empty-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cat-accent, var(--accent));
+      margin: 0 auto 14px;
+      opacity: 0.75;
+    }
+
+    /* نوار شناور پایین برای نوشتن سریع و یک‌دستیِ تسک در دسته */
+    .cat-task-dock {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 36px);
+      max-width: 440px;
+      background: var(--nav-bg);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 16px 6px 6px;
       display: flex;
       align-items: center;
       gap: 10px;
-      font-size: 1.25rem;
-      font-weight: 700;
+      z-index: 35;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease-out, border-color 0.16s ease-out;
+    }
+
+    .cat-task-dock.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .cat-task-dock:focus-within {
+      border-color: var(--cat-accent, var(--accent));
+    }
+
+    .cat-task-dock input {
+      background: transparent !important;
+      border: none !important;
+      border-radius: 0 !important;
+      padding: 8px 4px !important;
+      font-size: 0.9rem !important;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cat-dock-add-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: none;
+      background: var(--cat-accent, var(--accent));
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: transform 0.1s ease-out, opacity 0.1s ease-out;
+    }
+
+    .cat-dock-add-btn:active {
+      transform: scale(0.92);
+      opacity: 0.85;
     }
 
     /* حالت فقط‌خواندنی یادداشت */
@@ -3021,6 +3167,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           بازگشت
         </button>
+        <span class="optional-pill" id="cat-detail-count-pill" style="display: none;"></span>
       </div>
       <div class="subpage-wrap">
         <!-- حالت لیست دسته‌بندی‌ها -->
@@ -3033,17 +3180,16 @@
           <div class="cat-folder-list" id="cat-folders-list"></div>
         </div>
 
-        <!-- حالت داخل یک دسته‌بندی -->
+        <!-- حالت فضای اختصاصی داخل یک دسته‌بندی -->
         <div id="cat-detail-mode" style="display: none;">
-          <div class="cat-detail-head">
-            <div class="cat-detail-title" id="cat-detail-title"></div>
-            <span class="notes-count-badge" id="cat-detail-count">۰</span>
+          <div class="cat-space-hero">
+            <div class="cat-space-hero-row">
+              <span class="cat-space-bar"></span>
+              <h2 class="cat-space-title" id="cat-detail-title"></h2>
+            </div>
+            <p class="cat-space-sub">تسک‌های آماده برای انتخاب سریع تو باکس‌های روز.</p>
           </div>
-          <div class="quick-cat-row">
-            <input type="text" id="cat-template-task-input" placeholder="نوشتن تسک جدید...">
-            <button class="btn-small" onclick="addTemplateTaskToCategory()">افزودن</button>
-          </div>
-          <div class="cat-template-list" id="cat-detail-tasks-list"></div>
+          <div class="cat-space-list" id="cat-detail-tasks-list"></div>
         </div>
       </div>
     </section>
@@ -3187,6 +3333,14 @@
         </div>
       </div>
     </section>
+  </div>
+
+  <!-- نوار شناور پایین برای نوشتن سریع تسک داخل دسته‌بندی -->
+  <div class="cat-task-dock" id="cat-task-dock">
+    <input type="text" id="cat-template-task-input" placeholder="یه تسک برای این دسته بنویس...">
+    <button type="button" class="cat-dock-add-btn" onclick="addTemplateTaskToCategory()" aria-label="افزودن تسک">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+    </button>
   </div>
 
   <!-- دکمه شناور نوشتن تسک -->
@@ -4311,6 +4465,8 @@
       document.getElementById('fab-new-note').classList.toggle('visible', viewId === 'view-notes');
       const canAddTask = (viewId === 'view-box-detail' && currentBoxId && !getBoxLockState(currentBoxId).locked);
       document.getElementById('fab-new-task').classList.toggle('visible', canAddTask);
+      const showCatDock = (viewId === 'view-categories' && openedCategoryId !== null);
+      document.getElementById('cat-task-dock').classList.toggle('visible', showCatDock);
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -5073,6 +5229,8 @@
       const categories = await dbGetAll('categories');
       const listMode = document.getElementById('cat-list-mode');
       const detailMode = document.getElementById('cat-detail-mode');
+      const dock = document.getElementById('cat-task-dock');
+      const countPill = document.getElementById('cat-detail-count-pill');
 
       if (openedCategoryId !== null) {
         const activeCat = categories.find(c => c.id === openedCategoryId);
@@ -5081,21 +5239,30 @@
         } else {
           listMode.style.display = 'none';
           detailMode.style.display = 'block';
+          detailMode.style.setProperty('--cat-accent', activeCat.color);
+          dock.style.setProperty('--cat-accent', activeCat.color);
+          dock.classList.toggle('visible', currentView === 'view-categories');
 
           const tplTasks = Array.isArray(activeCat.tasks) ? activeCat.tasks : [];
-          document.getElementById('cat-detail-title').innerHTML = `
-            <span class="cat-pill-dot" style="background:${activeCat.color}; width:10px; height:10px;"></span>
-            <span>${escapeHtml(activeCat.name)}</span>
-          `;
-          document.getElementById('cat-detail-count').textContent = toFaNum(tplTasks.length);
+          document.getElementById('cat-detail-title').textContent = activeCat.name;
+          countPill.textContent = tplTasks.length ? `${toFaNum(tplTasks.length)} تسک` : 'خالی';
+          countPill.style.display = 'inline-flex';
 
           const tasksListEl = document.getElementById('cat-detail-tasks-list');
           if (tplTasks.length === 0) {
-            tasksListEl.innerHTML = '<div class="empty-msg">هنوز تسکی تو این دسته ننوشتی.</div>';
+            tasksListEl.innerHTML = `
+              <div class="cat-space-empty">
+                <div class="cat-space-empty-dot"></div>
+                هنوز تسکی تو این دسته نیست.<br>از کادر پایین اولین تسک رو بنویس.
+              </div>
+            `;
           } else {
             tasksListEl.innerHTML = tplTasks.map(item => `
-              <div class="cat-template-item">
-                <span class="cat-template-item-text">${escapeHtml(item.text)}</span>
+              <div class="cat-space-item">
+                <div class="cat-space-item-right">
+                  <span class="cat-space-bullet"></span>
+                  <span class="cat-space-text">${escapeHtml(item.text)}</span>
+                </div>
                 <button class="del-btn" onclick="requestDeleteTemplateTask(${activeCat.id}, ${item.id})" aria-label="حذف تسک از دسته">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
                 </button>
@@ -5108,6 +5275,8 @@
 
       listMode.style.display = 'block';
       detailMode.style.display = 'none';
+      dock.classList.remove('visible');
+      countPill.style.display = 'none';
 
       const foldersEl = document.getElementById('cat-folders-list');
       if (categories.length === 0) {
