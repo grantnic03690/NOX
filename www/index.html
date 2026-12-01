@@ -1995,8 +1995,24 @@
       border-radius: 999px;
     }
 
+    #nav-notes-slot {
+      display: flex;
+      width: 100%;
+    }
+
+    #nav-notes-slot .nav-item {
+      width: 100%;
+    }
+
     .nav-item.active {
       color: #a855f7;
+    }
+
+    .task-actions {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
     }
 
     /* منوی همبرگری */
@@ -3135,6 +3151,19 @@
     </div>
   </div>
 
+  <!-- مودال ویرایش نام تسک -->
+  <div class="modal-overlay" id="edit-task-modal" onclick="if(event.target===this) closeEditTaskModal()">
+    <div class="modal-box">
+      <h2>ویرایش تسک</h2>
+      <p>نام جدید تسک رو بنویس.</p>
+      <input type="text" id="edit-task-name-input" placeholder="اسم تسک..." style="margin-bottom: 4px;">
+      <div class="modal-actions-row">
+        <button class="btn-modal-cancel" onclick="closeEditTaskModal()">لغو</button>
+        <button class="btn-modal-confirm" onclick="submitEditTaskModal()">ذخیره</button>
+      </div>
+    </div>
+  </div>
+
   <!-- مودال انتخاب چندتایی دسته‌بندی تسک -->
   <div class="modal-overlay" id="cat-modal" onclick="if(event.target===this) closeCatModal()">
     <div class="modal-box">
@@ -3166,6 +3195,7 @@
     let currentView = 'view-home';
     let currentBoxId = null;
     let selectedTaskForCat = null;
+    let editingTaskId = null;
     let newTaskSelectedCatIds = [];
     let pastDonePickerOpen = false;
     let rollingTasksEnabled = false;
@@ -3968,6 +3998,10 @@
         closeRestoreConfirmModal();
         return true;
       }
+      if (document.getElementById('edit-task-modal').classList.contains('show')) {
+        closeEditTaskModal();
+        return true;
+      }
       if (document.getElementById('new-task-modal').classList.contains('show')) {
         if (pastDonePickerOpen) {
           togglePastDonePicker(false);
@@ -4192,6 +4226,9 @@
       if (locked && document.getElementById('new-task-modal').classList.contains('show')) {
         closeNewTaskModal();
       }
+      if (locked && document.getElementById('edit-task-modal').classList.contains('show')) {
+        closeEditTaskModal();
+      }
 
       const [allTasks, categories] = await Promise.all([dbGetAll('tasks'), dbGetAll('categories')]);
       const catMap = Object.fromEntries(categories.map(c => [c.id, c]));
@@ -4219,9 +4256,14 @@
               ${cats.length ? `<div class="task-cat-tags">${cats.map(c => `<span class="task-cat-tag" style="color:${c.color}">${escapeHtml(c.name)}</span>`).join('')}</div>` : ''}
             </div>
             ${locked ? '' : `
-              <button class="del-btn" onclick="requestDeleteTask(${task.id})" aria-label="حذف">
-                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
-              </button>
+              <div class="task-actions">
+                <button class="del-btn" onclick="openEditTaskModal(${task.id})" aria-label="ویرایش">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+                </button>
+                <button class="del-btn" onclick="requestDeleteTask(${task.id})" aria-label="حذف">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+                </button>
+              </div>
             `}
           </li>
         `;
@@ -4379,6 +4421,52 @@
 
     document.getElementById('new-task-name-input').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') submitNewTaskModal();
+    });
+
+    async function openEditTaskModal(id) {
+      const task = await dbGet('tasks', id);
+      if (!task || (!task.archived && getBoxLockState(task.box).locked)) {
+        renderCurrentBoxTasks();
+        return;
+      }
+      editingTaskId = id;
+      const input = document.getElementById('edit-task-name-input');
+      input.value = task.text || '';
+      document.getElementById('edit-task-modal').classList.add('show');
+      setTimeout(() => {
+        input.focus();
+        input.setSelectionRange(input.value.length, input.value.length);
+      }, 100);
+    }
+
+    function closeEditTaskModal() {
+      editingTaskId = null;
+      document.getElementById('edit-task-modal').classList.remove('show');
+    }
+
+    async function submitEditTaskModal() {
+      if (editingTaskId === null) return;
+      const task = await dbGet('tasks', editingTaskId);
+      if (!task || (!task.archived && getBoxLockState(task.box).locked)) {
+        closeEditTaskModal();
+        renderCurrentBoxTasks();
+        return;
+      }
+      const input = document.getElementById('edit-task-name-input');
+      const newText = input.value.trim();
+      if (!newText) {
+        input.focus();
+        return;
+      }
+      task.text = newText;
+      await dbPut('tasks', task);
+      closeEditTaskModal();
+      renderCurrentBoxTasks();
+      showToast('نام تسک ویرایش شد');
+    }
+
+    document.getElementById('edit-task-name-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') submitEditTaskModal();
     });
 
     async function toggleTask(id, done) {
