@@ -43,7 +43,7 @@
       --purge-border: rgba(248, 113, 113, 0.28);
       --purge-text: #f87171;
       --ease-fast: cubic-bezier(0.2, 0.8, 0.2, 1);
-      --ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     [data-theme="light"] {
@@ -102,7 +102,7 @@
       opacity: 1;
       transform: translate3d(0, 0, 0);
       will-change: opacity;
-      transition: opacity 0.26s ease-out;
+      transition: opacity 0.38s ease-out;
     }
 
     #splash-overlay.hide {
@@ -117,14 +117,14 @@
       display: block;
       opacity: 0;
       will-change: opacity;
-      transition: opacity 0.26s ease-out;
+      transition: opacity 0.34s ease-out;
     }
 
     #splash-overlay video.ready {
       opacity: 1;
     }
 
-    /* صفحات ورود اولیه مینیمال و خاص با ترنزیشن روانِ transform + opacity */
+    /* صفحات ورود اولیه مینیمال و خاص با ترنزیشن روانِ نرم و کندتر */
     .full-theme-screen {
       position: fixed;
       inset: 0;
@@ -140,20 +140,20 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transform: translate3d(24px, 0, 0);
+      transform: translate3d(36px, 0, 0) scale(0.985);
       will-change: transform, opacity;
-      transition: transform 0.28s var(--ease-flow), opacity 0.22s ease-out, visibility 0.22s ease-out;
+      transition: transform 0.56s var(--ease-liquid), opacity 0.44s ease-out, visibility 0.44s ease-out;
     }
 
     .full-theme-screen.exit-back {
-      transform: translate3d(-24px, 0, 0);
+      transform: translate3d(-36px, 0, 0) scale(0.985);
     }
 
     .full-theme-screen.show {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
-      transform: translate3d(0, 0, 0);
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
     .fts-top-row {
@@ -260,7 +260,7 @@
       justify-content: space-between;
       gap: 14px;
       text-align: right;
-      transition: border-color 0.14s ease-out, background-color 0.14s ease-out;
+      transition: border-color 0.22s ease-out, background-color 0.22s ease-out;
     }
 
     .fts-option-card.selected {
@@ -336,7 +336,7 @@
       visibility: hidden;
       pointer-events: auto;
       will-change: opacity;
-      transition: opacity 0.2s ease-out, visibility 0.2s ease-out;
+      transition: opacity 0.36s ease-out, visibility 0.36s ease-out;
     }
 
     [data-theme="light"] .tour-scrim {
@@ -354,6 +354,8 @@
       pointer-events: none;
       opacity: 0;
       visibility: hidden;
+      will-change: opacity;
+      transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
     }
 
     .spotlight-portal.show {
@@ -402,7 +404,7 @@
       outline-offset: 1px;
     }
 
-    /* کارت شناور با حرکت نرم و کشیده‌شدن سبک بین بالا و پایین */
+    /* کارت شناور با حرکت نرم و کشیده‌شدن آرام بین بالا و پایین */
     .tour-floating-card {
       position: fixed;
       left: 50%;
@@ -419,7 +421,7 @@
       transform: translate3d(-50%, var(--card-y, 0px), 0) scaleY(var(--card-sy, 1));
       transform-origin: var(--card-origin, center center);
       will-change: transform, opacity;
-      transition: transform 0.32s var(--ease-flow), opacity 0.2s ease-out, visibility 0.2s ease-out;
+      transition: transform 0.56s var(--ease-liquid), opacity 0.34s ease-out, visibility 0.34s ease-out;
     }
 
     .tour-floating-card.show {
@@ -518,7 +520,7 @@
       z-index: 0;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.12s linear;
+      transition: opacity 0.18s linear;
     }
 
     .wallpaper-dark {
@@ -694,7 +696,7 @@
 
     .view.active {
       display: block;
-      animation: viewFade 0.16s ease-out both;
+      animation: viewFade 0.24s ease-out both;
     }
 
     #view-home.active,
@@ -705,21 +707,28 @@
     }
 
     @keyframes viewFade {
-      from { opacity: 0; transform: translate3d(0, 8px, 0); }
+      from { opacity: 0; transform: translate3d(0, 10px, 0); }
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
-    /* تایم‌لاین و باکس‌ها */
+    /* اسلات نگه‌دارنده تایم‌لاین و باکس‌ها (همیشه مرکز عمودیِ فضای بین تیتر و نوار پایین) */
+    #boxes-stage-slot {
+      margin: auto 0;
+      width: 100%;
+    }
+
+    body.tour-boxes-mode #boxes-stage-slot {
+      margin: 4px 0 auto;
+    }
+
     .boxes-stage {
       position: relative;
       direction: ltr;
-      margin: auto 0;
       padding: 14px 34px 18px 22px;
       border-radius: 28px;
     }
 
     body.tour-boxes-mode .boxes-stage {
-      margin: 4px 0 auto;
       padding: 6px 34px 10px 22px;
     }
 
@@ -1953,7 +1962,7 @@
       justify-content: center;
       pointer-events: none;
       transform: translateX(0);
-      transition: transform 0.2s var(--ease-fast);
+      transition: transform 0.22s var(--ease-fast);
     }
 
     .nav-indicator::after {
@@ -1998,7 +2007,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.16s linear, visibility 0.16s linear;
+      transition: opacity 0.2s linear, visibility 0.2s linear;
       z-index: 50;
     }
 
@@ -2018,7 +2027,7 @@
       background: #0a0a12;
       border-left: 1px solid var(--border);
       transform: translate3d(100%, 0, 0);
-      transition: transform 0.22s var(--ease-fast);
+      transition: transform 0.26s var(--ease-fast);
       z-index: 60;
       display: flex;
       flex-direction: column;
@@ -3300,7 +3309,7 @@
             vid.load();
           }
           overlay.remove();
-        }, 270);
+        }, 390);
       });
     }
 
@@ -3543,14 +3552,16 @@
       el.style.zIndex = '66';
 
       portal.appendChild(el);
-      portal.classList.add('show');
+      requestAnimationFrame(() => {
+        portal.classList.add('show');
+      });
     }
 
     function animateFloatingCardTo(card, targetPosClass) {
       const posOffsetMap = {
-        'pos-top': -36,
+        'pos-top': -54,
         'pos-mid': 0,
-        'pos-bottom': 36
+        'pos-bottom': 54
       };
       const prevOffset = posOffsetMap[lastCardPosition] || 0;
       const nextOffset = posOffsetMap[targetPosClass] || 0;
@@ -3559,13 +3570,13 @@
       card.classList.remove('pos-top', 'pos-mid', 'pos-bottom');
       card.classList.add(targetPosClass);
 
-      // شروع از موقعیت قبلی با کشش نرمِ آب‌مانند به موقعیت جدید
+      // شروع از موقعیت قبلی با کشش آرام و مایع به موقعیت جدید
       card.style.transition = 'none';
       card.style.setProperty('--card-y', `${deltaY}px`);
-      card.style.setProperty('--card-sy', deltaY !== 0 ? '1.14' : '1.04');
+      card.style.setProperty('--card-sy', deltaY !== 0 ? '1.2' : '1.05');
 
       requestAnimationFrame(() => {
-        card.style.transition = 'transform 0.34s var(--ease-flow), opacity 0.2s ease-out, visibility 0.2s ease-out';
+        card.style.transition = 'transform 0.56s var(--ease-liquid), opacity 0.34s ease-out, visibility 0.34s ease-out';
         card.style.setProperty('--card-y', '0px');
         card.style.setProperty('--card-sy', '1');
         card.classList.add('show');
@@ -3661,6 +3672,13 @@
       if (wasInSubPage || currentView !== 'view-home') {
         await switchTab('home');
       }
+      // اطمینان از قرارگیری دقیق تایم‌لاین در مرکز عمودی صفحه اصلی
+      requestAnimationFrame(() => {
+        const slot = document.getElementById('boxes-stage-slot');
+        if (slot) {
+          slot.style.margin = 'auto 0';
+        }
+      });
     }
 
     function handleMenuButtonClick() {
