@@ -936,6 +936,7 @@
       font-size: 0.82rem;
       color: var(--text-muted);
       margin-bottom: 18px;
+      line-height: 1.7;
     }
 
     .note-card {
@@ -1147,20 +1148,20 @@
       line-height: 1.88;
     }
 
-    /* کارت‌های آموزش استفاده (ساده، تمیز و تعاملیِ موقت) */
+    /* کارت‌های آموزش استفاده */
     .guide-step-card {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 20px;
-      padding: 14px 16px;
-      margin-bottom: 11px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
     }
 
     .guide-step-head {
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
 
     .guide-step-num {
@@ -1178,19 +1179,19 @@
     }
 
     .guide-step-title {
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       font-weight: 700;
     }
 
     .guide-step-text {
-      font-size: 0.82rem;
+      font-size: 0.83rem;
       color: var(--text-muted);
-      line-height: 1.7;
+      line-height: 1.78;
     }
 
     .guide-demo-row {
-      margin-top: 10px;
-      padding-top: 10px;
+      margin-top: 12px;
+      padding-top: 11px;
       border-top: 1px solid var(--border);
       display: flex;
       align-items: center;
@@ -1199,14 +1200,8 @@
     }
 
     .guide-demo-label {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       font-weight: 600;
-    }
-
-    .guide-demo-status {
-      font-size: 0.72rem;
-      color: var(--text-muted);
-      margin-top: 6px;
     }
 
     .empty-msg {
@@ -2358,7 +2353,7 @@
       </div>
     </section>
 
-    <!-- ویو ۶: آموزش استفاده (ساده، کوتاه و با المان‌های تمرینیِ غیرذخیره‌شونده) -->
+    <!-- ویو ۶: آموزش استفاده -->
     <section id="view-guide" class="view">
       <div class="detail-header">
         <button class="back-btn" onclick="goBack()">
@@ -2374,42 +2369,53 @@
         <div class="guide-step-card">
           <div class="guide-step-head">
             <span class="guide-step-num">۱</span>
-            <span class="guide-step-title">سه بازه روز</span>
+            <span class="guide-step-title">چرا روز به سه باکس تقسیم شده؟</span>
           </div>
-          <p class="guide-step-text">روزت به سه باکس تقسیم شده: ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰. فقط تو بازه‌ی فعال خودت می‌تونی تسک بنویسی یا پاک کنی؛ ساعت ۲ شب باکس‌ها خالی می‌شن ولی آمارت می‌مونه.</p>
+          <p class="guide-step-text">
+            به‌جای یک لیست بی‌پایان که کل روز رو جلوی چشمت شلوغ می‌کنه، روزت به سه بازه مشخص تقسیم شده:
+            <strong>۰۹:۰۰ تا ۱۵:۰۰</strong>، <strong>۱۵:۰۰ تا ۲۱:۰۰</strong> و <strong>۲۱:۰۰ تا ۰۰:۰۰</strong>.
+            فقط تو بازه‌ی فعالِ همان ساعت می‌تونی تسک بنویسی یا پاک کنی تا درگیر برنامه‌ریزی وسواسی برای ساعت‌های دیگه نشی و روی همین الان متمرکز بمونی.
+          </p>
         </div>
 
         <div class="guide-step-card">
           <div class="guide-step-head">
             <span class="guide-step-num">۲</span>
-            <span class="guide-step-title">رولینگ تسک (مشق)</span>
+            <span class="guide-step-title">شروع روز جدید و رولینگ تسک</span>
           </div>
-          <p class="guide-step-text">اگه روشن باشه، تسک‌های تیک‌نخورده‌ی یه باکس که تایمش بگذره می‌رن باکس بعدی.</p>
+          <p class="guide-step-text">
+            مبنای روز تو NOX ساعت <strong>۰۲:۰۰ بامداد</strong> است؛ یعنی هر روز ساعت ۲ شب باکس‌ها برای روز جدید تمیز می‌شن، ولی سابقه تسک‌ها برای آمار باقی می‌مونه.
+            اگر «رولینگ تسک» رو روشن کنی، تسک‌های تیک‌نخورده‌ی یه باکس بعد از تموم شدن وقتش به باکس بعدی منتقل می‌شن تا از دست نرن.
+          </p>
           <div class="guide-demo-row">
-            <span class="guide-demo-label">رولینگ تسک (تست)</span>
+            <span class="guide-demo-label">رولینگ تسک</span>
             <button type="button" class="toggle-switch" id="guide-demo-switch" onclick="toggleGuideDemoSwitch()" aria-label="تست رولینگ تسک"></button>
           </div>
-          <div class="guide-demo-status" id="guide-demo-switch-msg">حالت تست: خاموش</div>
         </div>
 
         <div class="guide-step-card">
           <div class="guide-step-head">
             <span class="guide-step-num">۳</span>
-            <span class="guide-step-title">یادداشت‌ها (مشق)</span>
+            <span class="guide-step-title">یادداشت‌ها، دسته‌بندی و آمار</span>
           </div>
-          <p class="guide-step-text">حرفات رو با موضوع و دسته دلخواه می‌نویسی و با ذره‌بین هم تو موضوع و هم تو متن می‌گردی.</p>
-          <div style="margin-top: 10px;">
-            <input type="text" id="guide-demo-input" placeholder="یه چیز الکی اینجا بنویس (ذخیره نمی‌شه)..." oninput="onGuideDemoInput(this.value)">
+          <p class="guide-step-text">
+            بخش «یادداشت‌ها» برای نوشتن حرف‌ها، ایده‌ها یا متن‌های طولانی‌تره که می‌تونی براشون دسته بسازی، فیلتر کنی یا با ذره‌بین تو موضوع و متن بگردی.
+            «دسته‌بندی‌ها» و «آمار عملکرد» هم کاملاً اختیاری‌ان؛ اگه دسته بسازی و به تسک‌ها وصل کنی، تو آمار می‌تونی روند هفتگی، ماهانه و سالانه‌ت رو ببینی.
+          </p>
+          <div style="margin-top: 12px;">
+            <input type="text" id="guide-demo-input" placeholder="اینجا یه متن بنویس و امتحان کن...">
           </div>
-          <div class="guide-demo-status" id="guide-demo-input-msg">با خروج از این صفحه، هر چی نوشتی پاک می‌شه.</div>
         </div>
 
         <div class="guide-step-card">
           <div class="guide-step-head">
             <span class="guide-step-num">۴</span>
-            <span class="guide-step-title">بکاپ، بازیابی و پاکسازی</span>
+            <span class="guide-step-title">آفلاین بودن، بکاپ، بازیابی و پاکسازی</span>
           </div>
-          <p class="guide-step-text">تو بخش «تنظیمات» می‌تونی از اطلاعاتت فایل بکاپ بگیری، برش گردونی یا با «پاکسازی» همه چیو صفر کنی.</p>
+          <p class="guide-step-text">
+            NOX کاملاً آفلاین کار می‌کنه و همه چیزت روی خود گوشی ذخیره می‌شه.
+            تو بخش «تنظیمات» می‌تونی از اطلاعاتت فایل بکاپ بگیری، هر وقت خواستی برش گردونی، یا با «پاکسازی» همه داده‌های ثبت‌شده رو به‌طور کامل پاک کنی.
+          </p>
         </div>
       </div>
     </section>
@@ -2914,28 +2920,14 @@
     function resetGuideDemos() {
       guideDemoSwitchOn = false;
       const sw = document.getElementById('guide-demo-switch');
-      const swMsg = document.getElementById('guide-demo-switch-msg');
       const inp = document.getElementById('guide-demo-input');
-      const inpMsg = document.getElementById('guide-demo-input-msg');
       if (sw) sw.classList.remove('on');
-      if (swMsg) swMsg.textContent = 'حالت تست: خاموش';
       if (inp) inp.value = '';
-      if (inpMsg) inpMsg.textContent = 'با خروج از این صفحه، هر چی نوشتی پاک می‌شه.';
     }
 
     function toggleGuideDemoSwitch() {
       guideDemoSwitchOn = !guideDemoSwitchOn;
       document.getElementById('guide-demo-switch').classList.toggle('on', guideDemoSwitchOn);
-      document.getElementById('guide-demo-switch-msg').textContent = guideDemoSwitchOn
-        ? 'حالت تست: روشن (هیچ تسکی منتقل نمی‌شه و تنظیم واقعی عوض نشد)'
-        : 'حالت تست: خاموش';
-    }
-
-    function onGuideDemoInput(val) {
-      const trimmed = val.trim();
-      document.getElementById('guide-demo-input-msg').textContent = trimmed
-        ? `در حال تست: «${trimmed}» (ذخیره نمی‌شه و با خروج ریست می‌شه)`
-        : 'با خروج از این صفحه، هر چی نوشتی پاک می‌شه.';
     }
 
     // ==================== بکاپ، بازیابی و پاکسازی ====================
