@@ -35,6 +35,9 @@
       --box3-rim: rgba(94, 196, 255, 0.3);
       --box3-glow: rgba(94, 196, 255, 0.1);
       --danger: #ef4444;
+      --purge-soft: rgba(248, 113, 113, 0.12);
+      --purge-border: rgba(248, 113, 113, 0.28);
+      --purge-text: #f87171;
       --ease-fast: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
@@ -71,6 +74,9 @@
       --box3: #0284c7;
       --box3-rim: rgba(2, 132, 199, 0.26);
       --box3-glow: rgba(2, 132, 199, 0.07);
+      --purge-soft: rgba(220, 38, 38, 0.09);
+      --purge-border: rgba(220, 38, 38, 0.24);
+      --purge-text: #dc2626;
     }
 
     * {
@@ -94,7 +100,7 @@
       line-height: 1.6;
     }
 
-    /* ویدیو اسپلش - بدون فریم خاکستریِ Play */
+    /* ویدیو اسپلش - فید ریز تو ورود و خروج، بدون فریم خاکستریِ Play */
     #splash-overlay {
       position: fixed;
       inset: 0;
@@ -115,10 +121,138 @@
       object-fit: cover;
       display: block;
       opacity: 0;
+      transition: opacity 0.25s ease-out;
     }
 
     #splash-overlay video.ready {
       opacity: 1;
+    }
+
+    /* صفحه تمام‌صفحه انتخاب تم اولیه */
+    .full-theme-screen {
+      position: fixed;
+      inset: 0;
+      max-width: 480px;
+      margin: 0 auto;
+      background: #040408;
+      color: #f3f4f8;
+      z-index: 9500;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 44px 24px 36px;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease-out, visibility 0.25s ease-out;
+    }
+
+    .full-theme-screen.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .fts-header {
+      padding-top: 28px;
+    }
+
+    .fts-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      color: #c084fc;
+      background: rgba(168, 85, 247, 0.14);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .fts-title-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+
+    .fts-bar {
+      width: 3px;
+      height: 32px;
+      border-radius: 99px;
+      background: linear-gradient(180deg, #c084fc 0%, #8b5cf6 100%);
+      flex-shrink: 0;
+    }
+
+    .fts-title-row h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    .fts-sub {
+      font-size: 0.85rem;
+      color: #878ba3;
+      padding-right: 17px;
+    }
+
+    .fts-options {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: auto 0;
+    }
+
+    .fts-option-card {
+      width: 100%;
+      background: rgba(14, 14, 24, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f3f4f8;
+      padding: 18px 18px;
+      border-radius: 22px;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: right;
+      transition: border-color 0.15s ease-out, background-color 0.15s ease-out;
+    }
+
+    .fts-option-card:active {
+      border-color: #a855f7;
+      background: rgba(168, 85, 247, 0.12);
+    }
+
+    .fts-opt-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .fts-swatch {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      flex-shrink: 0;
+    }
+
+    .fts-opt-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .fts-opt-desc {
+      font-size: 0.76rem;
+      color: #797d94;
+    }
+
+    .fts-footer {
+      text-align: center;
+      font-size: 0.74rem;
+      color: #62667d;
     }
 
     /* تصویر پس‌زمینه */
@@ -1552,7 +1686,7 @@
       padding-right: 4px;
     }
 
-    /* بکاپ و بازیابی ته منو */
+    /* بکاپ، بازیابی و Purge ته منو */
     .drawer-bottom-zone {
       margin-top: auto;
       padding-top: 14px;
@@ -1562,7 +1696,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
-      margin-bottom: 12px;
+      margin-bottom: 8px;
     }
 
     .drawer-subtle-btn {
@@ -1584,6 +1718,28 @@
     .drawer-subtle-btn:active {
       color: var(--text);
       background: rgba(255, 255, 255, 0.04);
+    }
+
+    .drawer-purge-btn {
+      width: 100%;
+      background: var(--purge-soft);
+      border: 1px solid var(--purge-border);
+      color: var(--purge-text);
+      padding: 9px 10px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .drawer-purge-btn:active {
+      opacity: 0.8;
     }
 
     .drawer-footer {
@@ -1661,6 +1817,7 @@
       color: var(--text-muted);
       text-align: center;
       margin-bottom: 16px;
+      line-height: 1.65;
     }
 
     .modal-field-label {
@@ -1731,6 +1888,12 @@
       background: var(--accent);
       color: #ffffff;
       border: none;
+    }
+
+    .btn-modal-danger {
+      background: var(--purge-soft);
+      color: var(--purge-text);
+      border: 1px solid var(--purge-border);
     }
 
     .modal-cat-list {
@@ -1824,10 +1987,48 @@
 </head>
 <body>
 
-  <!-- اسپلش ویدیویی سبک -->
+  <!-- اسپلش ویدیویی سبک با فید ورود و خروج -->
   <div id="splash-overlay">
     <video id="splash-video" src="./ldscreen.mp4" autoplay muted playsinline preload="auto"></video>
   </div>
+
+  <!-- صفحه تمام‌صفحه انتخاب تم اولیه -->
+  <section class="full-theme-screen" id="theme-screen">
+    <div class="fts-header">
+      <span class="fts-tag">NOX</span>
+      <div class="fts-title-row">
+        <span class="fts-bar"></span>
+        <h1>تم برنامه رو انتخاب کن</h1>
+      </div>
+      <p class="fts-sub">بعداً از منوی تنظیمات هر وقت خواستی عوضش کن.</p>
+    </div>
+
+    <div class="fts-options">
+      <button class="fts-option-card" onclick="chooseInitialTheme('dark')">
+        <div class="fts-opt-left">
+          <span class="fts-swatch" style="background: radial-gradient(circle at 30% 30%, #27193d, #050509);"></span>
+          <div>
+            <div class="fts-opt-title">تاریک (پیش‌فرض)</div>
+            <div class="fts-opt-desc">پس‌زمینه تیره و کم‌فشار برای چشم</div>
+          </div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#878ba3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+
+      <button class="fts-option-card" onclick="chooseInitialTheme('light')">
+        <div class="fts-opt-left">
+          <span class="fts-swatch" style="background: linear-gradient(135deg, #ffffff 0%, #e4e8f4 100%); border-color: rgba(20,22,34,0.14);"></span>
+          <div>
+            <div class="fts-opt-title">روشن</div>
+            <div class="fts-opt-desc">فضای روشن، ساده و تمیز</div>
+          </div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#878ba3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="fts-footer">آفلاین و سبک</div>
+  </section>
 
   <!-- لایه تصویر پس‌زمینه -->
   <div class="wallpaper-layer" id="wallpaper-layer"></div>
@@ -2016,7 +2217,7 @@
           بازگشت
         </button>
         <div class="editor-actions-left">
-          <button class="del-btn" id="editor-delete-btn" onclick="deleteEditingNote()" style="display: none;" aria-label="حذف یادداشت">
+          <button class="del-btn" id="editor-delete-btn" onclick="requestDeleteEditingNote()" style="display: none;" aria-label="حذف یادداشت">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
           </button>
           <button class="btn-note-save" onclick="saveNoteFromEditor()">ذخیره</button>
@@ -2135,7 +2336,7 @@
 
     <div class="theme-accordion" id="theme-accordion">
       <button class="theme-btn" data-set-theme="dark" onclick="setTheme('dark')">
-        <span>شب (پیش‌فرض)</span>
+        <span>تاریک (پیش‌فرض)</span>
         <span class="theme-dot" style="background: #0b0b13;"></span>
       </button>
       <button class="theme-btn" data-set-theme="amoled" onclick="setTheme('amoled')">
@@ -2179,7 +2380,7 @@
       <span class="drawer-sub-tag">دلخواه</span>
     </button>
 
-    <!-- بکاپ و بازیابی -->
+    <!-- بکاپ، بازیابی و Purge -->
     <div class="drawer-bottom-zone">
       <div class="drawer-backup-row">
         <button class="drawer-subtle-btn" onclick="exportBackup()">
@@ -2191,9 +2392,25 @@
           بازیابی
         </button>
       </div>
+      <button class="drawer-purge-btn" onclick="requestPurgeAll()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+        Purge
+      </button>
       <div class="drawer-footer">NOX - کاملاً آفلاین و متن‌باز</div>
     </div>
   </aside>
+
+  <!-- مودال تایید عمومی (حذف تسک، یادداشت، دسته‌بندی و Purge) -->
+  <div class="modal-overlay" id="confirm-modal" onclick="if(event.target===this) closeConfirmModal()">
+    <div class="modal-box">
+      <h2 id="confirm-modal-title">مطمئنی؟</h2>
+      <p id="confirm-modal-desc"></p>
+      <div class="modal-actions-row">
+        <button class="btn-modal-cancel" id="confirm-modal-cancel" onclick="closeConfirmModal()">نه</button>
+        <button class="btn-modal-danger" id="confirm-modal-ok" onclick="runConfirmModal()">تایید</button>
+      </div>
+    </div>
+  </div>
 
   <!-- مودال تایید بازیابی بکاپ -->
   <div class="modal-overlay" id="restore-confirm-modal" onclick="if(event.target===this) closeRestoreConfirmModal()">
@@ -2201,7 +2418,7 @@
       <h2>بازیابی اطلاعات</h2>
       <p id="restore-confirm-desc">اطلاعات فعلی با فایل بکاپ جایگزین می‌شه. مطمئنی؟</p>
       <div class="modal-actions-row">
-        <button class="btn-modal-cancel" onclick="closeRestoreConfirmModal()">لغو</button>
+        <button class="btn-modal-cancel" onclick="closeRestoreConfirmModal()">نه</button>
         <button class="btn-modal-confirm" onclick="confirmRestoreBackup()">بازیابی</button>
       </div>
     </div>
@@ -2226,25 +2443,6 @@
       <div class="modal-actions-row">
         <button class="btn-modal-cancel" onclick="closeNewTaskModal()">لغو</button>
         <button class="btn-modal-confirm" onclick="submitNewTaskModal()">ثبت تسک</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- مودال انتخاب تم اولیه -->
-  <div class="modal-overlay" id="theme-modal">
-    <div class="modal-box">
-      <h2>تم برنامه رو انتخاب کن</h2>
-      <p>بعداً از منوی بالا سمت راست می‌تونی عوضش کنی.</p>
-      <div class="modal-cat-list">
-        <button class="theme-btn" onclick="chooseInitialTheme('dark')">
-          <span>شب (پیش‌فرض)</span><span class="theme-dot" style="background: #0b0b13;"></span>
-        </button>
-        <button class="theme-btn" onclick="chooseInitialTheme('amoled')">
-          <span>سیاه مطلق (AMOLED)</span><span class="theme-dot" style="background: #000000;"></span>
-        </button>
-        <button class="theme-btn" onclick="chooseInitialTheme('light')">
-          <span>روشن</span><span class="theme-dot" style="background: #f2f4fa;"></span>
-        </button>
       </div>
     </div>
   </div>
@@ -2288,6 +2486,7 @@
     let rollingTasksEnabled = false;
     let currentStatsPeriod = 'week';
     let pendingRestoreData = null;
+    let pendingConfirmAction = null;
     let toastTimer = null;
 
     let editingNoteId = null;
@@ -2399,6 +2598,26 @@
 
     setupSplashVideo();
 
+    function openConfirmModal({ title, desc, okText = 'تایید', cancelText = 'نه', onConfirm }) {
+      pendingConfirmAction = onConfirm;
+      document.getElementById('confirm-modal-title').textContent = title;
+      document.getElementById('confirm-modal-desc').textContent = desc;
+      document.getElementById('confirm-modal-ok').textContent = okText;
+      document.getElementById('confirm-modal-cancel').textContent = cancelText;
+      document.getElementById('confirm-modal').classList.add('show');
+    }
+
+    function closeConfirmModal() {
+      pendingConfirmAction = null;
+      document.getElementById('confirm-modal').classList.remove('show');
+    }
+
+    async function runConfirmModal() {
+      const fn = pendingConfirmAction;
+      closeConfirmModal();
+      if (typeof fn === 'function') await fn();
+    }
+
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -2505,7 +2724,7 @@
       return div.innerHTML;
     }
 
-    // ==================== بکاپ و بازیابی ====================
+    // ==================== بکاپ، بازیابی و Purge ====================
     async function exportBackup() {
       toggleDrawer(false);
       try {
@@ -2640,6 +2859,33 @@
       }
     }
 
+    function requestPurgeAll() {
+      toggleDrawer(false);
+      openConfirmModal({
+        title: 'حذف کامل همه اطلاعات (Purge)',
+        desc: 'مطمئنی می‌خوای همه چیو پاک کنی؟ این کار به معنای حذف تمام تسک‌ها، یادداشت‌ها، دسته‌بندی‌ها و آمار ثبت‌شده توسط تو تو برنامه‌ست و قابل برگشت نیست.',
+        okText: 'بله، همه رو پاک کن',
+        cancelText: 'خیر',
+        onConfirm: async () => {
+          await Promise.all([
+            dbClear('tasks'),
+            dbClear('notes'),
+            dbClear('categories'),
+            dbClear('noteCategories')
+          ]);
+          notesSearchQuery = '';
+          activeNoteCatFilter = null;
+          editingNoteId = null;
+          editorNoteCatId = null;
+          document.getElementById('notes-search-input').value = '';
+          await switchTab('home');
+          renderBadges();
+          renderNotes();
+          showToast('همه اطلاعات پاک شد');
+        }
+      });
+    }
+
     // ==================== ریست ساعت ۰۲:۰۰ و رولینگ تسک ====================
     async function syncDayAndRolling() {
       if (!db) return false;
@@ -2723,6 +2969,10 @@
 
     // ==================== مدیریت دکمه Back ====================
     function handleBackAction() {
+      if (document.getElementById('confirm-modal').classList.contains('show')) {
+        closeConfirmModal();
+        return true;
+      }
       if (document.getElementById('restore-confirm-modal').classList.contains('show')) {
         closeRestoreConfirmModal();
         return true;
@@ -2805,7 +3055,7 @@
 
     async function chooseInitialTheme(theme) {
       await setTheme(theme);
-      document.getElementById('theme-modal').classList.remove('show');
+      document.getElementById('theme-screen').classList.remove('show');
     }
 
     function showView(viewId) {
@@ -2926,7 +3176,7 @@
               ${cats.length ? `<div class="task-cat-tags">${cats.map(c => `<span class="task-cat-tag" style="color:${c.color}">${escapeHtml(c.name)}</span>`).join('')}</div>` : ''}
             </div>
             ${expired ? '' : `
-              <button class="del-btn" onclick="deleteTask(${task.id})" aria-label="حذف">
+              <button class="del-btn" onclick="requestDeleteTask(${task.id})" aria-label="حذف">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
               </button>
             `}
@@ -3035,15 +3285,24 @@
       renderBadges();
     }
 
-    async function deleteTask(id) {
-      const task = await dbGet('tasks', id);
-      if (!task || (!task.archived && isBoxExpired(task.box))) {
-        renderCurrentBoxTasks();
-        return;
-      }
-      await dbDelete('tasks', id);
-      renderCurrentBoxTasks();
-      renderBadges();
+    function requestDeleteTask(id) {
+      openConfirmModal({
+        title: 'حذف تسک',
+        desc: 'مطمئنی می‌خوای این تسک رو پاک کنی؟',
+        okText: 'بله، پاک کن',
+        cancelText: 'خیر',
+        onConfirm: async () => {
+          const task = await dbGet('tasks', id);
+          if (!task || (!task.archived && isBoxExpired(task.box))) {
+            renderCurrentBoxTasks();
+            return;
+          }
+          await dbDelete('tasks', id);
+          renderCurrentBoxTasks();
+          renderBadges();
+          showToast('تسک پاک شد');
+        }
+      });
     }
 
     // ==================== یادداشت‌ها ====================
@@ -3160,7 +3419,7 @@
           <div class="note-card" onclick="openNoteEditor(${note.id})">
             <div class="note-card-head">
               <div class="note-card-title">${hasTitle ? escapeHtml(note.title) : 'بدون موضوع'}</div>
-              <button class="del-btn" onclick="event.stopPropagation(); deleteNote(${note.id})" aria-label="حذف">
+              <button class="del-btn" onclick="event.stopPropagation(); requestDeleteNote(${note.id})" aria-label="حذف">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
               </button>
             </div>
@@ -3258,16 +3517,35 @@
       switchTab('notes');
     }
 
-    async function deleteEditingNote() {
+    function requestDeleteEditingNote() {
       if (editingNoteId === null) return;
-      await dbDelete('notes', editingNoteId);
-      editingNoteId = null;
-      switchTab('notes');
+      const id = editingNoteId;
+      openConfirmModal({
+        title: 'حذف یادداشت',
+        desc: 'مطمئنی می‌خوای این یادداشت رو پاک کنی؟',
+        okText: 'بله، پاک کن',
+        cancelText: 'خیر',
+        onConfirm: async () => {
+          await dbDelete('notes', id);
+          editingNoteId = null;
+          switchTab('notes');
+          showToast('یادداشت پاک شد');
+        }
+      });
     }
 
-    async function deleteNote(id) {
-      await dbDelete('notes', id);
-      renderNotes();
+    function requestDeleteNote(id) {
+      openConfirmModal({
+        title: 'حذف یادداشت',
+        desc: 'مطمئنی می‌خوای این یادداشت رو پاک کنی؟',
+        okText: 'بله، پاک کن',
+        cancelText: 'خیر',
+        onConfirm: async () => {
+          await dbDelete('notes', id);
+          renderNotes();
+          showToast('یادداشت پاک شد');
+        }
+      });
     }
 
     // مودال دسته‌بندی نوت‌ها
@@ -3287,7 +3565,7 @@
             <span>${escapeHtml(c.name)}</span>
             <span class="cat-pill-dot" style="background:${c.color}"></span>
           </button>
-          <button class="del-btn" onclick="deleteNoteCategory(${c.id})" aria-label="حذف دسته">
+          <button class="del-btn" onclick="requestDeleteNoteCategory(${c.id}, '${escapeHtml(c.name)}')" aria-label="حذف دسته">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
           </button>
         </div>
@@ -3327,23 +3605,32 @@
       if (e.key === 'Enter') createAndSelectNoteCategory();
     });
 
-    async function deleteNoteCategory(catId) {
-      await dbDelete('noteCategories', catId);
-      const notes = await dbGetAll('notes');
-      for (const n of notes) {
-        if (n.categoryId === catId) {
-          n.categoryId = null;
-          await dbPut('notes', n);
+    function requestDeleteNoteCategory(catId, catName = '') {
+      openConfirmModal({
+        title: 'حذف دسته‌بندی',
+        desc: `مطمئنی می‌خوای دسته‌بندی «${catName || 'این دسته'}» رو پاک کنی؟`,
+        okText: 'بله، پاک کن',
+        cancelText: 'خیر',
+        onConfirm: async () => {
+          await dbDelete('noteCategories', catId);
+          const notes = await dbGetAll('notes');
+          for (const n of notes) {
+            if (n.categoryId === catId) {
+              n.categoryId = null;
+              await dbPut('notes', n);
+            }
+          }
+          if (editorNoteCatId === catId) {
+            editorNoteCatId = null;
+            await updateEditorCatTriggerUI();
+          }
+          if (activeNoteCatFilter === catId) {
+            activeNoteCatFilter = null;
+          }
+          await renderNoteCatOptions();
+          showToast('دسته‌بندی پاک شد');
         }
-      }
-      if (editorNoteCatId === catId) {
-        editorNoteCatId = null;
-        await updateEditorCatTriggerUI();
-      }
-      if (activeNoteCatFilter === catId) {
-        activeNoteCatFilter = null;
-      }
-      await renderNoteCatOptions();
+      });
     }
 
     // ==================== دسته‌بندی‌های تسک ====================
@@ -3356,7 +3643,7 @@
         <span class="cat-pill">
           <span class="cat-pill-dot" style="background:${c.color}"></span>
           <span>${escapeHtml(c.name)}</span>
-          <button class="cat-pill-del" onclick="deleteCategory(${c.id})" title="حذف دسته">×</button>
+          <button class="cat-pill-del" onclick="requestDeleteCategory(${c.id}, '${escapeHtml(c.name)}')" title="حذف دسته">×</button>
         </span>
       `).join('');
 
@@ -3466,18 +3753,27 @@
       if (e.key === 'Enter') createAndAssignCategory();
     });
 
-    async function deleteCategory(catId) {
-      await dbDelete('categories', catId);
-      const tasks = await dbGetAll('tasks');
-      for (const t of tasks) {
-        const ids = getTaskCatIds(t);
-        if (ids.includes(catId)) {
-          t.categoryIds = ids.filter(id => id !== catId);
-          delete t.categoryId;
-          await dbPut('tasks', t);
+    function requestDeleteCategory(catId, catName = '') {
+      openConfirmModal({
+        title: 'حذف دسته‌بندی',
+        desc: `مطمئنی می‌خوای دسته‌بندی «${catName || 'این دسته'}» رو پاک کنی؟`,
+        okText: 'بله، پاک کن',
+        cancelText: 'خیر',
+        onConfirm: async () => {
+          await dbDelete('categories', catId);
+          const tasks = await dbGetAll('tasks');
+          for (const t of tasks) {
+            const ids = getTaskCatIds(t);
+            if (ids.includes(catId)) {
+              t.categoryIds = ids.filter(id => id !== catId);
+              delete t.categoryId;
+              await dbPut('tasks', t);
+            }
+          }
+          renderCategoriesView();
+          showToast('دسته‌بندی پاک شد');
         }
-      }
-      renderCategoriesView();
+      });
     }
 
     // ==================== آمار عملکرد ====================
@@ -3639,7 +3935,7 @@
       if (savedTheme && savedTheme.value) {
         applyThemeUI(savedTheme.value);
       } else {
-        document.getElementById('theme-modal').classList.add('show');
+        document.getElementById('theme-screen').classList.add('show');
       }
 
       await syncDayAndRolling();
