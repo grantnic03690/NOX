@@ -120,23 +120,23 @@
       opacity: 1;
     }
 
-    /* صفحه تمام‌صفحه انتخاب تم اولیه */
+    /* صفحات ورود اولیه (خوش‌آمدگویی، انتخاب تم، معرفی برنامه) هماهنگ با تم */
     .full-theme-screen {
       position: fixed;
       inset: 0;
       max-width: 480px;
       margin: 0 auto;
-      background: #040408;
-      color: #f3f4f8;
+      background: var(--bg);
+      color: var(--text);
       z-index: 9500;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      padding: 44px 24px 36px;
+      padding: 40px 24px 32px;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.25s ease-out, visibility 0.25s ease-out;
+      transition: opacity 0.22s ease-out, visibility 0.22s ease-out, background-color 0.2s ease;
     }
 
     .full-theme-screen.show {
@@ -145,19 +145,40 @@
       pointer-events: auto;
     }
 
-    .fts-header {
-      padding-top: 28px;
+    .fts-top-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      min-height: 30px;
     }
 
     .fts-tag {
       display: inline-block;
       font-size: 0.72rem;
-      color: #c084fc;
-      background: rgba(168, 85, 247, 0.14);
+      font-weight: 700;
+      color: var(--accent);
+      background: var(--accent-soft);
       border: 1px solid rgba(168, 85, 247, 0.28);
       padding: 4px 12px;
       border-radius: 999px;
-      margin-bottom: 16px;
+    }
+
+    .fts-skip-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .fts-skip-btn:active {
+      color: var(--text);
+      background: var(--surface);
     }
 
     .fts-title-row {
@@ -171,20 +192,21 @@
       width: 3px;
       height: 32px;
       border-radius: 99px;
-      background: linear-gradient(180deg, #c084fc 0%, #8b5cf6 100%);
+      background: linear-gradient(180deg, #c084fc 0%, var(--accent) 100%);
       flex-shrink: 0;
     }
 
     .fts-title-row h1 {
-      font-size: 1.75rem;
+      font-size: 1.65rem;
       font-weight: 700;
       letter-spacing: -0.3px;
     }
 
     .fts-sub {
       font-size: 0.85rem;
-      color: #878ba3;
+      color: var(--text-muted);
       padding-right: 17px;
+      line-height: 1.7;
     }
 
     .fts-options {
@@ -196,10 +218,10 @@
 
     .fts-option-card {
       width: 100%;
-      background: rgba(14, 14, 24, 0.92);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      color: #f3f4f8;
-      padding: 18px 18px;
+      background: var(--surface);
+      border: 1.2px solid var(--border);
+      color: var(--text);
+      padding: 17px 18px;
       border-radius: 22px;
       font-family: inherit;
       cursor: pointer;
@@ -211,9 +233,13 @@
       transition: border-color 0.15s ease-out, background-color 0.15s ease-out;
     }
 
+    .fts-option-card.selected {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
     .fts-option-card:active {
-      border-color: #a855f7;
-      background: rgba(168, 85, 247, 0.12);
+      border-color: var(--accent);
     }
 
     .fts-opt-left {
@@ -226,7 +252,7 @@
       width: 40px;
       height: 40px;
       border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
+      border: 1px solid var(--border);
       flex-shrink: 0;
     }
 
@@ -238,13 +264,123 @@
 
     .fts-opt-desc {
       font-size: 0.76rem;
-      color: #797d94;
+      color: var(--text-muted);
+    }
+
+    .fts-info-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 16px 18px;
+      margin-bottom: 11px;
+    }
+
+    .fts-info-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text);
+    }
+
+    .fts-info-desc {
+      font-size: 0.81rem;
+      color: var(--text-muted);
+      line-height: 1.72;
+    }
+
+    .fts-bottom-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fts-next-btn {
+      width: 100%;
+      height: 50px;
+      border-radius: 999px;
+      border: none;
+      background: var(--accent);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fts-next-btn:active {
+      opacity: 0.88;
     }
 
     .fts-footer {
       text-align: center;
       font-size: 0.74rem;
-      color: #62667d;
+      color: var(--text-muted);
+    }
+
+    /* راهنمای کوتاه بخش‌های اصلی داخل برنامه (فقط یک‌بار پس از ورود اولیه) */
+    .coach-banner {
+      display: none;
+      margin: 4px 22px 10px;
+      background: var(--surface);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      border-radius: 22px;
+      padding: 14px 16px;
+      z-index: 25;
+    }
+
+    .coach-banner.show {
+      display: block;
+      animation: viewFade 0.16s ease-out;
+    }
+
+    .coach-step-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 3px;
+    }
+
+    .coach-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .coach-desc {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .coach-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .coach-skip {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .coach-next {
+      background: var(--accent);
+      color: #ffffff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     /* تصویر پس‌زمینه اختصاصی هر تم - هر دو از اول در DOM آماده‌اند تا بدون تاخیر عوض شوند */
@@ -371,7 +507,7 @@
     /* تیتر اصلی */
     .hero-title {
       direction: ltr;
-      padding: 64px 24px 16px;
+      padding: 36px 24px 12px;
       flex-shrink: 0;
     }
 
@@ -2181,10 +2317,43 @@
     <video id="splash-video" src="./ldscreen.mp4" autoplay muted playsinline preload="auto"></video>
   </div>
 
-  <!-- صفحه تمام‌صفحه انتخاب تم اولیه -->
+  <!-- مرحله ۱ ورود اولیه: خوش‌آمدگویی -->
+  <section class="full-theme-screen" id="welcome-screen">
+    <div>
+      <div class="fts-top-actions">
+        <span class="fts-tag">NOX</span>
+      </div>
+      <div class="fts-title-row">
+        <span class="fts-bar"></span>
+        <h1>به NOX خوش اومدی</h1>
+      </div>
+      <p class="fts-sub">یک فضای ساده، آفلاین و متمرکز برای پیش بردن روزت بدون شلوغ‌کاری.</p>
+    </div>
+
+    <div class="fts-options">
+      <div class="fts-info-card">
+        <div class="fts-info-title">کمتر پراکنده شو، بیشتر پیش برو</div>
+        <div class="fts-info-desc">روزت به سه بازه زمانی روشن تقسیم می‌شه تا فقط روی همین الان تمرکز کنی.</div>
+      </div>
+      <div class="fts-info-card">
+        <div class="fts-info-title">کاملاً آفلاین و شخصی</div>
+        <div class="fts-info-desc">همه تسک‌ها، یادداشت‌ها و آمارت فقط روی گوشی خودت ذخیره می‌شن.</div>
+      </div>
+    </div>
+
+    <div class="fts-bottom-bar">
+      <button type="button" class="fts-next-btn" onclick="goToOnboardingThemeStep()">بعدی</button>
+      <div class="fts-footer">آفلاین و سبک</div>
+    </div>
+  </section>
+
+  <!-- مرحله ۲ ورود اولیه: انتخاب تم (همان بخش انتخاب تم با بعدی و رد کردن) -->
   <section class="full-theme-screen" id="theme-screen">
-    <div class="fts-header">
-      <span class="fts-tag">NOX</span>
+    <div>
+      <div class="fts-top-actions">
+        <span class="fts-tag">NOX</span>
+        <button type="button" class="fts-skip-btn" onclick="skipOnboardingFlow()">رد کردن</button>
+      </div>
       <div class="fts-title-row">
         <span class="fts-bar"></span>
         <h1>تم برنامه رو انتخاب کن</h1>
@@ -2193,7 +2362,7 @@
     </div>
 
     <div class="fts-options">
-      <button class="fts-option-card" onclick="chooseInitialTheme('dark')">
+      <button type="button" class="fts-option-card selected" id="fts-card-dark" onclick="previewOnboardingTheme('dark')">
         <div class="fts-opt-left">
           <span class="fts-swatch" style="background: radial-gradient(circle at 30% 30%, #27193d, #050509);"></span>
           <div>
@@ -2201,10 +2370,10 @@
             <div class="fts-opt-desc">پس‌زمینه تیره و کم‌فشار برای چشم</div>
           </div>
         </div>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#878ba3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
 
-      <button class="fts-option-card" onclick="chooseInitialTheme('light')">
+      <button type="button" class="fts-option-card" id="fts-card-light" onclick="previewOnboardingTheme('light')">
         <div class="fts-opt-left">
           <span class="fts-swatch" style="background: linear-gradient(135deg, #ffffff 0%, #e4e8f4 100%); border-color: rgba(20,22,34,0.14);"></span>
           <div>
@@ -2212,11 +2381,45 @@
             <div class="fts-opt-desc">فضای روشن، ساده و تمیز</div>
           </div>
         </div>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#878ba3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
       </button>
     </div>
 
-    <div class="fts-footer">آفلاین و سبک</div>
+    <div class="fts-bottom-bar">
+      <button type="button" class="fts-next-btn" onclick="goToOnboardingAboutStep()">بعدی</button>
+      <div class="fts-footer">آفلاین و سبک</div>
+    </div>
+  </section>
+
+  <!-- مرحله ۳ ورود اولیه: معرفی کوتاه برنامه (با بعدی و رد کردن) -->
+  <section class="full-theme-screen" id="about-screen">
+    <div>
+      <div class="fts-top-actions">
+        <span class="fts-tag">درباره NOX</span>
+        <button type="button" class="fts-skip-btn" onclick="skipOnboardingFlow()">رد کردن</button>
+      </div>
+      <div class="fts-title-row">
+        <span class="fts-bar"></span>
+        <h1>NOX چیه؟</h1>
+      </div>
+      <p class="fts-sub">یک برنامه‌ریز ساده بر اساس بازه‌های روزانه همراه با یادداشت.</p>
+    </div>
+
+    <div class="fts-options">
+      <div class="fts-info-card">
+        <div class="fts-info-title">سه باکس مشخص در روز</div>
+        <div class="fts-info-desc">کارهای هر روز رو تو سه بازه‌ی ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰ می‌چینی تا همه‌چیز جمع‌وجور و قابل انجام باشه.</div>
+      </div>
+      <div class="fts-info-card">
+        <div class="fts-info-title">یادداشت، دسته و آمار (اختیاری)</div>
+        <div class="fts-info-desc">حرفات رو تو یادداشت‌ها بنویس و اگه خواستی با ساخت دسته، روند عملکردت رو تو آمار ببین.</div>
+      </div>
+    </div>
+
+    <div class="fts-bottom-bar">
+      <button type="button" class="fts-next-btn" onclick="finishOnboardingIntoApp()">بعدی</button>
+      <div class="fts-footer">آفلاین و سبک</div>
+    </div>
   </section>
 
   <!-- لایه‌های پس‌زمینه هر تم (از اول لود می‌شوند تا سوییچ تم بدون تاخیر باشد) -->
@@ -2244,6 +2447,17 @@
         </svg>
       </button>
     </header>
+
+    <!-- راهنمای کوتاه بخش‌های اصلی پس از ورود اولیه -->
+    <div class="coach-banner" id="coach-banner">
+      <div class="coach-step-tag" id="coach-step-tag"></div>
+      <div class="coach-title" id="coach-title"></div>
+      <div class="coach-desc" id="coach-desc"></div>
+      <div class="coach-actions">
+        <button type="button" class="coach-skip" onclick="dismissCoachTour()">رد کردن</button>
+        <button type="button" class="coach-next" id="coach-next-btn" onclick="advanceCoachTour()">بعدی</button>
+      </div>
+    </div>
 
     <!-- ویو ۱: خانه -->
     <section id="view-home" class="view active">
@@ -2419,7 +2633,7 @@
           <div class="note-cat-row">
             <button class="note-cat-trigger" id="editor-cat-trigger" onclick="openNoteCatModal()">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-              <span id="editor-cat-label">دسته‌بندی (اختیاری)</span>
+              <span id="editor-cat-label">دسته (اختیاری)</span>
             </button>
             <span class="note-editor-date" id="editor-note-date"></span>
           </div>
@@ -2439,7 +2653,7 @@
       </div>
       <div class="subpage-wrap">
         <h2 class="page-heading">دسته‌بندی‌ها</h2>
-        <p class="page-sub">دسته‌بندی بساز، روی هر دسته بزن تا فیلتر شه، یا روی هر تسک کلیک کن تا دسته‌بندی بهش بدی.</p>
+        <p class="page-sub">اختیاریه؛ دسته‌ای بساز، برای فیلتر کردن روش بزن، یا روی هر تسک بزن تا دسته‌ش رو عوض کنی.</p>
         <div class="quick-cat-row">
           <input type="text" id="page-new-cat-input" placeholder="اسم دسته‌بندی جدید...">
           <button class="btn-small" onclick="createCategoryFromPage()">ساخت</button>
@@ -2521,7 +2735,7 @@
           </div>
           <p class="guide-step-text">
             بخش «یادداشت‌ها» برای نوشتن حرف‌ها، ایده‌ها یا متن‌های طولانی‌تره که می‌تونی براشون دسته بسازی، فیلتر کنی یا با ذره‌بین تو موضوع و متن بگردی.
-            «دسته‌بندی‌ها» و «آمار عملکرد» هم کاملاً اختیاری‌ان؛ اگه دسته بسازی و به تسک‌ها وصل کنی، تو آمار می‌تونی روند هفتگی، ماهانه و سالانه‌ت رو ببینی.
+            دسته‌بندی و آمار هم کاملاً اختیاری‌ان؛ اگه دسته‌ای بسازی و به تسک‌ها وصل کنی، تو آمار می‌تونی روند هفتگی، ماهانه و سالانه‌ت رو ببینی.
           </p>
           <div style="margin-top: 12px;">
             <input type="text" id="guide-demo-input" placeholder="اینجا یه متن بنویس و امتحان کن...">
@@ -2650,7 +2864,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
         دسته‌بندی‌ها
       </span>
-      <span class="drawer-sub-tag">دلخواه</span>
+      <span class="drawer-sub-tag">اختیاری</span>
     </button>
 
     <button class="drawer-item" onclick="openSubPage('stats')">
@@ -2658,7 +2872,7 @@
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
         آمار عملکرد
       </span>
-      <span class="drawer-sub-tag">دلخواه</span>
+      <span class="drawer-sub-tag">اختیاری</span>
     </button>
 
     <button class="drawer-item" onclick="openSubPage('guide')">
@@ -2712,7 +2926,7 @@
         <h2 id="new-task-modal-heading">نوشتن تسک</h2>
         <button type="button" class="btn-past-done" id="btn-past-done-tasks" onclick="togglePastDonePicker()">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-          <span id="btn-past-done-label">تسک‌های انجام‌شده</span>
+          <span id="btn-past-done-label">انجام‌شده‌ها</span>
         </button>
       </div>
       <p id="new-task-modal-box-name"></p>
@@ -2738,7 +2952,7 @@
   <!-- مودال انتخاب چندتایی دسته‌بندی تسک -->
   <div class="modal-overlay" id="cat-modal" onclick="if(event.target===this) closeCatModal()">
     <div class="modal-box">
-      <h2>انتخاب دسته‌بندی‌ها</h2>
+      <h2>دسته‌بندی تسک</h2>
       <p id="cat-modal-task-name"></p>
       <div class="modal-cat-list" id="cat-modal-options"></div>
       <button class="modal-done-btn" onclick="closeCatModal()">تایید</button>
@@ -2748,8 +2962,8 @@
   <!-- مودال دسته‌بندی اختیاری یادداشت -->
   <div class="modal-overlay" id="note-cat-modal" onclick="if(event.target===this) closeNoteCatModal()">
     <div class="modal-box">
-      <h2>دسته‌بندی یادداشت</h2>
-      <p>کاملاً اختیاریه؛ می‌تونی بدون دسته نگهش داری.</p>
+      <h2>دسته یادداشت</h2>
+      <p>اختیاریه؛ می‌تونی بدون دسته نگهش داری.</p>
       <div class="modal-cat-list" id="note-cat-options"></div>
       <div class="modal-new-cat-row">
         <input type="text" id="new-note-cat-input" placeholder="اسم دسته جدید...">
@@ -2785,6 +2999,29 @@
     let categoriesPage = 1;
     const CAT_TASKS_PER_PAGE = 20;
 
+    // وضعیت ورود اولیه و راهنمای کوتاه داخل برنامه
+    let selectedOnboardingTheme = 'dark';
+    let shouldStartCoachTour = false;
+    let coachStepIndex = 0;
+
+    const COACH_STEPS = [
+      {
+        tag: '۱ از ۳ • بازه‌های روز',
+        title: 'سه باکس برای تمرکز بیشتر',
+        desc: 'روزت به سه بازه ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰ تقسیم شده. فقط تو بازه فعال همون لحظه می‌تونی تسک بنویسی یا پاک کنی و ساعت ۲ شب باکس‌ها برای روز بعد خالی می‌شن.'
+      },
+      {
+        tag: '۲ از ۳ • یادداشت‌ها',
+        title: 'یادداشت‌های ساده و سریع',
+        desc: 'از نوار پایین به «یادداشت‌ها» برو تا حرف‌ها و متن‌هات رو بنویسی. دسته گذاشتن روش کاملاً اختیاریه و با ذره‌بین هم می‌تونی بگردی.'
+      },
+      {
+        tag: '۳ از ۳ • منو و تنظیمات',
+        title: 'دسته‌بندی، آمار و تنظیمات',
+        desc: 'از منوی بالا می‌تونی دسته بسازی، آمار ببینی یا وارد تنظیمات بشی تا رولینگ تسک، بکاپ، بازیابی و پاکسازی رو مدیریت کنی.'
+      }
+    ];
+
     // وضعیت موقتِ صرفاً تمرینی در صفحه آموزش استفاده
     let guideDemoSwitchOn = false;
 
@@ -2805,10 +3042,6 @@
 
     const CAT_COLORS = ['#f7c96e', '#a855f7', '#5ec4ff', '#10b981', '#f43f7e', '#fb923c', '#818cf8'];
 
-    // بازه زمانی هر باکس بر اساس ساعت NOX (شروع روز = ۰۲:۰۰ بامداد)
-    // box1: ۰۹:۰۰ تا ۱۵:۰۰ -> start: 7, end: 13
-    // box2: ۱۵:۰۰ تا ۲۱:۰۰ -> start: 13, end: 19
-    // box3: ۲۱:۰۰ تا ۰۰:۰۰ -> start: 19, end: 22
     const BOX_WINDOWS = {
       box1: { startNoxHour: 7, endNoxHour: 13 },
       box2: { startNoxHour: 13, endNoxHour: 19 },
@@ -2839,7 +3072,6 @@
     const getTaskCatIds = (t) => Array.isArray(t.categoryIds) ? t.categoryIds : (t.categoryId ? [t.categoryId] : []);
     const normalizeFa = (s) => (s || '').toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').trim();
 
-    // پیش‌بارگذاری کامل همه دارایی‌های محلی در همان لانچ اول
     function preloadLocalAssets() {
       const darkImg = new Image();
       darkImg.decoding = 'async';
@@ -3044,6 +3276,83 @@
       const div = document.createElement('div');
       div.textContent = text;
       return div.innerHTML;
+    }
+
+    // ==================== ورود اولیه (Onboarding) و راهنمای کوتاه ====================
+    function syncOnboardingThemeCards(theme) {
+      document.getElementById('fts-card-dark').classList.toggle('selected', theme === 'dark');
+      document.getElementById('fts-card-light').classList.toggle('selected', theme === 'light');
+    }
+
+    function previewOnboardingTheme(theme) {
+      selectedOnboardingTheme = normalizeTheme(theme);
+      applyThemeUI(selectedOnboardingTheme);
+      syncOnboardingThemeCards(selectedOnboardingTheme);
+    }
+
+    function goToOnboardingThemeStep() {
+      document.getElementById('welcome-screen').classList.remove('show');
+      syncOnboardingThemeCards(selectedOnboardingTheme);
+      document.getElementById('theme-screen').classList.add('show');
+    }
+
+    async function goToOnboardingAboutStep() {
+      await setTheme(selectedOnboardingTheme);
+      document.getElementById('theme-screen').classList.remove('show');
+      document.getElementById('about-screen').classList.add('show');
+    }
+
+    async function skipOnboardingFlow() {
+      await setTheme(selectedOnboardingTheme);
+      await dbPut('settings', { key: 'onboardingDone', value: true });
+      shouldStartCoachTour = false;
+      document.getElementById('welcome-screen').classList.remove('show');
+      document.getElementById('theme-screen').classList.remove('show');
+      document.getElementById('about-screen').classList.remove('show');
+      document.getElementById('coach-banner').classList.remove('show');
+    }
+
+    async function finishOnboardingIntoApp() {
+      await setTheme(selectedOnboardingTheme);
+      await dbPut('settings', { key: 'onboardingDone', value: true });
+      document.getElementById('about-screen').classList.remove('show');
+      shouldStartCoachTour = true;
+      coachStepIndex = 0;
+      renderCoachStep();
+    }
+
+    function renderCoachStep() {
+      const banner = document.getElementById('coach-banner');
+      if (!shouldStartCoachTour || currentView !== 'view-home') {
+        banner.classList.remove('show');
+        return;
+      }
+      const step = COACH_STEPS[coachStepIndex];
+      if (!step) {
+        dismissCoachTour();
+        return;
+      }
+      document.getElementById('coach-step-tag').textContent = step.tag;
+      document.getElementById('coach-title').textContent = step.title;
+      document.getElementById('coach-desc').textContent = step.desc;
+      document.getElementById('coach-next-btn').textContent =
+        coachStepIndex === COACH_STEPS.length - 1 ? 'متوجه شدم' : 'بعدی';
+      banner.classList.add('show');
+    }
+
+    function advanceCoachTour() {
+      if (coachStepIndex < COACH_STEPS.length - 1) {
+        coachStepIndex++;
+        renderCoachStep();
+      } else {
+        dismissCoachTour();
+      }
+    }
+
+    function dismissCoachTour() {
+      shouldStartCoachTour = false;
+      coachStepIndex = 0;
+      document.getElementById('coach-banner').classList.remove('show');
     }
 
     // ==================== المان‌های تمرینی صفحه آموزش (صرفاً موقت) ====================
@@ -3413,11 +3722,6 @@
       await dbPut('settings', { key: 'theme', value: safeTheme });
     }
 
-    async function chooseInitialTheme(theme) {
-      await setTheme(theme);
-      document.getElementById('theme-screen').classList.remove('show');
-    }
-
     function updateWallpapersState(viewId) {
       const darkWp = document.getElementById('wallpaper-dark');
       const lightWp = document.getElementById('wallpaper-light');
@@ -3449,6 +3753,11 @@
       document.getElementById('fab-new-note').classList.toggle('visible', viewId === 'view-notes');
       const canAddTask = (viewId === 'view-box-detail' && currentBoxId && !getBoxLockState(currentBoxId).locked);
       document.getElementById('fab-new-task').classList.toggle('visible', canAddTask);
+      if (shouldStartCoachTour && viewId === 'view-home') {
+        renderCoachStep();
+      } else {
+        document.getElementById('coach-banner').classList.remove('show');
+      }
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -3599,12 +3908,10 @@
 
     async function getCompletedTasksHistory() {
       const allTasks = await dbGetAll('tasks');
-      // تسک‌های انجام‌شده که در باکس فعال فعلی نیستند (یا همه تسک‌های انجام‌شده قبلی)
       const doneTasks = allTasks
         .filter(t => t.done && t.text && t.text.trim().length > 0)
         .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
 
-      // حذف متن‌های تکراری تا لیست تمیز و کاربردی باشد
       const seen = new Set();
       const unique = [];
       for (const t of doneTasks) {
@@ -3905,7 +4212,7 @@
         }
         editorNoteCatId = null;
       }
-      labelEl.textContent = 'دسته‌بندی (اختیاری)';
+      labelEl.textContent = 'دسته (اختیاری)';
       triggerEl.style.color = '';
       triggerEl.style.borderColor = '';
       triggerEl.style.background = '';
@@ -4004,14 +4311,13 @@
       });
     }
 
-    // مودال دسته‌بندی نوت‌ها
     async function renderNoteCatOptions() {
       const cats = await dbGetAll('noteCategories');
       const listEl = document.getElementById('note-cat-options');
 
       const noneBtn = `
         <button class="modal-cat-opt ${editorNoteCatId === null ? 'selected' : ''}" onclick="selectNoteCategory(null)">
-          <span>بدون دسته‌بندی</span>
+          <span>بدون دسته</span>
         </button>
       `;
 
@@ -4063,7 +4369,7 @@
 
     function requestDeleteNoteCategory(catId, catName = '') {
       openConfirmModal({
-        title: 'حذف دسته‌بندی',
+        title: 'حذف دسته',
         desc: `مطمئنی می‌خوای دسته‌بندی «${catName || 'این دسته'}» رو پاک کنی؟`,
         okText: 'بله، پاک کن',
         cancelText: 'خیر',
@@ -4084,7 +4390,7 @@
             activeNoteCatFilter = null;
           }
           await renderNoteCatOptions();
-          showToast('دسته‌بندی پاک شد');
+          showToast('دسته پاک شد');
         }
       });
     }
@@ -4132,7 +4438,7 @@
 
       if (filteredTasks.length === 0) {
         listEl.innerHTML = activeTaskCatFilter !== null
-          ? '<div class="empty-msg">تسکی با این دسته‌بندی ثبت نشده.</div>'
+          ? '<div class="empty-msg">تسکی با این دسته ثبت نشده.</div>'
           : '<div class="empty-msg">هنوز هیچ تسکی در برنامه ثبت نشده.</div>';
         pagEl.innerHTML = '';
         return;
@@ -4152,7 +4458,7 @@
         const metaParts = [boxName, dateLabel].filter(Boolean).join(' • ');
         const chipsHtml = cats.length
           ? cats.map(c => `<span class="cat-assign-chip assigned" style="color:${c.color}; background:${c.color}20">${escapeHtml(c.name)}</span>`).join('')
-          : `<span class="cat-assign-chip">+ انتخاب دسته</span>`;
+          : `<span class="cat-assign-chip">+ دسته</span>`;
 
         return `
           <div class="cat-task-card" onclick="openCatModal(${t.id})">
@@ -4200,7 +4506,7 @@
       document.getElementById('cat-modal-task-name').textContent = `«${task.text}»`;
       const optionsEl = document.getElementById('cat-modal-options');
       if (categories.length === 0) {
-        optionsEl.innerHTML = '<div class="empty-msg" style="padding: 16px 8px;">هنوز دسته‌بندی نساختی. از بخش «دسته‌بندی‌ها» دسته بساز.</div>';
+        optionsEl.innerHTML = '<div class="empty-msg" style="padding: 16px 8px;">هنوز دسته‌ای نساختی. از بخش «دسته‌بندی‌ها» می‌تونی دسته بسازی.</div>';
         return;
       }
       optionsEl.innerHTML = categories.map(c => {
@@ -4247,7 +4553,7 @@
 
     function requestDeleteCategory(catId, catName = '') {
       openConfirmModal({
-        title: 'حذف دسته‌بندی',
+        title: 'حذف دسته',
         desc: `مطمئنی می‌خوای دسته‌بندی «${catName || 'این دسته'}» رو پاک کنی؟`,
         okText: 'بله، پاک کن',
         cancelText: 'خیر',
@@ -4267,7 +4573,7 @@
             categoriesPage = 1;
           }
           renderCategoriesView();
-          showToast('دسته‌بندی پاک شد');
+          showToast('دسته پاک شد');
         }
       });
     }
@@ -4344,7 +4650,7 @@
 
       const container = document.getElementById('chart-container');
       if (categories.length === 0) {
-        container.innerHTML = '<div class="empty-msg">هنوز دسته‌بندی‌ای نساختی. هر وقت خواستی از بخش «دسته‌بندی‌ها» اضافه کن.</div>';
+        container.innerHTML = '<div class="empty-msg">هنوز دسته‌ای نساختی. هر وقت خواستی از بخش «دسته‌بندی‌ها» اضافه کن.</div>';
         return;
       }
 
@@ -4420,18 +4726,22 @@
       setupHardwareBackButton();
       await initDB();
 
-      const [savedTheme, savedRolling] = await Promise.all([
+      const [savedTheme, savedRolling, onboardingFlag] = await Promise.all([
         dbGet('settings', 'theme'),
-        dbGet('settings', 'rollingTasks')
+        dbGet('settings', 'rollingTasks'),
+        dbGet('settings', 'onboardingDone')
       ]);
 
       rollingTasksEnabled = !!(savedRolling && savedRolling.value === true);
       updateRollingToggleUI();
 
-      if (savedTheme && savedTheme.value) {
-        applyThemeUI(savedTheme.value);
-      } else {
-        document.getElementById('theme-screen').classList.add('show');
+      const initialTheme = savedTheme && savedTheme.value ? normalizeTheme(savedTheme.value) : 'dark';
+      selectedOnboardingTheme = initialTheme;
+      applyThemeUI(initialTheme);
+
+      const isFirstTime = !(onboardingFlag && onboardingFlag.value === true) && !(savedTheme && savedTheme.value);
+      if (isFirstTime) {
+        document.getElementById('welcome-screen').classList.add('show');
       }
 
       await syncDayAndRolling();
