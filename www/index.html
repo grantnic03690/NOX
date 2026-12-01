@@ -3,14 +3,18 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: capacitor: http://localhost https://localhost; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data: blob: capacitor:; media-src 'self' data: blob: capacitor:; font-src 'self' data: capacitor:; connect-src 'none';">
   <title>NOX</title>
+  <link rel="preload" as="font" type="font/woff2" href="./Vazirmatn.woff2" crossorigin>
+  <link rel="preload" as="image" href="./darkperpbg.png">
+  <link rel="preload" as="image" href="./lightbluebg.png">
   <style>
     @font-face {
       font-family: 'Vazirmatn';
       src: url('./Vazirmatn.woff2') format('woff2');
       font-weight: 100 900;
       font-style: normal;
-      font-display: swap;
+      font-display: block;
     }
 
     :root {
@@ -243,34 +247,52 @@
       color: #62667d;
     }
 
-    /* تصویر پس‌زمینه اختصاصی هر تم */
+    /* تصویر پس‌زمینه اختصاصی هر تم - هر دو از اول در DOM آماده‌اند تا بدون تاخیر عوض شوند */
     .wallpaper-layer {
       position: fixed;
       inset: 0;
       max-width: 480px;
       margin: 0 auto;
       background-color: var(--bg);
-      background-image: url('./darkperpbg.png');
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
       z-index: 0;
       pointer-events: none;
-      opacity: 1;
-      transition: opacity 0.16s linear;
+      opacity: 0;
+      transition: opacity 0.12s linear;
     }
 
-    .wallpaper-layer.dimmed {
+    .wallpaper-dark {
+      background-image: url('./darkperpbg.png');
+    }
+
+    .wallpaper-light {
+      background-image: url('./lightbluebg.png');
+    }
+
+    html:not([data-theme="light"]) .wallpaper-dark {
+      opacity: 1;
+    }
+
+    html:not([data-theme="light"]) .wallpaper-dark.dimmed {
       opacity: 0.24;
     }
 
-    [data-theme="light"] .wallpaper-layer {
-      background-image: url('./lightbluebg.png');
+    html:not([data-theme="light"]) .wallpaper-dark.notes-mode {
+      opacity: 0.11;
+    }
+
+    [data-theme="light"] .wallpaper-light {
       opacity: 0.92;
     }
 
-    [data-theme="light"] .wallpaper-layer.dimmed {
+    [data-theme="light"] .wallpaper-light.dimmed {
       opacity: 0.28;
+    }
+
+    [data-theme="light"] .wallpaper-light.notes-mode {
+      opacity: 0.11;
     }
 
     .app-content {
@@ -682,7 +704,7 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      color: #06060a;
+      color: #ffffff;
     }
 
     .task-item.done .check-btn {
@@ -742,7 +764,7 @@
       background: rgba(239, 68, 68, 0.14);
     }
 
-    /* دکمه شناور نوشتن تسک */
+    /* دکمه شناور نوشتن تسک - متن همیشه سفید در همه باکس‌ها و تم‌ها */
     .fab-new-task {
       position: fixed;
       bottom: 26px;
@@ -753,7 +775,7 @@
       border-radius: 999px;
       border: none;
       background: var(--fab-task-bg, var(--accent));
-      color: var(--fab-task-fg, #06060a);
+      color: #ffffff;
       font-family: inherit;
       font-size: 0.88rem;
       font-weight: 700;
@@ -762,7 +784,7 @@
       gap: 8px;
       cursor: pointer;
       z-index: 32;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.14s ease-out;
@@ -779,7 +801,7 @@
 
     /* صفحه یادداشت‌ها */
     .notes-wrap, .subpage-wrap {
-      padding: 10px 20px 0;
+      padding: 10px 20px 24px;
     }
 
     .notes-header-row {
@@ -1123,6 +1145,68 @@
       resize: none;
       font-size: 0.94rem !important;
       line-height: 1.88;
+    }
+
+    /* کارت‌های آموزش استفاده (ساده، تمیز و تعاملیِ موقت) */
+    .guide-step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 11px;
+    }
+
+    .guide-step-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .guide-step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.76rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .guide-step-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .guide-step-text {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+    }
+
+    .guide-demo-row {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .guide-demo-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .guide-demo-status {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 6px;
     }
 
     .empty-msg {
@@ -1582,7 +1666,7 @@
       line-height: 1.4;
     }
 
-    /* سوییچ رولینگ تسک */
+    /* سوییچ روشن/خاموش */
     .toggle-switch {
       width: 42px;
       height: 24px;
@@ -1678,7 +1762,6 @@
       padding-right: 4px;
     }
 
-    /* بکاپ، بازیابی و پاکسازی ته منو */
     .drawer-bottom-zone {
       margin-top: auto;
       padding-top: 14px;
@@ -1692,13 +1775,13 @@
     }
 
     .drawer-subtle-btn {
-      background: transparent;
+      background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--text-muted);
-      padding: 9px 8px;
-      border-radius: 12px;
+      color: var(--text);
+      padding: 11px 10px;
+      border-radius: 14px;
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
@@ -1708,8 +1791,7 @@
     }
 
     .drawer-subtle-btn:active {
-      color: var(--text);
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--surface-hover);
     }
 
     .drawer-purge-btn {
@@ -1717,17 +1799,17 @@
       background: var(--purge-soft);
       border: 1px solid var(--purge-border);
       color: var(--purge-text);
-      padding: 9px 10px;
-      border-radius: 12px;
+      padding: 11px 12px;
+      border-radius: 14px;
       font-family: inherit;
-      font-size: 0.76rem;
-      font-weight: 600;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-top: 4px;
     }
 
     .drawer-purge-btn:active {
@@ -2022,8 +2104,10 @@
     <div class="fts-footer">آفلاین و سبک</div>
   </section>
 
-  <!-- لایه تصویر پس‌زمینه -->
-  <div class="wallpaper-layer" id="wallpaper-layer"></div>
+  <!-- لایه‌های پس‌زمینه هر تم (از اول لود می‌شوند تا سوییچ تم بدون تاخیر باشد) -->
+  <div class="wallpaper-layer wallpaper-dark" id="wallpaper-dark"></div>
+  <div class="wallpaper-layer wallpaper-light" id="wallpaper-light"></div>
+
   <div class="toast" id="toast"></div>
   <input type="file" id="restore-file-input" accept=".json,application/json" style="display: none;">
 
@@ -2149,10 +2233,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
           بازگشت
         </button>
-        <span class="optional-pill" id="detail-locked-pill" style="display: none;">
-          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
-          زمان بازه تموم شده
-        </span>
+        <span class="optional-pill" id="detail-status-pill" style="display: none;"></span>
       </div>
 
       <div class="detail-banner" id="detail-banner">
@@ -2276,6 +2357,106 @@
         <div id="chart-container"></div>
       </div>
     </section>
+
+    <!-- ویو ۶: آموزش استفاده (ساده، کوتاه و با المان‌های تمرینیِ غیرذخیره‌شونده) -->
+    <section id="view-guide" class="view">
+      <div class="detail-header">
+        <button class="back-btn" onclick="goBack()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          بازگشت
+        </button>
+        <span class="optional-pill">تمرین امن</span>
+      </div>
+      <div class="subpage-wrap">
+        <h2 class="page-heading">آموزش استفاده</h2>
+        <p class="page-sub">هر چی اینجا می‌زنی یا می‌نویسی فقط مشقیه و هیچی ذخیره نمی‌شه.</p>
+
+        <div class="guide-step-card">
+          <div class="guide-step-head">
+            <span class="guide-step-num">۱</span>
+            <span class="guide-step-title">سه بازه روز</span>
+          </div>
+          <p class="guide-step-text">روزت به سه باکس تقسیم شده: ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰. فقط تو بازه‌ی فعال خودت می‌تونی تسک بنویسی یا پاک کنی؛ ساعت ۲ شب باکس‌ها خالی می‌شن ولی آمارت می‌مونه.</p>
+        </div>
+
+        <div class="guide-step-card">
+          <div class="guide-step-head">
+            <span class="guide-step-num">۲</span>
+            <span class="guide-step-title">رولینگ تسک (مشق)</span>
+          </div>
+          <p class="guide-step-text">اگه روشن باشه، تسک‌های تیک‌نخورده‌ی یه باکس که تایمش بگذره می‌رن باکس بعدی.</p>
+          <div class="guide-demo-row">
+            <span class="guide-demo-label">رولینگ تسک (تست)</span>
+            <button type="button" class="toggle-switch" id="guide-demo-switch" onclick="toggleGuideDemoSwitch()" aria-label="تست رولینگ تسک"></button>
+          </div>
+          <div class="guide-demo-status" id="guide-demo-switch-msg">حالت تست: خاموش</div>
+        </div>
+
+        <div class="guide-step-card">
+          <div class="guide-step-head">
+            <span class="guide-step-num">۳</span>
+            <span class="guide-step-title">یادداشت‌ها (مشق)</span>
+          </div>
+          <p class="guide-step-text">حرفات رو با موضوع و دسته دلخواه می‌نویسی و با ذره‌بین هم تو موضوع و هم تو متن می‌گردی.</p>
+          <div style="margin-top: 10px;">
+            <input type="text" id="guide-demo-input" placeholder="یه چیز الکی اینجا بنویس (ذخیره نمی‌شه)..." oninput="onGuideDemoInput(this.value)">
+          </div>
+          <div class="guide-demo-status" id="guide-demo-input-msg">با خروج از این صفحه، هر چی نوشتی پاک می‌شه.</div>
+        </div>
+
+        <div class="guide-step-card">
+          <div class="guide-step-head">
+            <span class="guide-step-num">۴</span>
+            <span class="guide-step-title">بکاپ، بازیابی و پاکسازی</span>
+          </div>
+          <p class="guide-step-text">تو بخش «تنظیمات» می‌تونی از اطلاعاتت فایل بکاپ بگیری، برش گردونی یا با «پاکسازی» همه چیو صفر کنی.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ویو ۷: تنظیمات -->
+    <section id="view-settings" class="view">
+      <div class="detail-header">
+        <button class="back-btn" onclick="goBack()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          بازگشت
+        </button>
+      </div>
+      <div class="subpage-wrap">
+        <h2 class="page-heading">تنظیمات</h2>
+        <p class="page-sub">مدیریت رفتار باکس‌ها و فایل‌های اطلاعاتی برنامه.</p>
+
+        <button class="drawer-item" onclick="toggleRollingTasks()">
+          <span class="drawer-item-right">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+            <span class="drawer-toggle-text">
+              <span>رولینگ تسک</span>
+              <span class="drawer-toggle-desc">انتقال تسک‌های انجام‌نشده به باکس بعدی</span>
+            </span>
+          </span>
+          <span class="toggle-switch" id="rolling-toggle-switch"></span>
+        </button>
+
+        <div class="drawer-divider"></div>
+        <div class="drawer-hint">مدیریت داده‌ها</div>
+
+        <div class="drawer-backup-row">
+          <button class="drawer-subtle-btn" onclick="exportBackup()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+            بکاپ
+          </button>
+          <button class="drawer-subtle-btn" onclick="triggerRestorePicker()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+            بازیابی
+          </button>
+        </div>
+
+        <button class="drawer-purge-btn" onclick="requestPurgeAll()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+          پاکسازی
+        </button>
+      </div>
+    </section>
   </div>
 
   <!-- دکمه شناور نوشتن تسک -->
@@ -2308,7 +2489,7 @@
     </nav>
   </div>
 
-  <!-- منوی همبرگری (تنظیمات) -->
+  <!-- منوی همبرگری -->
   <div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
   <aside class="drawer" id="drawer">
     <div class="drawer-header">
@@ -2337,21 +2518,6 @@
       </button>
     </div>
 
-    <!-- رولینگ تسک -->
-    <button class="drawer-item" onclick="toggleRollingTasks()">
-      <span class="drawer-item-right">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
-        <span class="drawer-toggle-text">
-          <span>رولینگ تسک</span>
-          <span class="drawer-toggle-desc">انتقال تسک‌های انجام‌نشده به باکس بعدی</span>
-        </span>
-      </span>
-      <span class="toggle-switch" id="rolling-toggle-switch"></span>
-    </button>
-
-    <div class="drawer-divider"></div>
-    <div class="drawer-hint">امکانات اختیاری</div>
-
     <button class="drawer-item" onclick="openSubPage('categories')">
       <span class="drawer-item-right">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
@@ -2368,27 +2534,27 @@
       <span class="drawer-sub-tag">دلخواه</span>
     </button>
 
-    <!-- بکاپ، بازیابی و پاکسازی ته منو -->
-    <div class="drawer-bottom-zone">
-      <div class="drawer-backup-row">
-        <button class="drawer-subtle-btn" onclick="exportBackup()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-          بکاپ
-        </button>
-        <button class="drawer-subtle-btn" onclick="triggerRestorePicker()">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-          بازیابی
-        </button>
-      </div>
-      <button class="drawer-purge-btn" onclick="requestPurgeAll()">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
-        پاکسازی
-      </button>
-      <div class="drawer-footer">NOX - کاملاً آفلاین و متن‌باز</div>
-    </div>
+    <button class="drawer-item" onclick="openSubPage('guide')">
+      <span class="drawer-item-right">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+        آموزش استفاده
+      </span>
+    </button>
+
+    <div class="drawer-divider"></div>
+
+    <!-- تنظیمات باید پایین‌ترین دکمه بین بقیه دکمه‌ها باشد -->
+    <button class="drawer-item" onclick="openSubPage('settings')">
+      <span class="drawer-item-right">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+        تنظیمات
+      </span>
+    </button>
+
+    <div class="drawer-footer">NOX - کاملاً آفلاین و متن‌باز</div>
   </aside>
 
-  <!-- مودال تایید عمومی (حذف تسک، یادداشت، دسته‌بندی و پاکسازی) -->
+  <!-- مودال تایید عمومی -->
   <div class="modal-overlay" id="confirm-modal" onclick="if(event.target===this) closeConfirmModal()">
     <div class="modal-box">
       <h2 id="confirm-modal-title">مطمئنی؟</h2>
@@ -2483,6 +2649,9 @@
     let notesSearchQuery = '';
     let activeNoteCatFilter = null;
 
+    // وضعیت موقتِ صرفاً تمرینی در صفحه آموزش استفاده
+    let guideDemoSwitchOn = false;
+
     const MIN_SPLASH_MS = 3000;
     let videoPlayStartedAt = null;
     let appReady = false;
@@ -2500,26 +2669,30 @@
 
     const CAT_COLORS = ['#f7c96e', '#a855f7', '#5ec4ff', '#10b981', '#f43f7e', '#fb923c', '#818cf8'];
 
-    const BOX_END_NOX_HOUR = {
-      box1: 13,
-      box2: 19,
-      box3: 22
+    // بازه زمانی هر باکس بر اساس ساعت NOX (شروع روز = ۰۲:۰۰ بامداد)
+    // box1: ۰۹:۰۰ تا ۱۵:۰۰ -> start: 7, end: 13
+    // box2: ۱۵:۰۰ تا ۲۱:۰۰ -> start: 13, end: 19
+    // box3: ۲۱:۰۰ تا ۰۰:۰۰ -> start: 19, end: 22
+    const BOX_WINDOWS = {
+      box1: { startNoxHour: 7, endNoxHour: 13 },
+      box2: { startNoxHour: 13, endNoxHour: 19 },
+      box3: { startNoxHour: 19, endNoxHour: 22 }
     };
 
     const BOX_META = {
       box1: {
         title: 'باکس اول', time: '۰۹:۰۰ تا ۱۵:۰۰',
-        colorVar: 'var(--box1)', rimVar: 'var(--box1-rim)', glowVar: 'var(--box1-glow)', btnFg: '#06060a',
+        colorVar: 'var(--box1)', rimVar: 'var(--box1-rim)', glowVar: 'var(--box1-glow)',
         icon: `<svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><line x1="12" y1="2.4" x2="12" y2="4.6"></line><line x1="12" y1="19.4" x2="12" y2="21.6"></line><line x1="4.93" y1="4.93" x2="6.45" y2="6.45"></line><line x1="17.55" y1="17.55" x2="19.07" y2="19.07"></line><line x1="2.4" y1="12" x2="4.6" y2="12"></line><line x1="19.4" y1="12" x2="21.6" y2="12"></line><line x1="4.93" y1="19.07" x2="6.45" y2="17.55"></line><line x1="17.55" y1="6.45" x2="19.07" y2="4.93"></line></svg>`
       },
       box2: {
         title: 'باکس دوم', time: '۱۵:۰۰ تا ۲۱:۰۰',
-        colorVar: 'var(--box2)', rimVar: 'var(--box2-rim)', glowVar: 'var(--box2-glow)', btnFg: '#ffffff',
+        colorVar: 'var(--box2)', rimVar: 'var(--box2-rim)', glowVar: 'var(--box2-glow)',
         icon: `<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 15a4.5 4.5 0 0 1 9 0" fill="currentColor"></path><line x1="12" y1="5.2" x2="12" y2="7.2"></line><line x1="5.8" y1="8.8" x2="7.2" y2="10.2"></line><line x1="18.2" y1="8.8" x2="16.8" y2="10.2"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="6.5" y1="18.3" x2="17.5" y2="18.3" opacity="0.55"></line></svg>`
       },
       box3: {
         title: 'باکس سوم', time: '۲۱:۰۰ تا ۰۰:۰۰',
-        colorVar: 'var(--box3)', rimVar: 'var(--box3-rim)', glowVar: 'var(--box3-glow)', btnFg: '#06060a',
+        colorVar: 'var(--box3)', rimVar: 'var(--box3-rim)', glowVar: 'var(--box3-glow)',
         icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`
       }
     };
@@ -2529,6 +2702,24 @@
     const localMonthKey = (d) => `${d.getFullYear()}-${d.getMonth()}`;
     const getTaskCatIds = (t) => Array.isArray(t.categoryIds) ? t.categoryIds : (t.categoryId ? [t.categoryId] : []);
     const normalizeFa = (s) => (s || '').toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').trim();
+
+    // پیش‌بارگذاری کامل همه دارایی‌های محلی در همان لانچ اول
+    function preloadLocalAssets() {
+      const darkImg = new Image();
+      darkImg.decoding = 'async';
+      darkImg.src = './darkperpbg.png';
+
+      const lightImg = new Image();
+      lightImg.decoding = 'async';
+      lightImg.src = './lightbluebg.png';
+
+      if (document.fonts && typeof document.fonts.load === 'function') {
+        document.fonts.load('700 1rem Vazirmatn').catch(() => {});
+        document.fonts.load('400 1rem Vazirmatn').catch(() => {});
+      }
+    }
+
+    preloadLocalAssets();
 
     function setupSplashVideo() {
       const vid = document.getElementById('splash-video');
@@ -2586,6 +2777,19 @@
 
     setupSplashVideo();
 
+    function getBoxLockState(boxId, dateObj = new Date()) {
+      const win = BOX_WINDOWS[boxId];
+      if (!win) return { locked: false, reason: '' };
+      const nh = getNoxHour(dateObj);
+      if (nh >= win.endNoxHour) {
+        return { locked: true, reason: 'زمان بازه تموم شده' };
+      }
+      if (nh < win.startNoxHour) {
+        return { locked: true, reason: 'هنوز وقت این بازه نرسیده' };
+      }
+      return { locked: false, reason: '' };
+    }
+
     function openConfirmModal({ title, desc, okText = 'تایید', cancelText = 'نه', onConfirm }) {
       pendingConfirmAction = onConfirm;
       document.getElementById('confirm-modal-title').textContent = title;
@@ -2638,12 +2842,6 @@
 
     function getNoxHour(dateObj = new Date()) {
       return (dateObj.getHours() - 2 + 24) % 24;
-    }
-
-    function isBoxExpired(boxId, dateObj = new Date()) {
-      const endHour = BOX_END_NOX_HOUR[boxId];
-      if (endHour === undefined) return false;
-      return getNoxHour(dateObj) >= endHour;
     }
 
     function formatFaDate(dateObj) {
@@ -2710,6 +2908,34 @@
       const div = document.createElement('div');
       div.textContent = text;
       return div.innerHTML;
+    }
+
+    // ==================== المان‌های تمرینی صفحه آموزش (صرفاً موقت) ====================
+    function resetGuideDemos() {
+      guideDemoSwitchOn = false;
+      const sw = document.getElementById('guide-demo-switch');
+      const swMsg = document.getElementById('guide-demo-switch-msg');
+      const inp = document.getElementById('guide-demo-input');
+      const inpMsg = document.getElementById('guide-demo-input-msg');
+      if (sw) sw.classList.remove('on');
+      if (swMsg) swMsg.textContent = 'حالت تست: خاموش';
+      if (inp) inp.value = '';
+      if (inpMsg) inpMsg.textContent = 'با خروج از این صفحه، هر چی نوشتی پاک می‌شه.';
+    }
+
+    function toggleGuideDemoSwitch() {
+      guideDemoSwitchOn = !guideDemoSwitchOn;
+      document.getElementById('guide-demo-switch').classList.toggle('on', guideDemoSwitchOn);
+      document.getElementById('guide-demo-switch-msg').textContent = guideDemoSwitchOn
+        ? 'حالت تست: روشن (هیچ تسکی منتقل نمی‌شه و تنظیم واقعی عوض نشد)'
+        : 'حالت تست: خاموش';
+    }
+
+    function onGuideDemoInput(val) {
+      const trimmed = val.trim();
+      document.getElementById('guide-demo-input-msg').textContent = trimmed
+        ? `در حال تست: «${trimmed}» (ذخیره نمی‌شه و با خروج ریست می‌شه)`
+        : 'با خروج از این صفحه، هر چی نوشتی پاک می‌شه.';
     }
 
     // ==================== بکاپ، بازیابی و پاکسازی ====================
@@ -2902,10 +3128,10 @@
 
         if (rollingTasksEnabled && !t.done) {
           let targetBox = t.box;
-          if (targetBox === 'box1' && noxHour >= BOX_END_NOX_HOUR.box1) {
+          if (targetBox === 'box1' && noxHour >= BOX_WINDOWS.box1.endNoxHour) {
             targetBox = 'box2';
           }
-          if (targetBox === 'box2' && noxHour >= BOX_END_NOX_HOUR.box2) {
+          if (targetBox === 'box2' && noxHour >= BOX_WINDOWS.box2.endNoxHour) {
             targetBox = 'box3';
           }
           if (targetBox !== t.box) {
@@ -2938,7 +3164,8 @@
     setInterval(runPeriodicSync, 30000);
 
     function updateRollingToggleUI() {
-      document.getElementById('rolling-toggle-switch').classList.toggle('on', rollingTasksEnabled);
+      const sw = document.getElementById('rolling-toggle-switch');
+      if (sw) sw.classList.toggle('on', rollingTasksEnabled);
     }
 
     async function toggleRollingTasks() {
@@ -3013,9 +3240,17 @@
       }
     }
 
+    function closeThemeAccordion() {
+      const acc = document.getElementById('theme-accordion');
+      const chev = document.getElementById('theme-chevron');
+      acc.classList.remove('open');
+      chev.style.transform = 'rotate(0deg)';
+    }
+
     function toggleDrawer(open) {
       document.getElementById('drawer').classList.toggle('open', open);
       document.getElementById('drawer-backdrop').classList.toggle('open', open);
+      if (!open) closeThemeAccordion();
     }
 
     function toggleThemeAccordion() {
@@ -3052,16 +3287,36 @@
       document.getElementById('theme-screen').classList.remove('show');
     }
 
+    function updateWallpapersState(viewId) {
+      const darkWp = document.getElementById('wallpaper-dark');
+      const lightWp = document.getElementById('wallpaper-light');
+      const isHome = (viewId === 'view-home');
+      const isNotes = (viewId === 'view-notes');
+
+      [darkWp, lightWp].forEach(wp => {
+        wp.classList.remove('dimmed', 'notes-mode');
+        if (isNotes) {
+          wp.classList.add('notes-mode');
+        } else if (!isHome) {
+          wp.classList.add('dimmed');
+        }
+      });
+    }
+
     function showView(viewId) {
+      if (currentView === 'view-guide' && viewId !== 'view-guide') {
+        resetGuideDemos();
+      }
+      closeThemeAccordion();
       currentView = viewId;
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(viewId).classList.add('active');
       const isMain = (viewId === 'view-home' || viewId === 'view-notes');
-      document.getElementById('wallpaper-layer').classList.toggle('dimmed', viewId !== 'view-home');
+      updateWallpapersState(viewId);
       document.getElementById('main-top-bar').style.display = isMain ? 'flex' : 'none';
       document.getElementById('bottom-nav-wrap').classList.toggle('nav-hidden', !isMain);
       document.getElementById('fab-new-note').classList.toggle('visible', viewId === 'view-notes');
-      const canAddTask = (viewId === 'view-box-detail' && currentBoxId && !isBoxExpired(currentBoxId));
+      const canAddTask = (viewId === 'view-box-detail' && currentBoxId && !getBoxLockState(currentBoxId).locked);
       document.getElementById('fab-new-task').classList.toggle('visible', canAddTask);
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
@@ -3090,6 +3345,12 @@
       } else if (page === 'stats') {
         showView('view-stats');
         renderStatsView();
+      } else if (page === 'guide') {
+        resetGuideDemos();
+        showView('view-guide');
+      } else if (page === 'settings') {
+        updateRollingToggleUI();
+        showView('view-settings');
       }
     }
 
@@ -3108,7 +3369,6 @@
 
       const fabTask = document.getElementById('fab-new-task');
       fabTask.style.setProperty('--fab-task-bg', meta.colorVar);
-      fabTask.style.setProperty('--fab-task-fg', meta.btnFg);
 
       document.getElementById('detail-icon').innerHTML = meta.icon;
       document.getElementById('detail-title').textContent = meta.title;
@@ -3134,13 +3394,19 @@
 
     async function renderCurrentBoxTasks() {
       if (!currentBoxId) return;
-      const expired = isBoxExpired(currentBoxId);
+      const lockState = getBoxLockState(currentBoxId);
+      const locked = lockState.locked;
 
-      document.getElementById('detail-locked-pill').style.display = expired ? 'inline-flex' : 'none';
-      if (currentView === 'view-box-detail') {
-        document.getElementById('fab-new-task').classList.toggle('visible', !expired);
+      const statusPill = document.getElementById('detail-status-pill');
+      statusPill.style.display = locked ? 'inline-flex' : 'none';
+      if (locked) {
+        statusPill.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>${escapeHtml(lockState.reason)}`;
       }
-      if (expired && document.getElementById('new-task-modal').classList.contains('show')) {
+
+      if (currentView === 'view-box-detail') {
+        document.getElementById('fab-new-task').classList.toggle('visible', !locked);
+      }
+      if (locked && document.getElementById('new-task-modal').classList.contains('show')) {
         closeNewTaskModal();
       }
 
@@ -3152,8 +3418,8 @@
 
       const listEl = document.getElementById('detail-task-list');
       if (tasks.length === 0) {
-        listEl.innerHTML = expired
-          ? '<li class="empty-msg">زمان این بازه تموم شده و تسکی براش ثبت نشده.</li>'
+        listEl.innerHTML = locked
+          ? `<li class="empty-msg">${escapeHtml(lockState.reason)} و تسکی براش ثبت نشده.</li>`
           : '<li class="empty-msg">هنوز تسکی برای این بازه ننوشتی.<br>از دکمه «نوشتن تسک» پایین اضافه کن.</li>';
         return;
       }
@@ -3169,7 +3435,7 @@
               <span class="task-text">${escapeHtml(task.text)}</span>
               ${cats.length ? `<div class="task-cat-tags">${cats.map(c => `<span class="task-cat-tag" style="color:${c.color}">${escapeHtml(c.name)}</span>`).join('')}</div>` : ''}
             </div>
-            ${expired ? '' : `
+            ${locked ? '' : `
               <button class="del-btn" onclick="requestDeleteTask(${task.id})" aria-label="حذف">
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
               </button>
@@ -3200,7 +3466,7 @@
     }
 
     async function openNewTaskModal() {
-      if (!currentBoxId || isBoxExpired(currentBoxId)) return;
+      if (!currentBoxId || getBoxLockState(currentBoxId).locked) return;
       newTaskSelectedCatIds = [];
       document.getElementById('new-task-name-input').value = '';
       document.getElementById('new-task-quick-cat-input').value = '';
@@ -3225,6 +3491,7 @@
     }
 
     async function createCatInNewTaskModal() {
+      if (!currentBoxId || getBoxLockState(currentBoxId).locked) return;
       const input = document.getElementById('new-task-quick-cat-input');
       const name = input.value.trim();
       if (!name) return;
@@ -3241,7 +3508,7 @@
     });
 
     async function submitNewTaskModal() {
-      if (!currentBoxId || isBoxExpired(currentBoxId)) {
+      if (!currentBoxId || getBoxLockState(currentBoxId).locked) {
         closeNewTaskModal();
         renderCurrentBoxTasks();
         return;
@@ -3287,7 +3554,7 @@
         cancelText: 'خیر',
         onConfirm: async () => {
           const task = await dbGet('tasks', id);
-          if (!task || (!task.archived && isBoxExpired(task.box))) {
+          if (!task || (!task.archived && getBoxLockState(task.box).locked)) {
             renderCurrentBoxTasks();
             return;
           }
