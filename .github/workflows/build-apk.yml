@@ -36,7 +36,6 @@ jobs:
           sudo apt-get update && sudo apt-get install -y imagemagick
           RES="android/app/src/main/res"
 
-          # پس‌زمینه آیکون Adaptive رو مشکی مطلق می‌کنیم
           cat << 'EOF' > "$RES/values/ic_launcher_background.xml"
           <?xml version="1.0" encoding="utf-8"?>
           <resources>
@@ -44,7 +43,6 @@ jobs:
           </resources>
           EOF
 
-          # ساخت تمام سایزهای آیکون (معمولی، گرد و لایه جلویی Adaptive)
           declare -A SIZES=( ["mdpi"]=48 ["hdpi"]=72 ["xhdpi"]=96 ["xxhdpi"]=144 ["xxxhdpi"]=192 )
           declare -A FG_SIZES=( ["mdpi"]=108 ["hdpi"]=162 ["xhdpi"]=216 ["xxhdpi"]=324 ["xxxhdpi"]=432 )
 
@@ -57,6 +55,8 @@ jobs:
             convert icon.png -resize "${s}x${s}" "$RES/mipmap-$dpi/ic_launcher_round.png"
             convert icon.png -resize "${inner}x${inner}" -background "#000000" -gravity center -extent "${fg}x${fg}" "$RES/mipmap-$dpi/ic_launcher_foreground.png"
           done
+
+          find "$RES" -name "splash.png" -exec convert -size 1x1 xc:#000000 {} \;
 
       - name: Decode keystore
         run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/nox.keystore
