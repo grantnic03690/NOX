@@ -386,6 +386,7 @@
 
     .spotlight-portal .drawer-item {
       background: var(--surface-solid) !important;
+      color: var(--text) !important;
       outline: 1.5px solid var(--accent);
       outline-offset: 1px;
     }
@@ -399,7 +400,7 @@
       background: var(--surface-solid);
       border: 1px solid rgba(168, 85, 247, 0.35);
       border-radius: 26px;
-      padding: 16px 18px 15px;
+      padding: 15px 18px 14px;
       z-index: 85;
       pointer-events: auto;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
@@ -414,11 +415,11 @@
     }
 
     .tour-floating-card.pos-top {
-      top: 76px;
+      top: 72px;
     }
 
     .tour-floating-card.pos-mid {
-      top: 112px;
+      top: 118px;
     }
 
     .tour-floating-card.pos-bottom {
@@ -429,7 +430,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
     }
 
     .tour-card-step {
@@ -450,17 +451,17 @@
     }
 
     .tour-card-title {
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       font-weight: 700;
-      margin-bottom: 5px;
+      margin-bottom: 4px;
       color: var(--text);
     }
 
     .tour-card-desc {
-      font-size: 0.81rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
-      line-height: 1.72;
-      margin-bottom: 12px;
+      line-height: 1.68;
+      margin-bottom: 11px;
     }
 
     .tour-card-footer {
@@ -474,10 +475,10 @@
       background: var(--accent);
       color: #ffffff;
       border: none;
-      padding: 8px 20px;
+      padding: 7px 19px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -615,11 +616,10 @@
       direction: ltr;
       padding: 56px 24px 16px;
       flex-shrink: 0;
-      transition: padding 0.16s ease;
     }
 
     body.tour-boxes-mode .hero-title {
-      padding: 158px 24px 6px;
+      padding: 218px 24px 4px;
     }
 
     .hero-heading-row {
@@ -628,6 +628,11 @@
       justify-content: flex-start;
       gap: 20px;
       margin-bottom: 10px;
+    }
+
+    body.tour-boxes-mode .hero-heading-row {
+      margin-bottom: 0;
+      gap: 14px;
     }
 
     .hero-bar {
@@ -639,6 +644,10 @@
       flex-shrink: 0;
     }
 
+    body.tour-boxes-mode .hero-bar {
+      height: 24px;
+    }
+
     .hero-heading-row h1 {
       font-size: 1.92rem;
       font-weight: 700;
@@ -648,7 +657,7 @@
     }
 
     body.tour-boxes-mode .hero-heading-row h1 {
-      font-size: 1.45rem;
+      font-size: 1.25rem;
     }
 
     .hero-title p {
@@ -695,8 +704,8 @@
     }
 
     body.tour-boxes-mode .boxes-stage {
-      margin: 6px 0 auto;
-      padding: 8px 34px 10px 22px;
+      margin: 4px 0 auto;
+      padding: 6px 34px 10px 22px;
     }
 
     .timeline-rail {
@@ -723,11 +732,11 @@
     }
 
     body.tour-boxes-mode .boxes-container {
-      gap: 12px;
+      gap: 10px;
     }
 
     body.tour-boxes-mode .box-card {
-      padding: 13px 18px 13px 14px;
+      padding: 11px 18px 11px 14px;
     }
 
     .box-row {
@@ -2937,21 +2946,23 @@
         <div class="drawer-divider"></div>
         <div class="drawer-hint">مدیریت داده‌ها</div>
 
-        <div class="drawer-backup-row">
-          <button class="drawer-subtle-btn" onclick="exportBackup()">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
-            بکاپ
-          </button>
-          <button class="drawer-subtle-btn" onclick="triggerRestorePicker()">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
-            بازیابی
+        <div id="settings-backup-slot">
+          <div class="drawer-backup-row" id="settings-backup-row">
+            <button class="drawer-subtle-btn" onclick="exportBackup()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              بکاپ
+            </button>
+            <button class="drawer-subtle-btn" onclick="triggerRestorePicker()">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+              بازیابی
+            </button>
+          </div>
+
+          <button class="drawer-purge-btn" id="settings-purge-btn" onclick="requestPurgeAll()">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+            پاکسازی
           </button>
         </div>
-
-        <button class="drawer-purge-btn" onclick="requestPurgeAll()">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
-          پاکسازی
-        </button>
       </div>
     </section>
   </div>
@@ -3043,12 +3054,14 @@
     <div class="drawer-divider"></div>
 
     <!-- تنظیمات باید پایین‌ترین دکمه بین بقیه دکمه‌ها باشد -->
-    <button class="drawer-item" onclick="openSubPage('settings')">
-      <span class="drawer-item-right">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-        تنظیمات
-      </span>
-    </button>
+    <div id="drawer-settings-slot">
+      <button class="drawer-item" id="drawer-settings-btn" onclick="openSubPage('settings')">
+        <span class="drawer-item-right">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
+          تنظیمات
+        </span>
+      </button>
+    </div>
 
     <div class="drawer-footer">NOX - کاملاً آفلاین و متن‌باز</div>
   </aside>
@@ -3158,7 +3171,7 @@
     const CAT_TASKS_PER_PAGE = 20;
 
     // وضعیت ورود اولیه و پورتال Spotlight واقعی
-    // فازها: null | 'boxes' | 'notes' | 'menu_wait' | 'menu_guide' | 'settings_wait' | 'rolling'
+    // فازها: null | 'boxes' | 'notes' | 'menu_wait' | 'menu_guide' | 'settings_wait' | 'rolling' | 'backup'
     let selectedOnboardingTheme = 'dark';
     let spotlightPhase = null;
     let liftedState = null;
@@ -3562,17 +3575,25 @@
         descEl.textContent = 'اینجا می‌تونی تم برنامه رو عوض کنی، از «دسته‌بندی‌ها» دسته بسازی و فیلتر کنی، از «آمار عملکرد» گزارش بگیری و از «آموزش استفاده» راهنما ببینی.';
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('settings_wait')">بعدی</button>`;
       } else if (phase === 'settings_wait') {
-        card.classList.add('pos-bottom');
+        liftElementToSpotlight(document.getElementById('drawer-settings-btn'), true);
+        card.classList.add('pos-top');
         stepEl.textContent = '۵ از ۵';
         titleEl.textContent = 'حالا برو به تنظیمات';
-        descEl.textContent = 'روی گزینه «تنظیمات» پایین منو بزن تا تنظیمات و رولینگ تسک رو ببینی.';
+        descEl.textContent = 'روی گزینه «تنظیمات» بزن تا وارد بخش تنظیمات بشی.';
         footerEl.innerHTML = `<span class="tour-card-wait-hint">روی «تنظیمات» بزن...</span>`;
       } else if (phase === 'rolling') {
         liftElementToSpotlight(document.getElementById('settings-rolling-btn'), false);
         card.classList.add('pos-bottom');
-        stepEl.textContent = 'تنظیمات و رولینگ تسک';
-        titleEl.textContent = 'رولینگ تسک و مدیریت اطلاعات';
-        descEl.textContent = 'اگه «رولینگ تسک» روشن باشه، تسک‌های انجام‌نشده وقتی وقت باکس تموم شه می‌رن باکس بعدی. پایین‌تر هم بکاپ، بازیابی و پاکسازی هست.';
+        stepEl.textContent = 'تنظیمات • رولینگ تسک';
+        titleEl.textContent = 'رولینگ تسک چیه؟';
+        descEl.textContent = 'اگه روشن باشه، تسک‌های تیک‌نخورده وقتی وقت باکس تموم شه خودکار می‌رن باکس بعدی تا از دست نرن.';
+        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('backup')">بعدی</button>`;
+      } else if (phase === 'backup') {
+        liftElementToSpotlight(document.getElementById('settings-backup-slot'), false);
+        card.classList.add('pos-top');
+        stepEl.textContent = 'تنظیمات • اطلاعات';
+        titleEl.textContent = 'بکاپ، بازیابی و پاکسازی';
+        descEl.textContent = 'با «بکاپ» می‌تونی از اطلاعاتت فایل بگیری، با «بازیابی» برشون گردونی و با «پاکسازی» همه داده‌های ثبت‌شده رو صفر کنی.';
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="endSpotlightTour()">تمام</button>`;
       }
 
@@ -4019,6 +4040,9 @@
 
     async function openSubPage(page) {
       const wasWaitingForSettings = (spotlightPhase === 'settings_wait' && page === 'settings');
+      if (wasWaitingForSettings) {
+        restoreLiftedElement();
+      }
       toggleDrawer(false);
       await syncDayAndRolling();
       if (page === 'categories') {
