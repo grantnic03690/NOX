@@ -58,6 +58,27 @@ jobs:
 
           find "$RES" -name "splash.png" -exec convert -size 1x1 xc:#000000 {} \;
 
+      - name: Hide Android status bar via theme style
+        run: |
+          STYLES="android/app/src/main/res/values/styles.xml"
+          if [ -f "$STYLES" ]; then
+            python3 -c '
+          import pathlib, xml.etree.ElementTree as ET
+          p = pathlib.Path("android/app/src/main/res/values/styles.xml")
+          tree = ET.parse(p)
+          root = tree.getroot()
+          for style in root.findall("style"):
+              if style.attrib.get("name") in ("AppTheme.NoActionBar", "AppTheme.NoActionBarLaunch"):
+                  existing = {item.attrib.get("name"): item for item in style.findall("item")}
+                  if "android:windowFullscreen" in existing:
+                      existing["android:windowFullscreen"].text = "true"
+                  else:
+                      el = ET.SubElement(style, "item", {"name": "android:windowFullscreen"})
+                      el.text = "true"
+          tree.write(p, encoding="utf-8", xml_declaration=True)
+          '
+          fi
+
       - name: Decode keystore
         run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/nox.keystore
 
