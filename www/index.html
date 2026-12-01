@@ -120,7 +120,7 @@
       opacity: 1;
     }
 
-    /* صفحات ورود اولیه (خوش‌آمدگویی، انتخاب تم، معرفی برنامه) هماهنگ با تم */
+    /* صفحات ورود اولیه مینیمال و شاعرانه-عمل‌گرا (هماهنگ با تم) */
     .full-theme-screen {
       position: fixed;
       inset: 0;
@@ -145,30 +145,26 @@
       pointer-events: auto;
     }
 
-    .fts-top-actions {
+    .fts-top-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
       min-height: 30px;
+      margin-bottom: 24px;
     }
 
-    .fts-tag {
-      display: inline-block;
-      font-size: 0.72rem;
+    .fts-brand-mark {
+      font-size: 0.78rem;
       font-weight: 700;
+      letter-spacing: 2px;
       color: var(--accent);
-      background: var(--accent-soft);
-      border: 1px solid rgba(168, 85, 247, 0.28);
-      padding: 4px 12px;
-      border-radius: 999px;
     }
 
     .fts-skip-btn {
       background: transparent;
       border: 1px solid var(--border);
       color: var(--text-muted);
-      padding: 5px 13px;
+      padding: 5px 14px;
       border-radius: 999px;
       font-family: inherit;
       font-size: 0.76rem;
@@ -184,29 +180,53 @@
     .fts-title-row {
       display: flex;
       align-items: center;
-      gap: 14px;
-      margin-bottom: 10px;
+      gap: 16px;
+      margin-bottom: 12px;
     }
 
     .fts-bar {
       width: 3px;
-      height: 32px;
+      height: 34px;
       border-radius: 99px;
       background: linear-gradient(180deg, #c084fc 0%, var(--accent) 100%);
+      box-shadow: 0 0 10px rgba(168, 85, 247, 0.35);
       flex-shrink: 0;
     }
 
     .fts-title-row h1 {
-      font-size: 1.65rem;
+      font-size: 1.78rem;
       font-weight: 700;
-      letter-spacing: -0.3px;
+      letter-spacing: -0.4px;
+      line-height: 1.25;
     }
 
     .fts-sub {
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       color: var(--text-muted);
-      padding-right: 17px;
-      line-height: 1.7;
+      padding-right: 19px;
+      line-height: 1.75;
+    }
+
+    .fts-editorial-body {
+      margin: auto 0;
+      padding: 24px 20px 24px 6px;
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .fts-editorial-line {
+      font-size: 1.02rem;
+      font-weight: 600;
+      line-height: 1.85;
+      color: var(--text);
+    }
+
+    .fts-editorial-muted {
+      font-size: 0.84rem;
+      line-height: 1.85;
+      color: var(--text-muted);
     }
 
     .fts-options {
@@ -221,7 +241,7 @@
       background: var(--surface);
       border: 1.2px solid var(--border);
       color: var(--text);
-      padding: 17px 18px;
+      padding: 18px 18px;
       border-radius: 22px;
       font-family: inherit;
       cursor: pointer;
@@ -236,10 +256,6 @@
     .fts-option-card.selected {
       border-color: var(--accent);
       background: var(--accent-soft);
-    }
-
-    .fts-option-card:active {
-      border-color: var(--accent);
     }
 
     .fts-opt-left {
@@ -267,27 +283,6 @@
       color: var(--text-muted);
     }
 
-    .fts-info-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 16px 18px;
-      margin-bottom: 11px;
-    }
-
-    .fts-info-title {
-      font-size: 0.95rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: var(--text);
-    }
-
-    .fts-info-desc {
-      font-size: 0.81rem;
-      color: var(--text-muted);
-      line-height: 1.72;
-    }
-
     .fts-bottom-bar {
       display: flex;
       flex-direction: column;
@@ -296,7 +291,7 @@
 
     .fts-next-btn {
       width: 100%;
-      height: 50px;
+      height: 52px;
       border-radius: 999px;
       border: none;
       background: var(--accent);
@@ -317,70 +312,131 @@
       color: var(--text-muted);
     }
 
-    /* راهنمای کوتاه بخش‌های اصلی داخل برنامه (فقط یک‌بار پس از ورود اولیه) */
-    .coach-banner {
-      display: none;
-      margin: 4px 22px 10px;
-      background: var(--surface);
-      border: 1px solid rgba(168, 85, 247, 0.35);
-      border-radius: 22px;
-      padding: 14px 16px;
-      z-index: 25;
+    /* Overlay تیره و کارت شناورِ Spotlight در تور داخل برنامه */
+    .tour-scrim {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 2, 6, 0.76);
+      z-index: 42;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.18s ease-out, visibility 0.18s ease-out;
     }
 
-    .coach-banner.show {
-      display: block;
-      animation: viewFade 0.16s ease-out;
+    [data-theme="light"] .tour-scrim {
+      background: rgba(12, 14, 24, 0.62);
     }
 
-    .coach-step-tag {
-      font-size: 0.7rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 3px;
+    .tour-scrim.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
     }
 
-    .coach-title {
-      font-size: 0.94rem;
-      font-weight: 700;
-      margin-bottom: 4px;
+    .spotlight-active {
+      position: relative !important;
+      z-index: 65 !important;
+      box-shadow: 0 0 0 3px var(--accent), 0 0 28px rgba(168, 85, 247, 0.35) !important;
     }
 
-    .coach-desc {
-      font-size: 0.79rem;
-      color: var(--text-muted);
-      line-height: 1.65;
-      margin-bottom: 12px;
+    .tour-floating-card {
+      position: fixed;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 40px);
+      max-width: 420px;
+      background: var(--surface-solid);
+      border: 1px solid rgba(168, 85, 247, 0.42);
+      border-radius: 26px;
+      padding: 18px 18px 16px;
+      z-index: 75;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.18s ease-out, visibility 0.18s ease-out;
     }
 
-    .coach-actions {
+    .tour-floating-card.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+    }
+
+    .tour-floating-card.pos-top {
+      top: 82px;
+    }
+
+    .tour-floating-card.pos-mid {
+      top: 112px;
+    }
+
+    .tour-floating-card.pos-bottom {
+      bottom: 98px;
+    }
+
+    .tour-card-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      margin-bottom: 6px;
     }
 
-    .coach-skip {
+    .tour-card-step {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .tour-card-skip {
       background: none;
       border: none;
       color: var(--text-muted);
       font-family: inherit;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 600;
       cursor: pointer;
-      padding: 4px 6px;
+      padding: 2px 6px;
     }
 
-    .coach-next {
+    .tour-card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .tour-card-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 14px;
+    }
+
+    .tour-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .tour-card-next {
       background: var(--accent);
       color: #ffffff;
       border: none;
-      padding: 7px 16px;
+      padding: 8px 20px;
       border-radius: 999px;
       font-family: inherit;
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
+    }
+
+    .tour-card-wait-hint {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
     }
 
     /* تصویر پس‌زمینه اختصاصی هر تم - هر دو از اول در DOM آماده‌اند تا بدون تاخیر عوض شوند */
@@ -498,6 +554,7 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
+      border-radius: 12px;
     }
 
     .menu-btn:active {
@@ -507,7 +564,7 @@
     /* تیتر اصلی */
     .hero-title {
       direction: ltr;
-      padding: 36px 24px 12px;
+      padding: 56px 24px 16px;
       flex-shrink: 0;
     }
 
@@ -572,6 +629,7 @@
       direction: ltr;
       margin: auto 0;
       padding: 14px 34px 18px 22px;
+      border-radius: 28px;
     }
 
     .timeline-rail {
@@ -1817,6 +1875,7 @@
       font-size: 0.87rem;
       font-weight: 600;
       cursor: pointer;
+      border-radius: 999px;
     }
 
     .nav-item.active {
@@ -2317,27 +2376,25 @@
     <video id="splash-video" src="./ldscreen.mp4" autoplay muted playsinline preload="auto"></video>
   </div>
 
-  <!-- مرحله ۱ ورود اولیه: خوش‌آمدگویی -->
+  <!-- مرحله ۱ ورود اولیه: خوش‌آمدگویی مینیمال و خاص -->
   <section class="full-theme-screen" id="welcome-screen">
     <div>
-      <div class="fts-top-actions">
-        <span class="fts-tag">NOX</span>
+      <div class="fts-top-row">
+        <span class="fts-brand-mark">N O X</span>
       </div>
       <div class="fts-title-row">
         <span class="fts-bar"></span>
         <h1>به NOX خوش اومدی</h1>
       </div>
-      <p class="fts-sub">یک فضای ساده، آفلاین و متمرکز برای پیش بردن روزت بدون شلوغ‌کاری.</p>
+      <p class="fts-sub">کمتر شلوغ کن، بیشتر با حواس جمع پیش برو.</p>
     </div>
 
-    <div class="fts-options">
-      <div class="fts-info-card">
-        <div class="fts-info-title">کمتر پراکنده شو، بیشتر پیش برو</div>
-        <div class="fts-info-desc">روزت به سه بازه زمانی روشن تقسیم می‌شه تا فقط روی همین الان تمرکز کنی.</div>
+    <div class="fts-editorial-body">
+      <div class="fts-editorial-line">
+        به‌جای یک لیست بی‌پایان که کل روز را پر می‌کند، روزت را به سه تکه روشن تقسیم کن.
       </div>
-      <div class="fts-info-card">
-        <div class="fts-info-title">کاملاً آفلاین و شخصی</div>
-        <div class="fts-info-desc">همه تسک‌ها، یادداشت‌ها و آمارت فقط روی گوشی خودت ذخیره می‌شن.</div>
+      <div class="fts-editorial-muted">
+        کاملاً آفلاین، سبک و بی‌حاشیه — هر چه می‌نویسی و می‌سازی فقط روی دستگاه خودت می‌ماند.
       </div>
     </div>
 
@@ -2347,12 +2404,11 @@
     </div>
   </section>
 
-  <!-- مرحله ۲ ورود اولیه: انتخاب تم (همان بخش انتخاب تم با بعدی و رد کردن) -->
+  <!-- مرحله ۲ ورود اولیه: انتخاب تم (بدون دکمه رد کردن در این مرحله) -->
   <section class="full-theme-screen" id="theme-screen">
     <div>
-      <div class="fts-top-actions">
-        <span class="fts-tag">NOX</span>
-        <button type="button" class="fts-skip-btn" onclick="skipOnboardingFlow()">رد کردن</button>
+      <div class="fts-top-row">
+        <span class="fts-brand-mark">N O X</span>
       </div>
       <div class="fts-title-row">
         <span class="fts-bar"></span>
@@ -2391,28 +2447,26 @@
     </div>
   </section>
 
-  <!-- مرحله ۳ ورود اولیه: معرفی کوتاه برنامه (با بعدی و رد کردن) -->
+  <!-- مرحله ۳ ورود اولیه: معرفی کوتاه برنامه (از این مرحله به بعد گزینه رد کردن فعال است) -->
   <section class="full-theme-screen" id="about-screen">
     <div>
-      <div class="fts-top-actions">
-        <span class="fts-tag">درباره NOX</span>
+      <div class="fts-top-row">
+        <span class="fts-brand-mark">N O X</span>
         <button type="button" class="fts-skip-btn" onclick="skipOnboardingFlow()">رد کردن</button>
       </div>
       <div class="fts-title-row">
         <span class="fts-bar"></span>
         <h1>NOX چیه؟</h1>
       </div>
-      <p class="fts-sub">یک برنامه‌ریز ساده بر اساس بازه‌های روزانه همراه با یادداشت.</p>
+      <p class="fts-sub">یک فضای جمع‌وجور برای کارهای روزانه و یادداشت‌های سریع.</p>
     </div>
 
-    <div class="fts-options">
-      <div class="fts-info-card">
-        <div class="fts-info-title">سه باکس مشخص در روز</div>
-        <div class="fts-info-desc">کارهای هر روز رو تو سه بازه‌ی ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰ می‌چینی تا همه‌چیز جمع‌وجور و قابل انجام باشه.</div>
+    <div class="fts-editorial-body">
+      <div class="fts-editorial-line">
+        روزت به سه بازه ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰ تقسیم می‌شه تا فقط روی همین الان تصمیم بگیری.
       </div>
-      <div class="fts-info-card">
-        <div class="fts-info-title">یادداشت، دسته و آمار (اختیاری)</div>
-        <div class="fts-info-desc">حرفات رو تو یادداشت‌ها بنویس و اگه خواستی با ساخت دسته، روند عملکردت رو تو آمار ببین.</div>
+      <div class="fts-editorial-muted">
+        یادداشت‌ها، دسته‌بندی و آمار هم همه‌جا در دسترس‌اند؛ ساده، اختیاری و بدون مزاحمت.
       </div>
     </div>
 
@@ -2421,6 +2475,18 @@
       <div class="fts-footer">آفلاین و سبک</div>
     </div>
   </section>
+
+  <!-- Overlay تیره و کارت شناورِ Spotlight -->
+  <div class="tour-scrim" id="tour-scrim"></div>
+  <div class="tour-floating-card" id="tour-floating-card">
+    <div class="tour-card-head">
+      <span class="tour-card-step" id="tour-card-step"></span>
+      <button type="button" class="tour-card-skip" onclick="endSpotlightTour()">رد کردن</button>
+    </div>
+    <div class="tour-card-title" id="tour-card-title"></div>
+    <div class="tour-card-desc" id="tour-card-desc"></div>
+    <div class="tour-card-footer" id="tour-card-footer"></div>
+  </div>
 
   <!-- لایه‌های پس‌زمینه هر تم (از اول لود می‌شوند تا سوییچ تم بدون تاخیر باشد) -->
   <div class="wallpaper-layer wallpaper-dark" id="wallpaper-dark"></div>
@@ -2439,7 +2505,7 @@
         </div>
         <div class="date-day" id="date-day"></div>
       </div>
-      <button class="menu-btn" onclick="toggleDrawer(true)" aria-label="منو">
+      <button class="menu-btn" id="main-menu-btn" onclick="handleMenuButtonClick()" aria-label="منو">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
           <line x1="3" y1="7" x2="21" y2="7"></line>
           <line x1="3" y1="12" x2="21" y2="12"></line>
@@ -2447,17 +2513,6 @@
         </svg>
       </button>
     </header>
-
-    <!-- راهنمای کوتاه بخش‌های اصلی پس از ورود اولیه -->
-    <div class="coach-banner" id="coach-banner">
-      <div class="coach-step-tag" id="coach-step-tag"></div>
-      <div class="coach-title" id="coach-title"></div>
-      <div class="coach-desc" id="coach-desc"></div>
-      <div class="coach-actions">
-        <button type="button" class="coach-skip" onclick="dismissCoachTour()">رد کردن</button>
-        <button type="button" class="coach-next" id="coach-next-btn" onclick="advanceCoachTour()">بعدی</button>
-      </div>
-    </div>
 
     <!-- ویو ۱: خانه -->
     <section id="view-home" class="view active">
@@ -2469,7 +2524,7 @@
         <p id="hero-sub-text">سه بازه مشخص، برای یک روز متمرکز.</p>
       </div>
 
-      <div class="boxes-stage">
+      <div class="boxes-stage" id="home-boxes-stage">
         <div class="timeline-rail"></div>
         <div class="boxes-container">
           <!-- باکس اول -->
@@ -2767,7 +2822,7 @@
         <h2 class="page-heading">تنظیمات</h2>
         <p class="page-sub">مدیریت رفتار باکس‌ها و فایل‌های اطلاعاتی برنامه.</p>
 
-        <button class="drawer-item" onclick="toggleRollingTasks()">
+        <button class="drawer-item" id="settings-rolling-btn" onclick="toggleRollingTasks()">
           <span class="drawer-item-right">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
             <span class="drawer-toggle-text">
@@ -2820,7 +2875,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5L12 3z"></path></svg>
         <span>خانه</span>
       </button>
-      <button class="nav-item" id="nav-notes" onclick="switchTab('notes')">
+      <button class="nav-item" id="nav-notes" id-tour="notes-tab" onclick="switchTab('notes')">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <rect x="4" y="3" width="16" height="18" rx="2.5"></rect>
           <line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="13" y2="16"></line>
@@ -2999,28 +3054,10 @@
     let categoriesPage = 1;
     const CAT_TASKS_PER_PAGE = 20;
 
-    // وضعیت ورود اولیه و راهنمای کوتاه داخل برنامه
+    // وضعیت ورود اولیه و تور شناور Spotlight
+    // فازها: null | 'boxes' | 'notes' | 'menu_wait' | 'menu_open' | 'rolling'
     let selectedOnboardingTheme = 'dark';
-    let shouldStartCoachTour = false;
-    let coachStepIndex = 0;
-
-    const COACH_STEPS = [
-      {
-        tag: '۱ از ۳ • بازه‌های روز',
-        title: 'سه باکس برای تمرکز بیشتر',
-        desc: 'روزت به سه بازه ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰ تقسیم شده. فقط تو بازه فعال همون لحظه می‌تونی تسک بنویسی یا پاک کنی و ساعت ۲ شب باکس‌ها برای روز بعد خالی می‌شن.'
-      },
-      {
-        tag: '۲ از ۳ • یادداشت‌ها',
-        title: 'یادداشت‌های ساده و سریع',
-        desc: 'از نوار پایین به «یادداشت‌ها» برو تا حرف‌ها و متن‌هات رو بنویسی. دسته گذاشتن روش کاملاً اختیاریه و با ذره‌بین هم می‌تونی بگردی.'
-      },
-      {
-        tag: '۳ از ۳ • منو و تنظیمات',
-        title: 'دسته‌بندی، آمار و تنظیمات',
-        desc: 'از منوی بالا می‌تونی دسته بسازی، آمار ببینی یا وارد تنظیمات بشی تا رولینگ تسک، بکاپ، بازیابی و پاکسازی رو مدیریت کنی.'
-      }
-    ];
+    let spotlightPhase = null;
 
     // وضعیت موقتِ صرفاً تمرینی در صفحه آموزش استفاده
     let guideDemoSwitchOn = false;
@@ -3278,7 +3315,7 @@
       return div.innerHTML;
     }
 
-    // ==================== ورود اولیه (Onboarding) و راهنمای کوتاه ====================
+    // ==================== ورود اولیه و تور شناور Spotlight ====================
     function syncOnboardingThemeCards(theme) {
       document.getElementById('fts-card-dark').classList.toggle('selected', theme === 'dark');
       document.getElementById('fts-card-light').classList.toggle('selected', theme === 'light');
@@ -3305,54 +3342,103 @@
     async function skipOnboardingFlow() {
       await setTheme(selectedOnboardingTheme);
       await dbPut('settings', { key: 'onboardingDone', value: true });
-      shouldStartCoachTour = false;
       document.getElementById('welcome-screen').classList.remove('show');
       document.getElementById('theme-screen').classList.remove('show');
       document.getElementById('about-screen').classList.remove('show');
-      document.getElementById('coach-banner').classList.remove('show');
+      endSpotlightTour();
     }
 
     async function finishOnboardingIntoApp() {
       await setTheme(selectedOnboardingTheme);
       await dbPut('settings', { key: 'onboardingDone', value: true });
       document.getElementById('about-screen').classList.remove('show');
-      shouldStartCoachTour = true;
-      coachStepIndex = 0;
-      renderCoachStep();
+      startSpotlightPhase('boxes');
     }
 
-    function renderCoachStep() {
-      const banner = document.getElementById('coach-banner');
-      if (!shouldStartCoachTour || currentView !== 'view-home') {
-        banner.classList.remove('show');
+    function clearSpotlightHighlights() {
+      document.querySelectorAll('.spotlight-active').forEach(el => {
+        el.classList.remove('spotlight-active');
+      });
+    }
+
+    function startSpotlightPhase(phase) {
+      spotlightPhase = phase;
+      clearSpotlightHighlights();
+
+      const scrim = document.getElementById('tour-scrim');
+      const card = document.getElementById('tour-floating-card');
+      const stepEl = document.getElementById('tour-card-step');
+      const titleEl = document.getElementById('tour-card-title');
+      const descEl = document.getElementById('tour-card-desc');
+      const footerEl = document.getElementById('tour-card-footer');
+
+      if (!phase) {
+        scrim.classList.remove('show');
+        card.classList.remove('show');
         return;
       }
-      const step = COACH_STEPS[coachStepIndex];
-      if (!step) {
-        dismissCoachTour();
-        return;
+
+      scrim.classList.add('show');
+      card.classList.remove('pos-top', 'pos-mid', 'pos-bottom');
+
+      if (phase === 'boxes') {
+        document.getElementById('home-boxes-stage').classList.add('spotlight-active');
+        card.classList.add('pos-top');
+        stepEl.textContent = '۱ از ۴';
+        titleEl.textContent = 'سه باکس برای سه تکه روز';
+        descEl.textContent = 'کارهای روزت بین ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰ می‌چرخن. فقط تو بازه فعال همون لحظه می‌تونی تسک بنویسی یا پاک کنی و ساعت ۲ شب باکس‌ها برای روز تازه تمیز می‌شن.';
+        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('notes')">بعدی</button>`;
+      } else if (phase === 'notes') {
+        document.getElementById('nav-notes').classList.add('spotlight-active');
+        card.classList.add('pos-bottom');
+        stepEl.textContent = '۲ از ۴';
+        titleEl.textContent = 'یادداشت‌ها؛ سریع و بی‌حاشیه';
+        descEl.textContent = 'هر فکر، متن یا ایده بلندتری رو اینجا می‌نویسی. دسته‌بندی کردن و جستجو هم کاملاً اختیاری و دم‌دستته.';
+        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('menu_wait')">بعدی</button>`;
+      } else if (phase === 'menu_wait') {
+        document.getElementById('main-menu-btn').classList.add('spotlight-active');
+        card.classList.add('pos-mid');
+        stepEl.textContent = '۳ از ۴';
+        titleEl.textContent = 'این سه خط بالا منوی NOX است';
+        descEl.textContent = 'روش کلیک کن تا منو باز شه و بقیه بخش‌ها رو ببینی.';
+        footerEl.innerHTML = `<span class="tour-card-wait-hint">روی دکمه منو بزن...</span>`;
+      } else if (phase === 'menu_open') {
+        document.getElementById('drawer').classList.add('spotlight-active');
+        card.classList.add('pos-bottom');
+        stepEl.textContent = '۳ از ۴ • گزینه‌های منو';
+        titleEl.textContent = 'دسته‌بندی، آمار، آموزش و تنظیمات';
+        descEl.textContent = 'اینجا می‌تونی تم رو عوض کنی، دسته و آمار اختیاری بسازی یا وارد تنظیمات بشی.';
+        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="goToRollingSpotlightStep()">بعدی</button>`;
+      } else if (phase === 'rolling') {
+        document.getElementById('settings-rolling-btn').classList.add('spotlight-active');
+        card.classList.add('pos-bottom');
+        stepEl.textContent = '۴ از ۴';
+        titleEl.textContent = 'رولینگ تسک';
+        descEl.textContent = 'اگه روشن باشه، تسک‌های تیک‌نخورده وقتی وقت باکس تموم شه خودکار می‌رن باکس بعدی.';
+        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="endSpotlightTour()">شروع کن</button>`;
       }
-      document.getElementById('coach-step-tag').textContent = step.tag;
-      document.getElementById('coach-title').textContent = step.title;
-      document.getElementById('coach-desc').textContent = step.desc;
-      document.getElementById('coach-next-btn').textContent =
-        coachStepIndex === COACH_STEPS.length - 1 ? 'متوجه شدم' : 'بعدی';
-      banner.classList.add('show');
+
+      card.classList.add('show');
     }
 
-    function advanceCoachTour() {
-      if (coachStepIndex < COACH_STEPS.length - 1) {
-        coachStepIndex++;
-        renderCoachStep();
-      } else {
-        dismissCoachTour();
-      }
+    async function goToRollingSpotlightStep() {
+      toggleDrawer(false);
+      await openSubPage('settings');
+      startSpotlightPhase('rolling');
     }
 
-    function dismissCoachTour() {
-      shouldStartCoachTour = false;
-      coachStepIndex = 0;
-      document.getElementById('coach-banner').classList.remove('show');
+    function endSpotlightTour() {
+      spotlightPhase = null;
+      clearSpotlightHighlights();
+      document.getElementById('tour-scrim').classList.remove('show');
+      document.getElementById('tour-floating-card').classList.remove('show');
+    }
+
+    function handleMenuButtonClick() {
+      toggleDrawer(true);
+      if (spotlightPhase === 'menu_wait') {
+        startSpotlightPhase('menu_open');
+      }
     }
 
     // ==================== المان‌های تمرینی صفحه آموزش (صرفاً موقت) ====================
@@ -3753,11 +3839,6 @@
       document.getElementById('fab-new-note').classList.toggle('visible', viewId === 'view-notes');
       const canAddTask = (viewId === 'view-box-detail' && currentBoxId && !getBoxLockState(currentBoxId).locked);
       document.getElementById('fab-new-task').classList.toggle('visible', canAddTask);
-      if (shouldStartCoachTour && viewId === 'view-home') {
-        renderCoachStep();
-      } else {
-        document.getElementById('coach-banner').classList.remove('show');
-      }
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
