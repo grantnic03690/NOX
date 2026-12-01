@@ -258,6 +258,10 @@
       background: var(--accent-soft);
     }
 
+    .fts-option-card:active {
+      border-color: var(--accent);
+    }
+
     .fts-opt-left {
       display: flex;
       align-items: center;
@@ -312,20 +316,28 @@
       color: var(--text-muted);
     }
 
-    /* Overlay تیره و کارت شناورِ Spotlight در تور داخل برنامه */
+    /* حالت تور فعال: کل صفحه غیرقابل تعامل می‌شود به جز المانِ روشن‌شده و کارت شناور */
+    body.tour-active .app-content {
+      pointer-events: none;
+    }
+
+    body.tour-active .drawer {
+      pointer-events: none;
+    }
+
     .tour-scrim {
       position: fixed;
       inset: 0;
-      background: rgba(2, 2, 6, 0.76);
-      z-index: 42;
+      background: rgba(2, 2, 6, 0.74);
+      z-index: 45;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.18s ease-out, visibility 0.18s ease-out;
+      transition: opacity 0.16s ease-out, visibility 0.16s ease-out;
     }
 
     [data-theme="light"] .tour-scrim {
-      background: rgba(12, 14, 24, 0.62);
+      background: rgba(12, 14, 24, 0.58);
     }
 
     .tour-scrim.show {
@@ -334,10 +346,63 @@
       pointer-events: auto;
     }
 
-    .spotlight-active {
-      position: relative !important;
-      z-index: 65 !important;
-      box-shadow: 0 0 0 3px var(--accent), 0 0 28px rgba(168, 85, 247, 0.35) !important;
+    /* المان روشن‌شده: دقیقاً به رنگ و وضوح عادی برمی‌گردد و با کادر بنفش ظریف مشخص می‌شود */
+    .tour-focus-target {
+      position: relative;
+      z-index: 62 !important;
+      pointer-events: none !important;
+      background-color: var(--surface-solid);
+      outline: 1.5px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .tour-focus-interactive {
+      pointer-events: auto !important;
+      cursor: pointer !important;
+    }
+
+    /* هنگام هایلایت باکس‌ها، هر کارت باکس به رنگ و کپسول خودش روشن بماند */
+    #home-boxes-stage.tour-focus-target {
+      background-color: transparent !important;
+      outline: none !important;
+    }
+
+    #home-boxes-stage.tour-focus-target .box-card {
+      background:
+        radial-gradient(circle at 92% 50%, var(--box-glow) 0%, transparent 36%),
+        var(--surface-solid) !important;
+      border-color: var(--border);
+      border-right-color: var(--box-rim);
+      outline: 1.5px solid rgba(168, 85, 247, 0.65);
+      outline-offset: 0px;
+    }
+
+    #nav-notes.tour-focus-target {
+      background-color: var(--surface-solid) !important;
+      color: var(--accent) !important;
+      border-radius: 999px;
+      outline: 1.5px solid var(--accent);
+      outline-offset: -2px;
+    }
+
+    #main-menu-btn.tour-focus-target {
+      background-color: var(--surface-solid) !important;
+      color: var(--text) !important;
+      opacity: 1 !important;
+      border-radius: 12px;
+      outline: 1.5px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .drawer.tour-focus-target {
+      z-index: 62 !important;
+      outline: none !important;
+    }
+
+    #settings-rolling-btn.tour-focus-target {
+      background-color: var(--surface-solid) !important;
+      outline: 1.5px solid var(--accent);
+      outline-offset: 1px;
     }
 
     .tour-floating-card {
@@ -347,29 +412,28 @@
       width: calc(100% - 40px);
       max-width: 420px;
       background: var(--surface-solid);
-      border: 1px solid rgba(168, 85, 247, 0.42);
+      border: 1px solid rgba(168, 85, 247, 0.35);
       border-radius: 26px;
       padding: 18px 18px 16px;
-      z-index: 75;
+      z-index: 80;
+      pointer-events: auto;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
       opacity: 0;
       visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.18s ease-out, visibility 0.18s ease-out;
+      transition: opacity 0.16s ease-out, visibility 0.16s ease-out;
     }
 
     .tour-floating-card.show {
       opacity: 1;
       visibility: visible;
-      pointer-events: auto;
     }
 
     .tour-floating-card.pos-top {
-      top: 82px;
+      top: 86px;
     }
 
     .tour-floating-card.pos-mid {
-      top: 112px;
+      top: 118px;
     }
 
     .tour-floating-card.pos-bottom {
@@ -2875,7 +2939,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5L12 3z"></path></svg>
         <span>خانه</span>
       </button>
-      <button class="nav-item" id="nav-notes" id-tour="notes-tab" onclick="switchTab('notes')">
+      <button class="nav-item" id="nav-notes" onclick="switchTab('notes')">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
           <rect x="4" y="3" width="16" height="18" rx="2.5"></rect>
           <line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="13" y2="16"></line>
@@ -3356,8 +3420,8 @@
     }
 
     function clearSpotlightHighlights() {
-      document.querySelectorAll('.spotlight-active').forEach(el => {
-        el.classList.remove('spotlight-active');
+      document.querySelectorAll('.tour-focus-target').forEach(el => {
+        el.classList.remove('tour-focus-target', 'tour-focus-interactive');
       });
     }
 
@@ -3373,44 +3437,47 @@
       const footerEl = document.getElementById('tour-card-footer');
 
       if (!phase) {
+        document.body.classList.remove('tour-active');
         scrim.classList.remove('show');
         card.classList.remove('show');
         return;
       }
 
+      document.body.classList.add('tour-active');
       scrim.classList.add('show');
       card.classList.remove('pos-top', 'pos-mid', 'pos-bottom');
 
       if (phase === 'boxes') {
-        document.getElementById('home-boxes-stage').classList.add('spotlight-active');
+        document.getElementById('home-boxes-stage').classList.add('tour-focus-target');
         card.classList.add('pos-top');
         stepEl.textContent = '۱ از ۴';
         titleEl.textContent = 'سه باکس برای سه تکه روز';
         descEl.textContent = 'کارهای روزت بین ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰ می‌چرخن. فقط تو بازه فعال همون لحظه می‌تونی تسک بنویسی یا پاک کنی و ساعت ۲ شب باکس‌ها برای روز تازه تمیز می‌شن.';
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('notes')">بعدی</button>`;
       } else if (phase === 'notes') {
-        document.getElementById('nav-notes').classList.add('spotlight-active');
+        document.getElementById('nav-notes').classList.add('tour-focus-target');
         card.classList.add('pos-bottom');
         stepEl.textContent = '۲ از ۴';
         titleEl.textContent = 'یادداشت‌ها؛ سریع و بی‌حاشیه';
         descEl.textContent = 'هر فکر، متن یا ایده بلندتری رو اینجا می‌نویسی. دسته‌بندی کردن و جستجو هم کاملاً اختیاری و دم‌دستته.';
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('menu_wait')">بعدی</button>`;
       } else if (phase === 'menu_wait') {
-        document.getElementById('main-menu-btn').classList.add('spotlight-active');
+        const menuBtn = document.getElementById('main-menu-btn');
+        menuBtn.classList.add('tour-focus-target', 'tour-focus-interactive');
         card.classList.add('pos-mid');
         stepEl.textContent = '۳ از ۴';
         titleEl.textContent = 'این سه خط بالا منوی NOX است';
-        descEl.textContent = 'روش کلیک کن تا منو باز شه و بقیه بخش‌ها رو ببینی.';
+        descEl.textContent = 'روش کلیک کن تا منو باز شه و گزینه‌هاش رو ببینی.';
         footerEl.innerHTML = `<span class="tour-card-wait-hint">روی دکمه منو بزن...</span>`;
       } else if (phase === 'menu_open') {
-        document.getElementById('drawer').classList.add('spotlight-active');
+        document.getElementById('drawer').classList.add('tour-focus-target');
         card.classList.add('pos-bottom');
-        stepEl.textContent = '۳ از ۴ • گزینه‌های منو';
-        titleEl.textContent = 'دسته‌بندی، آمار، آموزش و تنظیمات';
+        stepEl.textContent = '۳ از ۴ • منو';
+        titleEl.textContent = 'تم، دسته‌بندی، آمار، آموزش و تنظیمات';
         descEl.textContent = 'اینجا می‌تونی تم رو عوض کنی، دسته و آمار اختیاری بسازی یا وارد تنظیمات بشی.';
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="goToRollingSpotlightStep()">بعدی</button>`;
       } else if (phase === 'rolling') {
-        document.getElementById('settings-rolling-btn').classList.add('spotlight-active');
+        document.getElementById('settings-rolling-btn').classList.add('tour-focus-target');
         card.classList.add('pos-bottom');
         stepEl.textContent = '۴ از ۴';
         titleEl.textContent = 'رولینگ تسک';
@@ -3430,15 +3497,19 @@
     function endSpotlightTour() {
       spotlightPhase = null;
       clearSpotlightHighlights();
+      document.body.classList.remove('tour-active');
       document.getElementById('tour-scrim').classList.remove('show');
       document.getElementById('tour-floating-card').classList.remove('show');
     }
 
     function handleMenuButtonClick() {
-      toggleDrawer(true);
       if (spotlightPhase === 'menu_wait') {
+        toggleDrawer(true);
         startSpotlightPhase('menu_open');
+        return;
       }
+      if (spotlightPhase) return;
+      toggleDrawer(true);
     }
 
     // ==================== المان‌های تمرینی صفحه آموزش (صرفاً موقت) ====================
@@ -3706,6 +3777,10 @@
 
     // ==================== مدیریت دکمه Back ====================
     function handleBackAction() {
+      if (spotlightPhase) {
+        endSpotlightTour();
+        return true;
+      }
       if (document.getElementById('confirm-modal').classList.contains('show')) {
         closeConfirmModal();
         return true;
