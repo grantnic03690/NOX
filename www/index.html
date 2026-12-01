@@ -2291,6 +2291,11 @@
     let notesSearchQuery = '';
     let activeNoteCatFilter = null;
 
+    const MIN_SPLASH_MS = 3000;
+    const splashStartedAt = Date.now();
+    let appReady = false;
+    let splashHidden = false;
+
     const HERO_PHRASES = [
       { title: 'روزت رو بساز', sub: 'سه بازه مشخص، برای یک روز متمرکز.' },
       { title: 'روزت رو ساده کن', sub: 'کمتر پراکنده شو، بیشتر پیش برو.' },
@@ -2332,7 +2337,14 @@
     const getTaskCatIds = (t) => Array.isArray(t.categoryIds) ? t.categoryIds : (t.categoryId ? [t.categoryId] : []);
     const normalizeFa = (s) => (s || '').toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').trim();
 
-    function hideSplash() {
+    function maybeHideSplash() {
+      if (!appReady || splashHidden) return;
+      const remaining = MIN_SPLASH_MS - (Date.now() - splashStartedAt);
+      if (remaining > 0) {
+        setTimeout(maybeHideSplash, remaining);
+        return;
+      }
+      splashHidden = true;
       const overlay = document.getElementById('splash-overlay');
       if (!overlay) return;
       requestAnimationFrame(() => {
@@ -3595,7 +3607,8 @@
       await syncDayAndRolling();
       renderBadges();
       renderNotes();
-      hideSplash();
+      appReady = true;
+      maybeHideSplash();
     }
 
     startApp();
