@@ -799,6 +799,94 @@
       opacity: 0.85;
     }
 
+    /* دکمه و لیست تسک‌های انجام‌شده قبلی داخل مودال نوشتن تسک */
+    .new-task-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .new-task-top-bar h2 {
+      margin-bottom: 0 !important;
+      text-align: right !important;
+    }
+
+    .btn-past-done {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: var(--accent);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .btn-past-done.visible {
+      display: inline-flex;
+    }
+
+    .btn-past-done:active {
+      opacity: 0.8;
+    }
+
+    .past-done-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 260px;
+      overflow-y: auto;
+      margin-bottom: 12px;
+    }
+
+    .past-done-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      text-align: right;
+      cursor: pointer;
+      font-family: inherit;
+      color: var(--text);
+      width: 100%;
+    }
+
+    [data-theme="light"] .past-done-item {
+      background: var(--surface-2);
+    }
+
+    .past-done-item:active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    .past-done-text {
+      font-size: 0.85rem;
+      font-weight: 600;
+      word-break: break-word;
+      flex: 1;
+    }
+
+    .past-done-add {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
     /* صفحه یادداشت‌ها */
     .notes-wrap, .subpage-wrap {
       padding: 10px 20px 24px;
@@ -1211,18 +1299,18 @@
       padding: 42px 16px;
     }
 
-    /* دسته‌بندی‌ها */
+    /* دسته‌بندی‌ها و صفحه‌بندی */
     .quick-cat-row {
       display: flex;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .cat-pills-wrap {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .cat-pill {
@@ -1234,6 +1322,14 @@
       padding: 6px 12px;
       border-radius: 999px;
       font-size: 0.8rem;
+      cursor: pointer;
+      transition: border-color 0.14s ease, background-color 0.14s ease;
+    }
+
+    .cat-pill.active-filter {
+      background: var(--accent-soft);
+      border-color: rgba(168, 85, 247, 0.5);
+      font-weight: 700;
     }
 
     .cat-pill-dot {
@@ -1273,6 +1369,7 @@
     .cat-task-title {
       font-size: 0.9rem;
       margin-bottom: 2px;
+      word-break: break-word;
     }
 
     .cat-task-meta {
@@ -1301,6 +1398,36 @@
     .cat-assign-chip.assigned {
       font-weight: 600;
       border-color: transparent;
+    }
+
+    .pagination-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      direction: ltr;
+    }
+
+    .page-num-btn {
+      min-width: 36px;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .page-num-btn.active {
+      background: var(--accent-soft);
+      border-color: rgba(168, 85, 247, 0.5);
+      color: var(--accent);
     }
 
     /* آمار */
@@ -1889,13 +2016,6 @@
       line-height: 1.65;
     }
 
-    .modal-field-label {
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      margin-bottom: 8px;
-      display: block;
-    }
-
     .modal-chips-scroll {
       display: flex;
       flex-wrap: wrap;
@@ -2319,13 +2439,14 @@
       </div>
       <div class="subpage-wrap">
         <h2 class="page-heading">دسته‌بندی‌ها</h2>
-        <p class="page-sub">بدون محدودیت دسته‌بندی بساز و روی هر تسک بزن تا بهش وصلش کنی.</p>
+        <p class="page-sub">دسته‌بندی بساز، روی هر دسته بزن تا فیلتر شه، یا روی هر تسک کلیک کن تا دسته‌بندی بهش بدی.</p>
         <div class="quick-cat-row">
           <input type="text" id="page-new-cat-input" placeholder="اسم دسته‌بندی جدید...">
           <button class="btn-small" onclick="createCategoryFromPage()">ساخت</button>
         </div>
         <div class="cat-pills-wrap" id="cat-pills-wrap"></div>
         <div id="cat-tasks-list"></div>
+        <div class="pagination-bar" id="cat-pagination"></div>
       </div>
     </section>
 
@@ -2587,22 +2708,29 @@
   <!-- مودال نوشتن تسک جدید -->
   <div class="modal-overlay" id="new-task-modal" onclick="if(event.target===this) closeNewTaskModal()">
     <div class="modal-box">
-      <h2>نوشتن تسک</h2>
+      <div class="new-task-top-bar">
+        <h2 id="new-task-modal-heading">نوشتن تسک</h2>
+        <button type="button" class="btn-past-done" id="btn-past-done-tasks" onclick="togglePastDonePicker()">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          <span id="btn-past-done-label">تسک‌های انجام‌شده</span>
+        </button>
+      </div>
       <p id="new-task-modal-box-name"></p>
 
-      <input type="text" id="new-task-name-input" placeholder="اسم تسک..." style="margin-bottom: 14px;">
-
-      <span class="modal-field-label">دسته‌بندی (اختیاری)</span>
-      <div class="modal-chips-scroll" id="new-task-cat-chips"></div>
-
-      <div class="modal-new-cat-row">
-        <input type="text" id="new-task-quick-cat-input" placeholder="ساخت دسته‌بندی جدید...">
-        <button class="btn-small" onclick="createCatInNewTaskModal()">ساخت</button>
+      <div id="new-task-create-form">
+        <input type="text" id="new-task-name-input" placeholder="اسم تسک..." style="margin-bottom: 12px;">
+        <div class="modal-chips-scroll" id="new-task-cat-chips"></div>
+        <div class="modal-actions-row">
+          <button class="btn-modal-cancel" onclick="closeNewTaskModal()">لغو</button>
+          <button class="btn-modal-confirm" onclick="submitNewTaskModal()">ثبت تسک</button>
+        </div>
       </div>
 
-      <div class="modal-actions-row">
-        <button class="btn-modal-cancel" onclick="closeNewTaskModal()">لغو</button>
-        <button class="btn-modal-confirm" onclick="submitNewTaskModal()">ثبت تسک</button>
+      <div id="new-task-past-done-form" style="display: none;">
+        <div class="past-done-list" id="past-done-tasks-list"></div>
+        <div class="modal-actions-row">
+          <button class="btn-modal-cancel" onclick="togglePastDonePicker(false)">بازگشت</button>
+        </div>
       </div>
     </div>
   </div>
@@ -2613,10 +2741,6 @@
       <h2>انتخاب دسته‌بندی‌ها</h2>
       <p id="cat-modal-task-name"></p>
       <div class="modal-cat-list" id="cat-modal-options"></div>
-      <div class="modal-new-cat-row">
-        <input type="text" id="new-cat-input" placeholder="اسم دسته‌بندی جدید...">
-        <button class="btn-small" onclick="createAndAssignCategory()">ساخت</button>
-      </div>
       <button class="modal-done-btn" onclick="closeCatModal()">تایید</button>
     </div>
   </div>
@@ -2643,6 +2767,7 @@
     let currentBoxId = null;
     let selectedTaskForCat = null;
     let newTaskSelectedCatIds = [];
+    let pastDonePickerOpen = false;
     let rollingTasksEnabled = false;
     let currentStatsPeriod = 'week';
     let pendingRestoreData = null;
@@ -2654,6 +2779,11 @@
     let notesSearchOpen = false;
     let notesSearchQuery = '';
     let activeNoteCatFilter = null;
+
+    // وضعیت فیلتر و صفحه‌بندی بخش دسته‌بندی‌ها
+    let activeTaskCatFilter = null;
+    let categoriesPage = 1;
+    const CAT_TASKS_PER_PAGE = 20;
 
     // وضعیت موقتِ صرفاً تمرینی در صفحه آموزش استفاده
     let guideDemoSwitchOn = false;
@@ -3055,6 +3185,9 @@
         rollingTasksEnabled = !!(savedRolling && savedRolling.value === true);
         updateRollingToggleUI();
 
+        activeTaskCatFilter = null;
+        categoriesPage = 1;
+
         await syncDayAndRolling();
         switchTab('home');
         renderBadges();
@@ -3081,6 +3214,8 @@
           ]);
           notesSearchQuery = '';
           activeNoteCatFilter = null;
+          activeTaskCatFilter = null;
+          categoriesPage = 1;
           editingNoteId = null;
           editorNoteCatId = null;
           document.getElementById('notes-search-input').value = '';
@@ -3185,6 +3320,10 @@
         return true;
       }
       if (document.getElementById('new-task-modal').classList.contains('show')) {
+        if (pastDonePickerOpen) {
+          togglePastDonePicker(false);
+          return true;
+        }
         closeNewTaskModal();
         return true;
       }
@@ -3332,6 +3471,7 @@
       toggleDrawer(false);
       await syncDayAndRolling();
       if (page === 'categories') {
+        categoriesPage = 1;
         showView('view-categories');
         renderCategoriesView();
       } else if (page === 'stats') {
@@ -3437,19 +3577,19 @@
       }).join('');
     }
 
-    // ==================== مودال نوشتن تسک جدید ====================
+    // ==================== مودال نوشتن تسک جدید و تکرار تسک‌های انجام‌شده ====================
     async function renderNewTaskCatChips() {
       const categories = await dbGetAll('categories');
       const wrap = document.getElementById('new-task-cat-chips');
       if (categories.length === 0) {
-        wrap.innerHTML = '<span style="font-size:0.75rem; color:var(--text-muted);">هنوز دسته‌بندی نساختی (دلخواه)</span>';
+        wrap.innerHTML = '';
         return;
       }
       wrap.innerHTML = categories.map(c => {
         const sel = newTaskSelectedCatIds.includes(c.id);
         const selStyle = sel ? `border-color:${c.color}; background:${c.color}22; color:${c.color};` : '';
         return `
-          <button class="modal-select-chip ${sel ? 'selected' : ''}" style="${selStyle}" onclick="toggleNewTaskCat(${c.id})">
+          <button type="button" class="modal-select-chip ${sel ? 'selected' : ''}" style="${selStyle}" onclick="toggleNewTaskCat(${c.id})">
             <span class="cat-pill-dot" style="background:${c.color}; width:7px; height:7px;"></span>
             <span>${escapeHtml(c.name)}</span>
           </button>
@@ -3457,19 +3597,99 @@
       }).join('');
     }
 
+    async function getCompletedTasksHistory() {
+      const allTasks = await dbGetAll('tasks');
+      // تسک‌های انجام‌شده که در باکس فعال فعلی نیستند (یا همه تسک‌های انجام‌شده قبلی)
+      const doneTasks = allTasks
+        .filter(t => t.done && t.text && t.text.trim().length > 0)
+        .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+
+      // حذف متن‌های تکراری تا لیست تمیز و کاربردی باشد
+      const seen = new Set();
+      const unique = [];
+      for (const t of doneTasks) {
+        const key = t.text.trim();
+        if (!seen.has(key)) {
+          seen.add(key);
+          unique.push(t);
+        }
+      }
+      return unique;
+    }
+
+    async function renderPastDoneTasksList() {
+      const items = await getCompletedTasksHistory();
+      const listEl = document.getElementById('past-done-tasks-list');
+      if (items.length === 0) {
+        listEl.innerHTML = '<div class="empty-msg" style="padding: 20px 8px;">تسک انجام‌شده‌ای یافت نشد.</div>';
+        return;
+      }
+      listEl.innerHTML = items.map(t => `
+        <button type="button" class="past-done-item" onclick="reuseCompletedTask(${t.id})">
+          <span class="past-done-text">${escapeHtml(t.text)}</span>
+          <span class="past-done-add">+ اضافه به امروز</span>
+        </button>
+      `).join('');
+    }
+
+    function togglePastDonePicker(forceState) {
+      const nextState = typeof forceState === 'boolean' ? forceState : !pastDonePickerOpen;
+      pastDonePickerOpen = nextState;
+      document.getElementById('new-task-create-form').style.display = pastDonePickerOpen ? 'none' : 'block';
+      document.getElementById('new-task-past-done-form').style.display = pastDonePickerOpen ? 'block' : 'none';
+      document.getElementById('new-task-modal-heading').textContent = pastDonePickerOpen ? 'تسک‌های انجام‌شده' : 'نوشتن تسک';
+      document.getElementById('btn-past-done-label').textContent = pastDonePickerOpen ? 'نوشتن جدید' : 'انجام‌شده‌ها';
+      if (pastDonePickerOpen) {
+        renderPastDoneTasksList();
+      }
+    }
+
+    async function reuseCompletedTask(sourceTaskId) {
+      if (!currentBoxId || getBoxLockState(currentBoxId).locked) {
+        closeNewTaskModal();
+        renderCurrentBoxTasks();
+        return;
+      }
+      const src = await dbGet('tasks', sourceTaskId);
+      if (!src) return;
+      await dbAdd('tasks', {
+        box: currentBoxId,
+        text: src.text,
+        done: false,
+        archived: false,
+        noxDay: getNoxDayKey(new Date()),
+        categoryIds: getTaskCatIds(src).slice(),
+        createdAt: Date.now()
+      });
+      closeNewTaskModal();
+      renderCurrentBoxTasks();
+      renderBadges();
+      showToast('تسک برای امروز ثبت شد');
+    }
+
     async function openNewTaskModal() {
       if (!currentBoxId || getBoxLockState(currentBoxId).locked) return;
       newTaskSelectedCatIds = [];
+      pastDonePickerOpen = false;
       document.getElementById('new-task-name-input').value = '';
-      document.getElementById('new-task-quick-cat-input').value = '';
+      document.getElementById('new-task-create-form').style.display = 'block';
+      document.getElementById('new-task-past-done-form').style.display = 'none';
+      document.getElementById('new-task-modal-heading').textContent = 'نوشتن تسک';
+      document.getElementById('btn-past-done-label').textContent = 'انجام‌شده‌ها';
+
       const meta = BOX_META[currentBoxId];
       document.getElementById('new-task-modal-box-name').textContent = `${meta.title} (${meta.time})`;
+
+      const doneHistory = await getCompletedTasksHistory();
+      document.getElementById('btn-past-done-tasks').classList.toggle('visible', doneHistory.length > 0);
+
       await renderNewTaskCatChips();
       document.getElementById('new-task-modal').classList.add('show');
       setTimeout(() => document.getElementById('new-task-name-input').focus(), 100);
     }
 
     function closeNewTaskModal() {
+      pastDonePickerOpen = false;
       document.getElementById('new-task-modal').classList.remove('show');
     }
 
@@ -3481,23 +3701,6 @@
       }
       renderNewTaskCatChips();
     }
-
-    async function createCatInNewTaskModal() {
-      if (!currentBoxId || getBoxLockState(currentBoxId).locked) return;
-      const input = document.getElementById('new-task-quick-cat-input');
-      const name = input.value.trim();
-      if (!name) return;
-      const existing = await dbGetAll('categories');
-      const color = getCategoryColor(existing.length);
-      const newId = await dbAdd('categories', { name, color, createdAt: Date.now() });
-      input.value = '';
-      newTaskSelectedCatIds.push(newId);
-      renderNewTaskCatChips();
-    }
-
-    document.getElementById('new-task-quick-cat-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') createCatInNewTaskModal();
-    });
 
     async function submitNewTaskModal() {
       if (!currentBoxId || getBoxLockState(currentBoxId).locked) {
@@ -3886,44 +4089,91 @@
       });
     }
 
-    // ==================== دسته‌بندی‌های تسک ====================
+    // ==================== دسته‌بندی‌های تسک (نمایش همه تسک‌ها + فیلتر + صفحه‌بندی ۲۰تایی) ====================
+    function toggleTaskCatFilter(catId) {
+      activeTaskCatFilter = (activeTaskCatFilter === catId) ? null : catId;
+      categoriesPage = 1;
+      renderCategoriesView();
+    }
+
+    function goToCategoriesPage(pageNum) {
+      categoriesPage = pageNum;
+      renderCategoriesView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     async function renderCategoriesView() {
       const [allTasks, categories] = await Promise.all([dbGetAll('tasks'), dbGetAll('categories')]);
-      const tasks = allTasks.filter(t => !t.archived);
       const catMap = Object.fromEntries(categories.map(c => [c.id, c]));
 
-      document.getElementById('cat-pills-wrap').innerHTML = categories.map(c => `
-        <span class="cat-pill">
-          <span class="cat-pill-dot" style="background:${c.color}"></span>
-          <span>${escapeHtml(c.name)}</span>
-          <button class="cat-pill-del" onclick="requestDeleteCategory(${c.id}, '${escapeHtml(c.name)}')" title="حذف دسته">×</button>
-        </span>
-      `).join('');
+      if (activeTaskCatFilter !== null && !catMap[activeTaskCatFilter]) {
+        activeTaskCatFilter = null;
+      }
+
+      const pillsWrap = document.getElementById('cat-pills-wrap');
+      pillsWrap.innerHTML = categories.map(c => {
+        const isActive = activeTaskCatFilter === c.id;
+        return `
+          <span class="cat-pill ${isActive ? 'active-filter' : ''}" style="${isActive ? `border-color:${c.color}; background:${c.color}22;` : ''}" onclick="toggleTaskCatFilter(${c.id})">
+            <span class="cat-pill-dot" style="background:${c.color}"></span>
+            <span>${escapeHtml(c.name)}</span>
+            <button class="cat-pill-del" onclick="event.stopPropagation(); requestDeleteCategory(${c.id}, '${escapeHtml(c.name)}')" title="حذف دسته">×</button>
+          </span>
+        `;
+      }).join('');
+
+      let filteredTasks = allTasks.slice().sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+      if (activeTaskCatFilter !== null) {
+        filteredTasks = filteredTasks.filter(t => getTaskCatIds(t).includes(activeTaskCatFilter));
+      }
 
       const listEl = document.getElementById('cat-tasks-list');
-      if (tasks.length === 0) {
-        listEl.innerHTML = '<div class="empty-msg">هنوز هیچ تسک فعالی تو باکس‌های امروز نداری.</div>';
+      const pagEl = document.getElementById('cat-pagination');
+
+      if (filteredTasks.length === 0) {
+        listEl.innerHTML = activeTaskCatFilter !== null
+          ? '<div class="empty-msg">تسکی با این دسته‌بندی ثبت نشده.</div>'
+          : '<div class="empty-msg">هنوز هیچ تسکی در برنامه ثبت نشده.</div>';
+        pagEl.innerHTML = '';
         return;
       }
 
-      tasks.sort((a, b) => b.createdAt - a.createdAt);
-      listEl.innerHTML = tasks.map(t => {
+      const totalPages = Math.max(1, Math.ceil(filteredTasks.length / CAT_TASKS_PER_PAGE));
+      if (categoriesPage > totalPages) categoriesPage = totalPages;
+      if (categoriesPage < 1) categoriesPage = 1;
+
+      const startIdx = (categoriesPage - 1) * CAT_TASKS_PER_PAGE;
+      const pageTasks = filteredTasks.slice(startIdx, startIdx + CAT_TASKS_PER_PAGE);
+
+      listEl.innerHTML = pageTasks.map(t => {
         const cats = getTaskCatIds(t).map(id => catMap[id]).filter(Boolean);
         const boxName = BOX_META[t.box]?.title || '';
+        const dateLabel = t.createdAt ? formatFaDate(new Date(t.createdAt)) : '';
+        const metaParts = [boxName, dateLabel].filter(Boolean).join(' • ');
         const chipsHtml = cats.length
           ? cats.map(c => `<span class="cat-assign-chip assigned" style="color:${c.color}; background:${c.color}20">${escapeHtml(c.name)}</span>`).join('')
-          : `<span class="cat-assign-chip">+ دسته‌بندی</span>`;
+          : `<span class="cat-assign-chip">+ انتخاب دسته</span>`;
 
         return `
           <div class="cat-task-card" onclick="openCatModal(${t.id})">
             <div>
               <div class="cat-task-title">${escapeHtml(t.text)}</div>
-              <div class="cat-task-meta">${boxName}</div>
+              <div class="cat-task-meta">${escapeHtml(metaParts)}</div>
             </div>
             <div class="cat-chips-group">${chipsHtml}</div>
           </div>
         `;
       }).join('');
+
+      if (totalPages > 1) {
+        let btns = '';
+        for (let p = 1; p <= totalPages; p++) {
+          btns += `<button type="button" class="page-num-btn ${p === categoriesPage ? 'active' : ''}" onclick="goToCategoriesPage(${p})">${toFaNum(p)}</button>`;
+        }
+        pagEl.innerHTML = btns;
+      } else {
+        pagEl.innerHTML = '';
+      }
     }
 
     async function createCategoryFromPage() {
@@ -3948,7 +4198,12 @@
 
       const selectedIds = getTaskCatIds(task);
       document.getElementById('cat-modal-task-name').textContent = `«${task.text}»`;
-      document.getElementById('cat-modal-options').innerHTML = categories.map(c => {
+      const optionsEl = document.getElementById('cat-modal-options');
+      if (categories.length === 0) {
+        optionsEl.innerHTML = '<div class="empty-msg" style="padding: 16px 8px;">هنوز دسته‌بندی نساختی. از بخش «دسته‌بندی‌ها» دسته بساز.</div>';
+        return;
+      }
+      optionsEl.innerHTML = categories.map(c => {
         const isSelected = selectedIds.includes(c.id);
         return `
           <button class="modal-cat-opt ${isSelected ? 'selected' : ''}" onclick="toggleTaskCategory(${c.id})">
@@ -3961,7 +4216,6 @@
 
     async function openCatModal(taskId) {
       selectedTaskForCat = taskId;
-      document.getElementById('new-cat-input').value = '';
       await renderCatModalOptions();
       document.getElementById('cat-modal').classList.add('show');
     }
@@ -3988,23 +4242,8 @@
       await dbPut('tasks', task);
       await renderCatModalOptions();
       renderCategoriesView();
+      if (currentView === 'view-box-detail') renderCurrentBoxTasks();
     }
-
-    async function createAndAssignCategory() {
-      const input = document.getElementById('new-cat-input');
-      const name = input.value.trim();
-      if (!name) return;
-
-      const existing = await dbGetAll('categories');
-      const color = getCategoryColor(existing.length);
-      const newId = await dbAdd('categories', { name, color, createdAt: Date.now() });
-      input.value = '';
-      await toggleTaskCategory(newId);
-    }
-
-    document.getElementById('new-cat-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') createAndAssignCategory();
-    });
 
     function requestDeleteCategory(catId, catName = '') {
       openConfirmModal({
@@ -4022,6 +4261,10 @@
               delete t.categoryId;
               await dbPut('tasks', t);
             }
+          }
+          if (activeTaskCatFilter === catId) {
+            activeTaskCatFilter = null;
+            categoriesPage = 1;
           }
           renderCategoriesView();
           showToast('دسته‌بندی پاک شد');
