@@ -1006,6 +1006,7 @@
       cursor: pointer;
       flex-shrink: 0;
       color: #ffffff;
+      transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
     }
 
     .task-item.done .check-btn {
@@ -1070,7 +1071,7 @@
       position: fixed;
       bottom: 26px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 10px, 0);
       height: 52px;
       padding: 0 24px;
       border-radius: 999px;
@@ -1087,12 +1088,13 @@
       z-index: 32;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.14s ease-out;
+      transition: opacity 0.18s ease-out, transform 0.2s var(--ease-fast);
     }
 
     .fab-new-task.visible {
       opacity: 1;
       pointer-events: auto;
+      transform: translate3d(-50%, 0, 0);
     }
 
     .fab-new-task:active {
@@ -1245,13 +1247,21 @@
     }
 
     .notes-search-wrap {
-      display: none;
-      margin-bottom: 14px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      margin-bottom: 0;
+      pointer-events: none;
+      transform: translate3d(0, -4px, 0);
+      transition: max-height 0.2s var(--ease-fast), opacity 0.16s ease-out, transform 0.2s var(--ease-fast), margin-bottom 0.2s var(--ease-fast);
     }
 
     .notes-search-wrap.open {
-      display: block;
-      animation: viewFade 0.12s ease-out;
+      max-height: 60px;
+      opacity: 1;
+      margin-bottom: 14px;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
     }
 
     .notes-search-box {
@@ -1421,12 +1431,14 @@
       z-index: 32;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.14s ease-out;
+      transform: translate3d(0, 10px, 0);
+      transition: opacity 0.18s ease-out, transform 0.2s var(--ease-fast);
     }
 
     .fab-new-note.visible {
       opacity: 1;
       pointer-events: auto;
+      transform: translate3d(0, 0, 0);
     }
 
     .fab-new-note:active {
@@ -1731,6 +1743,14 @@
     }
 
     /* فضای اختصاصی داخل هر دسته‌بندی: مینیمال، تمیز و متفاوت از صفحه لیست دسته‌ها */
+    #cat-list-mode,
+    #note-readonly-view,
+    #note-edit-view,
+    #new-task-create-form,
+    #new-task-cat-picker-form {
+      animation: viewFade 0.16s ease-out both;
+    }
+
     #cat-detail-mode {
       padding-bottom: 96px;
       animation: viewFade 0.18s ease-out both;
@@ -1837,7 +1857,7 @@
       position: fixed;
       bottom: 22px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 10px, 0);
       width: calc(100% - 36px);
       max-width: 440px;
       background: var(--nav-bg);
@@ -1850,12 +1870,13 @@
       z-index: 35;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.16s ease-out, border-color 0.16s ease-out;
+      transition: opacity 0.18s ease-out, transform 0.2s var(--ease-fast), border-color 0.16s ease-out;
     }
 
     .cat-task-dock.visible {
       opacity: 1;
       pointer-events: auto;
+      transform: translate3d(-50%, 0, 0);
     }
 
     .cat-task-dock:focus-within {
@@ -2238,16 +2259,17 @@
       position: fixed;
       bottom: 22px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate3d(-50%, 0, 0);
       width: calc(100% - 40px);
       max-width: 432px;
       z-index: 30;
       opacity: 1;
-      transition: opacity 0.14s ease-out;
+      transition: opacity 0.16s ease-out, transform 0.18s var(--ease-fast);
     }
 
     .bottom-nav-wrap.nav-hidden {
       opacity: 0;
+      transform: translate3d(-50%, 10px, 0);
       pointer-events: none;
     }
 
@@ -2470,15 +2492,29 @@
       font-weight: 500;
     }
 
+    #theme-chevron {
+      transition: transform 0.2s var(--ease-fast);
+    }
+
     .theme-accordion {
-      display: none;
+      display: flex;
       flex-direction: column;
       gap: 7px;
-      padding: 2px 4px 12px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      padding: 0 4px;
+      pointer-events: none;
+      transform: translate3d(0, -6px, 0);
+      transition: max-height 0.22s var(--ease-fast), opacity 0.18s ease-out, transform 0.22s var(--ease-fast), padding 0.22s var(--ease-fast);
     }
 
     .theme-accordion.open {
-      display: flex;
+      max-height: 120px;
+      opacity: 1;
+      padding: 2px 4px 12px;
+      pointer-events: auto;
+      transform: translate3d(0, 0, 0);
     }
 
     .theme-btn {
@@ -2589,7 +2625,7 @@
       position: fixed;
       top: 22px;
       left: 50%;
-      transform: translateX(-50%);
+      transform: translate3d(-50%, -8px, 0);
       background: var(--surface-solid);
       border: 1px solid var(--border);
       color: var(--text);
@@ -2600,11 +2636,12 @@
       z-index: 200;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.16s ease-out;
+      transition: opacity 0.18s ease-out, transform 0.2s var(--ease-fast);
     }
 
     .toast.show {
       opacity: 1;
+      transform: translate3d(-50%, 0, 0);
     }
 
     /* مودال‌ها */
@@ -2620,7 +2657,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.14s ease-out, visibility 0.14s ease-out;
+      transition: opacity 0.18s ease-out, visibility 0.18s ease-out;
     }
 
     .modal-overlay.show {
@@ -2638,6 +2675,12 @@
       max-width: 365px;
       max-height: 85vh;
       overflow-y: auto;
+      transform: translate3d(0, 10px, 0) scale(0.97);
+      transition: transform 0.2s var(--ease-fast);
+    }
+
+    .modal-overlay.show .modal-box {
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
     .modal-box h2 {
@@ -3229,58 +3272,56 @@
       </div>
       <div class="subpage-wrap">
         <h2 class="page-heading">آموزش استفاده</h2>
-        <p class="page-sub">هر چی اینجا می‌زنی یا می‌نویسی فقط مشقیه و هیچی ذخیره نمی‌شه.</p>
+        <p class="page-sub">هر چی اینجا می‌زنی یا می‌نویسی فقط مشقیه و با خروج ریست می‌شه.</p>
 
         <div class="guide-step-card">
           <div class="guide-step-head">
             <span class="guide-step-num">۱</span>
-            <span class="guide-step-title">چرا روز به سه باکس تقسیم شده؟</span>
+            <span class="guide-step-title">سه باکسِ روز، فقط برای الان</span>
           </div>
           <p class="guide-step-text">
-            به‌جای یک لیست بی‌پایان که کل روز رو جلوی چشمت شلوغ می‌کنه، روزت به سه بازه روشن تقسیم شده:
-            <strong>۰۹:۰۰ تا ۱۵:۰۰</strong>، <strong>۱۵:۰۰ تا ۲۱:۰۰</strong> و <strong>۲۱:۰۰ تا ۰۰:۰۰</strong>.
-            فقط تو بازه‌ی فعالِ همون لحظه می‌تونی تسک بنویسی یا پاک کنی تا درگیر برنامه‌ریزی وسواسی برای ساعت‌های دیگه نشی و روی همین الان متمرکز بمونی.
+            روزت سه تکه‌ست: <strong>۰۹ تا ۱۵</strong>، <strong>۱۵ تا ۲۱</strong> و <strong>۲۱ تا ۰۰</strong>.
+            فقط تو باکسِ همون ساعت می‌تونی تسک بنویسی، ویرایش یا پاک کنی تا درگیر برنامه‌ریزی الکی برای بقیه روز نشی. هر شب ساعت <strong>۰۲:۰۰ بامداد</strong> باکس‌ها برای روز جدید خالی می‌شن ولی سابقه‌ت برای آمار می‌مونه.
           </p>
         </div>
 
         <div class="guide-step-card">
           <div class="guide-step-head">
             <span class="guide-step-num">۲</span>
-            <span class="guide-step-title">شروع روز جدید و رولینگ تسک</span>
+            <span class="guide-step-title">دسته‌بندی‌ها و انتخاب سریع تسک</span>
           </div>
           <p class="guide-step-text">
-            مبنای روز تو NOX ساعت <strong>۰۲:۰۰ بامداد</strong> است؛ یعنی هر روز ساعت ۲ شب باکس‌ها برای روز جدید تمیز می‌شن، ولی سابقه تسک‌ها برای آمار باقی می‌مونه.
-            اگر «رولینگ تسک» رو روشن کنی، تسک‌های تیک‌نخورده‌ی یه باکس بعد از تموم شدن وقتش به باکس بعدی منتقل می‌شن تا از دست نرن.
+            از منو برو تو «دسته‌بندی‌ها»، یه دسته بساز و واردش شو تا کارهای تکراری یا مهمت رو از کادر پایینش آماده کنی.
+            بعداً تو هر باکس که روی «نوشتن تسک» زدی، می‌تونی یا تسک جدید بنویسی یا با <strong>«انتخاب از دسته‌بندی»</strong> خیلی سریع از لیست آماده‌ت برای امروز برداری.
           </p>
-          <div class="guide-demo-row">
-            <span class="guide-demo-label">رولینگ تسک</span>
-            <button type="button" class="toggle-switch" id="guide-demo-switch" onclick="toggleGuideDemoSwitch()" aria-label="تست رولینگ تسک"></button>
-          </div>
         </div>
 
         <div class="guide-step-card">
           <div class="guide-step-head">
             <span class="guide-step-num">۳</span>
-            <span class="guide-step-title">یادداشت‌ها، دسته‌بندی و آمار</span>
+            <span class="guide-step-title">یادداشت‌ها (خواندنِ بی‌مزاحمت)</span>
           </div>
           <p class="guide-step-text">
-            بخش «یادداشت‌ها» برای نوشتن حرف‌ها، ایده‌ها یا متن‌های طولانی‌تره که می‌تونی براشون دسته بسازی، فیلتر کنی یا با ذره‌بین تو موضوع و متن بگردی.
-            دسته‌بندی و آمار هم کاملاً اختیاری‌ان؛ اگه دسته‌ای بسازی و به تسک‌ها وصل کنی، تو آمار می‌تونی روند هفتگی، ماهانه و سالانه‌ت رو ببینی.
+            یادداشت‌هات وقتی ذخیره می‌شن و دوباره بازشون می‌کنی، روی حالت <strong>فقط‌خواندنی</strong> باز می‌شن تا راحت بخونی و کیبورد الکی نپره بالا. هر وقت خواستی تغییرش بدی، دکمه <strong>«ویرایش»</strong> بالا رو بزن. دسته‌بندی و جستجو هم اختیاریه.
           </p>
           <div style="margin-top: 12px;">
-            <input type="text" id="guide-demo-input" placeholder="اینجا یه متن بنویس و امتحان کن...">
+            <input type="text" id="guide-demo-input" placeholder="اینجا یه متن الکی بنویس و امتحان کن...">
           </div>
         </div>
 
         <div class="guide-step-card">
           <div class="guide-step-head">
             <span class="guide-step-num">۴</span>
-            <span class="guide-step-title">آفلاین بودن، بکاپ، بازیابی و پاکسازی</span>
+            <span class="guide-step-title">رولینگ تسک، آمار و تنظیمات</span>
           </div>
           <p class="guide-step-text">
-            NOX کاملاً آفلاین کار می‌کنه و همه چیزت روی خود گوشی ذخیره می‌شه.
-            تو بخش «تنظیمات» می‌تونی از اطلاعاتت فایل بکاپ بگیری، هر وقت خواستی برش گردونی، یا با «پاکسازی» همه داده‌های ثبت‌شده رو به‌طور کامل پاک کنی.
+            تو «تنظیمات» می‌تونی <strong>رولینگ تسک</strong> رو روشن کنی تا تسک‌های تیک‌نخورده بعد از تموم شدن وقت باکس خودکار برن باکس بعدی.
+            بکاپ، بازیابی و <strong>پاکسازی</strong> کامل هم همون‌جاست. آمار عملکرد هم از منو در دسترسته و کل برنامه کاملاً آفلاینه.
           </p>
+          <div class="guide-demo-row">
+            <span class="guide-demo-label">رولینگ تسک (تست)</span>
+            <button type="button" class="toggle-switch" id="guide-demo-switch" onclick="toggleGuideDemoSwitch()" aria-label="تست رولینگ تسک"></button>
+          </div>
           <button type="button" class="guide-replay-btn" onclick="replaySpotlightTourFromGuide()">پخش دوباره تور راهنما</button>
         </div>
       </div>
@@ -3996,7 +4037,7 @@
         targetPos = 'pos-bottom';
         stepEl.textContent = '۴ از ۵';
         titleEl.textContent = 'چه چیزهایی توی منو هست؟';
-        descEl.textContent = 'اینجا می‌تونی تم برنامه رو عوض کنی، از «دسته‌بندی‌ها» دسته بسازی و فیلتر کنی، از «آمار عملکرد» گزارش بگیری و از «آموزش استفاده» راهنما ببینی.';
+        descEl.textContent = 'اینجا می‌تونی تم برنامه رو عوض کنی، تو «دسته‌بندی‌ها» برای کارهات لیست تسک آماده بسازی، از «آمار عملکرد» گزارش بگیری و از «آموزش استفاده» راهنما ببینی.';
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('settings_wait')">بعدی</button>`;
       } else if (phase === 'settings_wait') {
         liftElementToSpotlight(document.getElementById('drawer-settings-btn'), true);
