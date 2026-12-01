@@ -43,6 +43,7 @@
       --purge-border: rgba(248, 113, 113, 0.28);
       --purge-text: #f87171;
       --ease-fast: cubic-bezier(0.2, 0.8, 0.2, 1);
+      --ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     [data-theme="light"] {
@@ -99,7 +100,9 @@
       background: #000000;
       z-index: 9999;
       opacity: 1;
-      transition: opacity 0.25s ease-out;
+      transform: translate3d(0, 0, 0);
+      will-change: opacity;
+      transition: opacity 0.26s ease-out;
     }
 
     #splash-overlay.hide {
@@ -113,14 +116,15 @@
       object-fit: cover;
       display: block;
       opacity: 0;
-      transition: opacity 0.25s ease-out;
+      will-change: opacity;
+      transition: opacity 0.26s ease-out;
     }
 
     #splash-overlay video.ready {
       opacity: 1;
     }
 
-    /* صفحات ورود اولیه مینیمال و خاص (هماهنگ با تم) */
+    /* صفحات ورود اولیه مینیمال و خاص با ترنزیشن روانِ transform + opacity */
     .full-theme-screen {
       position: fixed;
       inset: 0;
@@ -136,13 +140,20 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.22s ease-out, visibility 0.22s ease-out, background-color 0.2s ease;
+      transform: translate3d(24px, 0, 0);
+      will-change: transform, opacity;
+      transition: transform 0.28s var(--ease-flow), opacity 0.22s ease-out, visibility 0.22s ease-out;
+    }
+
+    .full-theme-screen.exit-back {
+      transform: translate3d(-24px, 0, 0);
     }
 
     .full-theme-screen.show {
       opacity: 1;
       visibility: visible;
       pointer-events: auto;
+      transform: translate3d(0, 0, 0);
     }
 
     .fts-top-row {
@@ -189,7 +200,6 @@
       height: 34px;
       border-radius: 99px;
       background: linear-gradient(180deg, #c084fc 0%, var(--accent) 100%);
-      box-shadow: 0 0 10px rgba(168, 85, 247, 0.35);
       flex-shrink: 0;
     }
 
@@ -250,7 +260,7 @@
       justify-content: space-between;
       gap: 14px;
       text-align: right;
-      transition: border-color 0.15s ease-out, background-color 0.15s ease-out;
+      transition: border-color 0.14s ease-out, background-color 0.14s ease-out;
     }
 
     .fts-option-card.selected {
@@ -325,7 +335,8 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: auto;
-      transition: opacity 0.16s ease-out, visibility 0.16s ease-out;
+      will-change: opacity;
+      transition: opacity 0.2s ease-out, visibility 0.2s ease-out;
     }
 
     [data-theme="light"] .tour-scrim {
@@ -391,10 +402,10 @@
       outline-offset: 1px;
     }
 
+    /* کارت شناور با حرکت نرم و کشیده‌شدن سبک بین بالا و پایین */
     .tour-floating-card {
       position: fixed;
       left: 50%;
-      transform: translateX(-50%);
       width: calc(100% - 40px);
       max-width: 420px;
       background: var(--surface-solid);
@@ -403,10 +414,12 @@
       padding: 15px 18px 14px;
       z-index: 85;
       pointer-events: auto;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
       opacity: 0;
       visibility: hidden;
-      transition: opacity 0.16s ease-out, visibility 0.16s ease-out;
+      transform: translate3d(-50%, var(--card-y, 0px), 0) scaleY(var(--card-sy, 1));
+      transform-origin: var(--card-origin, center center);
+      will-change: transform, opacity;
+      transition: transform 0.32s var(--ease-flow), opacity 0.2s ease-out, visibility 0.2s ease-out;
     }
 
     .tour-floating-card.show {
@@ -416,14 +429,17 @@
 
     .tour-floating-card.pos-top {
       top: 72px;
+      --card-origin: top center;
     }
 
     .tour-floating-card.pos-mid {
       top: 118px;
+      --card-origin: center center;
     }
 
     .tour-floating-card.pos-bottom {
       bottom: 98px;
+      --card-origin: bottom center;
     }
 
     .tour-card-head {
@@ -640,7 +656,6 @@
       height: 34px;
       border-radius: 99px;
       background: linear-gradient(180deg, #c084fc 0%, #8b5cf6 100%);
-      box-shadow: 0 0 8px rgba(168, 85, 247, 0.5);
       flex-shrink: 0;
     }
 
@@ -679,7 +694,7 @@
 
     .view.active {
       display: block;
-      animation: viewFade 0.14s ease-out both;
+      animation: viewFade 0.16s ease-out both;
     }
 
     #view-home.active,
@@ -690,8 +705,8 @@
     }
 
     @keyframes viewFade {
-      from { opacity: 0; }
-      to { opacity: 1; }
+      from { opacity: 0; transform: translate3d(0, 8px, 0); }
+      to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
     /* تایم‌لاین و باکس‌ها */
@@ -752,7 +767,6 @@
       height: 8.5px;
       border-radius: 50%;
       background: var(--box-color);
-      box-shadow: 0 0 6px var(--box-color);
       pointer-events: none;
     }
 
@@ -1062,7 +1076,6 @@
       gap: 8px;
       cursor: pointer;
       z-index: 32;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.14s ease-out;
@@ -1397,7 +1410,6 @@
       gap: 8px;
       cursor: pointer;
       z-index: 32;
-      box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.14s ease-out;
@@ -1929,11 +1941,6 @@
       padding: 0;
       display: grid;
       grid-template-columns: 1fr 1fr;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-    }
-
-    [data-theme="light"] .bottom-nav {
-      box-shadow: 0 6px 20px rgba(20, 22, 34, 0.1);
     }
 
     .nav-indicator {
@@ -1946,7 +1953,7 @@
       justify-content: center;
       pointer-events: none;
       transform: translateX(0);
-      transition: transform 0.18s var(--ease-fast);
+      transition: transform 0.2s var(--ease-fast);
     }
 
     .nav-indicator::after {
@@ -1955,7 +1962,6 @@
       height: 2.8px;
       border-radius: 99px;
       background: #a855f7;
-      box-shadow: 0 0 8px #a855f7;
     }
 
     .bottom-nav[data-active="notes"] .nav-indicator {
@@ -2011,8 +2017,8 @@
       max-width: 85vw;
       background: #0a0a12;
       border-left: 1px solid var(--border);
-      transform: translateX(100%);
-      transition: transform 0.18s var(--ease-fast);
+      transform: translate3d(100%, 0, 0);
+      transition: transform 0.22s var(--ease-fast);
       z-index: 60;
       display: flex;
       flex-direction: column;
@@ -2026,7 +2032,7 @@
     }
 
     .drawer.open {
-      transform: translateX(0);
+      transform: translate3d(0, 0, 0);
     }
 
     .drawer-header {
@@ -3174,6 +3180,7 @@
     // فازها: null | 'boxes' | 'notes' | 'menu_wait' | 'menu_guide' | 'settings_wait' | 'rolling' | 'backup'
     let selectedOnboardingTheme = 'dark';
     let spotlightPhase = null;
+    let lastCardPosition = 'pos-top';
     let liftedState = null;
 
     // وضعیت موقتِ صرفاً تمرینی در صفحه آموزش استفاده
@@ -3293,7 +3300,7 @@
             vid.load();
           }
           overlay.remove();
-        }, 260);
+        }, 270);
       });
     }
 
@@ -3432,7 +3439,24 @@
       return div.innerHTML;
     }
 
-    // ==================== ورود اولیه و پورتال Spotlight واقعی ====================
+    // ==================== ورود اولیه با ترنزیشن روان ====================
+    function transitionOnboardingScreen(fromId, toId, direction = 'forward') {
+      const fromEl = document.getElementById(fromId);
+      const toEl = document.getElementById(toId);
+      if (fromEl) {
+        fromEl.classList.remove('show', 'exit-back');
+        if (direction === 'forward') {
+          fromEl.classList.add('exit-back');
+        }
+      }
+      if (toEl) {
+        toEl.classList.remove('exit-back');
+        requestAnimationFrame(() => {
+          toEl.classList.add('show');
+        });
+      }
+    }
+
     function syncOnboardingThemeCards(theme) {
       document.getElementById('fts-card-dark').classList.toggle('selected', theme === 'dark');
       document.getElementById('fts-card-light').classList.toggle('selected', theme === 'light');
@@ -3445,30 +3469,28 @@
     }
 
     function goToOnboardingThemeStep() {
-      document.getElementById('welcome-screen').classList.remove('show');
       syncOnboardingThemeCards(selectedOnboardingTheme);
-      document.getElementById('theme-screen').classList.add('show');
+      transitionOnboardingScreen('welcome-screen', 'theme-screen', 'forward');
     }
 
     async function goToOnboardingAboutStep() {
       await setTheme(selectedOnboardingTheme);
-      document.getElementById('theme-screen').classList.remove('show');
-      document.getElementById('about-screen').classList.add('show');
+      transitionOnboardingScreen('theme-screen', 'about-screen', 'forward');
     }
 
     async function skipOnboardingFlow() {
       await setTheme(selectedOnboardingTheme);
       await dbPut('settings', { key: 'onboardingDone', value: true });
-      document.getElementById('welcome-screen').classList.remove('show');
-      document.getElementById('theme-screen').classList.remove('show');
-      document.getElementById('about-screen').classList.remove('show');
+      document.getElementById('welcome-screen').classList.remove('show', 'exit-back');
+      document.getElementById('theme-screen').classList.remove('show', 'exit-back');
+      document.getElementById('about-screen').classList.remove('show', 'exit-back');
       endSpotlightTour();
     }
 
     async function finishOnboardingIntoApp() {
       await setTheme(selectedOnboardingTheme);
       await dbPut('settings', { key: 'onboardingDone', value: true });
-      document.getElementById('about-screen').classList.remove('show');
+      document.getElementById('about-screen').classList.remove('show', 'exit-back');
       startSpotlightPhase('boxes');
     }
 
@@ -3524,6 +3546,34 @@
       portal.classList.add('show');
     }
 
+    function animateFloatingCardTo(card, targetPosClass) {
+      const posOffsetMap = {
+        'pos-top': -36,
+        'pos-mid': 0,
+        'pos-bottom': 36
+      };
+      const prevOffset = posOffsetMap[lastCardPosition] || 0;
+      const nextOffset = posOffsetMap[targetPosClass] || 0;
+      const deltaY = prevOffset - nextOffset;
+
+      card.classList.remove('pos-top', 'pos-mid', 'pos-bottom');
+      card.classList.add(targetPosClass);
+
+      // شروع از موقعیت قبلی با کشش نرمِ آب‌مانند به موقعیت جدید
+      card.style.transition = 'none';
+      card.style.setProperty('--card-y', `${deltaY}px`);
+      card.style.setProperty('--card-sy', deltaY !== 0 ? '1.14' : '1.04');
+
+      requestAnimationFrame(() => {
+        card.style.transition = 'transform 0.34s var(--ease-flow), opacity 0.2s ease-out, visibility 0.2s ease-out';
+        card.style.setProperty('--card-y', '0px');
+        card.style.setProperty('--card-sy', '1');
+        card.classList.add('show');
+      });
+
+      lastCardPosition = targetPosClass;
+    }
+
     function startSpotlightPhase(phase) {
       spotlightPhase = phase;
       restoreLiftedElement();
@@ -3543,69 +3593,74 @@
       }
 
       scrim.classList.add('show');
-      card.classList.remove('pos-top', 'pos-mid', 'pos-bottom');
+      let targetPos = 'pos-top';
 
       if (phase === 'boxes') {
         requestAnimationFrame(() => {
           liftElementToSpotlight(document.getElementById('home-boxes-stage'), false);
         });
-        card.classList.add('pos-top');
+        targetPos = 'pos-top';
         stepEl.textContent = '۱ از ۵';
         titleEl.textContent = 'سه باکس برای سه تکه روز';
         descEl.textContent = 'کارهای روزت بین ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰ تقسیم می‌شن. فقط تو بازه فعال همون لحظه می‌تونی تسک بنویسی یا پاک کنی و ساعت ۲ شب باکس‌ها برای روز جدید تمیز می‌شن.';
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('notes')">بعدی</button>`;
       } else if (phase === 'notes') {
         liftElementToSpotlight(document.getElementById('nav-notes'), false);
-        card.classList.add('pos-bottom');
+        targetPos = 'pos-bottom';
         stepEl.textContent = '۲ از ۵';
         titleEl.textContent = 'یادداشت‌ها؛ ساده و بی‌حاشیه';
         descEl.textContent = 'هر فکر، متن یا ایده بلندتری رو اینجا می‌نویسی. دسته‌بندی کردن و جستجو هم کاملاً اختیاریه.';
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('menu_wait')">بعدی</button>`;
       } else if (phase === 'menu_wait') {
         liftElementToSpotlight(document.getElementById('main-menu-btn'), true);
-        card.classList.add('pos-mid');
+        targetPos = 'pos-mid';
         stepEl.textContent = '۳ از ۵';
         titleEl.textContent = 'این سه خط بالا منوی NOX است';
         descEl.textContent = 'روش کلیک کن تا منو باز شه و گزینه‌هاش رو ببینی.';
         footerEl.innerHTML = `<span class="tour-card-wait-hint">روی دکمه منو بزن...</span>`;
       } else if (phase === 'menu_guide') {
-        card.classList.add('pos-bottom');
+        targetPos = 'pos-bottom';
         stepEl.textContent = '۴ از ۵';
         titleEl.textContent = 'چه چیزهایی توی منو هست؟';
         descEl.textContent = 'اینجا می‌تونی تم برنامه رو عوض کنی، از «دسته‌بندی‌ها» دسته بسازی و فیلتر کنی، از «آمار عملکرد» گزارش بگیری و از «آموزش استفاده» راهنما ببینی.';
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('settings_wait')">بعدی</button>`;
       } else if (phase === 'settings_wait') {
         liftElementToSpotlight(document.getElementById('drawer-settings-btn'), true);
-        card.classList.add('pos-top');
+        targetPos = 'pos-top';
         stepEl.textContent = '۵ از ۵';
         titleEl.textContent = 'حالا برو به تنظیمات';
         descEl.textContent = 'روی گزینه «تنظیمات» بزن تا وارد بخش تنظیمات بشی.';
         footerEl.innerHTML = `<span class="tour-card-wait-hint">روی «تنظیمات» بزن...</span>`;
       } else if (phase === 'rolling') {
         liftElementToSpotlight(document.getElementById('settings-rolling-btn'), false);
-        card.classList.add('pos-bottom');
+        targetPos = 'pos-bottom';
         stepEl.textContent = 'تنظیمات • رولینگ تسک';
         titleEl.textContent = 'رولینگ تسک چیه؟';
         descEl.textContent = 'اگه روشن باشه، تسک‌های تیک‌نخورده وقتی وقت باکس تموم شه خودکار می‌رن باکس بعدی تا از دست نرن.';
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('backup')">بعدی</button>`;
       } else if (phase === 'backup') {
         liftElementToSpotlight(document.getElementById('settings-backup-slot'), false);
-        card.classList.add('pos-top');
+        targetPos = 'pos-top';
         stepEl.textContent = 'تنظیمات • اطلاعات';
         titleEl.textContent = 'بکاپ، بازیابی و پاکسازی';
         descEl.textContent = 'با «بکاپ» می‌تونی از اطلاعاتت فایل بگیری، با «بازیابی» برشون گردونی و با «پاکسازی» همه داده‌های ثبت‌شده رو صفر کنی.';
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="endSpotlightTour()">تمام</button>`;
       }
 
-      card.classList.add('show');
+      animateFloatingCardTo(card, targetPos);
     }
 
-    function endSpotlightTour() {
+    async function endSpotlightTour() {
+      const wasInSubPage = (currentView !== 'view-home' && currentView !== 'view-notes');
       spotlightPhase = null;
+      lastCardPosition = 'pos-top';
       document.body.classList.remove('tour-boxes-mode');
       restoreLiftedElement();
       document.getElementById('tour-scrim').classList.remove('show');
       document.getElementById('tour-floating-card').classList.remove('show');
+      if (wasInSubPage || currentView !== 'view-home') {
+        await switchTab('home');
+      }
     }
 
     function handleMenuButtonClick() {
