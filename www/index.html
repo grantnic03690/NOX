@@ -120,7 +120,7 @@
       opacity: 1;
     }
 
-    /* صفحات ورود اولیه مینیمال و شاعرانه-عمل‌گرا (هماهنگ با تم) */
+    /* صفحات ورود اولیه مینیمال و خاص (هماهنگ با تم) */
     .full-theme-screen {
       position: fixed;
       inset: 0;
@@ -316,23 +316,15 @@
       color: var(--text-muted);
     }
 
-    /* حالت تور فعال: کل صفحه غیرقابل تعامل می‌شود به جز المانِ روشن‌شده و کارت شناور */
-    body.tour-active .app-content {
-      pointer-events: none;
-    }
-
-    body.tour-active .drawer {
-      pointer-events: none;
-    }
-
+    /* لایه تیره و پورتال روشن‌سازی واقعیِ المان هدف */
     .tour-scrim {
       position: fixed;
       inset: 0;
-      background: rgba(2, 2, 6, 0.74);
-      z-index: 45;
+      background: rgba(2, 2, 6, 0.76);
+      z-index: 50;
       opacity: 0;
       visibility: hidden;
-      pointer-events: none;
+      pointer-events: auto;
       transition: opacity 0.16s ease-out, visibility 0.16s ease-out;
     }
 
@@ -343,50 +335,48 @@
     .tour-scrim.show {
       opacity: 1;
       visibility: visible;
-      pointer-events: auto;
     }
 
-    /* المان روشن‌شده: دقیقاً به رنگ و وضوح عادی برمی‌گردد و با کادر بنفش ظریف مشخص می‌شود */
-    .tour-focus-target {
-      position: relative;
-      z-index: 62 !important;
-      pointer-events: none !important;
-      background-color: var(--surface-solid);
-      outline: 1.5px solid var(--accent);
-      outline-offset: 2px;
+    .spotlight-portal {
+      position: fixed;
+      z-index: 65;
+      pointer-events: none;
+      opacity: 0;
+      visibility: hidden;
     }
 
-    .tour-focus-interactive {
+    .spotlight-portal.show {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .spotlight-portal .lifted-el {
+      pointer-events: none;
+    }
+
+    .spotlight-portal .lifted-interactive {
       pointer-events: auto !important;
       cursor: pointer !important;
     }
 
-    /* هنگام هایلایت باکس‌ها، هر کارت باکس به رنگ و کپسول خودش روشن بماند */
-    #home-boxes-stage.tour-focus-target {
-      background-color: transparent !important;
-      outline: none !important;
-    }
-
-    #home-boxes-stage.tour-focus-target .box-card {
+    .spotlight-portal .box-card {
       background:
         radial-gradient(circle at 92% 50%, var(--box-glow) 0%, transparent 36%),
         var(--surface-solid) !important;
-      border-color: var(--border);
-      border-right-color: var(--box-rim);
       outline: 1.5px solid rgba(168, 85, 247, 0.65);
       outline-offset: 0px;
     }
 
-    #nav-notes.tour-focus-target {
-      background-color: var(--surface-solid) !important;
+    .spotlight-portal .nav-item {
+      background: var(--nav-bg) !important;
       color: var(--accent) !important;
       border-radius: 999px;
       outline: 1.5px solid var(--accent);
-      outline-offset: -2px;
+      outline-offset: -1px;
     }
 
-    #main-menu-btn.tour-focus-target {
-      background-color: var(--surface-solid) !important;
+    .spotlight-portal .menu-btn {
+      background: var(--surface-solid) !important;
       color: var(--text) !important;
       opacity: 1 !important;
       border-radius: 12px;
@@ -394,13 +384,8 @@
       outline-offset: 1px;
     }
 
-    .drawer.tour-focus-target {
-      z-index: 62 !important;
-      outline: none !important;
-    }
-
-    #settings-rolling-btn.tour-focus-target {
-      background-color: var(--surface-solid) !important;
+    .spotlight-portal .drawer-item {
+      background: var(--surface-solid) !important;
       outline: 1.5px solid var(--accent);
       outline-offset: 1px;
     }
@@ -415,7 +400,7 @@
       border: 1px solid rgba(168, 85, 247, 0.35);
       border-radius: 26px;
       padding: 18px 18px 16px;
-      z-index: 80;
+      z-index: 85;
       pointer-events: auto;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
       opacity: 0;
@@ -2540,8 +2525,9 @@
     </div>
   </section>
 
-  <!-- Overlay تیره و کارت شناورِ Spotlight -->
+  <!-- لایه تیره، پورتال روشن‌سازی واقعی بخش هدف، و کارت شناور -->
   <div class="tour-scrim" id="tour-scrim"></div>
+  <div class="spotlight-portal" id="spotlight-portal"></div>
   <div class="tour-floating-card" id="tour-floating-card">
     <div class="tour-card-head">
       <span class="tour-card-step" id="tour-card-step"></span>
@@ -2569,13 +2555,15 @@
         </div>
         <div class="date-day" id="date-day"></div>
       </div>
-      <button class="menu-btn" id="main-menu-btn" onclick="handleMenuButtonClick()" aria-label="منو">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-          <line x1="3" y1="7" x2="21" y2="7"></line>
-          <line x1="3" y1="12" x2="21" y2="12"></line>
-          <line x1="3" y1="17" x2="21" y2="17"></line>
-        </svg>
-      </button>
+      <div id="menu-btn-slot">
+        <button class="menu-btn" id="main-menu-btn" onclick="handleMenuButtonClick()" aria-label="منو">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
     </header>
 
     <!-- ویو ۱: خانه -->
@@ -2588,84 +2576,86 @@
         <p id="hero-sub-text">سه بازه مشخص، برای یک روز متمرکز.</p>
       </div>
 
-      <div class="boxes-stage" id="home-boxes-stage">
-        <div class="timeline-rail"></div>
-        <div class="boxes-container">
-          <!-- باکس اول -->
-          <div class="box-row" style="--box-color: var(--box1);">
-            <span class="timeline-node"></span>
-            <div class="box-card" style="--box-color: var(--box1); --box-rim: var(--box1-rim); --box-glow: var(--box1-glow);" onclick="openBox('box1')">
-              <div class="box-left">
-                <div class="chevron-pill">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      <div id="boxes-stage-slot">
+        <div class="boxes-stage" id="home-boxes-stage">
+          <div class="timeline-rail"></div>
+          <div class="boxes-container">
+            <!-- باکس اول -->
+            <div class="box-row" style="--box-color: var(--box1);">
+              <span class="timeline-node"></span>
+              <div class="box-card" style="--box-color: var(--box1); --box-rim: var(--box1-rim); --box-glow: var(--box1-glow);" onclick="openBox('box1')">
+                <div class="box-left">
+                  <div class="chevron-pill">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  </div>
+                  <span class="box-badge" id="badge-box1"></span>
                 </div>
-                <span class="box-badge" id="badge-box1"></span>
-              </div>
-              <div class="box-right">
-                <div class="box-info">
-                  <div class="box-name">باکس اول</div>
-                  <div class="box-time">۰۹:۰۰ تا ۱۵:۰۰</div>
-                </div>
-                <span class="box-sep"></span>
-                <div class="box-icon">
-                  <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
-                    <circle cx="12" cy="12" r="4.2"></circle>
-                    <line x1="12" y1="2.4" x2="12" y2="4.6"></line><line x1="12" y1="19.4" x2="12" y2="21.6"></line>
-                    <line x1="4.93" y1="4.93" x2="6.45" y2="6.45"></line><line x1="17.55" y1="17.55" x2="19.07" y2="19.07"></line>
-                    <line x1="2.4" y1="12" x2="4.6" y2="12"></line><line x1="19.4" y1="12" x2="21.6" y2="12"></line>
-                    <line x1="4.93" y1="19.07" x2="6.45" y2="17.55"></line><line x1="17.55" y1="6.45" x2="19.07" y2="4.93"></line>
-                  </svg>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <!-- باکس دوم -->
-          <div class="box-row" style="--box-color: var(--box2);">
-            <span class="timeline-node"></span>
-            <div class="box-card" style="--box-color: var(--box2); --box-rim: var(--box2-rim); --box-glow: var(--box2-glow);" onclick="openBox('box2')">
-              <div class="box-left">
-                <div class="chevron-pill">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                </div>
-                <span class="box-badge" id="badge-box2"></span>
-              </div>
-              <div class="box-right">
-                <div class="box-info">
-                  <div class="box-name">باکس دوم</div>
-                  <div class="box-time">۱۵:۰۰ تا ۲۱:۰۰</div>
-                </div>
-                <span class="box-sep"></span>
-                <div class="box-icon">
-                  <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M7.5 15a4.5 4.5 0 0 1 9 0" fill="currentColor"></path>
-                    <line x1="12" y1="5.2" x2="12" y2="7.2"></line><line x1="5.8" y1="8.8" x2="7.2" y2="10.2"></line>
-                    <line x1="18.2" y1="8.8" x2="16.8" y2="10.2"></line><line x1="3" y1="15" x2="21" y2="15"></line>
-                    <line x1="6.5" y1="18.3" x2="17.5" y2="18.3" opacity="0.55"></line>
-                  </svg>
+                <div class="box-right">
+                  <div class="box-info">
+                    <div class="box-name">باکس اول</div>
+                    <div class="box-time">۰۹:۰۰ تا ۱۵:۰۰</div>
+                  </div>
+                  <span class="box-sep"></span>
+                  <div class="box-icon">
+                    <svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                      <circle cx="12" cy="12" r="4.2"></circle>
+                      <line x1="12" y1="2.4" x2="12" y2="4.6"></line><line x1="12" y1="19.4" x2="12" y2="21.6"></line>
+                      <line x1="4.93" y1="4.93" x2="6.45" y2="6.45"></line><line x1="17.55" y1="17.55" x2="19.07" y2="19.07"></line>
+                      <line x1="2.4" y1="12" x2="4.6" y2="12"></line><line x1="19.4" y1="12" x2="21.6" y2="12"></line>
+                      <line x1="4.93" y1="19.07" x2="6.45" y2="17.55"></line><line x1="17.55" y1="6.45" x2="19.07" y2="4.93"></line>
+                    </svg>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
 
-          <!-- باکس سوم -->
-          <div class="box-row" style="--box-color: var(--box3);">
-            <span class="timeline-node"></span>
-            <div class="box-card" style="--box-color: var(--box3); --box-rim: var(--box3-rim); --box-glow: var(--box3-glow);" onclick="openBox('box3')">
-              <div class="box-left">
-                <div class="chevron-pill">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            <!-- باکس دوم -->
+            <div class="box-row" style="--box-color: var(--box2);">
+              <span class="timeline-node"></span>
+              <div class="box-card" style="--box-color: var(--box2); --box-rim: var(--box2-rim); --box-glow: var(--box2-glow);" onclick="openBox('box2')">
+                <div class="box-left">
+                  <div class="chevron-pill">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  </div>
+                  <span class="box-badge" id="badge-box2"></span>
                 </div>
-                <span class="box-badge" id="badge-box3"></span>
+                <div class="box-right">
+                  <div class="box-info">
+                    <div class="box-name">باکس دوم</div>
+                    <div class="box-time">۱۵:۰۰ تا ۲۱:۰۰</div>
+                  </div>
+                  <span class="box-sep"></span>
+                  <div class="box-icon">
+                    <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M7.5 15a4.5 4.5 0 0 1 9 0" fill="currentColor"></path>
+                      <line x1="12" y1="5.2" x2="12" y2="7.2"></line><line x1="5.8" y1="8.8" x2="7.2" y2="10.2"></line>
+                      <line x1="18.2" y1="8.8" x2="16.8" y2="10.2"></line><line x1="3" y1="15" x2="21" y2="15"></line>
+                      <line x1="6.5" y1="18.3" x2="17.5" y2="18.3" opacity="0.55"></line>
+                    </svg>
+                  </div>
+                </div>
               </div>
-              <div class="box-right">
-                <div class="box-info">
-                  <div class="box-name">باکس سوم</div>
-                  <div class="box-time">۲۱:۰۰ تا ۰۰:۰۰</div>
+            </div>
+
+            <!-- باکس سوم -->
+            <div class="box-row" style="--box-color: var(--box3);">
+              <span class="timeline-node"></span>
+              <div class="box-card" style="--box-color: var(--box3); --box-rim: var(--box3-rim); --box-glow: var(--box3-glow);" onclick="openBox('box3')">
+                <div class="box-left">
+                  <div class="chevron-pill">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                  </div>
+                  <span class="box-badge" id="badge-box3"></span>
                 </div>
-                <span class="box-sep"></span>
-                <div class="box-icon">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                <div class="box-right">
+                  <div class="box-info">
+                    <div class="box-name">باکس سوم</div>
+                    <div class="box-time">۲۱:۰۰ تا ۰۰:۰۰</div>
+                  </div>
+                  <span class="box-sep"></span>
+                  <div class="box-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                  </div>
                 </div>
               </div>
             </div>
@@ -2886,16 +2876,18 @@
         <h2 class="page-heading">تنظیمات</h2>
         <p class="page-sub">مدیریت رفتار باکس‌ها و فایل‌های اطلاعاتی برنامه.</p>
 
-        <button class="drawer-item" id="settings-rolling-btn" onclick="toggleRollingTasks()">
-          <span class="drawer-item-right">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
-            <span class="drawer-toggle-text">
-              <span>رولینگ تسک</span>
-              <span class="drawer-toggle-desc">انتقال تسک‌های انجام‌نشده به باکس بعدی</span>
+        <div id="settings-rolling-slot">
+          <button class="drawer-item" id="settings-rolling-btn" onclick="toggleRollingTasks()">
+            <span class="drawer-item-right">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
+              <span class="drawer-toggle-text">
+                <span>رولینگ تسک</span>
+                <span class="drawer-toggle-desc">انتقال تسک‌های انجام‌نشده به باکس بعدی</span>
+              </span>
             </span>
-          </span>
-          <span class="toggle-switch" id="rolling-toggle-switch"></span>
-        </button>
+            <span class="toggle-switch" id="rolling-toggle-switch"></span>
+          </button>
+        </div>
 
         <div class="drawer-divider"></div>
         <div class="drawer-hint">مدیریت داده‌ها</div>
@@ -2939,13 +2931,15 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6h-5v6H4a1 1 0 0 1-1-1v-9.5L12 3z"></path></svg>
         <span>خانه</span>
       </button>
-      <button class="nav-item" id="nav-notes" onclick="switchTab('notes')">
-        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="3" width="16" height="18" rx="2.5"></rect>
-          <line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="13" y2="16"></line>
-        </svg>
-        <span>یادداشت‌ها</span>
-      </button>
+      <div id="nav-notes-slot">
+        <button class="nav-item" id="nav-notes" onclick="switchTab('notes')">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="3" width="16" height="18" rx="2.5"></rect>
+            <line x1="8" y1="8" x2="16" y2="8"></line><line x1="8" y1="12" x2="16" y2="12"></line><line x1="8" y1="16" x2="13" y2="16"></line>
+          </svg>
+          <span>یادداشت‌ها</span>
+        </button>
+      </div>
     </nav>
   </div>
 
@@ -3118,10 +3112,11 @@
     let categoriesPage = 1;
     const CAT_TASKS_PER_PAGE = 20;
 
-    // وضعیت ورود اولیه و تور شناور Spotlight
-    // فازها: null | 'boxes' | 'notes' | 'menu_wait' | 'menu_open' | 'rolling'
+    // وضعیت ورود اولیه و پورتال Spotlight واقعی
+    // فازها: null | 'boxes' | 'notes' | 'menu_wait' | 'rolling'
     let selectedOnboardingTheme = 'dark';
     let spotlightPhase = null;
+    let liftedState = null;
 
     // وضعیت موقتِ صرفاً تمرینی در صفحه آموزش استفاده
     let guideDemoSwitchOn = false;
@@ -3379,7 +3374,7 @@
       return div.innerHTML;
     }
 
-    // ==================== ورود اولیه و تور شناور Spotlight ====================
+    // ==================== ورود اولیه و پورتال Spotlight واقعی ====================
     function syncOnboardingThemeCards(theme) {
       document.getElementById('fts-card-dark').classList.toggle('selected', theme === 'dark');
       document.getElementById('fts-card-light').classList.toggle('selected', theme === 'light');
@@ -3419,15 +3414,56 @@
       startSpotlightPhase('boxes');
     }
 
-    function clearSpotlightHighlights() {
-      document.querySelectorAll('.tour-focus-target').forEach(el => {
-        el.classList.remove('tour-focus-target', 'tour-focus-interactive');
-      });
+    function restoreLiftedElement() {
+      const portal = document.getElementById('spotlight-portal');
+      if (liftedState && liftedState.el) {
+        const { el, originParent, originNextSibling, prevCssText } = liftedState;
+        el.style.cssText = prevCssText;
+        el.classList.remove('lifted-el', 'lifted-interactive');
+        if (originNextSibling && originNextSibling.parentNode === originParent) {
+          originParent.insertBefore(el, originNextSibling);
+        } else {
+          originParent.appendChild(el);
+        }
+      }
+      liftedState = null;
+      portal.innerHTML = '';
+      portal.classList.remove('show');
+    }
+
+    function liftElementToSpotlight(el, interactive = false) {
+      restoreLiftedElement();
+      if (!el) return;
+      const rect = el.getBoundingClientRect();
+      const portal = document.getElementById('spotlight-portal');
+
+      liftedState = {
+        el,
+        originParent: el.parentNode,
+        originNextSibling: el.nextSibling,
+        prevCssText: el.style.cssText
+      };
+
+      el.classList.add('lifted-el');
+      if (interactive) {
+        el.classList.add('lifted-interactive');
+      }
+
+      el.style.position = 'fixed';
+      el.style.top = `${Math.round(rect.top)}px`;
+      el.style.left = `${Math.round(rect.left)}px`;
+      el.style.width = `${Math.round(rect.width)}px`;
+      el.style.height = `${Math.round(rect.height)}px`;
+      el.style.margin = '0';
+      el.style.zIndex = '66';
+
+      portal.appendChild(el);
+      portal.classList.add('show');
     }
 
     function startSpotlightPhase(phase) {
       spotlightPhase = phase;
-      clearSpotlightHighlights();
+      restoreLiftedElement();
 
       const scrim = document.getElementById('tour-scrim');
       const card = document.getElementById('tour-floating-card');
@@ -3437,47 +3473,37 @@
       const footerEl = document.getElementById('tour-card-footer');
 
       if (!phase) {
-        document.body.classList.remove('tour-active');
         scrim.classList.remove('show');
         card.classList.remove('show');
         return;
       }
 
-      document.body.classList.add('tour-active');
       scrim.classList.add('show');
       card.classList.remove('pos-top', 'pos-mid', 'pos-bottom');
 
       if (phase === 'boxes') {
-        document.getElementById('home-boxes-stage').classList.add('tour-focus-target');
+        liftElementToSpotlight(document.getElementById('home-boxes-stage'), false);
         card.classList.add('pos-top');
         stepEl.textContent = '۱ از ۴';
         titleEl.textContent = 'سه باکس برای سه تکه روز';
         descEl.textContent = 'کارهای روزت بین ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰ می‌چرخن. فقط تو بازه فعال همون لحظه می‌تونی تسک بنویسی یا پاک کنی و ساعت ۲ شب باکس‌ها برای روز تازه تمیز می‌شن.';
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('notes')">بعدی</button>`;
       } else if (phase === 'notes') {
-        document.getElementById('nav-notes').classList.add('tour-focus-target');
+        liftElementToSpotlight(document.getElementById('nav-notes'), false);
         card.classList.add('pos-bottom');
         stepEl.textContent = '۲ از ۴';
         titleEl.textContent = 'یادداشت‌ها؛ سریع و بی‌حاشیه';
         descEl.textContent = 'هر فکر، متن یا ایده بلندتری رو اینجا می‌نویسی. دسته‌بندی کردن و جستجو هم کاملاً اختیاری و دم‌دستته.';
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('menu_wait')">بعدی</button>`;
       } else if (phase === 'menu_wait') {
-        const menuBtn = document.getElementById('main-menu-btn');
-        menuBtn.classList.add('tour-focus-target', 'tour-focus-interactive');
+        liftElementToSpotlight(document.getElementById('main-menu-btn'), true);
         card.classList.add('pos-mid');
         stepEl.textContent = '۳ از ۴';
         titleEl.textContent = 'این سه خط بالا منوی NOX است';
         descEl.textContent = 'روش کلیک کن تا منو باز شه و گزینه‌هاش رو ببینی.';
         footerEl.innerHTML = `<span class="tour-card-wait-hint">روی دکمه منو بزن...</span>`;
-      } else if (phase === 'menu_open') {
-        document.getElementById('drawer').classList.add('tour-focus-target');
-        card.classList.add('pos-bottom');
-        stepEl.textContent = '۳ از ۴ • منو';
-        titleEl.textContent = 'تم، دسته‌بندی، آمار، آموزش و تنظیمات';
-        descEl.textContent = 'اینجا می‌تونی تم رو عوض کنی، دسته و آمار اختیاری بسازی یا وارد تنظیمات بشی.';
-        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="goToRollingSpotlightStep()">بعدی</button>`;
       } else if (phase === 'rolling') {
-        document.getElementById('settings-rolling-btn').classList.add('tour-focus-target');
+        liftElementToSpotlight(document.getElementById('settings-rolling-btn'), false);
         card.classList.add('pos-bottom');
         stepEl.textContent = '۴ از ۴';
         titleEl.textContent = 'رولینگ تسک';
@@ -3488,24 +3514,21 @@
       card.classList.add('show');
     }
 
-    async function goToRollingSpotlightStep() {
-      toggleDrawer(false);
-      await openSubPage('settings');
-      startSpotlightPhase('rolling');
-    }
-
     function endSpotlightTour() {
       spotlightPhase = null;
-      clearSpotlightHighlights();
-      document.body.classList.remove('tour-active');
+      restoreLiftedElement();
       document.getElementById('tour-scrim').classList.remove('show');
       document.getElementById('tour-floating-card').classList.remove('show');
     }
 
-    function handleMenuButtonClick() {
+    async function handleMenuButtonClick() {
       if (spotlightPhase === 'menu_wait') {
-        toggleDrawer(true);
-        startSpotlightPhase('menu_open');
+        restoreLiftedElement();
+        document.getElementById('tour-scrim').classList.remove('show');
+        document.getElementById('tour-floating-card').classList.remove('show');
+        spotlightPhase = null;
+        await openSubPage('settings');
+        startSpotlightPhase('rolling');
         return;
       }
       if (spotlightPhase) return;
