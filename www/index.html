@@ -94,7 +94,29 @@
       line-height: 1.6;
     }
 
-    /* تصویر پس‌زمینه بدون بلور سنگین */
+    /* ویدیو اسپلش - سبک و بدون فشار به رم */
+    #splash-overlay {
+      position: fixed;
+      inset: 0;
+      background: #000000;
+      z-index: 9999;
+      opacity: 1;
+      transition: opacity 0.25s ease-out;
+    }
+
+    #splash-overlay.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #splash-overlay video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* تصویر پس‌زمینه */
     .wallpaper-layer {
       position: fixed;
       inset: 0;
@@ -233,7 +255,7 @@
       padding-left: 14px;
     }
 
-    /* ویوها - فقط fade خیلی سبک */
+    /* ویوها */
     .view {
       display: none;
     }
@@ -1247,7 +1269,7 @@
       font-weight: 600;
     }
 
-    /* نوار پایین کپسولی - فوق‌سبک */
+    /* نوار پایین کپسولی */
     .bottom-nav-wrap {
       position: fixed;
       bottom: 22px;
@@ -1328,7 +1350,7 @@
       color: #a855f7;
     }
 
-    /* منوی همبرگری - بدون بلور، فقط transform */
+    /* منوی همبرگری */
     .drawer-backdrop {
       position: fixed;
       inset: 0;
@@ -1590,7 +1612,7 @@
       opacity: 1;
     }
 
-    /* مودال‌ها - بدون بلور، فقط fade خیلی سریع */
+    /* مودال‌ها */
     .modal-overlay {
       position: fixed;
       inset: 0;
@@ -1796,6 +1818,11 @@
   </style>
 </head>
 <body>
+
+  <!-- اسپلش ویدیویی سبک -->
+  <div id="splash-overlay">
+    <video id="splash-video" src="./ldscreen.mp4" autoplay muted playsinline preload="auto"></video>
+  </div>
 
   <!-- لایه تصویر پس‌زمینه -->
   <div class="wallpaper-layer" id="wallpaper-layer"></div>
@@ -2304,6 +2331,23 @@
     const localMonthKey = (d) => `${d.getFullYear()}-${d.getMonth()}`;
     const getTaskCatIds = (t) => Array.isArray(t.categoryIds) ? t.categoryIds : (t.categoryId ? [t.categoryId] : []);
     const normalizeFa = (s) => (s || '').toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').trim();
+
+    function hideSplash() {
+      const overlay = document.getElementById('splash-overlay');
+      if (!overlay) return;
+      requestAnimationFrame(() => {
+        overlay.classList.add('hide');
+        setTimeout(() => {
+          const vid = document.getElementById('splash-video');
+          if (vid) {
+            vid.pause();
+            vid.removeAttribute('src');
+            vid.load();
+          }
+          overlay.remove();
+        }, 260);
+      });
+    }
 
     function showToast(msg) {
       const el = document.getElementById('toast');
@@ -3551,6 +3595,7 @@
       await syncDayAndRolling();
       renderBadges();
       renderNotes();
+      hideSplash();
     }
 
     startApp();
