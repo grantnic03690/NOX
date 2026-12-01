@@ -15,7 +15,7 @@
 
     :root {
       --bg: #020205;
-      --surface: rgba(12, 12, 20, 0.9);
+      --surface: rgba(12, 12, 20, 0.88);
       --surface-solid: #0c0c14;
       --surface-hover: #151624;
       --surface-2: #161724;
@@ -41,39 +41,27 @@
       --ease-fast: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
-    [data-theme="amoled"] {
-      --bg: #000000;
-      --surface: rgba(8, 8, 12, 0.94);
-      --surface-solid: #08080c;
-      --surface-hover: #12121b;
-      --surface-2: #11111a;
-      --nav-bg: rgba(6, 6, 10, 0.98);
-      --text: #ffffff;
-      --text-muted: #72768c;
-      --border: rgba(255, 255, 255, 0.08);
-    }
-
     [data-theme="light"] {
       --bg: #f2f4fa;
-      --surface: #ffffff;
+      --surface: rgba(255, 255, 255, 0.88);
       --surface-solid: #ffffff;
-      --surface-hover: #f7f8fc;
-      --surface-2: #eaedf6;
-      --nav-bg: #ffffff;
+      --surface-hover: rgba(255, 255, 255, 0.96);
+      --surface-2: rgba(234, 237, 246, 0.9);
+      --nav-bg: rgba(255, 255, 255, 0.96);
       --text: #141622;
-      --text-muted: #626780;
-      --border: rgba(20, 22, 34, 0.09);
+      --text-muted: #555a73;
+      --border: rgba(20, 22, 34, 0.1);
       --accent: #7c3aed;
       --accent-soft: rgba(124, 58, 237, 0.12);
       --box1: #d97706;
-      --box1-rim: rgba(217, 119, 6, 0.26);
-      --box1-glow: rgba(217, 119, 6, 0.07);
+      --box1-rim: rgba(217, 119, 6, 0.28);
+      --box1-glow: rgba(217, 119, 6, 0.08);
       --box2: #7c3aed;
-      --box2-rim: rgba(124, 58, 237, 0.28);
-      --box2-glow: rgba(124, 58, 237, 0.08);
+      --box2-rim: rgba(124, 58, 237, 0.3);
+      --box2-glow: rgba(124, 58, 237, 0.09);
       --box3: #0284c7;
-      --box3-rim: rgba(2, 132, 199, 0.26);
-      --box3-glow: rgba(2, 132, 199, 0.07);
+      --box3-rim: rgba(2, 132, 199, 0.28);
+      --box3-glow: rgba(2, 132, 199, 0.08);
       --purge-soft: rgba(220, 38, 38, 0.09);
       --purge-border: rgba(220, 38, 38, 0.24);
       --purge-text: #dc2626;
@@ -255,14 +243,14 @@
       color: #62667d;
     }
 
-    /* تصویر پس‌زمینه */
+    /* تصویر پس‌زمینه اختصاصی هر تم */
     .wallpaper-layer {
       position: fixed;
       inset: 0;
       max-width: 480px;
       margin: 0 auto;
       background-color: var(--bg);
-      background-image: url('./bg.jpg');
+      background-image: url('./darkperpbg.png');
       background-position: center center;
       background-size: cover;
       background-repeat: no-repeat;
@@ -273,12 +261,16 @@
     }
 
     .wallpaper-layer.dimmed {
-      opacity: 0.22;
+      opacity: 0.24;
     }
 
     [data-theme="light"] .wallpaper-layer {
-      background-image: none;
-      opacity: 0;
+      background-image: url('./lightbluebg.png');
+      opacity: 0.92;
+    }
+
+    [data-theme="light"] .wallpaper-layer.dimmed {
+      opacity: 0.28;
     }
 
     .app-content {
@@ -505,7 +497,7 @@
     }
 
     [data-theme="light"] .chevron-pill {
-      background: rgba(20, 22, 34, 0.045);
+      background: rgba(20, 22, 34, 0.055);
     }
 
     .box-badge {
@@ -553,7 +545,7 @@
     }
 
     [data-theme="light"] .box-sep {
-      background: rgba(20, 22, 34, 0.08);
+      background: rgba(20, 22, 34, 0.09);
     }
 
     .box-icon {
@@ -1686,7 +1678,7 @@
       padding-right: 4px;
     }
 
-    /* بکاپ، بازیابی و Purge ته منو */
+    /* بکاپ، بازیابی و پاکسازی ته منو */
     .drawer-bottom-zone {
       margin-top: auto;
       padding-top: 14px;
@@ -2008,7 +2000,7 @@
         <div class="fts-opt-left">
           <span class="fts-swatch" style="background: radial-gradient(circle at 30% 30%, #27193d, #050509);"></span>
           <div>
-            <div class="fts-opt-title">تاریک (پیش‌فرض)</div>
+            <div class="fts-opt-title">تاریک</div>
             <div class="fts-opt-desc">پس‌زمینه تیره و کم‌فشار برای چشم</div>
           </div>
         </div>
@@ -2336,12 +2328,8 @@
 
     <div class="theme-accordion" id="theme-accordion">
       <button class="theme-btn" data-set-theme="dark" onclick="setTheme('dark')">
-        <span>تاریک (پیش‌فرض)</span>
+        <span>تاریک</span>
         <span class="theme-dot" style="background: #0b0b13;"></span>
-      </button>
-      <button class="theme-btn" data-set-theme="amoled" onclick="setTheme('amoled')">
-        <span>سیاه مطلق (AMOLED)</span>
-        <span class="theme-dot" style="background: #000000;"></span>
       </button>
       <button class="theme-btn" data-set-theme="light" onclick="setTheme('light')">
         <span>روشن</span>
@@ -2380,7 +2368,7 @@
       <span class="drawer-sub-tag">دلخواه</span>
     </button>
 
-    <!-- بکاپ، بازیابی و Purge -->
+    <!-- بکاپ، بازیابی و پاکسازی ته منو -->
     <div class="drawer-bottom-zone">
       <div class="drawer-backup-row">
         <button class="drawer-subtle-btn" onclick="exportBackup()">
@@ -2394,13 +2382,13 @@
       </div>
       <button class="drawer-purge-btn" onclick="requestPurgeAll()">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
-        Purge
+        پاکسازی
       </button>
       <div class="drawer-footer">NOX - کاملاً آفلاین و متن‌باز</div>
     </div>
   </aside>
 
-  <!-- مودال تایید عمومی (حذف تسک، یادداشت، دسته‌بندی و Purge) -->
+  <!-- مودال تایید عمومی (حذف تسک، یادداشت، دسته‌بندی و پاکسازی) -->
   <div class="modal-overlay" id="confirm-modal" onclick="if(event.target===this) closeConfirmModal()">
     <div class="modal-box">
       <h2 id="confirm-modal-title">مطمئنی؟</h2>
@@ -2724,7 +2712,7 @@
       return div.innerHTML;
     }
 
-    // ==================== بکاپ، بازیابی و Purge ====================
+    // ==================== بکاپ، بازیابی و پاکسازی ====================
     async function exportBackup() {
       toggleDrawer(false);
       try {
@@ -2862,9 +2850,9 @@
     function requestPurgeAll() {
       toggleDrawer(false);
       openConfirmModal({
-        title: 'حذف کامل همه اطلاعات (Purge)',
+        title: 'پاکسازی کامل اطلاعات',
         desc: 'مطمئنی می‌خوای همه چیو پاک کنی؟ این کار به معنای حذف تمام تسک‌ها، یادداشت‌ها، دسته‌بندی‌ها و آمار ثبت‌شده توسط تو تو برنامه‌ست و قابل برگشت نیست.',
-        okText: 'بله، همه رو پاک کن',
+        okText: 'بله، پاک کن',
         cancelText: 'خیر',
         onConfirm: async () => {
           await Promise.all([
@@ -3041,16 +3029,22 @@
       if (e.key === 'Escape') handleBackAction();
     });
 
+    function normalizeTheme(theme) {
+      return theme === 'light' ? 'light' : 'dark';
+    }
+
     function applyThemeUI(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
+      const safeTheme = normalizeTheme(theme);
+      document.documentElement.setAttribute('data-theme', safeTheme);
       document.querySelectorAll('#theme-accordion .theme-btn').forEach(btn => {
-        btn.classList.toggle('selected', btn.dataset.setTheme === theme);
+        btn.classList.toggle('selected', btn.dataset.setTheme === safeTheme);
       });
     }
 
     async function setTheme(theme) {
-      applyThemeUI(theme);
-      await dbPut('settings', { key: 'theme', value: theme });
+      const safeTheme = normalizeTheme(theme);
+      applyThemeUI(safeTheme);
+      await dbPut('settings', { key: 'theme', value: safeTheme });
     }
 
     async function chooseInitialTheme(theme) {
