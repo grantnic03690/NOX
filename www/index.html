@@ -399,7 +399,7 @@
       background: var(--surface-solid);
       border: 1px solid rgba(168, 85, 247, 0.35);
       border-radius: 26px;
-      padding: 18px 18px 16px;
+      padding: 16px 18px 15px;
       z-index: 85;
       pointer-events: auto;
       box-shadow: 0 18px 42px rgba(0, 0, 0, 0.65);
@@ -414,11 +414,11 @@
     }
 
     .tour-floating-card.pos-top {
-      top: 86px;
+      top: 76px;
     }
 
     .tour-floating-card.pos-mid {
-      top: 118px;
+      top: 112px;
     }
 
     .tour-floating-card.pos-bottom {
@@ -429,7 +429,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .tour-card-step {
@@ -450,17 +450,17 @@
     }
 
     .tour-card-title {
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
       color: var(--text);
     }
 
     .tour-card-desc {
-      font-size: 0.82rem;
+      font-size: 0.81rem;
       color: var(--text-muted);
-      line-height: 1.75;
-      margin-bottom: 14px;
+      line-height: 1.72;
+      margin-bottom: 12px;
     }
 
     .tour-card-footer {
@@ -615,6 +615,11 @@
       direction: ltr;
       padding: 56px 24px 16px;
       flex-shrink: 0;
+      transition: padding 0.16s ease;
+    }
+
+    body.tour-boxes-mode .hero-title {
+      padding: 158px 24px 6px;
     }
 
     .hero-heading-row {
@@ -642,12 +647,20 @@
       direction: rtl;
     }
 
+    body.tour-boxes-mode .hero-heading-row h1 {
+      font-size: 1.45rem;
+    }
+
     .hero-title p {
       font-size: 0.83rem;
       color: var(--text-muted);
       direction: rtl;
       text-align: left;
       padding-left: 14px;
+    }
+
+    body.tour-boxes-mode .hero-title p {
+      display: none;
     }
 
     /* ویوها */
@@ -681,6 +694,11 @@
       border-radius: 28px;
     }
 
+    body.tour-boxes-mode .boxes-stage {
+      margin: 6px 0 auto;
+      padding: 8px 34px 10px 22px;
+    }
+
     .timeline-rail {
       position: absolute;
       top: 0;
@@ -702,6 +720,14 @@
       display: flex;
       flex-direction: column;
       gap: 17px;
+    }
+
+    body.tour-boxes-mode .boxes-container {
+      gap: 12px;
+    }
+
+    body.tour-boxes-mode .box-card {
+      padding: 13px 18px 13px 14px;
     }
 
     .box-row {
@@ -1533,6 +1559,24 @@
     .guide-demo-label {
       font-size: 0.8rem;
       font-weight: 600;
+    }
+
+    .guide-replay-btn {
+      margin-top: 10px;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .guide-replay-btn:active {
+      color: var(--text);
+      background: var(--surface);
     }
 
     .empty-msg {
@@ -2816,9 +2860,9 @@
             <span class="guide-step-title">چرا روز به سه باکس تقسیم شده؟</span>
           </div>
           <p class="guide-step-text">
-            به‌جای یک لیست بی‌پایان که کل روز رو جلوی چشمت شلوغ می‌کنه، روزت به سه بازه مشخص تقسیم شده:
+            به‌جای یک لیست بی‌پایان که کل روز رو جلوی چشمت شلوغ می‌کنه، روزت به سه بازه روشن تقسیم شده:
             <strong>۰۹:۰۰ تا ۱۵:۰۰</strong>، <strong>۱۵:۰۰ تا ۲۱:۰۰</strong> و <strong>۲۱:۰۰ تا ۰۰:۰۰</strong>.
-            فقط تو بازه‌ی فعالِ همان ساعت می‌تونی تسک بنویسی یا پاک کنی تا درگیر برنامه‌ریزی وسواسی برای ساعت‌های دیگه نشی و روی همین الان متمرکز بمونی.
+            فقط تو بازه‌ی فعالِ همون لحظه می‌تونی تسک بنویسی یا پاک کنی تا درگیر برنامه‌ریزی وسواسی برای ساعت‌های دیگه نشی و روی همین الان متمرکز بمونی.
           </p>
         </div>
 
@@ -2860,6 +2904,7 @@
             NOX کاملاً آفلاین کار می‌کنه و همه چیزت روی خود گوشی ذخیره می‌شه.
             تو بخش «تنظیمات» می‌تونی از اطلاعاتت فایل بکاپ بگیری، هر وقت خواستی برش گردونی، یا با «پاکسازی» همه داده‌های ثبت‌شده رو به‌طور کامل پاک کنی.
           </p>
+          <button type="button" class="guide-replay-btn" onclick="replaySpotlightTourFromGuide()">پخش دوباره تور راهنما</button>
         </div>
       </div>
     </section>
@@ -3113,7 +3158,7 @@
     const CAT_TASKS_PER_PAGE = 20;
 
     // وضعیت ورود اولیه و پورتال Spotlight واقعی
-    // فازها: null | 'boxes' | 'notes' | 'menu_wait' | 'rolling'
+    // فازها: null | 'boxes' | 'notes' | 'menu_wait' | 'menu_guide' | 'settings_wait' | 'rolling'
     let selectedOnboardingTheme = 'dark';
     let spotlightPhase = null;
     let liftedState = null;
@@ -3414,6 +3459,11 @@
       startSpotlightPhase('boxes');
     }
 
+    async function replaySpotlightTourFromGuide() {
+      await switchTab('home');
+      startSpotlightPhase('boxes');
+    }
+
     function restoreLiftedElement() {
       const portal = document.getElementById('spotlight-portal');
       if (liftedState && liftedState.el) {
@@ -3464,6 +3514,7 @@
     function startSpotlightPhase(phase) {
       spotlightPhase = phase;
       restoreLiftedElement();
+      document.body.classList.toggle('tour-boxes-mode', phase === 'boxes');
 
       const scrim = document.getElementById('tour-scrim');
       const card = document.getElementById('tour-floating-card');
@@ -3482,33 +3533,47 @@
       card.classList.remove('pos-top', 'pos-mid', 'pos-bottom');
 
       if (phase === 'boxes') {
-        liftElementToSpotlight(document.getElementById('home-boxes-stage'), false);
+        requestAnimationFrame(() => {
+          liftElementToSpotlight(document.getElementById('home-boxes-stage'), false);
+        });
         card.classList.add('pos-top');
-        stepEl.textContent = '۱ از ۴';
+        stepEl.textContent = '۱ از ۵';
         titleEl.textContent = 'سه باکس برای سه تکه روز';
-        descEl.textContent = 'کارهای روزت بین ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰ می‌چرخن. فقط تو بازه فعال همون لحظه می‌تونی تسک بنویسی یا پاک کنی و ساعت ۲ شب باکس‌ها برای روز تازه تمیز می‌شن.';
+        descEl.textContent = 'کارهای روزت بین ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰ تقسیم می‌شن. فقط تو بازه فعال همون لحظه می‌تونی تسک بنویسی یا پاک کنی و ساعت ۲ شب باکس‌ها برای روز جدید تمیز می‌شن.';
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('notes')">بعدی</button>`;
       } else if (phase === 'notes') {
         liftElementToSpotlight(document.getElementById('nav-notes'), false);
         card.classList.add('pos-bottom');
-        stepEl.textContent = '۲ از ۴';
-        titleEl.textContent = 'یادداشت‌ها؛ سریع و بی‌حاشیه';
-        descEl.textContent = 'هر فکر، متن یا ایده بلندتری رو اینجا می‌نویسی. دسته‌بندی کردن و جستجو هم کاملاً اختیاری و دم‌دستته.';
+        stepEl.textContent = '۲ از ۵';
+        titleEl.textContent = 'یادداشت‌ها؛ ساده و بی‌حاشیه';
+        descEl.textContent = 'هر فکر، متن یا ایده بلندتری رو اینجا می‌نویسی. دسته‌بندی کردن و جستجو هم کاملاً اختیاریه.';
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('menu_wait')">بعدی</button>`;
       } else if (phase === 'menu_wait') {
         liftElementToSpotlight(document.getElementById('main-menu-btn'), true);
         card.classList.add('pos-mid');
-        stepEl.textContent = '۳ از ۴';
+        stepEl.textContent = '۳ از ۵';
         titleEl.textContent = 'این سه خط بالا منوی NOX است';
         descEl.textContent = 'روش کلیک کن تا منو باز شه و گزینه‌هاش رو ببینی.';
         footerEl.innerHTML = `<span class="tour-card-wait-hint">روی دکمه منو بزن...</span>`;
+      } else if (phase === 'menu_guide') {
+        card.classList.add('pos-bottom');
+        stepEl.textContent = '۴ از ۵';
+        titleEl.textContent = 'چه چیزهایی توی منو هست؟';
+        descEl.textContent = 'اینجا می‌تونی تم برنامه رو عوض کنی، از «دسته‌بندی‌ها» دسته بسازی و فیلتر کنی، از «آمار عملکرد» گزارش بگیری و از «آموزش استفاده» راهنما ببینی.';
+        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('settings_wait')">بعدی</button>`;
+      } else if (phase === 'settings_wait') {
+        card.classList.add('pos-bottom');
+        stepEl.textContent = '۵ از ۵';
+        titleEl.textContent = 'حالا برو به تنظیمات';
+        descEl.textContent = 'روی گزینه «تنظیمات» پایین منو بزن تا تنظیمات و رولینگ تسک رو ببینی.';
+        footerEl.innerHTML = `<span class="tour-card-wait-hint">روی «تنظیمات» بزن...</span>`;
       } else if (phase === 'rolling') {
         liftElementToSpotlight(document.getElementById('settings-rolling-btn'), false);
         card.classList.add('pos-bottom');
-        stepEl.textContent = '۴ از ۴';
-        titleEl.textContent = 'رولینگ تسک';
-        descEl.textContent = 'اگه روشن باشه، تسک‌های تیک‌نخورده وقتی وقت باکس تموم شه خودکار می‌رن باکس بعدی.';
-        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="endSpotlightTour()">شروع کن</button>`;
+        stepEl.textContent = 'تنظیمات و رولینگ تسک';
+        titleEl.textContent = 'رولینگ تسک و مدیریت اطلاعات';
+        descEl.textContent = 'اگه «رولینگ تسک» روشن باشه، تسک‌های انجام‌نشده وقتی وقت باکس تموم شه می‌رن باکس بعدی. پایین‌تر هم بکاپ، بازیابی و پاکسازی هست.';
+        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="endSpotlightTour()">تمام</button>`;
       }
 
       card.classList.add('show');
@@ -3516,19 +3581,16 @@
 
     function endSpotlightTour() {
       spotlightPhase = null;
+      document.body.classList.remove('tour-boxes-mode');
       restoreLiftedElement();
       document.getElementById('tour-scrim').classList.remove('show');
       document.getElementById('tour-floating-card').classList.remove('show');
     }
 
-    async function handleMenuButtonClick() {
+    function handleMenuButtonClick() {
       if (spotlightPhase === 'menu_wait') {
-        restoreLiftedElement();
-        document.getElementById('tour-scrim').classList.remove('show');
-        document.getElementById('tour-floating-card').classList.remove('show');
-        spotlightPhase = null;
-        await openSubPage('settings');
-        startSpotlightPhase('rolling');
+        toggleDrawer(true);
+        startSpotlightPhase('menu_guide');
         return;
       }
       if (spotlightPhase) return;
@@ -3956,6 +4018,7 @@
     }
 
     async function openSubPage(page) {
+      const wasWaitingForSettings = (spotlightPhase === 'settings_wait' && page === 'settings');
       toggleDrawer(false);
       await syncDayAndRolling();
       if (page === 'categories') {
@@ -3971,6 +4034,9 @@
       } else if (page === 'settings') {
         updateRollingToggleUI();
         showView('view-settings');
+        if (wasWaitingForSettings) {
+          startSpotlightPhase('rolling');
+        }
       }
     }
 
