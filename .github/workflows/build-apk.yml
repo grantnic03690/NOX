@@ -32,9 +32,31 @@ jobs:
 
       - name: Generate Android app icon
         run: |
-          mkdir -p assets
-          cp icon.png assets/icon-only.png
-          npx -y @capacitor/assets generate --android --iconBackgroundColor '#000000' --iconBackgroundColorDark '#000000'
+          test -f icon.png || (echo "icon.png not found in repo root!" && exit 1)
+          sudo apt-get update && sudo apt-get install -y imagemagick
+          RES="android/app/src/main/res"
+
+          # پس‌زمینه آیکون Adaptive رو مشکی مطلق می‌کنیم
+          cat << 'EOF' > "$RES/values/ic_launcher_background.xml"
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="ic_launcher_background">#000000</color>
+          </resources>
+          EOF
+
+          # ساخت تمام سایزهای آیکون (معمولی، گرد و لایه جلویی Adaptive)
+          declare -A SIZES=( ["mdpi"]=48 ["hdpi"]=72 ["xhdpi"]=96 ["xxhdpi"]=144 ["xxxhdpi"]=192 )
+          declare -A FG_SIZES=( ["mdpi"]=108 ["hdpi"]=162 ["xhdpi"]=216 ["xxhdpi"]=324 ["xxxhdpi"]=432 )
+
+          for dpi in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            s=${SIZES[$dpi]}
+            fg=${FG_SIZES[$dpi]}
+            inner=$((fg * 76 / 100))
+            mkdir -p "$RES/mipmap-$dpi"
+            convert icon.png -resize "${s}x${s}" "$RES/mipmap-$dpi/ic_launcher.png"
+            convert icon.png -resize "${s}x${s}" "$RES/mipmap-$dpi/ic_launcher_round.png"
+            convert icon.png -resize "${inner}x${inner}" -background "#000000" -gravity center -extent "${fg}x${fg}" "$RES/mipmap-$dpi/ic_launcher_foreground.png"
+          done
 
       - name: Decode keystore
         run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > android/app/nox.keystore
