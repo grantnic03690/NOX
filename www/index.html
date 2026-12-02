@@ -1810,7 +1810,7 @@
     }
 
     #cat-detail-mode {
-      padding-bottom: 96px;
+      padding-bottom: 36px;
       animation: viewFade 0.18s ease-out both;
     }
 
@@ -1910,40 +1910,24 @@
       opacity: 0.75;
     }
 
-    /* نوار شناور پایین برای نوشتن سریع و یک‌دستیِ تسک در دسته */
-    .cat-task-dock {
-      position: fixed;
-      bottom: 22px;
-      left: 50%;
-      --dock-offset-y: 0px;
-      transform: translate3d(-50%, calc(10px - var(--dock-offset-y)), 0);
-      width: calc(100% - 36px);
-      max-width: 440px;
-      background: var(--nav-bg);
+    /* کادر افزودن تسک داخل فضای دسته‌بندی (بدون پرش کیبورد و کاملاً پایدار در تمام‌صفحه) */
+    .cat-inline-composer {
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
       padding: 6px 16px 6px 6px;
       display: flex;
       align-items: center;
       gap: 10px;
-      z-index: 35;
-      opacity: 0;
-      pointer-events: none;
-      will-change: transform, opacity;
-      transition: opacity 0.18s ease-out, transform 0.16s var(--ease-fast), border-color 0.16s ease-out;
+      margin-bottom: 16px;
+      transition: border-color 0.16s ease-out;
     }
 
-    .cat-task-dock.visible {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translate3d(-50%, calc(0px - var(--dock-offset-y)), 0);
-    }
-
-    .cat-task-dock:focus-within {
+    .cat-inline-composer:focus-within {
       border-color: var(--cat-accent, var(--accent));
     }
 
-    .cat-task-dock input {
+    .cat-inline-composer input {
       background: transparent !important;
       border: none !important;
       border-radius: 0 !important;
@@ -2953,7 +2937,7 @@
       right: 8px;
     }
 
-    [dir="ltr"] .cat-task-dock {
+    [dir="ltr"] .cat-inline-composer {
       padding: 6px 6px 6px 16px;
     }
 
@@ -3429,6 +3413,12 @@
             </div>
             <p class="cat-space-sub">تسک‌های آماده برای انتخاب سریع تو باکس‌های روز.</p>
           </div>
+          <div class="cat-inline-composer" id="cat-task-dock">
+            <input type="text" id="cat-template-task-input" placeholder="یه تسک برای این دسته بنویس...">
+            <button type="button" class="cat-dock-add-btn" onclick="addTemplateTaskToCategory()" aria-label="افزودن تسک">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
+            </button>
+          </div>
           <div class="cat-space-list" id="cat-detail-tasks-list"></div>
         </div>
       </div>
@@ -3488,7 +3478,7 @@
             <span class="guide-step-title" id="guide-step2-title">دسته‌بندی‌ها و انتخاب سریع تسک</span>
           </div>
           <p class="guide-step-text" id="guide-step2-text">
-            از منو برو تو «دسته‌بندی‌ها»، یه دسته بساز و واردش شو تا تسک‌های ثابت یا تکراری‌ت رو از کادر پایینش بچینی.
+            از منو برو تو «دسته‌بندی‌ها»، یه دسته بساز و واردش شو تا تسک‌های ثابت یا تکراری‌ت رو از کادر بالاش بچینی.
             بعداً تو هر باکس که روی «نوشتن تسک» زدی، می‌تونی یا تسک جدید بنویسی یا با <strong>«انتخاب از دسته‌بندی»</strong> خیلی سریع از لیست آماده‌ت برای امروز برداری.
           </p>
         </div>
@@ -3580,14 +3570,6 @@
         </div>
       </div>
     </section>
-  </div>
-
-  <!-- نوار شناور پایین برای نوشتن سریع تسک داخل دسته‌بندی -->
-  <div class="cat-task-dock" id="cat-task-dock">
-    <input type="text" id="cat-template-task-input" placeholder="یه تسک برای این دسته بنویس...">
-    <button type="button" class="cat-dock-add-btn" onclick="addTemplateTaskToCategory()" aria-label="افزودن تسک">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"></line><line x1="5" y1="12" x2="19" y2="12"></line></svg>
-    </button>
   </div>
 
   <!-- دکمه شناور نوشتن تسک -->
@@ -3917,7 +3899,7 @@
         noCatsYet: 'هنوز دسته‌بندی نساختی.',
         catTasksSub: 'تسک‌های آماده برای انتخاب سریع تو باکس‌های روز.',
         catDockPlaceholder: 'یه تسک برای این دسته بنویس...',
-        catEmptySpace: 'هنوز تسکی تو این دسته نیست.<br>از کادر پایین اولین تسک رو بنویس.',
+        catEmptySpace: 'هنوز تسکی تو این دسته نیست.<br>از کادر بالا اولین تسک رو بنویس.',
         catCountLabel: (n) => `${toFaNum(n)} تسک`,
         emptyLabel: 'خالی',
         deleteTplTaskTitle: 'حذف تسک از دسته',
@@ -4107,7 +4089,7 @@
         noCatsYet: 'No categories created yet.',
         catTasksSub: 'Ready-to-pick tasks for your daily boxes.',
         catDockPlaceholder: 'Add a task to this category...',
-        catEmptySpace: 'No tasks in this category yet.<br>Use the bar below to add your first one.',
+        catEmptySpace: 'No tasks in this category yet.<br>Use the bar above to add your first one.',
         catCountLabel: (n) => `${n} ${n === 1 ? 'task' : 'tasks'}`,
         emptyLabel: 'Empty',
         deleteTplTaskTitle: 'Remove Task',
@@ -4151,7 +4133,7 @@
         guide1Title: 'Three Daily Boxes, Focused on Now',
         guide1Text: 'Your day has three windows: <strong>09–15</strong>, <strong>15–21</strong>, and <strong>21–00</strong>. Only your current active box stays bright while inactive ones dim down. You can only add, edit, or delete tasks in the active box so you never over-plan the rest of the day. At <strong>02:00 AM</strong>, boxes reset for the new day while keeping history for stats.',
         guide2Title: 'Categories & Quick Task Picking',
-        guide2Text: 'Open "Categories" from the menu, create a category, and open it to add fixed or recurring tasks from the bottom bar. Later, when you tap "Write Task" inside a box, you can either type a new task or tap <strong>"Pick from Category"</strong> to drop one into today in two taps.',
+        guide2Text: 'Open "Categories" from the menu, create a category, and open it to add fixed or recurring tasks from the bar above. Later, when you tap "Write Task" inside a box, you can either type a new task or tap <strong>"Pick from Category"</strong> to drop one into today in two taps.',
         guide3Title: 'Notes (Distraction-Free Reading)',
         guide3Text: 'Saved notes open in <strong>Read-Only</strong> mode so you can read cleanly without the keyboard popping up. Tap <strong>"Edit"</strong> at the top whenever you want to make changes. Categories and instant search are optional.',
         guide3Placeholder: 'Type anything here to test it out...',
@@ -5343,8 +5325,6 @@
       document.getElementById('fab-new-note').classList.toggle('visible', viewId === 'view-notes');
       const canAddTask = (viewId === 'view-box-detail' && currentBoxId && !getBoxLockState(currentBoxId).locked);
       document.getElementById('fab-new-task').classList.toggle('visible', canAddTask);
-      const showCatDock = (viewId === 'view-categories' && openedCategoryId !== null);
-      document.getElementById('cat-task-dock').classList.toggle('visible', showCatDock);
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -6130,7 +6110,6 @@
           detailMode.style.display = 'block';
           detailMode.style.setProperty('--cat-accent', activeCat.color);
           dock.style.setProperty('--cat-accent', activeCat.color);
-          dock.classList.toggle('visible', currentView === 'view-categories');
 
           const tplTasks = Array.isArray(activeCat.tasks) ? activeCat.tasks : [];
           document.getElementById('cat-detail-title').textContent = activeCat.name;
@@ -6164,7 +6143,6 @@
 
       listMode.style.display = 'block';
       detailMode.style.display = 'none';
-      dock.classList.remove('visible');
       countPill.style.display = 'none';
 
       const foldersEl = document.getElementById('cat-folders-list');
@@ -6244,35 +6222,11 @@
       if (e.key === 'Enter') createCategoryFromPage();
     });
 
-    function syncCatDockWithKeyboard() {
-      const dock = document.getElementById('cat-task-dock');
-      if (!dock) return;
-      let lift = 0;
-      if (window.visualViewport) {
-        const vv = window.visualViewport;
-        const occluded = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
-        if (occluded > 40) {
-          lift = occluded;
-        }
-      }
-      dock.style.setProperty('--dock-offset-y', `${Math.round(lift)}px`);
-    }
-
-    if (window.visualViewport) {
-      window.visualViewport.addEventListener('resize', syncCatDockWithKeyboard);
-      window.visualViewport.addEventListener('scroll', syncCatDockWithKeyboard);
-    }
-    window.addEventListener('resize', syncCatDockWithKeyboard);
-    document.getElementById('cat-template-task-input').addEventListener('focus', () => {
-      setTimeout(syncCatDockWithKeyboard, 120);
-      setTimeout(syncCatDockWithKeyboard, 350);
-    });
-    document.getElementById('cat-template-task-input').addEventListener('blur', () => {
-      setTimeout(syncCatDockWithKeyboard, 100);
-    });
-
     document.getElementById('cat-template-task-input').addEventListener('keydown', (e) => {
-      if (e.key === 'Enter') addTemplateTaskToCategory();
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        addTemplateTaskToCategory();
+      }
     });
 
     function requestDeleteCategory(catId, catName = '') {
