@@ -48,25 +48,25 @@
 
     [data-theme="light"] {
       --bg: #faf7f2;
-      --surface: rgba(255, 253, 249, 0.86);
+      --surface: rgba(255, 253, 249, 0.9);
       --surface-solid: #fffdf9;
-      --surface-hover: rgba(255, 253, 249, 0.96);
+      --surface-hover: rgba(255, 253, 249, 0.98);
       --surface-2: rgba(242, 236, 226, 0.92);
       --nav-bg: rgba(255, 253, 249, 0.97);
       --text: #1c1917;
       --text-muted: #57534e;
-      --border: rgba(28, 25, 23, 0.11);
+      --border: rgba(28, 25, 23, 0.12);
       --accent: #7c3aed;
-      --accent-soft: rgba(124, 58, 237, 0.12);
-      --box1: #c2590a;
-      --box1-rim: rgba(194, 89, 10, 0.34);
-      --box1-glow: rgba(194, 89, 10, 0.1);
+      --accent-soft: rgba(124, 58, 237, 0.14);
+      --box1: #c2410c;
+      --box1-rim: rgba(194, 65, 12, 0.52);
+      --box1-glow: rgba(194, 65, 12, 0.16);
       --box2: #6d28d9;
-      --box2-rim: rgba(109, 40, 217, 0.32);
-      --box2-glow: rgba(109, 40, 217, 0.1);
+      --box2-rim: rgba(109, 40, 217, 0.52);
+      --box2-glow: rgba(109, 40, 217, 0.16);
       --box3: #0369a1;
-      --box3-rim: rgba(3, 105, 161, 0.32);
-      --box3-glow: rgba(3, 105, 161, 0.1);
+      --box3-rim: rgba(3, 105, 161, 0.52);
+      --box3-glow: rgba(3, 105, 161, 0.16);
       --purge-soft: rgba(220, 38, 38, 0.09);
       --purge-border: rgba(220, 38, 38, 0.24);
       --purge-text: #dc2626;
@@ -781,7 +781,7 @@
     }
 
     .box-row.inactive-window .timeline-node {
-      opacity: 0.22;
+      opacity: 0.25;
     }
 
     .box-row.inactive-window .box-icon,
@@ -789,19 +789,44 @@
     .box-row.inactive-window .box-info,
     .box-row.inactive-window .chevron-pill,
     .box-row.inactive-window .box-sep {
-      opacity: 0.32;
+      opacity: 0.38;
     }
 
     .box-row.inactive-window .box-card {
-      opacity: 0.62;
+      opacity: 0.64;
       border-color: var(--border);
       border-right-color: var(--border);
       background: var(--surface);
     }
 
+    /* در تم روشن: باکس فعال برجسته‌تر و باکس‌های غیرفعال خواناتر ولی متمایز */
+    [data-theme="light"] .box-row:not(.inactive-window) .box-card {
+      border-width: 1.4px;
+      border-color: var(--box-rim);
+      border-right-width: 3px;
+      border-right-color: var(--box-color);
+      background:
+        radial-gradient(circle at 90% 50%, var(--box-glow) 0%, transparent 52%),
+        #fffdf9;
+    }
+
+    [data-theme="light"] .box-row.inactive-window .timeline-node {
+      opacity: 0.38;
+    }
+
+    [data-theme="light"] .box-row.inactive-window .box-icon,
+    [data-theme="light"] .box-row.inactive-window .box-badge,
+    [data-theme="light"] .box-row.inactive-window .box-info,
+    [data-theme="light"] .box-row.inactive-window .chevron-pill,
+    [data-theme="light"] .box-row.inactive-window .box-sep {
+      opacity: 0.55;
+    }
+
     [data-theme="light"] .box-row.inactive-window .box-card {
-      opacity: 0.56;
-      background: rgba(244, 239, 231, 0.72);
+      opacity: 0.74;
+      background: rgba(255, 253, 249, 0.78);
+      border-color: rgba(28, 25, 23, 0.1);
+      border-right-color: rgba(28, 25, 23, 0.1);
     }
 
     .box-card {
@@ -2971,36 +2996,7 @@
       color: var(--accent);
     }
 
-    [data-theme="light"] .full-theme-screen {
-      background: #faf7f2;
-      color: #1c1917;
-    }
 
-    [data-theme="light"] .drawer {
-      background: #fffdf9;
-    }
-
-    [data-theme="light"] .task-cat-tag {
-      background: rgba(28, 25, 23, 0.05);
-    }
-
-    [data-theme="light"] .cat-assign-chip {
-      background: rgba(28, 25, 23, 0.05);
-    }
-
-    [data-theme="light"] .cat-template-item {
-      background: rgba(28, 25, 23, 0.035);
-    }
-
-    [data-theme="light"] .theme-btn {
-      background: rgba(28, 25, 23, 0.03);
-    }
-
-    [data-theme="light"] .modal-done-btn,
-    [data-theme="light"] .btn-modal-cancel {
-      background: rgba(28, 25, 23, 0.045);
-      color: var(--text);
-    }
   </style>
 </head>
 <body>
@@ -4191,22 +4187,45 @@
     const getTaskCatIds = (task) => Array.isArray(task.categoryIds) ? task.categoryIds : (task.categoryId ? [task.categoryId] : []);
     const normalizeStr = (s) => (s || '').toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').trim();
 
+    function waitImageDecode(img) {
+      if (!img) return Promise.resolve();
+      if (img.complete && img.naturalWidth > 0) {
+        return typeof img.decode === 'function' ? img.decode().catch(() => {}) : Promise.resolve();
+      }
+      return new Promise((resolve) => {
+        const done = () => {
+          if (typeof img.decode === 'function') {
+            img.decode().catch(() => {}).finally(resolve);
+          } else {
+            resolve();
+          }
+        };
+        img.addEventListener('load', done, { once: true });
+        img.addEventListener('error', resolve, { once: true });
+      });
+    }
+
     function preloadLocalAssets() {
       const darkImg = new Image();
-      darkImg.decoding = 'async';
+      darkImg.decoding = 'sync';
       darkImg.src = './darkperpbg.png';
 
       const lightImg = new Image();
-      lightImg.decoding = 'async';
+      lightImg.decoding = 'sync';
       lightImg.src = './lightwarmbg.png';
 
-      if (document.fonts && typeof document.fonts.load === 'function') {
-        document.fonts.load('700 1rem Vazirmatn').catch(() => {});
-        document.fonts.load('400 1rem Vazirmatn').catch(() => {});
-      }
+      const fontReady = (document.fonts && typeof document.fonts.load === 'function')
+        ? Promise.all([
+            document.fonts.load('400 1rem Vazirmatn').catch(() => {}),
+            document.fonts.load('700 1rem Vazirmatn').catch(() => {})
+          ])
+        : Promise.resolve();
+
+      return Promise.all([waitImageDecode(darkImg), waitImageDecode(lightImg), fontReady]);
     }
 
-    preloadLocalAssets();
+    const initialAssetsPromise = preloadLocalAssets();
+
 
     function setupSplashVideo() {
       const vid = document.getElementById('splash-video');
@@ -4771,6 +4790,7 @@
 
     function startSpotlightPhase(phase) {
       spotlightPhase = phase;
+      updateBoxWindowsUI();
       restoreLiftedElement();
       document.body.classList.toggle('tour-boxes-mode', phase === 'boxes');
 
@@ -4854,6 +4874,7 @@
     async function endSpotlightTour() {
       const wasInSubPage = (currentView !== 'view-home' && currentView !== 'view-notes');
       spotlightPhase = null;
+      updateBoxWindowsUI();
       lastCardPosition = 'pos-top';
       document.body.classList.remove('tour-boxes-mode');
       restoreLiftedElement();
@@ -5363,10 +5384,11 @@
     }
 
     function updateBoxWindowsUI(dateObj = new Date()) {
+      const allActiveInTour = Boolean(spotlightPhase);
       ['box1', 'box2', 'box3'].forEach(boxId => {
         const row = document.getElementById('box-row-' + boxId);
         if (!row) return;
-        const locked = getBoxLockState(boxId, dateObj).locked;
+        const locked = allActiveInTour ? false : getBoxLockState(boxId, dateObj).locked;
         row.classList.toggle('inactive-window', locked);
       });
     }
@@ -6396,8 +6418,14 @@
       }
 
       await syncDayAndRolling();
-      renderBadges();
-      renderNotes();
+      await Promise.all([
+        initialAssetsPromise,
+        renderBadges(),
+        renderNotes(),
+        renderCategoriesView(),
+        renderStatsView()
+      ]);
+      if (currentView !== 'view-home') showView('view-home');
       appReady = true;
       maybeHideSplash();
     }
