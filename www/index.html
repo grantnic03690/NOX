@@ -3803,7 +3803,7 @@
 
     let guideDemoSwitchOn = false;
 
-    const MIN_SPLASH_MS = 3000;
+    const MIN_SPLASH_MS = 2000;
     let videoPlayStartedAt = null;
     let appReady = false;
     let splashHidden = false;
@@ -4878,14 +4878,18 @@
         descEl.textContent = t('tour6Desc');
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('language')">${t('next')}</button>`;
       } else if (phase === 'language') {
-        liftElementToSpotlight(document.getElementById('settings-lang-slot'), false);
+        const langSlot = document.getElementById('settings-lang-slot');
+        if (langSlot) langSlot.scrollIntoView({ block: 'center', behavior: 'instant' });
+        liftElementToSpotlight(langSlot, false);
         targetPos = 'pos-top';
         stepEl.textContent = t('tourLangStep');
         titleEl.textContent = t('tourLangTitle');
         descEl.textContent = t('tourLangDesc');
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('backup')">${t('next')}</button>`;
       } else if (phase === 'backup') {
-        liftElementToSpotlight(document.getElementById('settings-backup-slot'), false);
+        const backupSlot = document.getElementById('settings-backup-slot');
+        if (backupSlot) backupSlot.scrollIntoView({ block: 'center', behavior: 'instant' });
+        liftElementToSpotlight(backupSlot, false);
         targetPos = 'pos-top';
         stepEl.textContent = t('tour7Step');
         titleEl.textContent = t('tour7Title');
