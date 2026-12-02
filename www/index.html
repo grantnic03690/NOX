@@ -7,7 +7,7 @@
   <title>NOX</title>
   <link rel="preload" as="font" type="font/woff2" href="./Vazirmatn.woff2" crossorigin>
   <link rel="preload" as="image" href="./darkperpbg.png">
-  <link rel="preload" as="image" href="./lightbluebg.png">
+  <link rel="preload" as="image" href="./lightwarmbg.png">
   <style>
     @font-face {
       font-family: 'Vazirmatn';
@@ -47,26 +47,26 @@
     }
 
     [data-theme="light"] {
-      --bg: #f2f4fa;
-      --surface: rgba(255, 255, 255, 0.88);
-      --surface-solid: #ffffff;
-      --surface-hover: rgba(255, 255, 255, 0.96);
-      --surface-2: rgba(234, 237, 246, 0.9);
-      --nav-bg: rgba(255, 255, 255, 0.96);
-      --text: #141622;
-      --text-muted: #555a73;
-      --border: rgba(20, 22, 34, 0.1);
+      --bg: #faf7f2;
+      --surface: rgba(255, 253, 249, 0.86);
+      --surface-solid: #fffdf9;
+      --surface-hover: rgba(255, 253, 249, 0.96);
+      --surface-2: rgba(242, 236, 226, 0.92);
+      --nav-bg: rgba(255, 253, 249, 0.97);
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --border: rgba(28, 25, 23, 0.11);
       --accent: #7c3aed;
       --accent-soft: rgba(124, 58, 237, 0.12);
-      --box1: #d97706;
-      --box1-rim: rgba(217, 119, 6, 0.28);
-      --box1-glow: rgba(217, 119, 6, 0.08);
-      --box2: #7c3aed;
-      --box2-rim: rgba(124, 58, 237, 0.3);
-      --box2-glow: rgba(124, 58, 237, 0.09);
-      --box3: #0284c7;
-      --box3-rim: rgba(2, 132, 199, 0.28);
-      --box3-glow: rgba(2, 132, 199, 0.08);
+      --box1: #c2590a;
+      --box1-rim: rgba(194, 89, 10, 0.34);
+      --box1-glow: rgba(194, 89, 10, 0.1);
+      --box2: #6d28d9;
+      --box2-rim: rgba(109, 40, 217, 0.32);
+      --box2-glow: rgba(109, 40, 217, 0.1);
+      --box3: #0369a1;
+      --box3-rim: rgba(3, 105, 161, 0.32);
+      --box3-glow: rgba(3, 105, 161, 0.1);
       --purge-soft: rgba(220, 38, 38, 0.09);
       --purge-border: rgba(220, 38, 38, 0.24);
       --purge-text: #dc2626;
@@ -528,7 +528,7 @@
     }
 
     .wallpaper-light {
-      background-image: url('./lightbluebg.png');
+      background-image: url('./lightwarmbg.png');
     }
 
     html:not([data-theme="light"]) .wallpaper-dark {
@@ -781,7 +781,7 @@
     }
 
     .box-row.inactive-window .timeline-node {
-      opacity: 0.32;
+      opacity: 0.22;
     }
 
     .box-row.inactive-window .box-icon,
@@ -789,14 +789,19 @@
     .box-row.inactive-window .box-info,
     .box-row.inactive-window .chevron-pill,
     .box-row.inactive-window .box-sep {
-      opacity: 0.35;
+      opacity: 0.32;
     }
 
     .box-row.inactive-window .box-card {
-      border-right-color: color-mix(in srgb, var(--box-rim) 35%, var(--border));
-      background:
-        radial-gradient(circle at 92% 50%, color-mix(in srgb, var(--box-glow) 35%, transparent) 0%, transparent 36%),
-        var(--surface);
+      opacity: 0.62;
+      border-color: var(--border);
+      border-right-color: var(--border);
+      background: var(--surface);
+    }
+
+    [data-theme="light"] .box-row.inactive-window .box-card {
+      opacity: 0.56;
+      background: rgba(244, 239, 231, 0.72);
     }
 
     .box-card {
@@ -2965,6 +2970,37 @@
       background: var(--accent-soft);
       color: var(--accent);
     }
+
+    [data-theme="light"] .full-theme-screen {
+      background: #faf7f2;
+      color: #1c1917;
+    }
+
+    [data-theme="light"] .drawer {
+      background: #fffdf9;
+    }
+
+    [data-theme="light"] .task-cat-tag {
+      background: rgba(28, 25, 23, 0.05);
+    }
+
+    [data-theme="light"] .cat-assign-chip {
+      background: rgba(28, 25, 23, 0.05);
+    }
+
+    [data-theme="light"] .cat-template-item {
+      background: rgba(28, 25, 23, 0.035);
+    }
+
+    [data-theme="light"] .theme-btn {
+      background: rgba(28, 25, 23, 0.03);
+    }
+
+    [data-theme="light"] .modal-done-btn,
+    [data-theme="light"] .btn-modal-cancel {
+      background: rgba(28, 25, 23, 0.045);
+      color: var(--text);
+    }
   </style>
 </head>
 <body>
@@ -3446,7 +3482,7 @@
             <span class="guide-step-title" id="guide-step2-title">دسته‌بندی‌ها و انتخاب سریع تسک</span>
           </div>
           <p class="guide-step-text" id="guide-step2-text">
-            از منو برو تو «دسته‌بندی‌ها»، یه دسته بساز و واردش شو تا کارهای تکراری یا مهمت رو از کادر پایینش آماده کنی.
+            از منو برو تو «دسته‌بندی‌ها»، یه دسته بساز و واردش شو تا تسک‌های ثابت یا تکراری‌ت رو از کادر پایینش بچینی.
             بعداً تو هر باکس که روی «نوشتن تسک» زدی، می‌تونی یا تسک جدید بنویسی یا با <strong>«انتخاب از دسته‌بندی»</strong> خیلی سریع از لیست آماده‌ت برای امروز برداری.
           </p>
         </div>
@@ -3917,7 +3953,7 @@
         guide1Title: 'سه باکسِ روز، فقط برای الان',
         guide1Text: 'روزت سه تکه‌ست: <strong>۰۹ تا ۱۵</strong>، <strong>۱۵ تا ۲۱</strong> و <strong>۲۱ تا ۰۰</strong>. فقط باکسِ همون ساعت کاملاً روشنه و باکس‌های دیگه کم‌رنگ می‌شن. تو فقط تو باکس فعال خودت می‌تونی تسک بنویسی، ویرایش یا پاک کنی تا درگیر برنامه‌ریزی الکی نشی. هر شب ساعت <strong>۰۲:۰۰ بامداد</strong> باکس‌ها برای روز جدید خالی می‌شن ولی سابقه‌ت برای آمار می‌مونه.',
         guide2Title: 'دسته‌بندی‌ها و انتخاب سریع تسک',
-        guide2Text: 'از منو برو تو «دسته‌بندی‌ها»، یه دسته بساز و واردش شو تا کارهای تکراری یا مهمت رو از کادر پایینش آماده کنی. بعداً تو هر باکس که روی «نوشتن تسک» زدی، می‌تونی یا تسک جدید بنویسی یا با <strong>«انتخاب از دسته‌بندی»</strong> خیلی سریع از لیست آماده‌ت برای امروز برداری.',
+        guide2Text: 'از منو برو تو «دسته‌بندی‌ها»، یه دسته بساز و واردش شو تا تسک‌های ثابت یا تکراری‌ت رو از کادر پایینش بچینی. بعداً تو هر باکس که روی «نوشتن تسک» زدی، می‌تونی یا تسک جدید بنویسی یا با <strong>«انتخاب از دسته‌بندی»</strong> خیلی سریع از لیست آماده‌ت برای امروز برداری.',
         guide3Title: 'یادداشت‌ها (خواندنِ بی‌مزاحمت)',
         guide3Text: 'یادداشت‌هات وقتی ذخیره می‌شن و دوباره بازشون می‌کنی، روی حالت <strong>فقط‌خواندنی</strong> باز می‌شن تا راحت بخونی و کیبورد الکی نپره بالا. هر وقت خواستی تغییرش بدی، دکمه <strong>«ویرایش»</strong> بالا رو بزن. دسته‌بندی و جستجو هم اختیاریه.',
         guide3Placeholder: 'اینجا یه متن الکی بنویس و امتحان کن...',
@@ -3936,10 +3972,13 @@
         tour3Title: 'این سه خط بالا منوی NOX است',
         tour3Desc: 'روش کلیک کن تا منو باز شه و گزینه‌هاش رو ببینی.',
         tour3Wait: 'روی دکمه منو بزن...',
-        tour4Step: '۴ از ۵',
+        tour4Step: '۴ از ۶',
         tour4Title: 'چه چیزهایی توی منو هست؟',
-        tour4Desc: 'اینجا می‌تونی تم برنامه رو عوض کنی، تو «دسته‌بندی‌ها» برای کارهات لیست تسک آماده بسازی، از «آمار عملکرد» گزارش بگیری و از «آموزش استفاده» راهنما ببینی.',
-        tour5Step: '۵ از ۵',
+        tour4Desc: 'اینجا می‌تونی تم برنامه رو عوض کنی، از «آمار عملکرد» گزارش بگیری و از «آموزش استفاده» راهنما ببینی.',
+        tourCatStep: '۵ از ۶',
+        tourCatTitle: 'دسته‌بندی و لیست تسک‌های ثابت',
+        tourCatDesc: 'تو «دسته‌بندی‌ها» می‌تونی دسته بسازی و بری داخلش تسک‌های ثابت یا تکراری‌ت رو بچینی تا تو باکس‌های روز با «انتخاب از دسته‌بندی» سریع بیاریشون.',
+        tour5Step: '۶ از ۶',
         tour5Title: 'حالا برو به تنظیمات',
         tour5Desc: 'روی گزینه «تنظیمات» بزن تا وارد بخش تنظیمات بشی.',
         tour5Wait: 'روی «تنظیمات» بزن...',
@@ -4101,7 +4140,7 @@
         guide1Title: 'Three Daily Boxes, Focused on Now',
         guide1Text: 'Your day has three windows: <strong>09–15</strong>, <strong>15–21</strong>, and <strong>21–00</strong>. Only your current active box stays bright while inactive ones dim down. You can only add, edit, or delete tasks in the active box so you never over-plan the rest of the day. At <strong>02:00 AM</strong>, boxes reset for the new day while keeping history for stats.',
         guide2Title: 'Categories & Quick Task Picking',
-        guide2Text: 'Open "Categories" from the menu, create a category, and tap into it to build a reusable task list from the bottom bar. Later, when you tap "Write Task" inside a box, you can either type a new task or tap <strong>"Pick from Category"</strong> to drop one into today in two taps.',
+        guide2Text: 'Open "Categories" from the menu, create a category, and open it to add fixed or recurring tasks from the bottom bar. Later, when you tap "Write Task" inside a box, you can either type a new task or tap <strong>"Pick from Category"</strong> to drop one into today in two taps.',
         guide3Title: 'Notes (Distraction-Free Reading)',
         guide3Text: 'Saved notes open in <strong>Read-Only</strong> mode so you can read cleanly without the keyboard popping up. Tap <strong>"Edit"</strong> at the top whenever you want to make changes. Categories and instant search are optional.',
         guide3Placeholder: 'Type anything here to test it out...',
@@ -4120,10 +4159,13 @@
         tour3Title: 'This Top Menu Opens NOX Tools',
         tour3Desc: 'Tap the menu icon to explore themes, categories, stats, and settings.',
         tour3Wait: 'Tap the menu button...',
-        tour4Step: '4 of 5',
+        tour4Step: '4 of 6',
         tour4Title: 'What is Inside the Menu?',
-        tour4Desc: 'Switch themes, build reusable task lists under "Categories", check optional "Performance Stats", or read the "User Guide".',
-        tour5Step: '5 of 5',
+        tour4Desc: 'Switch themes, check optional "Performance Stats", or open the "User Guide" anytime.',
+        tourCatStep: '5 of 6',
+        tourCatTitle: 'Categories & Fixed Task Lists',
+        tourCatDesc: 'Create a category under "Categories" and open it to store fixed or recurring tasks—then pick them fast inside any box via "Pick from Category".',
+        tour5Step: '6 of 6',
         tour5Title: 'Now Open Settings',
         tour5Desc: 'Tap "Settings" at the bottom of the menu.',
         tour5Wait: 'Tap "Settings"...',
@@ -4156,7 +4198,7 @@
 
       const lightImg = new Image();
       lightImg.decoding = 'async';
-      lightImg.src = './lightbluebg.png';
+      lightImg.src = './lightwarmbg.png';
 
       if (document.fonts && typeof document.fonts.load === 'function') {
         document.fonts.load('700 1rem Vazirmatn').catch(() => {});
@@ -4776,6 +4818,12 @@
         stepEl.textContent = t('tour4Step');
         titleEl.textContent = t('tour4Title');
         descEl.textContent = t('tour4Desc');
+        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('cat_space')">${t('next')}</button>`;
+      } else if (phase === 'cat_space') {
+        targetPos = 'pos-bottom';
+        stepEl.textContent = t('tourCatStep');
+        titleEl.textContent = t('tourCatTitle');
+        descEl.textContent = t('tourCatDesc');
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('settings_wait')">${t('next')}</button>`;
       } else if (phase === 'settings_wait') {
         liftElementToSpotlight(document.getElementById('drawer-settings-btn'), true);
