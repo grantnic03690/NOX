@@ -2873,6 +2873,98 @@
     [data-theme="light"] .modal-done-btn {
       background: var(--surface-2);
     }
+
+    /* تنظیمات چیدمان انگلیسی (LTR) بدون سنگینی */
+    [dir="ltr"] .fts-editorial-body {
+      padding: 24px 6px 24px 20px;
+      border-right: none;
+      border-left: 1px solid var(--border);
+    }
+
+    [dir="ltr"] .fts-sub {
+      padding-right: 0;
+      padding-left: 19px;
+    }
+
+    [dir="ltr"] .fts-option-card,
+    [dir="ltr"] .drawer-item,
+    [dir="ltr"] .past-done-item {
+      text-align: left;
+    }
+
+    [dir="ltr"] .hero-heading-row h1 {
+      direction: ltr;
+    }
+
+    [dir="ltr"] .hero-title p {
+      direction: ltr;
+    }
+
+    [dir="ltr"] .box-info {
+      direction: ltr;
+    }
+
+    [dir="ltr"] .notes-search-box input {
+      padding: 11px 38px 11px 16px;
+    }
+
+    [dir="ltr"] .search-clear-btn {
+      left: auto;
+      right: 8px;
+    }
+
+    [dir="ltr"] .cat-task-dock {
+      padding: 6px 6px 6px 16px;
+    }
+
+    [dir="ltr"] .cat-space-sub {
+      padding-right: 0;
+      padding-left: 18px;
+    }
+
+    [dir="ltr"] .drawer-hint {
+      padding-right: 0;
+      padding-left: 4px;
+    }
+
+    [dir="ltr"] .new-task-top-bar h2 {
+      text-align: left !important;
+    }
+
+    [dir="ltr"] .back-btn svg,
+    [dir="ltr"] .fts-option-card > svg,
+    [dir="ltr"] .cat-folder-left > svg {
+      transform: scaleX(-1);
+    }
+
+    .lang-segment {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .lang-seg-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      padding: 9px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.16s ease-out, color 0.16s ease-out;
+    }
+
+    .lang-seg-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
   </style>
 </head>
 <body>
@@ -2881,6 +2973,49 @@
   <div id="splash-overlay">
     <video id="splash-video" src="./ldscreen.mp4" autoplay muted playsinline preload="auto"></video>
   </div>
+
+  <!-- مرحله ۰ ورود اولیه: انتخاب زبان -->
+  <section class="full-theme-screen" id="lang-screen">
+    <div>
+      <div class="fts-top-row">
+        <span class="fts-brand-mark">N O X</span>
+      </div>
+      <div class="fts-title-row">
+        <span class="fts-bar"></span>
+        <h1 id="lang-screen-title">زبان برنامه رو انتخاب کن</h1>
+      </div>
+      <p class="fts-sub" id="lang-screen-sub">بعداً از بخش تنظیمات هر وقت خواستی عوضش کن.</p>
+    </div>
+
+    <div class="fts-options">
+      <button type="button" class="fts-option-card selected" id="fts-card-fa" onclick="previewOnboardingLang('fa')">
+        <div class="fts-opt-left">
+          <span class="fts-swatch" style="display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.9rem; background: var(--surface-2);">فا</span>
+          <div>
+            <div class="fts-opt-title">فارسی</div>
+            <div class="fts-opt-desc">چیدمان راست‌به‌چپ و تقویم شمسی</div>
+          </div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+
+      <button type="button" class="fts-option-card" id="fts-card-en" onclick="previewOnboardingLang('en')">
+        <div class="fts-opt-left">
+          <span class="fts-swatch" style="display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.86rem; background: var(--surface-2);">EN</span>
+          <div>
+            <div class="fts-opt-title">English</div>
+            <div class="fts-opt-desc">Clean left-to-right layout</div>
+          </div>
+        </div>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+      </button>
+    </div>
+
+    <div class="fts-bottom-bar">
+      <button type="button" class="fts-next-btn" id="lang-screen-next" onclick="goToOnboardingWelcomeStep()">بعدی</button>
+      <div class="fts-footer" id="lang-screen-footer">آفلاین و سبک</div>
+    </div>
+  </section>
 
   <!-- مرحله ۱ ورود اولیه: خوش‌آمدگویی مینیمال و خاص -->
   <section class="full-theme-screen" id="welcome-screen">
@@ -3297,9 +3432,9 @@
         <div class="guide-step-card">
           <div class="guide-step-head">
             <span class="guide-step-num">۱</span>
-            <span class="guide-step-title">سه باکسِ روز، فقط برای الان</span>
+            <span class="guide-step-title" id="guide-step1-title">سه باکسِ روز، فقط برای الان</span>
           </div>
-          <p class="guide-step-text">
+          <p class="guide-step-text" id="guide-step1-text">
             روزت سه تکه‌ست: <strong>۰۹ تا ۱۵</strong>، <strong>۱۵ تا ۲۱</strong> و <strong>۲۱ تا ۰۰</strong>.
             فقط تو باکسِ همون ساعت می‌تونی تسک بنویسی، ویرایش یا پاک کنی تا درگیر برنامه‌ریزی الکی برای بقیه روز نشی. هر شب ساعت <strong>۰۲:۰۰ بامداد</strong> باکس‌ها برای روز جدید خالی می‌شن ولی سابقه‌ت برای آمار می‌مونه.
           </p>
@@ -3308,9 +3443,9 @@
         <div class="guide-step-card">
           <div class="guide-step-head">
             <span class="guide-step-num">۲</span>
-            <span class="guide-step-title">دسته‌بندی‌ها و انتخاب سریع تسک</span>
+            <span class="guide-step-title" id="guide-step2-title">دسته‌بندی‌ها و انتخاب سریع تسک</span>
           </div>
-          <p class="guide-step-text">
+          <p class="guide-step-text" id="guide-step2-text">
             از منو برو تو «دسته‌بندی‌ها»، یه دسته بساز و واردش شو تا کارهای تکراری یا مهمت رو از کادر پایینش آماده کنی.
             بعداً تو هر باکس که روی «نوشتن تسک» زدی، می‌تونی یا تسک جدید بنویسی یا با <strong>«انتخاب از دسته‌بندی»</strong> خیلی سریع از لیست آماده‌ت برای امروز برداری.
           </p>
@@ -3319,9 +3454,9 @@
         <div class="guide-step-card">
           <div class="guide-step-head">
             <span class="guide-step-num">۳</span>
-            <span class="guide-step-title">یادداشت‌ها (خواندنِ بی‌مزاحمت)</span>
+            <span class="guide-step-title" id="guide-step3-title">یادداشت‌ها (خواندنِ بی‌مزاحمت)</span>
           </div>
-          <p class="guide-step-text">
+          <p class="guide-step-text" id="guide-step3-text">
             یادداشت‌هات وقتی ذخیره می‌شن و دوباره بازشون می‌کنی، روی حالت <strong>فقط‌خواندنی</strong> باز می‌شن تا راحت بخونی و کیبورد الکی نپره بالا. هر وقت خواستی تغییرش بدی، دکمه <strong>«ویرایش»</strong> بالا رو بزن. دسته‌بندی و جستجو هم اختیاریه.
           </p>
           <div style="margin-top: 12px;">
@@ -3332,17 +3467,17 @@
         <div class="guide-step-card">
           <div class="guide-step-head">
             <span class="guide-step-num">۴</span>
-            <span class="guide-step-title">رولینگ تسک، آمار و تنظیمات</span>
+            <span class="guide-step-title" id="guide-step4-title">رولینگ تسک، زبان، آمار و تنظیمات</span>
           </div>
-          <p class="guide-step-text">
+          <p class="guide-step-text" id="guide-step4-text">
             تو «تنظیمات» می‌تونی <strong>رولینگ تسک</strong> رو روشن کنی تا تسک‌های تیک‌نخورده بعد از تموم شدن وقت باکس خودکار برن باکس بعدی.
             بکاپ، بازیابی و <strong>پاکسازی</strong> کامل هم همون‌جاست. آمار عملکرد هم از منو در دسترسته و کل برنامه کاملاً آفلاینه.
           </p>
           <div class="guide-demo-row">
-            <span class="guide-demo-label">رولینگ تسک (تست)</span>
+            <span class="guide-demo-label" id="guide-rolling-demo-lbl">رولینگ تسک (تست)</span>
             <button type="button" class="toggle-switch" id="guide-demo-switch" onclick="toggleGuideDemoSwitch()" aria-label="تست رولینگ تسک"></button>
           </div>
-          <button type="button" class="guide-replay-btn" onclick="replaySpotlightTourFromGuide()">پخش دوباره تور راهنما</button>
+          <button type="button" class="guide-replay-btn" id="guide-replay-btn" onclick="replaySpotlightTourFromGuide()">پخش دوباره تور راهنما</button>
         </div>
       </div>
     </section>
@@ -3364,8 +3499,8 @@
             <span class="drawer-item-right">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"></polyline><path d="M3 11V9a4 4 0 0 1 4-4h14"></path><polyline points="7 23 3 19 7 15"></polyline><path d="M21 13v2a4 4 0 0 1-4 4H3"></path></svg>
               <span class="drawer-toggle-text">
-                <span>رولینگ تسک</span>
-                <span class="drawer-toggle-desc">انتقال تسک‌های انجام‌نشده به باکس بعدی</span>
+                <span id="settings-rolling-title">رولینگ تسک</span>
+                <span class="drawer-toggle-desc" id="settings-rolling-desc">انتقال تسک‌های انجام‌نشده به باکس بعدی</span>
               </span>
             </span>
             <span class="toggle-switch" id="rolling-toggle-switch"></span>
@@ -3373,15 +3508,22 @@
         </div>
 
         <div class="drawer-divider"></div>
-        <div class="drawer-hint">مدیریت داده‌ها</div>
+        <div class="drawer-hint" id="settings-lang-label">زبان برنامه</div>
+        <div class="lang-segment" id="settings-lang-segment">
+          <button type="button" class="lang-seg-btn active" id="lang-btn-fa" onclick="setLanguage('fa')">فارسی</button>
+          <button type="button" class="lang-seg-btn" id="lang-btn-en" onclick="setLanguage('en')">English</button>
+        </div>
+
+        <div class="drawer-divider"></div>
+        <div class="drawer-hint" id="settings-data-label">مدیریت داده‌ها</div>
 
         <div id="settings-backup-slot">
           <div class="drawer-backup-row" id="settings-backup-row">
-            <button class="drawer-subtle-btn" onclick="exportBackup()">
+            <button class="drawer-subtle-btn" id="settings-backup-btn" onclick="exportBackup()">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
               بکاپ
             </button>
-            <button class="drawer-subtle-btn" onclick="triggerRestorePicker()">
+            <button class="drawer-subtle-btn" id="settings-restore-btn" onclick="triggerRestorePicker()">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
               بازیابی
             </button>
@@ -3449,7 +3591,7 @@
     <button class="drawer-item" onclick="toggleThemeAccordion()">
       <span class="drawer-item-right">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
-        انتخاب تم
+        <span id="drawer-theme-lbl">انتخاب تم</span>
       </span>
       <svg id="theme-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
     </button>
@@ -3468,23 +3610,23 @@
     <button class="drawer-item" onclick="openSubPage('categories')">
       <span class="drawer-item-right">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
-        دسته‌بندی‌ها
+        <span id="drawer-cat-lbl">دسته‌بندی‌ها</span>
       </span>
-      <span class="drawer-sub-tag">اختیاری</span>
+      <span class="drawer-sub-tag" id="drawer-cat-tag">اختیاری</span>
     </button>
 
     <button class="drawer-item" onclick="openSubPage('stats')">
       <span class="drawer-item-right">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
-        آمار عملکرد
+        <span id="drawer-stats-lbl">آمار عملکرد</span>
       </span>
-      <span class="drawer-sub-tag">اختیاری</span>
+      <span class="drawer-sub-tag" id="drawer-stats-tag">اختیاری</span>
     </button>
 
     <button class="drawer-item" onclick="openSubPage('guide')">
       <span class="drawer-item-right">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
-        آموزش استفاده
+        <span id="drawer-guide-lbl">آموزش استفاده</span>
       </span>
     </button>
 
@@ -3495,7 +3637,7 @@
       <button class="drawer-item" id="drawer-settings-btn" onclick="openSubPage('settings')">
         <span class="drawer-item-right">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path></svg>
-          تنظیمات
+          <span id="drawer-settings-lbl">تنظیمات</span>
         </span>
       </button>
     </div>
@@ -3587,6 +3729,7 @@
     const DB_NAME = 'DailyBoxAppDB';
     const DB_VERSION = 3;
     let db;
+    let currentLang = 'fa';
     let currentView = 'view-home';
     let currentBoxId = null;
     let selectedTaskForCat = null;
@@ -3606,17 +3749,14 @@
     let notesSearchQuery = '';
     let activeNoteCatFilter = null;
 
-    // وضعیت بخش دسته‌بندی‌ها (null = لیست دسته‌ها، id = داخل همان دسته)
     let openedCategoryId = null;
 
-    // وضعیت ورود اولیه و پورتال Spotlight واقعی
-    // فازها: null | 'boxes' | 'notes' | 'menu_wait' | 'menu_guide' | 'settings_wait' | 'rolling' | 'backup'
+    let selectedOnboardingLang = 'fa';
     let selectedOnboardingTheme = 'dark';
     let spotlightPhase = null;
     let lastCardPosition = 'pos-top';
     let liftedState = null;
 
-    // وضعیت موقتِ صرفاً تمرینی در صفحه آموزش استفاده
     let guideDemoSwitchOn = false;
 
     const MIN_SPLASH_MS = 3000;
@@ -3625,46 +3765,389 @@
     let splashHidden = false;
     let splashHideTimer = null;
 
-    const HERO_PHRASES = [
-      { title: 'روزت رو بساز', sub: 'سه بازه مشخص، برای یک روز متمرکز.' },
-      { title: 'روزت رو ساده کن', sub: 'کمتر پراکنده شو، بیشتر پیش برو.' },
-      { title: 'آروم پیش برو', sub: 'لازم نیست همه‌چیز رو یک‌جا انجام بدی.' },
-      { title: 'ذهنت رو آزاد کن', sub: 'برنامه‌هات رو مشخص کن و با خیال راحت پیش برو.' },
-      { title: 'با هدف شروع کن', sub: 'بدون عجله، بدون فشار، فقط با تمرکز.' },
-      { title: 'روی امروز تمرکز کن', sub: 'فقط سه بازه تا یک روز هدفمند.' }
-    ];
+    const I18N = {
+      fa: {
+        offlineFooter: 'آفلاین و سبک',
+        next: 'بعدی',
+        skip: 'رد کردن',
+        done: 'تمام',
+        back: 'بازگشت',
+        save: 'ذخیره',
+        edit: 'ویرایش',
+        cancel: 'لغو',
+        create: 'ساخت',
+        close: 'بستن',
+        confirm: 'تایید',
+        yesDelete: 'بله، پاک کن',
+        no: 'نه',
+        nope: 'خیر',
+        optional: 'اختیاری',
+        optionalSection: 'بخش اختیاری',
+        safePractice: 'تمرین امن',
+        all: 'همه',
 
-    const CAT_COLORS = ['#f7c96e', '#a855f7', '#5ec4ff', '#10b981', '#f43f7e', '#fb923c', '#818cf8'];
+        langTitle: 'زبان برنامه رو انتخاب کن',
+        langSub: 'بعداً از بخش تنظیمات هر وقت خواستی عوضش کن.',
+        welcomeTitle: 'به NOX خوش اومدی',
+        welcomeSub: 'کمتر شلوغ کن، بیشتر با حواس جمع پیش برو.',
+        welcomeLine: 'به‌جای یک لیست بی‌پایان که کل روز را پر می‌کند، روزت را به سه تکه روشن تقسیم کن.',
+        welcomeMuted: 'کاملاً آفلاین، سبک و بی‌حاشیه — هر چه می‌نویسی و می‌سازی فقط روی دستگاه خودت می‌ماند.',
+        themeTitle: 'تم برنامه رو انتخاب کن',
+        themeSub: 'بعداً از منوی تنظیمات هر وقت خواستی عوضش کن.',
+        themeDark: 'تاریک',
+        themeDarkDesc: 'پس‌زمینه تیره و کم‌فشار برای چشم',
+        themeLight: 'روشن',
+        themeLightDesc: 'فضای روشن، ساده و تمیز',
+        aboutTitle: 'NOX چیه؟',
+        aboutSub: 'یک فضای جمع‌وجور برای کارهای روزانه و یادداشت‌های سریع.',
+        aboutLine: 'روزت به سه بازه ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰ تقسیم می‌شه تا فقط روی همین الان تصمیم بگیری.',
+        aboutMuted: 'یادداشت‌ها، دسته‌بندی و آمار هم همه‌جا در دسترس‌اند؛ ساده، اختیاری و بدون مزاحمت.',
 
-    const BOX_WINDOWS = {
-      box1: { startNoxHour: 7, endNoxHour: 13 },
-      box2: { startNoxHour: 13, endNoxHour: 19 },
-      box3: { startNoxHour: 19, endNoxHour: 22 }
-    };
+        heroPhrases: [
+          { title: 'روزت رو بساز', sub: 'سه بازه مشخص، برای یک روز متمرکز.' },
+          { title: 'روزت رو ساده کن', sub: 'کمتر پراکنده شو، بیشتر پیش برو.' },
+          { title: 'آروم پیش برو', sub: 'لازم نیست همه‌چیز رو یک‌جا انجام بدی.' },
+          { title: 'ذهنت رو آزاد کن', sub: 'برنامه‌هات رو مشخص کن و با خیال راحت پیش برو.' },
+          { title: 'با هدف شروع کن', sub: 'بدون عجله، بدون فشار، فقط با تمرکز.' },
+          { title: 'روی امروز تمرکز کن', sub: 'فقط سه بازه تا یک روز هدفمند.' }
+        ],
 
-    const BOX_META = {
-      box1: {
-        title: 'باکس اول', time: '۰۹:۰۰ تا ۱۵:۰۰',
-        colorVar: 'var(--box1)', rimVar: 'var(--box1-rim)', glowVar: 'var(--box1-glow)',
-        icon: `<svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><line x1="12" y1="2.4" x2="12" y2="4.6"></line><line x1="12" y1="19.4" x2="12" y2="21.6"></line><line x1="4.93" y1="4.93" x2="6.45" y2="6.45"></line><line x1="17.55" y1="17.55" x2="19.07" y2="19.07"></line><line x1="2.4" y1="12" x2="4.6" y2="12"></line><line x1="19.4" y1="12" x2="21.6" y2="12"></line><line x1="4.93" y1="19.07" x2="6.45" y2="17.55"></line><line x1="17.55" y1="6.45" x2="19.07" y2="4.93"></line></svg>`
+        box1Title: 'باکس اول',
+        box1Time: '۰۹:۰۰ تا ۱۵:۰۰',
+        box2Title: 'باکس دوم',
+        box2Time: '۱۵:۰۰ تا ۲۱:۰۰',
+        box3Title: 'باکس سوم',
+        box3Time: '۲۱:۰۰ تا ۰۰:۰۰',
+        boxEnded: 'زمان بازه تموم شده',
+        boxNotYet: 'هنوز وقت این بازه نرسیده',
+        boxEmptyLocked: ' و تسکی براش ثبت نشده.',
+        boxEmptyOpen: 'هنوز تسکی برای این بازه ننوشتی.<br>از دکمه «نوشتن تسک» پایین اضافه کن.',
+
+        writeTask: 'نوشتن تسک',
+        pickFromCat: 'انتخاب از دسته‌بندی',
+        writeNew: 'نوشتن جدید',
+        selectCat: 'انتخاب دسته‌بندی',
+        selectTask: 'انتخاب تسک',
+        taskNamePlaceholder: 'اسم تسک...',
+        submitTask: 'ثبت تسک',
+        noCatsForPick: 'هنوز دسته‌بندی‌ای نساختی. از منو وارد «دسته‌بندی‌ها» شو و بساز.',
+        noTasksInCatForPick: 'هنوز تسکی تو این دسته‌بندی ننوشتی.',
+        addToToday: '+ اضافه به امروز',
+        toastTaskAddedToday: 'تسک برای امروز ثبت شد',
+        editTaskTitle: 'ویرایش تسک',
+        editTaskSub: 'نام جدید تسک رو بنویس.',
+        toastTaskEdited: 'نام تسک ویرایش شد',
+        deleteTaskTitle: 'حذف تسک',
+        deleteTaskDesc: 'مطمئنی می‌خوای این تسک رو پاک کنی؟',
+        toastTaskDeleted: 'تسک پاک شد',
+
+        navHome: 'خانه',
+        navNotes: 'یادداشت‌ها',
+        newNoteBtn: 'یادداشت جدید',
+        searchNotesPlaceholder: 'جستجو در موضوع یا متن یادداشت‌ها...',
+        noNotesYet: 'هنوز یادداشتی نداری.<br>از دکمه پایین اولین یادداشتت رو بساز.',
+        noNotesFound: 'یادداشتی با این فیلتر یا عبارت پیدا نشد.',
+        untitledNote: 'بدون موضوع',
+        noteTitlePlaceholder: 'موضوع یادداشت...',
+        noteBodyPlaceholder: 'متن یادداشتت رو اینجا بنویس...',
+        catOptional: 'دسته (اختیاری)',
+        noCat: 'بدون دسته',
+        noteCatTitle: 'دسته یادداشت',
+        noteCatSub: 'اختیاریه؛ می‌تونی بدون دسته نگهش داری.',
+        newCatPlaceholder: 'اسم دسته جدید...',
+        deleteNoteTitle: 'حذف یادداشت',
+        deleteNoteDesc: 'مطمئنی می‌خوای این یادداشت رو پاک کنی؟',
+        toastNoteDeleted: 'یادداشت پاک شد',
+        deleteCatTitle: 'حذف دسته',
+        deleteCatDesc: (name) => `مطمئنی می‌خوای دسته‌بندی «${name}» رو پاک کنی؟`,
+        toastCatDeleted: 'دسته پاک شد',
+
+        menuTheme: 'انتخاب تم',
+        menuCategories: 'دسته‌بندی‌ها',
+        menuStats: 'آمار عملکرد',
+        menuGuide: 'آموزش استفاده',
+        menuSettings: 'تنظیمات',
+        drawerFooter: 'NOX - کاملاً آفلاین و متن‌باز',
+
+        newCatPagePlaceholder: 'اسم دسته‌بندی جدید...',
+        noCatsYet: 'هنوز دسته‌بندی نساختی.',
+        catTasksSub: 'تسک‌های آماده برای انتخاب سریع تو باکس‌های روز.',
+        catDockPlaceholder: 'یه تسک برای این دسته بنویس...',
+        catEmptySpace: 'هنوز تسکی تو این دسته نیست.<br>از کادر پایین اولین تسک رو بنویس.',
+        catCountLabel: (n) => `${toFaNum(n)} تسک`,
+        emptyLabel: 'خالی',
+        deleteTplTaskTitle: 'حذف تسک از دسته',
+        deleteTplTaskDesc: 'مطمئنی می‌خوای این تسک رو از لیست دسته‌بندی پاک کنی؟',
+        toastTplTaskDeleted: 'تسک از دسته پاک شد',
+
+        statsSub: 'روی هر روز یا ماه بزن تا عملکرد دقیقش رو ببینی.',
+        periodWeek: 'هفتگی',
+        periodMonth: 'ماهانه',
+        periodYear: 'سالانه',
+        totalTasks: 'کل تسک‌ها',
+        completedTasks: 'انجام شده',
+        overallEfficiency: 'بازدهی کل',
+        noCatsForStats: 'هنوز دسته‌ای نساختی. هر وقت خواستی از بخش «دسته‌بندی‌ها» اضافه کن.',
+        noTasksSlot: 'بدون تسک',
+        slotStatFormat: (done, total, pct) => `${toFaNum(done)} از ${toFaNum(total)} (${toFaNum(pct)}٪)`,
+
+        settingsSub: 'مدیریت رفتار باکس‌ها و فایل‌های اطلاعاتی برنامه.',
+        rollingTitle: 'رولینگ تسک',
+        rollingDesc: 'انتقال تسک‌های انجام‌نشده به باکس بعدی',
+        langLabel: 'زبان برنامه',
+        dataMgmtLabel: 'مدیریت داده‌ها',
+        backupBtn: 'بکاپ',
+        restoreBtn: 'بازیابی',
+        purgeBtn: 'پاکسازی',
+        restoreTitle: 'بازیابی اطلاعات',
+        restoreDesc: (t, n) => `این بکاپ شامل ${toFaNum(t)} تسک و ${toFaNum(n)} یادداشت است. اطلاعات فعلی با این فایل جایگزین می‌شه.`,
+        restoreAction: 'بازیابی',
+        toastBackupSaved: 'فایل بکاپ ذخیره شد',
+        toastBackupReady: 'فایل بکاپ آماده شد',
+        toastBackupFailed: 'ذخیره بکاپ انجام نشد',
+        toastInvalidBackup: 'فایل انتخاب‌شده بکاپ معتبر NOX نیست',
+        toastBackupReadError: 'خطا در خواندن فایل بکاپ',
+        toastRestoreSuccess: 'اطلاعات با موفقیت بازیابی شد',
+        toastRestoreError: 'خطا در بازیابی اطلاعات',
+        purgeTitle: 'پاکسازی کامل اطلاعات',
+        purgeDesc: 'مطمئنی می‌خوای همه چیو پاک کنی؟ این کار به معنای حذف تمام تسک‌ها، یادداشت‌ها، دسته‌بندی‌ها و آمار ثبت‌شده توسط تو تو برنامه‌ست و قابل برگشت نیست.',
+        toastPurged: 'همه اطلاعات پاک شد',
+
+        guideSub: 'هر چی اینجا می‌زنی یا می‌نویسی فقط مشقیه و با خروج ریست می‌شه.',
+        guide1Title: 'سه باکسِ روز، فقط برای الان',
+        guide1Text: 'روزت سه تکه‌ست: <strong>۰۹ تا ۱۵</strong>، <strong>۱۵ تا ۲۱</strong> و <strong>۲۱ تا ۰۰</strong>. فقط باکسِ همون ساعت کاملاً روشنه و باکس‌های دیگه کم‌رنگ می‌شن. تو فقط تو باکس فعال خودت می‌تونی تسک بنویسی، ویرایش یا پاک کنی تا درگیر برنامه‌ریزی الکی نشی. هر شب ساعت <strong>۰۲:۰۰ بامداد</strong> باکس‌ها برای روز جدید خالی می‌شن ولی سابقه‌ت برای آمار می‌مونه.',
+        guide2Title: 'دسته‌بندی‌ها و انتخاب سریع تسک',
+        guide2Text: 'از منو برو تو «دسته‌بندی‌ها»، یه دسته بساز و واردش شو تا کارهای تکراری یا مهمت رو از کادر پایینش آماده کنی. بعداً تو هر باکس که روی «نوشتن تسک» زدی، می‌تونی یا تسک جدید بنویسی یا با <strong>«انتخاب از دسته‌بندی»</strong> خیلی سریع از لیست آماده‌ت برای امروز برداری.',
+        guide3Title: 'یادداشت‌ها (خواندنِ بی‌مزاحمت)',
+        guide3Text: 'یادداشت‌هات وقتی ذخیره می‌شن و دوباره بازشون می‌کنی، روی حالت <strong>فقط‌خواندنی</strong> باز می‌شن تا راحت بخونی و کیبورد الکی نپره بالا. هر وقت خواستی تغییرش بدی، دکمه <strong>«ویرایش»</strong> بالا رو بزن. دسته‌بندی و جستجو هم اختیاریه.',
+        guide3Placeholder: 'اینجا یه متن الکی بنویس و امتحان کن...',
+        guide4Title: 'رولینگ تسک، زبان، آمار و تنظیمات',
+        guide4Text: 'تو «تنظیمات» می‌تونی <strong>رولینگ تسک</strong> رو روشن کنی تا تسک‌های تیک‌نخورده بعد از تموم شدن وقت باکس خودکار برن باکس بعدی، زبان برنامه رو بین فارسی و انگلیسی عوض کنی، یا از اطلاعاتت بکاپ بگیری و با <strong>پاکسازی</strong> همه‌چیو صفر کنی. آمار عملکرد هم از منو در دسترسته.',
+        guideRollingDemo: 'رولینگ تسک (تست)',
+        replayTourBtn: 'پخش دوباره تور راهنما',
+
+        tour1Step: '۱ از ۵',
+        tour1Title: 'سه باکس برای سه تکه روز',
+        tour1Desc: 'کارهای روزت بین ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰ تقسیم می‌شن. باکس فعال همین الان کاملاً روشنه و بقیه کم‌رنگن. فقط تو باکس فعال می‌تونی تسک بنویسی یا پاک کنی و ساعت ۲ شب باکس‌ها برای روز جدید تمیز می‌شن.',
+        tour2Step: '۲ از ۵',
+        tour2Title: 'یادداشت‌ها؛ ساده و بی‌حاشیه',
+        tour2Desc: 'هر فکر یا ایده بلندتری رو اینجا می‌نویسی. یادداشت‌های ذخیره‌شده تو حالت فقط‌خواندنی باز می‌شن تا راحت بخونیشون، و دسته و جستجو هم اختیاریه.',
+        tour3Step: '۳ از ۵',
+        tour3Title: 'این سه خط بالا منوی NOX است',
+        tour3Desc: 'روش کلیک کن تا منو باز شه و گزینه‌هاش رو ببینی.',
+        tour3Wait: 'روی دکمه منو بزن...',
+        tour4Step: '۴ از ۵',
+        tour4Title: 'چه چیزهایی توی منو هست؟',
+        tour4Desc: 'اینجا می‌تونی تم برنامه رو عوض کنی، تو «دسته‌بندی‌ها» برای کارهات لیست تسک آماده بسازی، از «آمار عملکرد» گزارش بگیری و از «آموزش استفاده» راهنما ببینی.',
+        tour5Step: '۵ از ۵',
+        tour5Title: 'حالا برو به تنظیمات',
+        tour5Desc: 'روی گزینه «تنظیمات» بزن تا وارد بخش تنظیمات بشی.',
+        tour5Wait: 'روی «تنظیمات» بزن...',
+        tour6Step: 'تنظیمات • رولینگ تسک',
+        tour6Title: 'رولینگ تسک چیه؟',
+        tour6Desc: 'اگه روشن باشه، تسک‌های تیک‌نخورده وقتی وقت باکس تموم شه خودکار می‌رن باکس بعدی تا از دست نرن.',
+        tour7Step: 'تنظیمات • زبان و اطلاعات',
+        tour7Title: 'زبان، بکاپ و پاکسازی',
+        tour7Desc: 'اینجا می‌تونی زبان برنامه رو بین فارسی و انگلیسی عوض کنی، از اطلاعاتت بکاپ بگیری، برش گردونی یا با «پاکسازی» همه داده‌ها رو صفر کنی.'
       },
-      box2: {
-        title: 'باکس دوم', time: '۱۵:۰۰ تا ۲۱:۰۰',
-        colorVar: 'var(--box2)', rimVar: 'var(--box2-rim)', glowVar: 'var(--box2-glow)',
-        icon: `<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 15a4.5 4.5 0 0 1 9 0" fill="currentColor"></path><line x1="12" y1="5.2" x2="12" y2="7.2"></line><line x1="5.8" y1="8.8" x2="7.2" y2="10.2"></line><line x1="18.2" y1="8.8" x2="16.8" y2="10.2"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="6.5" y1="18.3" x2="17.5" y2="18.3" opacity="0.55"></line></svg>`
-      },
-      box3: {
-        title: 'باکس سوم', time: '۲۱:۰۰ تا ۰۰:۰۰',
-        colorVar: 'var(--box3)', rimVar: 'var(--box3-rim)', glowVar: 'var(--box3-glow)',
-        icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`
+      en: {
+        offlineFooter: 'Offline & Lightweight',
+        next: 'Next',
+        skip: 'Skip',
+        done: 'Done',
+        back: 'Back',
+        save: 'Save',
+        edit: 'Edit',
+        cancel: 'Cancel',
+        create: 'Create',
+        close: 'Close',
+        confirm: 'Confirm',
+        yesDelete: 'Yes, delete',
+        no: 'No',
+        nope: 'No',
+        optional: 'Optional',
+        optionalSection: 'Optional',
+        safePractice: 'Safe Sandbox',
+        all: 'All',
+
+        langTitle: 'Choose your language',
+        langSub: 'You can switch it anytime later in Settings.',
+        welcomeTitle: 'Welcome to NOX',
+        welcomeSub: 'Less clutter, more focus.',
+        welcomeLine: 'Instead of an endless list that swallows your whole day, split your day into three clear blocks.',
+        welcomeMuted: '100% offline, fast, and distraction-free — everything you write stays strictly on your device.',
+        themeTitle: 'Pick your theme',
+        themeSub: 'You can change this anytime from the menu.',
+        themeDark: 'Dark',
+        themeDarkDesc: 'Low-glare dark canvas easy on your eyes',
+        themeLight: 'Light',
+        themeLightDesc: 'Clean, bright, and minimal space',
+        aboutTitle: 'What is NOX?',
+        aboutSub: 'A compact space for daily tasks and quick notes.',
+        aboutLine: 'Your day is divided into 09–15, 15–21, and 21–00 so you only decide what matters right now.',
+        aboutMuted: 'Notes, categories, and stats are right there when you need them — simple, optional, and out of the way.',
+
+        heroPhrases: [
+          { title: 'Build your day', sub: 'Three clear blocks for a focused day.' },
+          { title: 'Keep it simple', sub: 'Less scattering, more steady progress.' },
+          { title: 'Take it easy', sub: 'You do not have to do everything at once.' },
+          { title: 'Clear your head', sub: 'Set your block and move without pressure.' },
+          { title: 'Start with intent', sub: 'No rush, no noise — just focus.' },
+          { title: 'Focus on now', sub: 'Just three windows for a purposeful day.' }
+        ],
+
+        box1Title: 'Box One',
+        box1Time: '09:00 to 15:00',
+        box2Title: 'Box Two',
+        box2Time: '15:00 to 21:00',
+        box3Title: 'Box Three',
+        box3Time: '21:00 to 00:00',
+        boxEnded: 'Window ended',
+        boxNotYet: 'Not open yet',
+        boxEmptyLocked: ' and no tasks were logged here.',
+        boxEmptyOpen: 'No tasks in this window yet.<br>Tap "Write Task" below to add one.',
+
+        writeTask: 'Write Task',
+        pickFromCat: 'Pick from Category',
+        writeNew: 'Write New',
+        selectCat: 'Choose Category',
+        selectTask: 'Choose Task',
+        taskNamePlaceholder: 'Task name...',
+        submitTask: 'Add Task',
+        noCatsForPick: 'No categories yet. Open "Categories" from the menu to create one.',
+        noTasksInCatForPick: 'No tasks saved in this category yet.',
+        addToToday: '+ Add to today',
+        toastTaskAddedToday: 'Task added to today',
+        editTaskTitle: 'Edit Task',
+        editTaskSub: 'Enter the updated task name.',
+        toastTaskEdited: 'Task updated',
+        deleteTaskTitle: 'Delete Task',
+        deleteTaskDesc: 'Are you sure you want to delete this task?',
+        toastTaskDeleted: 'Task deleted',
+
+        navHome: 'Home',
+        navNotes: 'Notes',
+        newNoteBtn: 'New Note',
+        searchNotesPlaceholder: 'Search note titles or text...',
+        noNotesYet: 'No notes yet.<br>Tap the button below to write your first note.',
+        noNotesFound: 'No notes match your search or filter.',
+        untitledNote: 'Untitled',
+        noteTitlePlaceholder: 'Note title...',
+        noteBodyPlaceholder: 'Write your note here...',
+        catOptional: 'Category (optional)',
+        noCat: 'No category',
+        noteCatTitle: 'Note Category',
+        noteCatSub: 'Optional — you can leave it uncategorized.',
+        newCatPlaceholder: 'New category name...',
+        deleteNoteTitle: 'Delete Note',
+        deleteNoteDesc: 'Are you sure you want to delete this note?',
+        toastNoteDeleted: 'Note deleted',
+        deleteCatTitle: 'Delete Category',
+        deleteCatDesc: (name) => `Are you sure you want to delete "${name}"?`,
+        toastCatDeleted: 'Category deleted',
+
+        menuTheme: 'Theme',
+        menuCategories: 'Categories',
+        menuStats: 'Performance Stats',
+        menuGuide: 'User Guide',
+        menuSettings: 'Settings',
+        drawerFooter: 'NOX - 100% Offline & Open Source',
+
+        newCatPagePlaceholder: 'New category name...',
+        noCatsYet: 'No categories created yet.',
+        catTasksSub: 'Ready-to-pick tasks for your daily boxes.',
+        catDockPlaceholder: 'Add a task to this category...',
+        catEmptySpace: 'No tasks in this category yet.<br>Use the bar below to add your first one.',
+        catCountLabel: (n) => `${n} ${n === 1 ? 'task' : 'tasks'}`,
+        emptyLabel: 'Empty',
+        deleteTplTaskTitle: 'Remove Task',
+        deleteTplTaskDesc: 'Remove this task from the category list?',
+        toastTplTaskDeleted: 'Removed from category',
+
+        statsSub: 'Tap any day or month to see its exact breakdown.',
+        periodWeek: 'Weekly',
+        periodMonth: 'Monthly',
+        periodYear: 'Yearly',
+        totalTasks: 'Total Tasks',
+        completedTasks: 'Completed',
+        overallEfficiency: 'Efficiency',
+        noCatsForStats: 'No categories yet. Create one anytime under "Categories".',
+        noTasksSlot: 'No tasks',
+        slotStatFormat: (done, total, pct) => `${done} of ${total} (${pct}%)`,
+
+        settingsSub: 'Manage box behavior, language, and offline data.',
+        rollingTitle: 'Rolling Tasks',
+        rollingDesc: 'Move unfinished tasks to the next box automatically',
+        langLabel: 'Language',
+        dataMgmtLabel: 'Data Management',
+        backupBtn: 'Backup',
+        restoreBtn: 'Restore',
+        purgeBtn: 'Purge',
+        restoreTitle: 'Restore Data',
+        restoreDesc: (t, n) => `This backup contains ${t} tasks and ${n} notes. Your current data will be replaced.`,
+        restoreAction: 'Restore',
+        toastBackupSaved: 'Backup file saved',
+        toastBackupReady: 'Backup file ready',
+        toastBackupFailed: 'Could not save backup',
+        toastInvalidBackup: 'Selected file is not a valid NOX backup',
+        toastBackupReadError: 'Error reading backup file',
+        toastRestoreSuccess: 'Data restored successfully',
+        toastRestoreError: 'Error restoring data',
+        purgeTitle: 'Purge All Data',
+        purgeDesc: 'Are you sure you want to erase everything? This permanently deletes all your tasks, notes, categories, and stats.',
+        toastPurged: 'All data purged',
+
+        guideSub: 'Everything you tap or type here is just practice and resets when you leave.',
+        guide1Title: 'Three Daily Boxes, Focused on Now',
+        guide1Text: 'Your day has three windows: <strong>09–15</strong>, <strong>15–21</strong>, and <strong>21–00</strong>. Only your current active box stays bright while inactive ones dim down. You can only add, edit, or delete tasks in the active box so you never over-plan the rest of the day. At <strong>02:00 AM</strong>, boxes reset for the new day while keeping history for stats.',
+        guide2Title: 'Categories & Quick Task Picking',
+        guide2Text: 'Open "Categories" from the menu, create a category, and tap into it to build a reusable task list from the bottom bar. Later, when you tap "Write Task" inside a box, you can either type a new task or tap <strong>"Pick from Category"</strong> to drop one into today in two taps.',
+        guide3Title: 'Notes (Distraction-Free Reading)',
+        guide3Text: 'Saved notes open in <strong>Read-Only</strong> mode so you can read cleanly without the keyboard popping up. Tap <strong>"Edit"</strong> at the top whenever you want to make changes. Categories and instant search are optional.',
+        guide3Placeholder: 'Type anything here to test it out...',
+        guide4Title: 'Rolling Tasks, Language, Stats & Data',
+        guide4Text: 'In "Settings", you can enable <strong>Rolling Tasks</strong> so unfinished tasks automatically move to the next box when time runs out, switch the app language between Persian and English, or Backup, Restore, and <strong>Purge</strong> your offline data.',
+        guideRollingDemo: 'Rolling Tasks (Practice)',
+        replayTourBtn: 'Replay Guided Tour',
+
+        tour1Step: '1 of 5',
+        tour1Title: 'Three Boxes for Your Day',
+        tour1Desc: 'Your day is split into 09–15, 15–21, and 21–00. Your active window stays bright while others dim down. You can only add or delete tasks in the active box, and everything resets cleanly at 02:00 AM.',
+        tour2Step: '2 of 5',
+        tour2Title: 'Notes — Simple & Read-Only First',
+        tour2Desc: 'Write longer thoughts or ideas here. Saved notes open in read-only mode so you can read comfortably, with optional categories and search.',
+        tour3Step: '3 of 5',
+        tour3Title: 'This Top Menu Opens NOX Tools',
+        tour3Desc: 'Tap the menu icon to explore themes, categories, stats, and settings.',
+        tour3Wait: 'Tap the menu button...',
+        tour4Step: '4 of 5',
+        tour4Title: 'What is Inside the Menu?',
+        tour4Desc: 'Switch themes, build reusable task lists under "Categories", check optional "Performance Stats", or read the "User Guide".',
+        tour5Step: '5 of 5',
+        tour5Title: 'Now Open Settings',
+        tour5Desc: 'Tap "Settings" at the bottom of the menu.',
+        tour5Wait: 'Tap "Settings"...',
+        tour6Step: 'Settings • Rolling Tasks',
+        tour6Title: 'What are Rolling Tasks?',
+        tour6Desc: 'When enabled, unfinished tasks automatically move to the next box once the current window ends.',
+        tour7Step: 'Settings • Language & Data',
+        tour7Title: 'Language, Backup & Purge',
+        tour7Desc: 'Switch between Persian and English anytime, export or restore a backup file, or wipe everything clean with Purge.'
       }
     };
 
+    const t = (key, ...args) => {
+      const dict = I18N[currentLang] || I18N.fa;
+      const val = dict[key];
+      return typeof val === 'function' ? val(...args) : val;
+    };
+
     const toFaNum = (n) => String(n).replace(/\d/g, d => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    const fmtNum = (n) => currentLang === 'fa' ? toFaNum(n) : String(n);
     const localDayKey = (d) => `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`;
     const localMonthKey = (d) => `${d.getFullYear()}-${d.getMonth()}`;
-    const getTaskCatIds = (t) => Array.isArray(t.categoryIds) ? t.categoryIds : (t.categoryId ? [t.categoryId] : []);
-    const normalizeFa = (s) => (s || '').toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').trim();
+    const getTaskCatIds = (task) => Array.isArray(task.categoryIds) ? task.categoryIds : (task.categoryId ? [task.categoryId] : []);
+    const normalizeStr = (s) => (s || '').toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک').trim();
 
     function preloadLocalAssets() {
       const darkImg = new Image();
@@ -3739,25 +4222,54 @@
 
     setupSplashVideo();
 
+    const CAT_COLORS = ['#f7c96e', '#a855f7', '#5ec4ff', '#10b981', '#f43f7e', '#fb923c', '#818cf8'];
+
+    const BOX_WINDOWS = {
+      box1: { startNoxHour: 7, endNoxHour: 13 },
+      box2: { startNoxHour: 13, endNoxHour: 19 },
+      box3: { startNoxHour: 19, endNoxHour: 22 }
+    };
+
+    function getBoxMeta(boxId) {
+      const map = {
+        box1: {
+          title: t('box1Title'), time: t('box1Time'),
+          colorVar: 'var(--box1)', rimVar: 'var(--box1-rim)', glowVar: 'var(--box1-glow)',
+          icon: `<svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><line x1="12" y1="2.4" x2="12" y2="4.6"></line><line x1="12" y1="19.4" x2="12" y2="21.6"></line><line x1="4.93" y1="4.93" x2="6.45" y2="6.45"></line><line x1="17.55" y1="17.55" x2="19.07" y2="19.07"></line><line x1="2.4" y1="12" x2="4.6" y2="12"></line><line x1="19.4" y1="12" x2="21.6" y2="12"></line><line x1="4.93" y1="19.07" x2="6.45" y2="17.55"></line><line x1="17.55" y1="6.45" x2="19.07" y2="4.93"></line></svg>`
+        },
+        box2: {
+          title: t('box2Title'), time: t('box2Time'),
+          colorVar: 'var(--box2)', rimVar: 'var(--box2-rim)', glowVar: 'var(--box2-glow)',
+          icon: `<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 15a4.5 4.5 0 0 1 9 0" fill="currentColor"></path><line x1="12" y1="5.2" x2="12" y2="7.2"></line><line x1="5.8" y1="8.8" x2="7.2" y2="10.2"></line><line x1="18.2" y1="8.8" x2="16.8" y2="10.2"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="6.5" y1="18.3" x2="17.5" y2="18.3" opacity="0.55"></line></svg>`
+        },
+        box3: {
+          title: t('box3Title'), time: t('box3Time'),
+          colorVar: 'var(--box3)', rimVar: 'var(--box3-rim)', glowVar: 'var(--box3-glow)',
+          icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`
+        }
+      };
+      return map[boxId];
+    }
+
     function getBoxLockState(boxId, dateObj = new Date()) {
       const win = BOX_WINDOWS[boxId];
       if (!win) return { locked: false, reason: '' };
       const nh = getNoxHour(dateObj);
       if (nh >= win.endNoxHour) {
-        return { locked: true, reason: 'زمان بازه تموم شده' };
+        return { locked: true, reason: t('boxEnded') };
       }
       if (nh < win.startNoxHour) {
-        return { locked: true, reason: 'هنوز وقت این بازه نرسیده' };
+        return { locked: true, reason: t('boxNotYet') };
       }
       return { locked: false, reason: '' };
     }
 
-    function openConfirmModal({ title, desc, okText = 'تایید', cancelText = 'نه', onConfirm }) {
+    function openConfirmModal({ title, desc, okText, cancelText, onConfirm }) {
       pendingConfirmAction = onConfirm;
       document.getElementById('confirm-modal-title').textContent = title;
       document.getElementById('confirm-modal-desc').textContent = desc;
-      document.getElementById('confirm-modal-ok').textContent = okText;
-      document.getElementById('confirm-modal-cancel').textContent = cancelText;
+      document.getElementById('confirm-modal-ok').textContent = okText || t('confirm');
+      document.getElementById('confirm-modal-cancel').textContent = cancelText || t('no');
       document.getElementById('confirm-modal').classList.add('show');
     }
 
@@ -3806,35 +4318,228 @@
       return (dateObj.getHours() - 2 + 24) % 24;
     }
 
-    function formatFaDate(dateObj) {
-      return new Intl.DateTimeFormat('fa-IR', {
+    function getLocale() {
+      return currentLang === 'fa' ? 'fa-IR' : 'en-US';
+    }
+
+    function formatLocalDate(dateObj) {
+      return new Intl.DateTimeFormat(getLocale(), {
         day: 'numeric', month: 'long', year: 'numeric'
       }).format(dateObj);
     }
 
     function setRandomHeroPhrase() {
+      const phrases = t('heroPhrases');
       let lastIdx = -1;
       try { lastIdx = parseInt(localStorage.getItem('nox_last_phrase'), 10); } catch {}
       let idx;
       do {
-        idx = Math.floor(Math.random() * HERO_PHRASES.length);
-      } while (idx === lastIdx && HERO_PHRASES.length > 1);
+        idx = Math.floor(Math.random() * phrases.length);
+      } while (idx === lastIdx && phrases.length > 1);
       try { localStorage.setItem('nox_last_phrase', String(idx)); } catch {}
-      const picked = HERO_PHRASES[idx];
+      const picked = phrases[idx];
       document.getElementById('hero-title-text').textContent = picked.title;
       document.getElementById('hero-sub-text').textContent = picked.sub;
     }
 
     function updateDeviceDate() {
       const deviceNow = new Date();
-      document.getElementById('date-num').textContent = formatFaDate(deviceNow);
-      document.getElementById('date-day').textContent = new Intl.DateTimeFormat('fa-IR', {
+      document.getElementById('date-num').textContent = formatLocalDate(deviceNow);
+      document.getElementById('date-day').textContent = new Intl.DateTimeFormat(getLocale(), {
         weekday: 'long'
       }).format(deviceNow);
     }
 
-    setRandomHeroPhrase();
-    updateDeviceDate();
+    // ==================== اعمال کامل زبان در کل رابط کاربری ====================
+    function applyLanguageUI(lang) {
+      currentLang = (lang === 'en') ? 'en' : 'fa';
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = currentLang === 'fa' ? 'rtl' : 'ltr';
+
+      // دکمه‌های سوییچ زبان در تنظیمات و صفحه ورود
+      const btnFa = document.getElementById('lang-btn-fa');
+      const btnEn = document.getElementById('lang-btn-en');
+      if (btnFa) btnFa.classList.toggle('active', currentLang === 'fa');
+      if (btnEn) btnEn.classList.toggle('active', currentLang === 'en');
+
+      const cardFa = document.getElementById('fts-card-fa');
+      const cardEn = document.getElementById('fts-card-en');
+      if (cardFa) cardFa.classList.toggle('selected', currentLang === 'fa');
+      if (cardEn) cardEn.classList.toggle('selected', currentLang === 'en');
+
+      // صفحه انتخاب زبان (مرحله ۰)
+      document.getElementById('lang-screen-title').textContent = t('langTitle');
+      document.getElementById('lang-screen-sub').textContent = t('langSub');
+      document.getElementById('lang-screen-next').textContent = t('next');
+      document.getElementById('lang-screen-footer').textContent = t('offlineFooter');
+
+      // صفحه خوش‌آمدگویی (مرحله ۱)
+      const wScreen = document.getElementById('welcome-screen');
+      wScreen.querySelector('h1').textContent = t('welcomeTitle');
+      wScreen.querySelector('.fts-sub').textContent = t('welcomeSub');
+      wScreen.querySelector('.fts-editorial-line').textContent = t('welcomeLine');
+      wScreen.querySelector('.fts-editorial-muted').textContent = t('welcomeMuted');
+      wScreen.querySelector('.fts-next-btn').textContent = t('next');
+      wScreen.querySelector('.fts-footer').textContent = t('offlineFooter');
+
+      // صفحه انتخاب تم (مرحله ۲)
+      const tScreen = document.getElementById('theme-screen');
+      tScreen.querySelector('h1').textContent = t('themeTitle');
+      tScreen.querySelector('.fts-sub').textContent = t('themeSub');
+      document.querySelector('#fts-card-dark .fts-opt-title').textContent = t('themeDark');
+      document.querySelector('#fts-card-dark .fts-opt-desc').textContent = t('themeDarkDesc');
+      document.querySelector('#fts-card-light .fts-opt-title').textContent = t('themeLight');
+      document.querySelector('#fts-card-light .fts-opt-desc').textContent = t('themeLightDesc');
+      tScreen.querySelector('.fts-next-btn').textContent = t('next');
+      tScreen.querySelector('.fts-footer').textContent = t('offlineFooter');
+
+      // صفحه معرفی (مرحله ۳)
+      const aScreen = document.getElementById('about-screen');
+      aScreen.querySelector('.fts-skip-btn').textContent = t('skip');
+      aScreen.querySelector('h1').textContent = t('aboutTitle');
+      aScreen.querySelector('.fts-sub').textContent = t('aboutSub');
+      aScreen.querySelector('.fts-editorial-line').textContent = t('aboutLine');
+      aScreen.querySelector('.fts-editorial-muted').textContent = t('aboutMuted');
+      aScreen.querySelector('.fts-next-btn').textContent = t('next');
+      aScreen.querySelector('.fts-footer').textContent = t('offlineFooter');
+
+      // تور راهنما
+      document.querySelector('.tour-card-skip').textContent = t('skip');
+
+      // خانه و باکس‌ها
+      setRandomHeroPhrase();
+      updateDeviceDate();
+
+      ['box1', 'box2', 'box3'].forEach(boxId => {
+        const meta = getBoxMeta(boxId);
+        const row = document.getElementById('box-row-' + boxId);
+        if (row) {
+          row.querySelector('.box-name').textContent = meta.title;
+          row.querySelector('.box-time').textContent = meta.time;
+        }
+      });
+
+      // دکمه‌های بازگشت
+      const backIconSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
+      document.querySelectorAll('.back-btn').forEach(btn => {
+        btn.innerHTML = `${backIconSvg} ${t('back')}`;
+      });
+
+      // دکمه‌های شناور و نوار پایین
+      document.querySelector('#fab-new-task span').textContent = t('writeTask');
+      document.querySelector('#fab-new-note span').textContent = t('newNoteBtn');
+      document.querySelector('#nav-home span').textContent = t('navHome');
+      document.querySelector('#nav-notes span').textContent = t('navNotes');
+
+      // صفحه یادداشت‌ها و ادیتور
+      document.querySelector('#view-notes .page-heading').textContent = t('navNotes');
+      document.getElementById('notes-search-input').placeholder = t('searchNotesPlaceholder');
+      document.getElementById('editor-edit-btn').textContent = t('edit');
+      document.getElementById('editor-save-btn').textContent = t('save');
+      document.getElementById('editor-note-title').placeholder = t('noteTitlePlaceholder');
+      document.getElementById('editor-note-body').placeholder = t('noteBodyPlaceholder');
+
+      // صفحه دسته‌بندی‌ها
+      document.querySelector('#cat-list-mode .page-heading').textContent = t('menuCategories');
+      document.getElementById('page-new-cat-input').placeholder = t('newCatPagePlaceholder');
+      document.querySelector('#cat-list-mode .btn-small').textContent = t('create');
+      document.querySelector('#cat-detail-mode .cat-space-sub').textContent = t('catTasksSub');
+      document.getElementById('cat-template-task-input').placeholder = t('catDockPlaceholder');
+
+      // صفحه آمار
+      document.querySelector('#view-stats .optional-pill').textContent = t('optionalSection');
+      document.querySelector('#view-stats .page-heading').textContent = t('menuStats');
+      document.querySelector('#view-stats .page-sub').textContent = t('statsSub');
+      document.querySelector('.period-btn[data-period="week"]').textContent = t('periodWeek');
+      document.querySelector('.period-btn[data-period="month"]').textContent = t('periodMonth');
+      document.querySelector('.period-btn[data-period="year"]').textContent = t('periodYear');
+
+      // صفحه آموزش استفاده
+      document.querySelector('#view-guide .optional-pill').textContent = t('safePractice');
+      document.querySelector('#view-guide .page-heading').textContent = t('menuGuide');
+      document.querySelector('#view-guide .page-sub').textContent = t('guideSub');
+      document.getElementById('guide-step1-title').textContent = t('guide1Title');
+      document.getElementById('guide-step1-text').innerHTML = t('guide1Text');
+      document.getElementById('guide-step2-title').textContent = t('guide2Title');
+      document.getElementById('guide-step2-text').innerHTML = t('guide2Text');
+      document.getElementById('guide-step3-title').textContent = t('guide3Title');
+      document.getElementById('guide-step3-text').innerHTML = t('guide3Text');
+      document.getElementById('guide-demo-input').placeholder = t('guide3Placeholder');
+      document.getElementById('guide-step4-title').textContent = t('guide4Title');
+      document.getElementById('guide-step4-text').innerHTML = t('guide4Text');
+      document.getElementById('guide-rolling-demo-lbl').textContent = t('guideRollingDemo');
+      document.getElementById('guide-replay-btn').textContent = t('replayTourBtn');
+
+      // صفحه تنظیمات
+      document.querySelector('#view-settings .page-heading').textContent = t('menuSettings');
+      document.querySelector('#view-settings .page-sub').textContent = t('settingsSub');
+      document.getElementById('settings-rolling-title').textContent = t('rollingTitle');
+      document.getElementById('settings-rolling-desc').textContent = t('rollingDesc');
+      document.getElementById('settings-lang-label').textContent = t('langLabel');
+      document.getElementById('settings-data-label').textContent = t('dataMgmtLabel');
+      document.getElementById('settings-backup-btn').lastChild.textContent = ' ' + t('backupBtn');
+      document.getElementById('settings-restore-btn').lastChild.textContent = ' ' + t('restoreBtn');
+      document.getElementById('settings-purge-btn').lastChild.textContent = ' ' + t('purgeBtn');
+
+      // منوی همبرگری
+      document.getElementById('drawer-theme-lbl').textContent = t('menuTheme');
+      document.querySelector('#theme-accordion .theme-btn[data-set-theme="dark"] span').textContent = t('themeDark');
+      document.querySelector('#theme-accordion .theme-btn[data-set-theme="light"] span').textContent = t('themeLight');
+      document.getElementById('drawer-cat-lbl').textContent = t('menuCategories');
+      document.getElementById('drawer-cat-tag').textContent = t('optional');
+      document.getElementById('drawer-stats-lbl').textContent = t('menuStats');
+      document.getElementById('drawer-stats-tag').textContent = t('optional');
+      document.getElementById('drawer-guide-lbl').textContent = t('menuGuide');
+      document.getElementById('drawer-settings-lbl').textContent = t('menuSettings');
+      document.querySelector('.drawer-footer').textContent = t('drawerFooter');
+
+      // مودال‌ها
+      document.querySelector('#restore-confirm-modal h2').textContent = t('restoreTitle');
+      document.querySelector('#restore-confirm-modal .btn-modal-cancel').textContent = t('no');
+      document.querySelector('#restore-confirm-modal .btn-modal-confirm').textContent = t('restoreAction');
+
+      document.getElementById('new-task-name-input').placeholder = t('taskNamePlaceholder');
+      document.querySelector('#new-task-create-form .btn-modal-cancel').textContent = t('cancel');
+      document.querySelector('#new-task-create-form .btn-modal-confirm').textContent = t('submitTask');
+      document.querySelector('#new-task-cat-picker-form .btn-modal-cancel').textContent = t('back');
+
+      document.querySelector('#edit-task-modal h2').textContent = t('editTaskTitle');
+      document.querySelector('#edit-task-modal p').textContent = t('editTaskSub');
+      document.getElementById('edit-task-name-input').placeholder = t('taskNamePlaceholder');
+      document.querySelector('#edit-task-modal .btn-modal-cancel').textContent = t('cancel');
+      document.querySelector('#edit-task-modal .btn-modal-confirm').textContent = t('save');
+
+      document.querySelector('#note-cat-modal h2').textContent = t('noteCatTitle');
+      document.querySelector('#note-cat-modal p').textContent = t('noteCatSub');
+      document.getElementById('new-note-cat-input').placeholder = t('newCatPlaceholder');
+      document.querySelector('#note-cat-modal .btn-small').textContent = t('create');
+      document.querySelector('#note-cat-modal .modal-done-btn').textContent = t('close');
+    }
+
+    async function setLanguage(lang) {
+      const safeLang = (lang === 'en') ? 'en' : 'fa';
+      applyLanguageUI(safeLang);
+      await dbPut('settings', { key: 'language', value: safeLang });
+      renderBadges();
+      renderNotes();
+      if (currentView === 'view-box-detail' && currentBoxId) {
+        const meta = getBoxMeta(currentBoxId);
+        document.getElementById('detail-title').textContent = meta.title;
+        document.getElementById('detail-time').textContent = meta.time;
+        renderCurrentBoxTasks();
+      }
+      if (currentView === 'view-categories') renderCategoriesView();
+      if (currentView === 'view-stats') renderStatsView();
+      if (currentView === 'view-note-editor') {
+        await updateEditorCatTriggerUI();
+        if (editingNoteId !== null) {
+          const note = await dbGet('notes', editingNoteId);
+          if (note) await renderNoteReadonlyView(note);
+        } else {
+          document.getElementById('editor-note-date').textContent = formatLocalDate(new Date());
+        }
+      }
+    }
 
     function initDB() {
       return new Promise((resolve, reject) => {
@@ -3890,6 +4595,17 @@
       }
     }
 
+    function previewOnboardingLang(lang) {
+      selectedOnboardingLang = (lang === 'en') ? 'en' : 'fa';
+      applyLanguageUI(selectedOnboardingLang);
+      renderBadges();
+    }
+
+    async function goToOnboardingWelcomeStep() {
+      await setLanguage(selectedOnboardingLang);
+      transitionOnboardingScreen('lang-screen', 'welcome-screen', 'forward');
+    }
+
     function syncOnboardingThemeCards(theme) {
       document.getElementById('fts-card-dark').classList.toggle('selected', theme === 'dark');
       document.getElementById('fts-card-light').classList.toggle('selected', theme === 'light');
@@ -3912,8 +4628,10 @@
     }
 
     async function skipOnboardingFlow() {
+      await setLanguage(selectedOnboardingLang);
       await setTheme(selectedOnboardingTheme);
       await dbPut('settings', { key: 'onboardingDone', value: true });
+      document.getElementById('lang-screen').classList.remove('show', 'exit-back');
       document.getElementById('welcome-screen').classList.remove('show', 'exit-back');
       document.getElementById('theme-screen').classList.remove('show', 'exit-back');
       document.getElementById('about-screen').classList.remove('show', 'exit-back');
@@ -3921,6 +4639,7 @@
     }
 
     async function finishOnboardingIntoApp() {
+      await setLanguage(selectedOnboardingLang);
       await setTheme(selectedOnboardingTheme);
       await dbPut('settings', { key: 'onboardingDone', value: true });
       document.getElementById('about-screen').classList.remove('show', 'exit-back');
@@ -3994,7 +4713,6 @@
       card.classList.remove('pos-top', 'pos-mid', 'pos-bottom');
       card.classList.add(targetPosClass);
 
-      // شروع از موقعیت قبلی با کشش آرام و مایع به موقعیت جدید
       card.style.transition = 'none';
       card.style.setProperty('--card-y', `${deltaY}px`);
       card.style.setProperty('--card-sy', deltaY !== 0 ? '1.2' : '1.05');
@@ -4035,51 +4753,51 @@
           liftElementToSpotlight(document.getElementById('home-boxes-stage'), false);
         });
         targetPos = 'pos-top';
-        stepEl.textContent = '۱ از ۵';
-        titleEl.textContent = 'سه باکس برای سه تکه روز';
-        descEl.textContent = 'کارهای روزت بین ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰ تقسیم می‌شن. فقط تو بازه فعال همون لحظه می‌تونی تسک بنویسی یا پاک کنی و ساعت ۲ شب باکس‌ها برای روز جدید تمیز می‌شن.';
-        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('notes')">بعدی</button>`;
+        stepEl.textContent = t('tour1Step');
+        titleEl.textContent = t('tour1Title');
+        descEl.textContent = t('tour1Desc');
+        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('notes')">${t('next')}</button>`;
       } else if (phase === 'notes') {
         liftElementToSpotlight(document.getElementById('nav-notes'), false);
         targetPos = 'pos-bottom';
-        stepEl.textContent = '۲ از ۵';
-        titleEl.textContent = 'یادداشت‌ها؛ ساده و بی‌حاشیه';
-        descEl.textContent = 'هر فکر، متن یا ایده بلندتری رو اینجا می‌نویسی. دسته‌بندی کردن و جستجو هم کاملاً اختیاریه.';
-        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('menu_wait')">بعدی</button>`;
+        stepEl.textContent = t('tour2Step');
+        titleEl.textContent = t('tour2Title');
+        descEl.textContent = t('tour2Desc');
+        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('menu_wait')">${t('next')}</button>`;
       } else if (phase === 'menu_wait') {
         liftElementToSpotlight(document.getElementById('main-menu-btn'), true);
         targetPos = 'pos-mid';
-        stepEl.textContent = '۳ از ۵';
-        titleEl.textContent = 'این سه خط بالا منوی NOX است';
-        descEl.textContent = 'روش کلیک کن تا منو باز شه و گزینه‌هاش رو ببینی.';
-        footerEl.innerHTML = `<span class="tour-card-wait-hint">روی دکمه منو بزن...</span>`;
+        stepEl.textContent = t('tour3Step');
+        titleEl.textContent = t('tour3Title');
+        descEl.textContent = t('tour3Desc');
+        footerEl.innerHTML = `<span class="tour-card-wait-hint">${t('tour3Wait')}</span>`;
       } else if (phase === 'menu_guide') {
         targetPos = 'pos-bottom';
-        stepEl.textContent = '۴ از ۵';
-        titleEl.textContent = 'چه چیزهایی توی منو هست؟';
-        descEl.textContent = 'اینجا می‌تونی تم برنامه رو عوض کنی، تو «دسته‌بندی‌ها» برای کارهات لیست تسک آماده بسازی، از «آمار عملکرد» گزارش بگیری و از «آموزش استفاده» راهنما ببینی.';
-        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('settings_wait')">بعدی</button>`;
+        stepEl.textContent = t('tour4Step');
+        titleEl.textContent = t('tour4Title');
+        descEl.textContent = t('tour4Desc');
+        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('settings_wait')">${t('next')}</button>`;
       } else if (phase === 'settings_wait') {
         liftElementToSpotlight(document.getElementById('drawer-settings-btn'), true);
         targetPos = 'pos-top';
-        stepEl.textContent = '۵ از ۵';
-        titleEl.textContent = 'حالا برو به تنظیمات';
-        descEl.textContent = 'روی گزینه «تنظیمات» بزن تا وارد بخش تنظیمات بشی.';
-        footerEl.innerHTML = `<span class="tour-card-wait-hint">روی «تنظیمات» بزن...</span>`;
+        stepEl.textContent = t('tour5Step');
+        titleEl.textContent = t('tour5Title');
+        descEl.textContent = t('tour5Desc');
+        footerEl.innerHTML = `<span class="tour-card-wait-hint">${t('tour5Wait')}</span>`;
       } else if (phase === 'rolling') {
         liftElementToSpotlight(document.getElementById('settings-rolling-btn'), false);
         targetPos = 'pos-bottom';
-        stepEl.textContent = 'تنظیمات • رولینگ تسک';
-        titleEl.textContent = 'رولینگ تسک چیه؟';
-        descEl.textContent = 'اگه روشن باشه، تسک‌های تیک‌نخورده وقتی وقت باکس تموم شه خودکار می‌رن باکس بعدی تا از دست نرن.';
-        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('backup')">بعدی</button>`;
+        stepEl.textContent = t('tour6Step');
+        titleEl.textContent = t('tour6Title');
+        descEl.textContent = t('tour6Desc');
+        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('backup')">${t('next')}</button>`;
       } else if (phase === 'backup') {
         liftElementToSpotlight(document.getElementById('settings-backup-slot'), false);
         targetPos = 'pos-top';
-        stepEl.textContent = 'تنظیمات • اطلاعات';
-        titleEl.textContent = 'بکاپ، بازیابی و پاکسازی';
-        descEl.textContent = 'با «بکاپ» می‌تونی از اطلاعاتت فایل بگیری، با «بازیابی» برشون گردونی و با «پاکسازی» همه داده‌های ثبت‌شده رو صفر کنی.';
-        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="endSpotlightTour()">تمام</button>`;
+        stepEl.textContent = t('tour7Step');
+        titleEl.textContent = t('tour7Title');
+        descEl.textContent = t('tour7Desc');
+        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="endSpotlightTour()">${t('done')}</button>`;
       }
 
       animateFloatingCardTo(card, targetPos);
@@ -4096,7 +4814,6 @@
       if (wasInSubPage || currentView !== 'view-home') {
         await switchTab('home');
       }
-      // اطمینان از قرارگیری دقیق تایم‌لاین در مرکز عمودی صفحه اصلی
       requestAnimationFrame(() => {
         const slot = document.getElementById('boxes-stage-slot');
         if (slot) {
@@ -4161,9 +4878,9 @@
             encoding: 'utf8'
           });
           await plugins.Share.share({
-            title: 'بکاپ NOX',
+            title: 'NOX Backup',
             url: writeRes.uri,
-            dialogTitle: 'انتخاب محل ذخیره بکاپ'
+            dialogTitle: t('backupBtn')
           });
           return;
         }
@@ -4176,7 +4893,7 @@
           const writable = await handle.createWritable();
           await writable.write(jsonStr);
           await writable.close();
-          showToast('فایل بکاپ ذخیره شد');
+          showToast(t('toastBackupSaved'));
           return;
         }
 
@@ -4189,10 +4906,10 @@
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 1000);
-        showToast('فایل بکاپ آماده شد');
+        showToast(t('toastBackupReady'));
       } catch (err) {
         if (err && err.name === 'AbortError') return;
-        showToast('ذخیره بکاپ انجام نشد');
+        showToast(t('toastBackupFailed'));
       }
     }
 
@@ -4211,17 +4928,16 @@
         try {
           const parsed = JSON.parse(reader.result);
           if (!parsed || parsed.app !== 'NOX' || !parsed.data) {
-            showToast('فایل انتخاب‌شده بکاپ معتبر NOX نیست');
+            showToast(t('toastInvalidBackup'));
             return;
           }
           pendingRestoreData = parsed.data;
           const tCount = (parsed.data.tasks || []).length;
           const nCount = (parsed.data.notes || []).length;
-          document.getElementById('restore-confirm-desc').textContent =
-            `این بکاپ شامل ${toFaNum(tCount)} تسک و ${toFaNum(nCount)} یادداشت است. اطلاعات فعلی با این فایل جایگزین می‌شه.`;
+          document.getElementById('restore-confirm-desc').textContent = t('restoreDesc', tCount, nCount);
           document.getElementById('restore-confirm-modal').classList.add('show');
         } catch {
-          showToast('خطا در خواندن فایل بکاپ');
+          showToast(t('toastBackupReadError'));
         }
       };
       reader.readAsText(file);
@@ -4246,10 +4962,12 @@
           }
         }
 
-        const [savedTheme, savedRolling] = await Promise.all([
+        const [savedTheme, savedRolling, savedLang] = await Promise.all([
           dbGet('settings', 'theme'),
-          dbGet('settings', 'rollingTasks')
+          dbGet('settings', 'rollingTasks'),
+          dbGet('settings', 'language')
         ]);
+        if (savedLang && savedLang.value) applyLanguageUI(savedLang.value);
         if (savedTheme && savedTheme.value) applyThemeUI(savedTheme.value);
         rollingTasksEnabled = !!(savedRolling && savedRolling.value === true);
         updateRollingToggleUI();
@@ -4260,19 +4978,19 @@
         switchTab('home');
         renderBadges();
         renderNotes();
-        showToast('اطلاعات با موفقیت بازیابی شد');
+        showToast(t('toastRestoreSuccess'));
       } catch {
-        showToast('خطا در بازیابی اطلاعات');
+        showToast(t('toastRestoreError'));
       }
     }
 
     function requestPurgeAll() {
       toggleDrawer(false);
       openConfirmModal({
-        title: 'پاکسازی کامل اطلاعات',
-        desc: 'مطمئنی می‌خوای همه چیو پاک کنی؟ این کار به معنای حذف تمام تسک‌ها، یادداشت‌ها، دسته‌بندی‌ها و آمار ثبت‌شده توسط تو تو برنامه‌ست و قابل برگشت نیست.',
-        okText: 'بله، پاک کن',
-        cancelText: 'خیر',
+        title: t('purgeTitle'),
+        desc: t('purgeDesc'),
+        okText: t('yesDelete'),
+        cancelText: t('nope'),
         onConfirm: async () => {
           await Promise.all([
             dbClear('tasks'),
@@ -4289,7 +5007,7 @@
           await switchTab('home');
           renderBadges();
           renderNotes();
-          showToast('همه اطلاعات پاک شد');
+          showToast(t('toastPurged'));
         }
       });
     }
@@ -4303,34 +5021,34 @@
       const tasks = await dbGetAll('tasks');
       let changed = false;
 
-      for (const t of tasks) {
-        if (t.archived) continue;
+      for (const tsk of tasks) {
+        if (tsk.archived) continue;
 
-        const taskDay = t.noxDay || getNoxDayKey(new Date(t.createdAt || now.getTime()));
+        const taskDay = tsk.noxDay || getNoxDayKey(new Date(tsk.createdAt || now.getTime()));
         if (taskDay !== currentNoxDay) {
-          t.archived = true;
-          t.noxDay = taskDay;
-          await dbPut('tasks', t);
+          tsk.archived = true;
+          tsk.noxDay = taskDay;
+          await dbPut('tasks', tsk);
           changed = true;
           continue;
         }
 
-        if (!t.noxDay) {
-          t.noxDay = taskDay;
-          await dbPut('tasks', t);
+        if (!tsk.noxDay) {
+          tsk.noxDay = taskDay;
+          await dbPut('tasks', tsk);
         }
 
-        if (rollingTasksEnabled && !t.done) {
-          let targetBox = t.box;
+        if (rollingTasksEnabled && !tsk.done) {
+          let targetBox = tsk.box;
           if (targetBox === 'box1' && noxHour >= BOX_WINDOWS.box1.endNoxHour) {
             targetBox = 'box2';
           }
           if (targetBox === 'box2' && noxHour >= BOX_WINDOWS.box2.endNoxHour) {
             targetBox = 'box3';
           }
-          if (targetBox !== t.box) {
-            t.box = targetBox;
-            await dbPut('tasks', t);
+          if (targetBox !== tsk.box) {
+            tsk.box = targetBox;
+            await dbPut('tasks', tsk);
             changed = true;
           }
         }
@@ -4580,7 +5298,7 @@
     async function openBox(boxId) {
       await syncDayAndRolling();
       currentBoxId = boxId;
-      const meta = BOX_META[boxId];
+      const meta = getBoxMeta(boxId);
       const detailView = document.getElementById('view-box-detail');
       detailView.style.setProperty('--active-box-color', meta.colorVar);
       detailView.style.setProperty('--active-box-rim', meta.rimVar);
@@ -4607,13 +5325,13 @@
 
     async function renderBadges() {
       updateBoxWindowsUI();
-      const tasks = (await dbGetAll('tasks')).filter(t => !t.archived);
+      const tasks = (await dbGetAll('tasks')).filter(tsk => !tsk.archived);
       ['box1', 'box2', 'box3'].forEach(boxId => {
-        const list = tasks.filter(t => t.box === boxId);
-        const done = list.filter(t => t.done).length;
+        const list = tasks.filter(tsk => tsk.box === boxId);
+        const done = list.filter(tsk => tsk.done).length;
         const badge = document.getElementById('badge-' + boxId);
         if (list.length > 0) {
-          badge.textContent = `${toFaNum(done)}/${toFaNum(list.length)}`;
+          badge.textContent = `${fmtNum(done)}/${fmtNum(list.length)}`;
           badge.classList.add('show');
         } else {
           badge.classList.remove('show');
@@ -4644,15 +5362,15 @@
 
       const [allTasks, categories] = await Promise.all([dbGetAll('tasks'), dbGetAll('categories')]);
       const catMap = Object.fromEntries(categories.map(c => [c.id, c]));
-      const tasks = allTasks.filter(t => !t.archived && t.box === currentBoxId);
-      const doneCount = tasks.filter(t => t.done).length;
-      document.getElementById('detail-progress').textContent = `${toFaNum(doneCount)}/${toFaNum(tasks.length)}`;
+      const tasks = allTasks.filter(tsk => !tsk.archived && tsk.box === currentBoxId);
+      const doneCount = tasks.filter(tsk => tsk.done).length;
+      document.getElementById('detail-progress').textContent = `${fmtNum(doneCount)}/${fmtNum(tasks.length)}`;
 
       const listEl = document.getElementById('detail-task-list');
       if (tasks.length === 0) {
         listEl.innerHTML = locked
-          ? `<li class="empty-msg">${escapeHtml(lockState.reason)} و تسکی براش ثبت نشده.</li>`
-          : '<li class="empty-msg">هنوز تسکی برای این بازه ننوشتی.<br>از دکمه «نوشتن تسک» پایین اضافه کن.</li>';
+          ? `<li class="empty-msg">${escapeHtml(lockState.reason)}${t('boxEmptyLocked')}</li>`
+          : `<li class="empty-msg">${t('boxEmptyOpen')}</li>`;
         return;
       }
 
@@ -4660,7 +5378,7 @@
         const cats = getTaskCatIds(task).map(id => catMap[id]).filter(Boolean);
         return `
           <li class="task-item ${task.done ? 'done' : ''}">
-            <button class="check-btn" onclick="toggleTask(${task.id}, ${!task.done})" aria-label="تیک">
+            <button class="check-btn" onclick="toggleTask(${task.id}, ${!task.done})" aria-label="Check">
               ${task.done ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
             </button>
             <div class="task-content" onclick="toggleTask(${task.id}, ${!task.done})">
@@ -4669,10 +5387,10 @@
             </div>
             ${locked ? '' : `
               <div class="task-actions">
-                <button class="del-btn" onclick="openEditTaskModal(${task.id})" aria-label="ویرایش">
+                <button class="del-btn" onclick="openEditTaskModal(${task.id})" aria-label="Edit">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
                 </button>
-                <button class="del-btn" onclick="requestDeleteTask(${task.id})" aria-label="حذف">
+                <button class="del-btn" onclick="requestDeleteTask(${task.id})" aria-label="Delete">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
                 </button>
               </div>
@@ -4692,13 +5410,13 @@
       if (catPickerMode === 'none') {
         createForm.style.display = 'block';
         pickerForm.style.display = 'none';
-        heading.textContent = 'نوشتن تسک';
-        btnLabel.textContent = 'انتخاب از دسته‌بندی';
+        heading.textContent = t('writeTask');
+        btnLabel.textContent = t('pickFromCat');
       } else {
         createForm.style.display = 'none';
         pickerForm.style.display = 'block';
-        heading.textContent = catPickerMode === 'categories' ? 'انتخاب دسته‌بندی' : 'انتخاب تسک';
-        btnLabel.textContent = 'نوشتن جدید';
+        heading.textContent = catPickerMode === 'categories' ? t('selectCat') : t('selectTask');
+        btnLabel.textContent = t('writeNew');
       }
     }
 
@@ -4707,7 +5425,7 @@
       if (catPickerMode === 'categories') {
         const categories = await dbGetAll('categories');
         if (categories.length === 0) {
-          listEl.innerHTML = '<div class="empty-msg" style="padding: 20px 8px;">هنوز دسته‌بندی‌ای نساختی. از منو وارد «دسته‌بندی‌ها» شو و بساز.</div>';
+          listEl.innerHTML = `<div class="empty-msg" style="padding: 20px 8px;">${t('noCatsForPick')}</div>`;
           return;
         }
         listEl.innerHTML = categories.map(c => {
@@ -4718,7 +5436,7 @@
                 <span class="cat-pill-dot" style="background:${c.color}"></span>
                 <span class="past-done-text">${escapeHtml(c.name)}</span>
               </span>
-              <span class="past-done-add">${toFaNum(count)} تسک</span>
+              <span class="past-done-add">${t('catCountLabel', count)}</span>
             </button>
           `;
         }).join('');
@@ -4726,13 +5444,13 @@
         const cat = await dbGet('categories', catPickerSelectedCatId);
         const items = (cat && Array.isArray(cat.tasks)) ? cat.tasks : [];
         if (items.length === 0) {
-          listEl.innerHTML = '<div class="empty-msg" style="padding: 20px 8px;">هنوز تسکی تو این دسته‌بندی ننوشتی.</div>';
+          listEl.innerHTML = `<div class="empty-msg" style="padding: 20px 8px;">${t('noTasksInCatForPick')}</div>`;
           return;
         }
         listEl.innerHTML = items.map(item => `
           <button type="button" class="past-done-item" onclick="pickTaskFromCategory(${cat.id}, ${item.id})">
             <span class="past-done-text">${escapeHtml(item.text)}</span>
-            <span class="past-done-add">+ اضافه به امروز</span>
+            <span class="past-done-add">${t('addToToday')}</span>
           </button>
         `).join('');
       }
@@ -4793,7 +5511,7 @@
       closeNewTaskModal();
       renderCurrentBoxTasks();
       renderBadges();
-      showToast('تسک برای امروز ثبت شد');
+      showToast(t('toastTaskAddedToday'));
     }
 
     async function openNewTaskModal() {
@@ -4803,7 +5521,7 @@
       document.getElementById('new-task-name-input').value = '';
       setCatPickerUI();
 
-      const meta = BOX_META[currentBoxId];
+      const meta = getBoxMeta(currentBoxId);
       document.getElementById('new-task-modal-box-name').textContent = `${meta.title} (${meta.time})`;
 
       document.getElementById('new-task-modal').classList.add('show');
@@ -4885,7 +5603,7 @@
       await dbPut('tasks', task);
       closeEditTaskModal();
       renderCurrentBoxTasks();
-      showToast('نام تسک ویرایش شد');
+      showToast(t('toastTaskEdited'));
     }
 
     document.getElementById('edit-task-name-input').addEventListener('keydown', (e) => {
@@ -4903,10 +5621,10 @@
 
     function requestDeleteTask(id) {
       openConfirmModal({
-        title: 'حذف تسک',
-        desc: 'مطمئنی می‌خوای این تسک رو پاک کنی؟',
-        okText: 'بله، پاک کن',
-        cancelText: 'خیر',
+        title: t('deleteTaskTitle'),
+        desc: t('deleteTaskDesc'),
+        okText: t('yesDelete'),
+        cancelText: t('nope'),
         onConfirm: async () => {
           const task = await dbGet('tasks', id);
           if (!task || (!task.archived && getBoxLockState(task.box).locked)) {
@@ -4916,7 +5634,7 @@
           await dbDelete('tasks', id);
           renderCurrentBoxTasks();
           renderBadges();
-          showToast('تسک پاک شد');
+          showToast(t('toastTaskDeleted'));
         }
       });
     }
@@ -4968,7 +5686,7 @@
       const [notes, noteCats] = await Promise.all([dbGetAll('notes'), dbGetAll('noteCategories')]);
       const catMap = Object.fromEntries(noteCats.map(c => [c.id, c]));
 
-      document.getElementById('notes-count').textContent = toFaNum(notes.length);
+      document.getElementById('notes-count').textContent = fmtNum(notes.length);
 
       const hasNotes = notes.length > 0;
       const searchToggleBtn = document.getElementById('notes-search-toggle');
@@ -4987,7 +5705,7 @@
       if (hasNotes && noteCats.length > 0) {
         filterBar.classList.add('visible');
         filterBar.innerHTML = `
-          <button class="note-filter-chip ${activeNoteCatFilter === null ? 'active' : ''}" onclick="setNoteCatFilter(null)">همه</button>
+          <button class="note-filter-chip ${activeNoteCatFilter === null ? 'active' : ''}" onclick="setNoteCatFilter(null)">${t('all')}</button>
           ${noteCats.map(c => `
             <button class="note-filter-chip ${activeNoteCatFilter === c.id ? 'active' : ''}" onclick="setNoteCatFilter(${c.id})">
               <span class="cat-pill-dot" style="background:${c.color}"></span>
@@ -5003,7 +5721,7 @@
 
       const container = document.getElementById('notes-list');
       if (!hasNotes) {
-        container.innerHTML = '<div class="empty-msg">هنوز یادداشتی نداری.<br>از دکمه پایین اولین یادداشتت رو بساز.</div>';
+        container.innerHTML = `<div class="empty-msg">${t('noNotesYet')}</div>`;
         return;
       }
 
@@ -5013,29 +5731,29 @@
         filtered = filtered.filter(n => n.categoryId === activeNoteCatFilter);
       }
 
-      const q = normalizeFa(notesSearchQuery);
+      const q = normalizeStr(notesSearchQuery);
       if (q) {
         filtered = filtered.filter(n => {
           const catName = (n.categoryId && catMap[n.categoryId]) ? catMap[n.categoryId].name : '';
-          return normalizeFa(n.title).includes(q) || normalizeFa(n.text).includes(q) || normalizeFa(catName).includes(q);
+          return normalizeStr(n.title).includes(q) || normalizeStr(n.text).includes(q) || normalizeStr(catName).includes(q);
         });
       }
 
       if (filtered.length === 0) {
-        container.innerHTML = '<div class="empty-msg">یادداشتی با این فیلتر یا عبارت پیدا نشد.</div>';
+        container.innerHTML = `<div class="empty-msg">${t('noNotesFound')}</div>`;
         return;
       }
 
       container.innerHTML = filtered.map(note => {
-        const dateStr = formatFaDate(new Date(note.createdAt));
+        const dateStr = formatLocalDate(new Date(note.createdAt));
         const cat = note.categoryId ? catMap[note.categoryId] : null;
         const hasTitle = note.title && note.title.trim().length > 0;
 
         return `
           <div class="note-card" onclick="openNoteEditor(${note.id})">
             <div class="note-card-head">
-              <div class="note-card-title">${hasTitle ? escapeHtml(note.title) : 'بدون موضوع'}</div>
-              <button class="del-btn" onclick="event.stopPropagation(); requestDeleteNote(${note.id})" aria-label="حذف">
+              <div class="note-card-title">${hasTitle ? escapeHtml(note.title) : t('untitledNote')}</div>
+              <button class="del-btn" onclick="event.stopPropagation(); requestDeleteNote(${note.id})" aria-label="Delete">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
               </button>
             </div>
@@ -5065,7 +5783,7 @@
         }
         editorNoteCatId = null;
       }
-      labelEl.textContent = 'دسته (اختیاری)';
+      labelEl.textContent = t('catOptional');
       triggerEl.style.color = '';
       triggerEl.style.borderColor = '';
       triggerEl.style.background = '';
@@ -5078,9 +5796,9 @@
       const catEl = document.getElementById('readonly-note-cat');
 
       const hasTitle = note.title && note.title.trim().length > 0;
-      titleEl.textContent = hasTitle ? note.title : 'بدون موضوع';
+      titleEl.textContent = hasTitle ? note.title : t('untitledNote');
       bodyEl.textContent = note.text || '';
-      dateEl.textContent = formatFaDate(new Date(note.createdAt));
+      dateEl.textContent = formatLocalDate(new Date(note.createdAt));
 
       if (note.categoryId) {
         const cat = await dbGet('noteCategories', note.categoryId);
@@ -5124,7 +5842,7 @@
         titleInput.value = note.title || '';
         bodyInput.value = note.text || '';
         editorNoteCatId = note.categoryId || null;
-        dateEl.textContent = formatFaDate(new Date(note.createdAt));
+        dateEl.textContent = formatLocalDate(new Date(note.createdAt));
         delBtn.style.display = 'flex';
         await renderNoteReadonlyView(note);
         await updateEditorCatTriggerUI();
@@ -5134,7 +5852,7 @@
         titleInput.value = '';
         bodyInput.value = '';
         editorNoteCatId = null;
-        dateEl.textContent = formatFaDate(new Date());
+        dateEl.textContent = formatLocalDate(new Date());
         delBtn.style.display = 'none';
         await updateEditorCatTriggerUI();
         setNoteEditorMode(false);
@@ -5179,29 +5897,29 @@
       if (editingNoteId === null) return;
       const id = editingNoteId;
       openConfirmModal({
-        title: 'حذف یادداشت',
-        desc: 'مطمئنی می‌خوای این یادداشت رو پاک کنی؟',
-        okText: 'بله، پاک کن',
-        cancelText: 'خیر',
+        title: t('deleteNoteTitle'),
+        desc: t('deleteNoteDesc'),
+        okText: t('yesDelete'),
+        cancelText: t('nope'),
         onConfirm: async () => {
           await dbDelete('notes', id);
           editingNoteId = null;
           switchTab('notes');
-          showToast('یادداشت پاک شد');
+          showToast(t('toastNoteDeleted'));
         }
       });
     }
 
     function requestDeleteNote(id) {
       openConfirmModal({
-        title: 'حذف یادداشت',
-        desc: 'مطمئنی می‌خوای این یادداشت رو پاک کنی؟',
-        okText: 'بله، پاک کن',
-        cancelText: 'خیر',
+        title: t('deleteNoteTitle'),
+        desc: t('deleteNoteDesc'),
+        okText: t('yesDelete'),
+        cancelText: t('nope'),
         onConfirm: async () => {
           await dbDelete('notes', id);
           renderNotes();
-          showToast('یادداشت پاک شد');
+          showToast(t('toastNoteDeleted'));
         }
       });
     }
@@ -5212,7 +5930,7 @@
 
       const noneBtn = `
         <button class="modal-cat-opt ${editorNoteCatId === null ? 'selected' : ''}" onclick="selectNoteCategory(null)">
-          <span>بدون دسته</span>
+          <span>${t('noCat')}</span>
         </button>
       `;
 
@@ -5222,7 +5940,7 @@
             <span>${escapeHtml(c.name)}</span>
             <span class="cat-pill-dot" style="background:${c.color}"></span>
           </button>
-          <button class="del-btn" onclick="requestDeleteNoteCategory(${c.id}, '${escapeHtml(c.name)}')" aria-label="حذف دسته">
+          <button class="del-btn" onclick="requestDeleteNoteCategory(${c.id}, '${escapeHtml(c.name)}')" aria-label="Delete">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
           </button>
         </div>
@@ -5264,10 +5982,10 @@
 
     function requestDeleteNoteCategory(catId, catName = '') {
       openConfirmModal({
-        title: 'حذف دسته',
-        desc: `مطمئنی می‌خوای دسته‌بندی «${catName || 'این دسته'}» رو پاک کنی؟`,
-        okText: 'بله، پاک کن',
-        cancelText: 'خیر',
+        title: t('deleteCatTitle'),
+        desc: t('deleteCatDesc', catName),
+        okText: t('yesDelete'),
+        cancelText: t('nope'),
         onConfirm: async () => {
           await dbDelete('noteCategories', catId);
           const notes = await dbGetAll('notes');
@@ -5285,7 +6003,7 @@
             activeNoteCatFilter = null;
           }
           await renderNoteCatOptions();
-          showToast('دسته پاک شد');
+          showToast(t('toastCatDeleted'));
         }
       });
     }
@@ -5317,7 +6035,7 @@
 
           const tplTasks = Array.isArray(activeCat.tasks) ? activeCat.tasks : [];
           document.getElementById('cat-detail-title').textContent = activeCat.name;
-          countPill.textContent = tplTasks.length ? `${toFaNum(tplTasks.length)} تسک` : 'خالی';
+          countPill.textContent = tplTasks.length ? t('catCountLabel', tplTasks.length) : t('emptyLabel');
           countPill.style.display = 'inline-flex';
 
           const tasksListEl = document.getElementById('cat-detail-tasks-list');
@@ -5325,7 +6043,7 @@
             tasksListEl.innerHTML = `
               <div class="cat-space-empty">
                 <div class="cat-space-empty-dot"></div>
-                هنوز تسکی تو این دسته نیست.<br>از کادر پایین اولین تسک رو بنویس.
+                ${t('catEmptySpace')}
               </div>
             `;
           } else {
@@ -5335,7 +6053,7 @@
                   <span class="cat-space-bullet"></span>
                   <span class="cat-space-text">${escapeHtml(item.text)}</span>
                 </div>
-                <button class="del-btn" onclick="requestDeleteTemplateTask(${activeCat.id}, ${item.id})" aria-label="حذف تسک از دسته">
+                <button class="del-btn" onclick="requestDeleteTemplateTask(${activeCat.id}, ${item.id})" aria-label="Delete">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
                 </button>
               </div>
@@ -5352,7 +6070,7 @@
 
       const foldersEl = document.getElementById('cat-folders-list');
       if (categories.length === 0) {
-        foldersEl.innerHTML = '<div class="empty-msg">هنوز دسته‌بندی نساختی.</div>';
+        foldersEl.innerHTML = `<div class="empty-msg">${t('noCatsYet')}</div>`;
         return;
       }
 
@@ -5365,8 +6083,8 @@
               <span class="cat-folder-name">${escapeHtml(c.name)}</span>
             </div>
             <div class="cat-folder-left">
-              <span class="cat-folder-count">${toFaNum(count)} تسک</span>
-              <button class="del-btn" onclick="event.stopPropagation(); requestDeleteCategory(${c.id}, '${escapeHtml(c.name)}')" aria-label="حذف دسته">
+              <span class="cat-folder-count">${t('catCountLabel', count)}</span>
+              <button class="del-btn" onclick="event.stopPropagation(); requestDeleteCategory(${c.id}, '${escapeHtml(c.name)}')" aria-label="Delete">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
               </button>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -5408,17 +6126,17 @@
 
     function requestDeleteTemplateTask(catId, itemId) {
       openConfirmModal({
-        title: 'حذف تسک از دسته',
-        desc: 'مطمئنی می‌خوای این تسک رو از لیست دسته‌بندی پاک کنی؟',
-        okText: 'بله، پاک کن',
-        cancelText: 'خیر',
+        title: t('deleteTplTaskTitle'),
+        desc: t('deleteTplTaskDesc'),
+        okText: t('yesDelete'),
+        cancelText: t('nope'),
         onConfirm: async () => {
           const cat = await dbGet('categories', catId);
           if (!cat || !Array.isArray(cat.tasks)) return;
           cat.tasks = cat.tasks.filter(x => x.id !== itemId);
           await dbPut('categories', cat);
           renderCategoriesView();
-          showToast('تسک از دسته پاک شد');
+          showToast(t('toastTplTaskDeleted'));
         }
       });
     }
@@ -5433,26 +6151,26 @@
 
     function requestDeleteCategory(catId, catName = '') {
       openConfirmModal({
-        title: 'حذف دسته',
-        desc: `مطمئنی می‌خوای دسته‌بندی «${catName || 'این دسته'}» رو پاک کنی؟`,
-        okText: 'بله، پاک کن',
-        cancelText: 'خیر',
+        title: t('deleteCatTitle'),
+        desc: t('deleteCatDesc', catName),
+        okText: t('yesDelete'),
+        cancelText: t('nope'),
         onConfirm: async () => {
           await dbDelete('categories', catId);
           const tasks = await dbGetAll('tasks');
-          for (const t of tasks) {
-            const ids = getTaskCatIds(t);
+          for (const tsk of tasks) {
+            const ids = getTaskCatIds(tsk);
             if (ids.includes(catId)) {
-              t.categoryIds = ids.filter(id => id !== catId);
-              delete t.categoryId;
-              await dbPut('tasks', t);
+              tsk.categoryIds = ids.filter(id => id !== catId);
+              delete tsk.categoryId;
+              await dbPut('tasks', tsk);
             }
           }
           if (openedCategoryId === catId) {
             openedCategoryId = null;
           }
           renderCategoriesView();
-          showToast('دسته پاک شد');
+          showToast(t('toastCatDeleted'));
         }
       });
     }
@@ -5479,25 +6197,26 @@
     function buildSlots(period) {
       const slots = [];
       const today = new Date();
+      const loc = getLocale();
       if (period === 'week') {
         for (let i = 6; i >= 0; i--) {
           const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
-          const weekday = new Intl.DateTimeFormat('fa-IR', { weekday: 'short' }).format(d);
-          const full = new Intl.DateTimeFormat('fa-IR', { weekday: 'long', day: 'numeric', month: 'long' }).format(d);
-          slots.push({ key: localDayKey(d), short: weekday.slice(0, 2), full });
+          const weekday = new Intl.DateTimeFormat(loc, { weekday: 'short' }).format(d);
+          const full = new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long' }).format(d);
+          slots.push({ key: localDayKey(d), short: weekday.slice(0, currentLang === 'fa' ? 2 : 3), full });
         }
       } else if (period === 'month') {
         for (let i = 29; i >= 0; i--) {
           const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
-          const full = new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long' }).format(d);
+          const full = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long' }).format(d);
           slots.push({ key: localDayKey(d), short: '', full });
         }
       } else {
         for (let i = 11; i >= 0; i--) {
           const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
-          const mName = new Intl.DateTimeFormat('fa-IR', { month: 'long' }).format(d);
-          const full = new Intl.DateTimeFormat('fa-IR', { month: 'long', year: 'numeric' }).format(d);
-          slots.push({ key: localMonthKey(d), short: mName.slice(0, 2), full });
+          const mName = new Intl.DateTimeFormat(loc, { month: 'long' }).format(d);
+          const full = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric' }).format(d);
+          slots.push({ key: localMonthKey(d), short: mName.slice(0, currentLang === 'fa' ? 2 : 3), full });
         }
       }
       return slots;
@@ -5508,45 +6227,45 @@
       const daysMap = { week: 7, month: 30, year: 365 };
       const cutoff = Date.now() - daysMap[currentStatsPeriod] * 24 * 60 * 60 * 1000;
 
-      const periodTasks = tasks.filter(t => (t.createdAt || 0) >= cutoff);
-      const totalDone = periodTasks.filter(t => t.done).length;
+      const periodTasks = tasks.filter(tsk => (tsk.createdAt || 0) >= cutoff);
+      const totalDone = periodTasks.filter(tsk => tsk.done).length;
       const overallPct = periodTasks.length ? Math.round((totalDone / periodTasks.length) * 100) : 0;
 
       document.getElementById('flow-summary').innerHTML = `
         <div>
-          <div class="flow-stat-val">${toFaNum(periodTasks.length)}</div>
-          <div class="flow-stat-lbl">کل تسک‌ها</div>
+          <div class="flow-stat-val">${fmtNum(periodTasks.length)}</div>
+          <div class="flow-stat-lbl">${t('totalTasks')}</div>
         </div>
         <div>
-          <div class="flow-stat-val">${toFaNum(totalDone)}</div>
-          <div class="flow-stat-lbl">انجام شده</div>
+          <div class="flow-stat-val">${fmtNum(totalDone)}</div>
+          <div class="flow-stat-lbl">${t('completedTasks')}</div>
         </div>
         <div>
-          <div class="flow-stat-val" style="color: var(--accent);">${toFaNum(overallPct)}٪</div>
-          <div class="flow-stat-lbl">بازدهی کل</div>
+          <div class="flow-stat-val" style="color: var(--accent);">${fmtNum(overallPct)}${currentLang === 'fa' ? '٪' : '%'}</div>
+          <div class="flow-stat-lbl">${t('overallEfficiency')}</div>
         </div>
       `;
 
       const container = document.getElementById('chart-container');
       if (categories.length === 0) {
-        container.innerHTML = '<div class="empty-msg">هنوز دسته‌ای نساختی. هر وقت خواستی از بخش «دسته‌بندی‌ها» اضافه کن.</div>';
+        container.innerHTML = `<div class="empty-msg">${t('noCatsForStats')}</div>`;
         return;
       }
 
       const slots = buildSlots(currentStatsPeriod);
 
       container.innerHTML = categories.map(cat => {
-        const cTasks = periodTasks.filter(t => getTaskCatIds(t).includes(cat.id));
-        const cDone = cTasks.filter(t => t.done).length;
+        const cTasks = periodTasks.filter(tsk => getTaskCatIds(tsk).includes(cat.id));
+        const cDone = cTasks.filter(tsk => tsk.done).length;
         const cPct = cTasks.length ? Math.round((cDone / cTasks.length) * 100) : 0;
 
         const bucket = {};
-        cTasks.forEach(t => {
-          const d = new Date(t.createdAt || Date.now());
+        cTasks.forEach(tsk => {
+          const d = new Date(tsk.createdAt || Date.now());
           const k = currentStatsPeriod === 'year' ? localMonthKey(d) : localDayKey(d);
           if (!bucket[k]) bucket[k] = { total: 0, done: 0 };
           bucket[k].total++;
-          if (t.done) bucket[k].done++;
+          if (tsk.done) bucket[k].done++;
         });
 
         let visualHtml = '';
@@ -5556,7 +6275,7 @@
           const cells = slots.map((s, idx) => {
             const b = bucket[s.key] || { total: 0, done: 0 };
             const pct = b.total ? Math.round((b.done / b.total) * 100) : 0;
-            const statText = b.total ? `${toFaNum(b.done)} از ${toFaNum(b.total)} (${toFaNum(pct)}٪)` : 'بدون تسک';
+            const statText = b.total ? t('slotStatFormat', b.done, b.total, pct) : t('noTasksSlot');
             const bgStyle = b.total ? `background: ${cat.color}; opacity: ${0.28 + (pct / 100) * 0.72};` : '';
             const isLast = idx === slots.length - 1;
             if (isLast) defaultReadoutHtml = renderReadoutHtml(s.full, statText);
@@ -5569,7 +6288,7 @@
             const b = bucket[s.key] || { total: 0, done: 0 };
             const pct = b.total ? Math.round((b.done / b.total) * 100) : 0;
             const height = b.total ? Math.max(pct, 12) : 0;
-            const statText = b.total ? `${toFaNum(b.done)} از ${toFaNum(b.total)} (${toFaNum(pct)}٪)` : 'بدون تسک';
+            const statText = b.total ? t('slotStatFormat', b.done, b.total, pct) : t('noTasksSlot');
             const isLast = idx === slots.length - 1;
             if (isLast) defaultReadoutHtml = renderReadoutHtml(s.full, statText);
 
@@ -5592,7 +6311,7 @@
                 <span class="cat-pill-dot" style="background:${cat.color}"></span>
                 ${escapeHtml(cat.name)}
               </span>
-              <span class="cat-stat-overall" style="color:${cat.color}">${toFaNum(cPct)}٪</span>
+              <span class="cat-stat-overall" style="color:${cat.color}">${fmtNum(cPct)}${currentLang === 'fa' ? '٪' : '%'}</span>
             </div>
             ${visualHtml}
             <div class="slot-readout" id="readout-${cat.id}">${defaultReadoutHtml}</div>
@@ -5605,14 +6324,19 @@
       setupHardwareBackButton();
       await initDB();
 
-      const [savedTheme, savedRolling, onboardingFlag] = await Promise.all([
+      const [savedTheme, savedRolling, onboardingFlag, savedLang] = await Promise.all([
         dbGet('settings', 'theme'),
         dbGet('settings', 'rollingTasks'),
-        dbGet('settings', 'onboardingDone')
+        dbGet('settings', 'onboardingDone'),
+        dbGet('settings', 'language')
       ]);
 
       rollingTasksEnabled = !!(savedRolling && savedRolling.value === true);
       updateRollingToggleUI();
+
+      const initialLang = savedLang && savedLang.value === 'en' ? 'en' : 'fa';
+      selectedOnboardingLang = initialLang;
+      applyLanguageUI(initialLang);
 
       const initialTheme = savedTheme && savedTheme.value ? normalizeTheme(savedTheme.value) : 'dark';
       selectedOnboardingTheme = initialTheme;
@@ -5620,7 +6344,7 @@
 
       const isFirstTime = !(onboardingFlag && onboardingFlag.value === true) && !(savedTheme && savedTheme.value);
       if (isFirstTime) {
-        document.getElementById('welcome-screen').classList.add('show');
+        document.getElementById('lang-screen').classList.add('show');
       }
 
       await syncDayAndRolling();
