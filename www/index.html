@@ -1043,6 +1043,8 @@
     }
 
     .task-item {
+      content-visibility: auto;
+      contain-intrinsic-size: 56px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
@@ -1396,6 +1398,8 @@
     }
 
     .note-card {
+      content-visibility: auto;
+      contain-intrinsic-size: 110px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 22px;
@@ -1693,64 +1697,6 @@
       margin-bottom: 14px;
     }
 
-    .cat-pills-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .cat-template-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 15px 16px;
-      margin-bottom: 16px;
-    }
-
-    .cat-template-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-
-    .cat-template-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 0.92rem;
-      font-weight: 700;
-    }
-
-    .cat-template-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .cat-template-item {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    [data-theme="light"] .cat-template-item {
-      background: var(--surface-2);
-    }
-
-    .cat-template-item-text {
-      font-size: 0.86rem;
-      word-break: break-word;
-      flex: 1;
-    }
-
     .cat-folder-list {
       display: flex;
       flex-direction: column;
@@ -1771,6 +1717,13 @@
 
     .cat-folder-card:active {
       background: var(--surface-hover);
+    }
+
+    .cat-pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
     }
 
     .cat-folder-right {
@@ -2005,123 +1958,6 @@
       background: var(--surface-hover);
     }
 
-    .cat-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      cursor: pointer;
-      transition: border-color 0.14s ease, background-color 0.14s ease;
-    }
-
-    .cat-pill.active-filter {
-      background: var(--accent-soft);
-      border-color: rgba(168, 85, 247, 0.5);
-      font-weight: 700;
-    }
-
-    .cat-pill-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      flex-shrink: 0;
-    }
-
-    .cat-pill-del {
-      background: none;
-      border: none;
-      color: var(--text-muted);
-      cursor: pointer;
-      font-size: 0.95rem;
-      line-height: 1;
-      padding: 0 2px;
-    }
-
-    .cat-task-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 13px 15px;
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      cursor: pointer;
-    }
-
-    .cat-task-card:active {
-      background: var(--surface-hover);
-    }
-
-    .cat-task-title {
-      font-size: 0.9rem;
-      margin-bottom: 2px;
-      word-break: break-word;
-    }
-
-    .cat-task-meta {
-      font-size: 0.74rem;
-      color: var(--text-muted);
-    }
-
-    .cat-chips-group {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 5px;
-      max-width: 55%;
-    }
-
-    .cat-assign-chip {
-      font-size: 0.72rem;
-      padding: 3px 9px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
-
-    .cat-assign-chip.assigned {
-      font-weight: 600;
-      border-color: transparent;
-    }
-
-    .pagination-bar {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 16px;
-      direction: ltr;
-    }
-
-    .page-num-btn {
-      min-width: 36px;
-      height: 36px;
-      padding: 0 11px;
-      border-radius: 999px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      color: var(--text-muted);
-      font-family: inherit;
-      font-size: 0.82rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .page-num-btn.active {
-      background: var(--accent-soft);
-      border-color: rgba(168, 85, 247, 0.5);
-      color: var(--accent);
-    }
-
     /* آمار */
     .period-tabs {
       display: grid;
@@ -2350,23 +2186,6 @@
       justify-content: space-between;
     }
 
-    .stats-modal-task-row {
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 9px 12px;
-      margin-bottom: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.84rem;
-    }
-
-    [data-theme="light"] .stats-modal-task-row {
-      background: var(--surface-2);
-    }
-
     .stats-modal-task-name {
       word-break: break-word;
       flex: 1;
@@ -2379,48 +2198,10 @@
       flex-shrink: 0;
     }
 
-    .stats-modal-toggle-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      margin-top: 10px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      cursor: pointer;
-    }
-
-    [data-theme="light"] .stats-modal-toggle-row {
-      background: var(--surface-2);
-    }
-
     .stats-modal-toggle-lbl {
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--text);
-    }
-
-    .stats-modal-cat-block {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 11px 12px;
-      margin-bottom: 8px;
-    }
-
-    [data-theme="light"] .stats-modal-cat-block {
-      background: var(--surface-2);
-    }
-
-    .stats-modal-cat-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      font-size: 0.86rem;
-      font-weight: 700;
     }
 
     .stats-modal-empty {
@@ -2883,11 +2664,6 @@
       padding-right: 4px;
     }
 
-    .drawer-bottom-zone {
-      margin-top: auto;
-      padding-top: 14px;
-    }
-
     .drawer-backup-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -3020,37 +2796,6 @@
       text-align: center;
       margin-bottom: 16px;
       line-height: 1.65;
-    }
-
-    .modal-chips-scroll {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      max-height: 135px;
-      overflow-y: auto;
-      margin-bottom: 10px;
-    }
-
-    .modal-select-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1.2px solid var(--border);
-      color: var(--text);
-      padding: 6px 11px;
-      border-radius: 999px;
-      font-family: inherit;
-      font-size: 0.78rem;
-      cursor: pointer;
-    }
-
-    [data-theme="light"] .modal-select-chip {
-      background: var(--surface-2);
-    }
-
-    .modal-select-chip.selected {
-      font-weight: 700;
     }
 
     .modal-actions-row {
@@ -4081,7 +3826,6 @@
     let currentLang = 'fa';
     let currentView = 'view-home';
     let currentBoxId = null;
-    let selectedTaskForCat = null;
     let editingTaskId = null;
     let catPickerMode = 'none'; // 'none' | 'categories' | 'tasks'
     let catPickerSelectedCatId = null;
@@ -4089,6 +3833,7 @@
     let currentStatsPeriod = 'week';
     let pendingRestoreData = null;
     let pendingConfirmAction = null;
+    let isSubmitting = false;
     let toastTimer = null;
 
     let editingNoteId = null;
@@ -4714,14 +4459,29 @@
       return (dateObj.getHours() - 2 + 24) % 24;
     }
 
+    const DATE_FORMATTERS = {
+      faFullDate: new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long', year: 'numeric' }),
+      enFullDate: new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric' }),
+      faWeekdayLong: new Intl.DateTimeFormat('fa-IR', { weekday: 'long' }),
+      enWeekdayLong: new Intl.DateTimeFormat('en-US', { weekday: 'long' }),
+      faWeekdayShort: new Intl.DateTimeFormat('fa-IR', { weekday: 'short' }),
+      enWeekdayShort: new Intl.DateTimeFormat('en-US', { weekday: 'short' }),
+      faDayFull: new Intl.DateTimeFormat('fa-IR', { weekday: 'long', day: 'numeric', month: 'long' }),
+      enDayFull: new Intl.DateTimeFormat('en-US', { weekday: 'long', day: 'numeric', month: 'long' }),
+      faMonthDay: new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long' }),
+      enMonthDay: new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long' }),
+      faMonthName: new Intl.DateTimeFormat('fa-IR', { month: 'long' }),
+      enMonthName: new Intl.DateTimeFormat('en-US', { month: 'long' }),
+      faMonthYear: new Intl.DateTimeFormat('fa-IR', { month: 'long', year: 'numeric' }),
+      enMonthYear: new Intl.DateTimeFormat('en-US', { month: 'long', year: 'numeric' })
+    };
+
     function getLocale() {
       return currentLang === 'fa' ? 'fa-IR' : 'en-US';
     }
 
     function formatLocalDate(dateObj) {
-      return new Intl.DateTimeFormat(getLocale(), {
-        day: 'numeric', month: 'long', year: 'numeric'
-      }).format(dateObj);
+      return (currentLang === 'fa' ? DATE_FORMATTERS.faFullDate : DATE_FORMATTERS.enFullDate).format(dateObj);
     }
 
     function setRandomHeroPhrase() {
@@ -4741,9 +4501,7 @@
     function updateDeviceDate() {
       const deviceNow = new Date();
       document.getElementById('date-num').textContent = formatLocalDate(deviceNow);
-      document.getElementById('date-day').textContent = new Intl.DateTimeFormat(getLocale(), {
-        weekday: 'long'
-      }).format(deviceNow);
+      document.getElementById('date-day').textContent = (currentLang === 'fa' ? DATE_FORMATTERS.faWeekdayLong : DATE_FORMATTERS.enWeekdayLong).format(deviceNow);
     }
 
     // ==================== اعمال کامل زبان در کل رابط کاربری ====================
@@ -5434,6 +5192,7 @@
       const currentNoxDay = getNoxDayKey(now);
       const noxHour = getNoxHour(now);
       const tasks = await dbGetAll('tasks');
+      const toUpdate = [];
       let changed = false;
 
       for (const tsk of tasks) {
@@ -5443,14 +5202,15 @@
         if (taskDay !== currentNoxDay) {
           tsk.archived = true;
           tsk.noxDay = taskDay;
-          await dbPut('tasks', tsk);
+          toUpdate.push(tsk);
           changed = true;
           continue;
         }
 
+        let dirty = false;
         if (!tsk.noxDay) {
           tsk.noxDay = taskDay;
-          await dbPut('tasks', tsk);
+          dirty = true;
         }
 
         if (rollingTasksEnabled && !tsk.done) {
@@ -5463,10 +5223,22 @@
           }
           if (targetBox !== tsk.box) {
             tsk.box = targetBox;
-            await dbPut('tasks', tsk);
+            dirty = true;
             changed = true;
           }
         }
+
+        if (dirty) toUpdate.push(tsk);
+      }
+
+      if (toUpdate.length > 0) {
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction('tasks', 'readwrite');
+          const store = tx.objectStore('tasks');
+          for (const item of toUpdate) store.put(item);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
       }
 
       return changed;
@@ -5522,10 +5294,6 @@
       }
       if (document.getElementById('restore-confirm-modal').classList.contains('show')) {
         closeRestoreConfirmModal();
-        return true;
-      }
-      if (document.getElementById('stats-detail-modal').classList.contains('show')) {
-        closeStatsDetailModal();
         return true;
       }
       if (document.getElementById('edit-task-modal').classList.contains('show')) {
@@ -5959,6 +5727,7 @@
     }
 
     async function submitNewTaskModal() {
+      if (isSubmitting) return;
       if (!currentBoxId || getBoxLockState(currentBoxId).locked) {
         closeNewTaskModal();
         renderCurrentBoxTasks();
@@ -5970,18 +5739,23 @@
         input.focus();
         return;
       }
-      await dbAdd('tasks', {
-        box: currentBoxId,
-        text,
-        done: false,
-        archived: false,
-        noxDay: getNoxDayKey(new Date()),
-        categoryIds: [],
-        createdAt: Date.now()
-      });
-      closeNewTaskModal();
-      renderCurrentBoxTasks();
-      renderBadges();
+      isSubmitting = true;
+      try {
+        await dbAdd('tasks', {
+          box: currentBoxId,
+          text,
+          done: false,
+          archived: false,
+          noxDay: getNoxDayKey(new Date()),
+          categoryIds: [],
+          createdAt: Date.now()
+        });
+        closeNewTaskModal();
+        renderCurrentBoxTasks();
+        renderBadges();
+      } finally {
+        isSubmitting = false;
+      }
     }
 
     document.getElementById('new-task-name-input').addEventListener('keydown', (e) => {
@@ -6638,26 +6412,26 @@
     function buildSlots(period) {
       const slots = [];
       const today = new Date();
-      const loc = getLocale();
+      const isFa = currentLang === 'fa';
       if (period === 'week') {
+        const wFmt = isFa ? DATE_FORMATTERS.faWeekdayShort : DATE_FORMATTERS.enWeekdayShort;
+        const fFmt = isFa ? DATE_FORMATTERS.faDayFull : DATE_FORMATTERS.enDayFull;
         for (let i = 6; i >= 0; i--) {
           const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
-          const weekday = new Intl.DateTimeFormat(loc, { weekday: 'short' }).format(d);
-          const full = new Intl.DateTimeFormat(loc, { weekday: 'long', day: 'numeric', month: 'long' }).format(d);
-          slots.push({ key: localDayKey(d), short: weekday.slice(0, currentLang === 'fa' ? 2 : 3), full });
+          slots.push({ key: localDayKey(d), short: wFmt.format(d).slice(0, isFa ? 2 : 3), full: fFmt.format(d) });
         }
       } else if (period === 'month') {
+        const fFmt = isFa ? DATE_FORMATTERS.faMonthDay : DATE_FORMATTERS.enMonthDay;
         for (let i = 29; i >= 0; i--) {
           const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
-          const full = new Intl.DateTimeFormat(loc, { day: 'numeric', month: 'long' }).format(d);
-          slots.push({ key: localDayKey(d), short: '', full });
+          slots.push({ key: localDayKey(d), short: '', full: fFmt.format(d) });
         }
       } else {
+        const mFmt = isFa ? DATE_FORMATTERS.faMonthName : DATE_FORMATTERS.enMonthName;
+        const fFmt = isFa ? DATE_FORMATTERS.faMonthYear : DATE_FORMATTERS.enMonthYear;
         for (let i = 11; i >= 0; i--) {
           const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
-          const mName = new Intl.DateTimeFormat(loc, { month: 'long' }).format(d);
-          const full = new Intl.DateTimeFormat(loc, { month: 'long', year: 'numeric' }).format(d);
-          slots.push({ key: localMonthKey(d), short: mName.slice(0, currentLang === 'fa' ? 2 : 3), full });
+          slots.push({ key: localMonthKey(d), short: mFmt.format(d).slice(0, isFa ? 2 : 3), full: fFmt.format(d) });
         }
       }
       return slots;
@@ -6980,10 +6754,7 @@
       await syncDayAndRolling();
       await Promise.all([
         initialAssetsPromise,
-        renderBadges(),
-        renderNotes(),
-        renderCategoriesView(),
-        renderStatsView()
+        renderBadges()
       ]);
       if (currentView !== 'view-home') showView('view-home');
       appReady = true;
