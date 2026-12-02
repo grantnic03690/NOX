@@ -404,6 +404,14 @@
       outline-offset: 1px;
     }
 
+    .spotlight-portal #settings-lang-slot {
+      background: var(--surface-solid) !important;
+      border-radius: 18px;
+      padding: 4px 10px 10px;
+      outline: 1.5px solid var(--accent);
+      outline-offset: 1px;
+    }
+
     /* کارت شناور با حرکت نرم و کشیده‌شدن آرام بین بالا و پایین */
     .tour-floating-card {
       position: fixed;
@@ -1907,7 +1915,8 @@
       position: fixed;
       bottom: 22px;
       left: 50%;
-      transform: translate3d(-50%, 10px, 0);
+      --dock-offset-y: 0px;
+      transform: translate3d(-50%, calc(10px - var(--dock-offset-y)), 0);
       width: calc(100% - 36px);
       max-width: 440px;
       background: var(--nav-bg);
@@ -1920,13 +1929,14 @@
       z-index: 35;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.18s ease-out, transform 0.2s var(--ease-fast), border-color 0.16s ease-out;
+      will-change: transform, opacity;
+      transition: opacity 0.18s ease-out, transform 0.16s var(--ease-fast), border-color 0.16s ease-out;
     }
 
     .cat-task-dock.visible {
       opacity: 1;
       pointer-events: auto;
-      transform: translate3d(-50%, 0, 0);
+      transform: translate3d(-50%, calc(0px - var(--dock-offset-y)), 0);
     }
 
     .cat-task-dock:focus-within {
@@ -3539,11 +3549,13 @@
           </button>
         </div>
 
-        <div class="drawer-divider"></div>
-        <div class="drawer-hint" id="settings-lang-label">زبان برنامه</div>
-        <div class="lang-segment" id="settings-lang-segment">
-          <button type="button" class="lang-seg-btn active" id="lang-btn-fa" onclick="setLanguage('fa')">فارسی</button>
-          <button type="button" class="lang-seg-btn" id="lang-btn-en" onclick="setLanguage('en')">English</button>
+        <div id="settings-lang-slot">
+          <div class="drawer-divider"></div>
+          <div class="drawer-hint" id="settings-lang-label">زبان برنامه</div>
+          <div class="lang-segment" id="settings-lang-segment">
+            <button type="button" class="lang-seg-btn active" id="lang-btn-fa" onclick="setLanguage('fa')">فارسی</button>
+            <button type="button" class="lang-seg-btn" id="lang-btn-en" onclick="setLanguage('en')">English</button>
+          </div>
         </div>
 
         <div class="drawer-divider"></div>
@@ -3981,9 +3993,12 @@
         tour6Step: 'تنظیمات • رولینگ تسک',
         tour6Title: 'رولینگ تسک چیه؟',
         tour6Desc: 'اگه روشن باشه، تسک‌های تیک‌نخورده وقتی وقت باکس تموم شه خودکار می‌رن باکس بعدی تا از دست نرن.',
-        tour7Step: 'تنظیمات • زبان و اطلاعات',
-        tour7Title: 'زبان، بکاپ و پاکسازی',
-        tour7Desc: 'اینجا می‌تونی زبان برنامه رو بین فارسی و انگلیسی عوض کنی، از اطلاعاتت بکاپ بگیری، برش گردونی یا با «پاکسازی» همه داده‌ها رو صفر کنی.'
+        tourLangStep: 'تنظیمات • زبان',
+        tourLangTitle: 'زبان برنامه',
+        tourLangDesc: 'اینجا هر وقت بخوای می‌تونی زبان کل برنامه رو بین فارسی و انگلیسی عوض کنی.',
+        tour7Step: 'تنظیمات • اطلاعات',
+        tour7Title: 'بکاپ و پاکسازی',
+        tour7Desc: 'با «بکاپ» می‌تونی از اطلاعاتت فایل بگیری، با «بازیابی» برشون گردونی و با «پاکسازی» همه داده‌های ثبت‌شده رو صفر کنی.'
       },
       en: {
         offlineFooter: 'Offline & Lightweight',
@@ -4168,9 +4183,12 @@
         tour6Step: 'Settings • Rolling Tasks',
         tour6Title: 'What are Rolling Tasks?',
         tour6Desc: 'When enabled, unfinished tasks automatically move to the next box once the current window ends.',
-        tour7Step: 'Settings • Language & Data',
-        tour7Title: 'Language, Backup & Purge',
-        tour7Desc: 'Switch between Persian and English anytime, export or restore a backup file, or wipe everything clean with Purge.'
+        tourLangStep: 'Settings • Language',
+        tourLangTitle: 'App Language',
+        tourLangDesc: 'Switch the entire app between Persian and English anytime right here.',
+        tour7Step: 'Settings • Data',
+        tour7Title: 'Backup & Purge',
+        tour7Desc: 'Export or restore a backup file anytime, or wipe all your logged data clean with Purge.'
       }
     };
 
@@ -4858,6 +4876,13 @@
         stepEl.textContent = t('tour6Step');
         titleEl.textContent = t('tour6Title');
         descEl.textContent = t('tour6Desc');
+        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('language')">${t('next')}</button>`;
+      } else if (phase === 'language') {
+        liftElementToSpotlight(document.getElementById('settings-lang-slot'), false);
+        targetPos = 'pos-top';
+        stepEl.textContent = t('tourLangStep');
+        titleEl.textContent = t('tourLangTitle');
+        descEl.textContent = t('tourLangDesc');
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('backup')">${t('next')}</button>`;
       } else if (phase === 'backup') {
         liftElementToSpotlight(document.getElementById('settings-backup-slot'), false);
@@ -6213,6 +6238,33 @@
 
     document.getElementById('page-new-cat-input').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') createCategoryFromPage();
+    });
+
+    function syncCatDockWithKeyboard() {
+      const dock = document.getElementById('cat-task-dock');
+      if (!dock) return;
+      let lift = 0;
+      if (window.visualViewport) {
+        const vv = window.visualViewport;
+        const occluded = Math.max(0, window.innerHeight - (vv.height + vv.offsetTop));
+        if (occluded > 40) {
+          lift = occluded;
+        }
+      }
+      dock.style.setProperty('--dock-offset-y', `${Math.round(lift)}px`);
+    }
+
+    if (window.visualViewport) {
+      window.visualViewport.addEventListener('resize', syncCatDockWithKeyboard);
+      window.visualViewport.addEventListener('scroll', syncCatDockWithKeyboard);
+    }
+    window.addEventListener('resize', syncCatDockWithKeyboard);
+    document.getElementById('cat-template-task-input').addEventListener('focus', () => {
+      setTimeout(syncCatDockWithKeyboard, 120);
+      setTimeout(syncCatDockWithKeyboard, 350);
+    });
+    document.getElementById('cat-template-task-input').addEventListener('blur', () => {
+      setTimeout(syncCatDockWithKeyboard, 100);
     });
 
     document.getElementById('cat-template-task-input').addEventListener('keydown', (e) => {
