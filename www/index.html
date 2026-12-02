@@ -781,18 +781,21 @@
     }
 
     .box-row.inactive-window .timeline-node {
-      opacity: 0.45;
+      opacity: 0.32;
     }
 
     .box-row.inactive-window .box-icon,
-    .box-row.inactive-window .box-badge {
-      opacity: 0.5;
+    .box-row.inactive-window .box-badge,
+    .box-row.inactive-window .box-info,
+    .box-row.inactive-window .chevron-pill,
+    .box-row.inactive-window .box-sep {
+      opacity: 0.35;
     }
 
     .box-row.inactive-window .box-card {
-      border-right-color: color-mix(in srgb, var(--box-rim) 50%, var(--border));
+      border-right-color: color-mix(in srgb, var(--box-rim) 35%, var(--border));
       background:
-        radial-gradient(circle at 92% 50%, color-mix(in srgb, var(--box-glow) 50%, transparent) 0%, transparent 36%),
+        radial-gradient(circle at 92% 50%, color-mix(in srgb, var(--box-glow) 35%, transparent) 0%, transparent 36%),
         var(--surface);
     }
 
