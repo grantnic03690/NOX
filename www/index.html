@@ -777,6 +777,23 @@
       border-radius: 50%;
       background: var(--box-color);
       pointer-events: none;
+      transition: opacity 0.2s ease-out;
+    }
+
+    .box-row.inactive-window .timeline-node {
+      opacity: 0.45;
+    }
+
+    .box-row.inactive-window .box-icon,
+    .box-row.inactive-window .box-badge {
+      opacity: 0.5;
+    }
+
+    .box-row.inactive-window .box-card {
+      border-right-color: color-mix(in srgb, var(--box-rim) 50%, var(--border));
+      background:
+        radial-gradient(circle at 92% 50%, color-mix(in srgb, var(--box-glow) 50%, transparent) 0%, transparent 36%),
+        var(--surface);
     }
 
     .box-card {
@@ -3018,7 +3035,7 @@
           <div class="timeline-rail"></div>
           <div class="boxes-container">
             <!-- باکس اول -->
-            <div class="box-row" style="--box-color: var(--box1);">
+            <div class="box-row" id="box-row-box1" style="--box-color: var(--box1);">
               <span class="timeline-node"></span>
               <div class="box-card" style="--box-color: var(--box1); --box-rim: var(--box1-rim); --box-glow: var(--box1-glow);" onclick="openBox('box1')">
                 <div class="box-left">
@@ -3047,7 +3064,7 @@
             </div>
 
             <!-- باکس دوم -->
-            <div class="box-row" style="--box-color: var(--box2);">
+            <div class="box-row" id="box-row-box2" style="--box-color: var(--box2);">
               <span class="timeline-node"></span>
               <div class="box-card" style="--box-color: var(--box2); --box-rim: var(--box2-rim); --box-glow: var(--box2-glow);" onclick="openBox('box2')">
                 <div class="box-left">
@@ -3075,7 +3092,7 @@
             </div>
 
             <!-- باکس سوم -->
-            <div class="box-row" style="--box-color: var(--box3);">
+            <div class="box-row" id="box-row-box3" style="--box-color: var(--box3);">
               <span class="timeline-node"></span>
               <div class="box-card" style="--box-color: var(--box3); --box-rim: var(--box3-rim); --box-glow: var(--box3-glow);" onclick="openBox('box3')">
                 <div class="box-left">
@@ -4321,6 +4338,7 @@
 
     async function runPeriodicSync() {
       updateDeviceDate();
+      updateBoxWindowsUI();
       const changed = await syncDayAndRolling();
       if (changed) {
         renderBadges();
@@ -4575,7 +4593,17 @@
       renderCurrentBoxTasks();
     }
 
+    function updateBoxWindowsUI(dateObj = new Date()) {
+      ['box1', 'box2', 'box3'].forEach(boxId => {
+        const row = document.getElementById('box-row-' + boxId);
+        if (!row) return;
+        const locked = getBoxLockState(boxId, dateObj).locked;
+        row.classList.toggle('inactive-window', locked);
+      });
+    }
+
     async function renderBadges() {
+      updateBoxWindowsUI();
       const tasks = (await dbGetAll('tasks')).filter(t => !t.archived);
       ['box1', 'box2', 'box3'].forEach(boxId => {
         const list = tasks.filter(t => t.box === boxId);
