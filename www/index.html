@@ -2430,6 +2430,146 @@
       padding: 12px 6px;
     }
 
+    /* صفحات اختصاصی تحلیل آمار (جایگزین پنجره مودال برای خوانایی بالا و فضای باز) */
+    .stats-page-hero {
+      position: relative;
+      padding: 6px 6px 20px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .stats-page-hero-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .stats-page-bar {
+      width: 3.5px;
+      height: 32px;
+      border-radius: 99px;
+      background: var(--stats-accent, var(--accent));
+      flex-shrink: 0;
+    }
+
+    .stats-page-title {
+      font-size: 1.48rem;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .stats-page-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+      padding-right: 18px;
+    }
+
+    [dir="ltr"] .stats-page-sub {
+      padding-right: 0;
+      padding-left: 18px;
+    }
+
+    .stats-section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 15px 16px;
+      margin-bottom: 14px;
+    }
+
+    .stats-section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stats-section-badge {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    [data-theme="light"] .stats-section-badge {
+      background: var(--surface-2);
+    }
+
+    .stats-page-task-item {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 11px 13px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .stats-page-task-item:last-child {
+      margin-bottom: 0;
+    }
+
+    [data-theme="light"] .stats-page-task-item {
+      background: var(--surface-2);
+    }
+
+    .stats-overall-cat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+
+    .stats-overall-cat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .stats-overall-cat-name {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 0.96rem;
+      font-weight: 700;
+    }
+
+    .stats-overall-cat-pct {
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .stats-detail-switch-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .stats-detail-switch-card:active {
+      background: var(--surface-hover);
+    }
+
     .readout-sep {
       opacity: 0.45;
     }
@@ -3589,6 +3729,48 @@
       </div>
     </section>
 
+    <!-- ویو ۵.۱: صفحه اختصاصی تحلیل یک روز یا ماه در یک دسته‌بندی -->
+    <section id="view-stats-slot" class="view">
+      <div class="detail-header">
+        <button class="back-btn" onclick="goBack()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          بازگشت
+        </button>
+        <span class="optional-pill" id="stats-slot-cat-pill"></span>
+      </div>
+      <div class="subpage-wrap" id="stats-slot-wrap">
+        <div class="stats-page-hero">
+          <div class="stats-page-hero-row">
+            <span class="stats-page-bar"></span>
+            <h2 class="stats-page-title" id="stats-slot-title"></h2>
+          </div>
+          <p class="stats-page-sub" id="stats-slot-sub"></p>
+        </div>
+        <div id="stats-slot-body"></div>
+      </div>
+    </section>
+
+    <!-- ویو ۵.۲: صفحه اختصاصی عملکرد همه دسته‌بندی‌ها در بازه انتخاب‌شده -->
+    <section id="view-stats-overall" class="view">
+      <div class="detail-header">
+        <button class="back-btn" onclick="goBack()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          بازگشت
+        </button>
+        <span class="optional-pill" id="stats-overall-period-pill"></span>
+      </div>
+      <div class="subpage-wrap" id="stats-overall-wrap">
+        <div class="stats-page-hero" style="--stats-accent: var(--accent);">
+          <div class="stats-page-hero-row">
+            <span class="stats-page-bar"></span>
+            <h2 class="stats-page-title" id="stats-overall-title"></h2>
+          </div>
+          <p class="stats-page-sub" id="stats-overall-sub"></p>
+        </div>
+        <div id="stats-overall-body"></div>
+      </div>
+    </section>
+
     <!-- ویو ۶: آموزش استفاده -->
     <section id="view-guide" class="view">
       <div class="detail-header">
@@ -3862,16 +4044,6 @@
           <button class="btn-modal-cancel" onclick="stepBackCatPicker()">بازگشت</button>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- مودال جزئیات آمار -->
-  <div class="modal-overlay" id="stats-detail-modal" onclick="if(event.target===this) closeStatsDetailModal()">
-    <div class="modal-box">
-      <h2 id="stats-detail-title"></h2>
-      <p id="stats-detail-sub" style="margin-bottom: 10px;"></p>
-      <div id="stats-detail-body"></div>
-      <button type="button" class="modal-done-btn" id="stats-detail-close-btn" onclick="closeStatsDetailModal()">بستن</button>
     </div>
   </div>
 
@@ -4738,7 +4910,6 @@
       document.getElementById('new-note-cat-input').placeholder = t('newCatPlaceholder');
       document.querySelector('#note-cat-modal .btn-small').textContent = t('create');
       document.querySelector('#note-cat-modal .modal-done-btn').textContent = t('close');
-      document.getElementById('stats-detail-close-btn').textContent = t('close');
     }
 
     async function setLanguage(lang) {
@@ -5394,6 +5565,12 @@
       }
       if (currentView === 'view-notes' && notesSearchOpen) {
         closeNotesSearch();
+        return true;
+      }
+      if (currentView === 'view-stats-slot' || currentView === 'view-stats-overall') {
+        statsOverallDetailsOpen = false;
+        showView('view-stats');
+        renderStatsView();
         return true;
       }
       if (currentView !== 'view-home') {
@@ -6486,11 +6663,6 @@
       return slots;
     }
 
-    function closeStatsDetailModal() {
-      statsOverallDetailsOpen = false;
-      document.getElementById('stats-detail-modal').classList.remove('show');
-    }
-
     function summarizeTaskNames(taskItems) {
       const map = new Map();
       for (const item of taskItems) {
@@ -6529,42 +6701,44 @@
       const doneList = slotTasks.filter(x => x.done);
       const undoneList = slotTasks.filter(x => !x.done);
 
-      const renderRows = (list, isDoneSection) => {
-        if (list.length === 0) {
-          return `<div class="stats-modal-empty">${t('noItemsInSection')}</div>`;
-        }
-        const grouped = summarizeTaskNames(list);
-        return grouped.map(g => {
-          const statText = currentStatsPeriod === 'year'
-            ? t('catCountLabel', g.count)
-            : (g.count > 1 ? `×${fmtNum(g.count)}` : '');
-          return `
-            <div class="stats-modal-task-row">
-              <span class="stats-modal-task-name">${escapeHtml(g.text)}</span>
-              ${statText ? `<span class="stats-modal-task-stat" style="color:${isDoneSection ? cat.color : 'var(--text-muted)'}">${escapeHtml(statText)}</span>` : ''}
+      const renderSectionCard = (sectionTitle, list, isDoneSection) => {
+        const rowsHtml = list.length === 0
+          ? `<div class="stats-modal-empty">${t('noItemsInSection')}</div>`
+          : summarizeTaskNames(list).map(g => {
+              const statText = currentStatsPeriod === 'year'
+                ? t('catCountLabel', g.count)
+                : (g.count > 1 ? `×${fmtNum(g.count)}` : '');
+              return `
+                <div class="stats-page-task-item">
+                  <span class="stats-modal-task-name">${escapeHtml(g.text)}</span>
+                  ${statText ? `<span class="stats-modal-task-stat" style="color:${isDoneSection ? cat.color : 'var(--text-muted)'}">${escapeHtml(statText)}</span>` : ''}
+                </div>
+              `;
+            }).join('');
+
+        return `
+          <div class="stats-section-card">
+            <div class="stats-section-head">
+              <span>${sectionTitle}</span>
+              <span class="stats-section-badge" style="${isDoneSection && list.length ? `color:${cat.color}; border-color:${cat.color}44;` : ''}">${fmtNum(list.length)}</span>
             </div>
-          `;
-        }).join('');
+            ${rowsHtml}
+          </div>
+        `;
       };
 
-      document.getElementById('stats-detail-title').textContent = cat.name;
-      document.getElementById('stats-detail-sub').textContent = dateLabel;
-      document.getElementById('stats-detail-body').innerHTML = `
-        <div class="stats-modal-section-title">
-          <span>${t('doneTasksSection')}</span>
-          <span>${fmtNum(doneList.length)}</span>
-        </div>
-        ${renderRows(doneList, true)}
-        <div class="stats-modal-section-title">
-          <span>${t('undoneTasksSection')}</span>
-          <span>${fmtNum(undoneList.length)}</span>
-        </div>
-        ${renderRows(undoneList, false)}
-      `;
-      document.getElementById('stats-detail-modal').classList.add('show');
+      document.getElementById('stats-slot-wrap').style.setProperty('--stats-accent', cat.color);
+      document.getElementById('stats-slot-cat-pill').innerHTML = `<span class="cat-pill-dot" style="background:${cat.color}"></span>${escapeHtml(cat.name)}`;
+      document.getElementById('stats-slot-title').textContent = dateLabel || cat.name;
+      document.getElementById('stats-slot-sub').textContent = cat.name;
+      document.getElementById('stats-slot-body').innerHTML =
+        renderSectionCard(t('doneTasksSection'), doneList, true) +
+        renderSectionCard(t('undoneTasksSection'), undoneList, false);
+
+      showView('view-stats-slot');
     }
 
-    async function renderOverallStatsModalContent() {
+    async function renderOverallStatsPageContent() {
       const [tasks, categories] = await Promise.all([dbGetAll('tasks'), dbGetAll('categories')]);
       const daysMap = { week: 7, month: 30, year: 365 };
       const cutoff = Date.now() - daysMap[currentStatsPeriod] * 24 * 60 * 60 * 1000;
@@ -6576,12 +6750,19 @@
         year: t('periodYear')
       };
 
-      document.getElementById('stats-detail-title').textContent = t('allCategoriesOverview');
-      document.getElementById('stats-detail-sub').textContent = periodLabelMap[currentStatsPeriod] || '';
+      document.getElementById('stats-overall-period-pill').textContent = periodLabelMap[currentStatsPeriod] || '';
+      document.getElementById('stats-overall-title').textContent = t('allCategoriesOverview');
+      document.getElementById('stats-overall-sub').textContent = periodLabelMap[currentStatsPeriod] || '';
 
-      let bodyHtml = '';
+      let bodyHtml = `
+        <div class="stats-detail-switch-card" onclick="toggleStatsOverallDetails()">
+          <span class="stats-modal-toggle-lbl">${t('moreTaskDetails')}</span>
+          <span class="toggle-switch ${statsOverallDetailsOpen ? 'on' : ''}"></span>
+        </div>
+      `;
+
       if (categories.length === 0) {
-        bodyHtml += `<div class="stats-modal-empty">${t('noCatsForStats')}</div>`;
+        bodyHtml += `<div class="empty-msg">${t('noCatsForStats')}</div>`;
       } else {
         bodyHtml += categories.map(cat => {
           const cTasks = periodTasks.filter(tsk => getTaskCatIds(tsk).includes(cat.id));
@@ -6597,13 +6778,13 @@
             const doneItems = cTasks.filter(x => x.done);
             const undoneItems = cTasks.filter(x => !x.done);
             detailsHtml = `
-              <div style="margin-top: 10px; padding-top: 9px; border-top: 1px solid var(--border);">
-                <div class="stats-modal-section-title" style="margin-top: 2px;">
+              <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);">
+                <div class="stats-modal-section-title" style="margin-top: 0;">
                   <span>${t('doneTasksSection')}</span>
                   <span>${fmtNum(doneItems.length)}</span>
                 </div>
                 ${doneItems.length ? summarizeTaskNames(doneItems).map(g => `
-                  <div class="stats-modal-task-row">
+                  <div class="stats-page-task-item">
                     <span class="stats-modal-task-name">${escapeHtml(g.text)}</span>
                     ${g.count > 1 ? `<span class="stats-modal-task-stat" style="color:${cat.color}">×${fmtNum(g.count)}</span>` : ''}
                   </div>
@@ -6614,7 +6795,7 @@
                   <span>${fmtNum(undoneItems.length)}</span>
                 </div>
                 ${undoneItems.length ? summarizeTaskNames(undoneItems).map(g => `
-                  <div class="stats-modal-task-row">
+                  <div class="stats-page-task-item">
                     <span class="stats-modal-task-name">${escapeHtml(g.text)}</span>
                     ${g.count > 1 ? `<span class="stats-modal-task-stat">×${fmtNum(g.count)}</span>` : ''}
                   </div>
@@ -6624,13 +6805,13 @@
           }
 
           return `
-            <div class="stats-modal-cat-block">
-              <div class="stats-modal-cat-head">
-                <span style="display:inline-flex; align-items:center; gap:8px;">
-                  <span class="cat-pill-dot" style="background:${cat.color}"></span>
+            <div class="stats-overall-cat-card">
+              <div class="stats-overall-cat-top">
+                <span class="stats-overall-cat-name">
+                  <span class="cat-pill-dot" style="background:${cat.color}; width:10px; height:10px;"></span>
                   <span>${escapeHtml(cat.name)}</span>
                 </span>
-                <span style="color:${cTasks.length ? cat.color : 'var(--text-muted)'}; font-size:0.78rem;">${escapeHtml(summaryStr)}</span>
+                <span class="stats-overall-cat-pct" style="color:${cTasks.length ? cat.color : 'var(--text-muted)'}">${escapeHtml(summaryStr)}</span>
               </div>
               ${detailsHtml}
             </div>
@@ -6638,25 +6819,18 @@
         }).join('');
       }
 
-      bodyHtml += `
-        <div class="stats-modal-toggle-row" onclick="toggleStatsOverallDetails()">
-          <span class="stats-modal-toggle-lbl">${t('moreTaskDetails')}</span>
-          <span class="toggle-switch ${statsOverallDetailsOpen ? 'on' : ''}"></span>
-        </div>
-      `;
-
-      document.getElementById('stats-detail-body').innerHTML = bodyHtml;
+      document.getElementById('stats-overall-body').innerHTML = bodyHtml;
     }
 
     async function openOverallStatsModal() {
       statsOverallDetailsOpen = false;
-      await renderOverallStatsModalContent();
-      document.getElementById('stats-detail-modal').classList.add('show');
+      await renderOverallStatsPageContent();
+      showView('view-stats-overall');
     }
 
     async function toggleStatsOverallDetails() {
       statsOverallDetailsOpen = !statsOverallDetailsOpen;
-      await renderOverallStatsModalContent();
+      await renderOverallStatsPageContent();
     }
 
     async function renderStatsView() {
