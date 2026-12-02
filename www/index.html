@@ -7,7 +7,6 @@
   <title>NOX</title>
   <link rel="preload" as="font" type="font/woff2" href="./Vazirmatn.woff2" crossorigin>
   <link rel="preload" as="image" href="./darkperpbg.png">
-  <link rel="preload" as="image" href="./lightwarmbg.png">
   <style>
     @font-face {
       font-family: 'Vazirmatn';
@@ -788,8 +787,41 @@
       transition: opacity 0.2s ease-out;
     }
 
+    .box-row:not(.inactive-window) .timeline-node {
+      box-shadow: 0 0 0 4px var(--box-glow);
+    }
+
+    .box-row:not(.inactive-window) .box-card {
+      border-color: var(--box-rim);
+    }
+
+    .box-now-dot {
+      display: none;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--box-color);
+      flex-shrink: 0;
+      margin-right: 6px;
+    }
+
+    [dir="ltr"] .box-now-dot {
+      margin-right: 0;
+      margin-left: 6px;
+    }
+
+    .box-row:not(.inactive-window) .box-now-dot {
+      display: inline-block;
+    }
+
+    .box-name-row {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1px;
+    }
+
     .box-row.inactive-window .timeline-node {
-      opacity: 0.25;
+      opacity: 0.32;
     }
 
     .box-row.inactive-window .box-icon,
@@ -797,17 +829,17 @@
     .box-row.inactive-window .box-info,
     .box-row.inactive-window .chevron-pill,
     .box-row.inactive-window .box-sep {
-      opacity: 0.38;
+      opacity: 0.54;
     }
 
     .box-row.inactive-window .box-card {
-      opacity: 0.64;
+      opacity: 0.76;
       border-color: var(--border);
       border-right-color: var(--border);
       background: var(--surface);
     }
 
-    /* در تم روشن: باکس فعال برجسته‌تر و باکس‌های غیرفعال خواناتر ولی متمایز */
+    /* در تم روشن: باکس فعال برجسته و باکس‌های غیرفعال خوانا با کنتراست متعادل */
     [data-theme="light"] .box-row:not(.inactive-window) .box-card {
       border-width: 1.4px;
       border-color: var(--box-rim);
@@ -819,7 +851,7 @@
     }
 
     [data-theme="light"] .box-row.inactive-window .timeline-node {
-      opacity: 0.38;
+      opacity: 0.4;
     }
 
     [data-theme="light"] .box-row.inactive-window .box-icon,
@@ -827,14 +859,14 @@
     [data-theme="light"] .box-row.inactive-window .box-info,
     [data-theme="light"] .box-row.inactive-window .chevron-pill,
     [data-theme="light"] .box-row.inactive-window .box-sep {
-      opacity: 0.55;
+      opacity: 0.62;
     }
 
     [data-theme="light"] .box-row.inactive-window .box-card {
-      opacity: 0.74;
-      background: rgba(255, 253, 249, 0.78);
-      border-color: rgba(28, 25, 23, 0.1);
-      border-right-color: rgba(28, 25, 23, 0.1);
+      opacity: 0.8;
+      background: rgba(255, 253, 249, 0.82);
+      border-color: rgba(28, 25, 23, 0.11);
+      border-right-color: rgba(28, 25, 23, 0.11);
     }
 
     .box-card {
@@ -1528,6 +1560,15 @@
 
     .btn-note-save:active {
       opacity: 0.85;
+    }
+
+    #view-note-editor .detail-header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
     }
 
     .note-editor-page {
@@ -2246,6 +2287,29 @@
       color: var(--text-muted);
       margin-top: 5px;
       padding-right: 18px;
+    }
+
+    .stats-slot-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      padding-right: 18px;
+    }
+
+    [dir="ltr"] .stats-slot-pills {
+      padding-right: 0;
+      padding-left: 18px;
+    }
+
+    .stats-mini-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
     }
 
     [dir="ltr"] .stats-page-sub {
@@ -3236,7 +3300,7 @@
                 </div>
                 <div class="box-right">
                   <div class="box-info">
-                    <div class="box-name">باکس اول</div>
+                    <div class="box-name-row"><div class="box-name">باکس اول</div><span class="box-now-dot"></span></div>
                     <div class="box-time">۰۹:۰۰ تا ۱۵:۰۰</div>
                   </div>
                   <span class="box-sep"></span>
@@ -3265,7 +3329,7 @@
                 </div>
                 <div class="box-right">
                   <div class="box-info">
-                    <div class="box-name">باکس دوم</div>
+                    <div class="box-name-row"><div class="box-name">باکس دوم</div><span class="box-now-dot"></span></div>
                     <div class="box-time">۱۵:۰۰ تا ۲۱:۰۰</div>
                   </div>
                   <span class="box-sep"></span>
@@ -3293,7 +3357,7 @@
                 </div>
                 <div class="box-right">
                   <div class="box-info">
-                    <div class="box-name">باکس سوم</div>
+                    <div class="box-name-row"><div class="box-name">باکس سوم</div><span class="box-now-dot"></span></div>
                     <div class="box-time">۲۱:۰۰ تا ۰۰:۰۰</div>
                   </div>
                   <span class="box-sep"></span>
@@ -3927,13 +3991,13 @@
         noCatsForPick: 'هنوز دسته‌بندی‌ای نساختی. از منو وارد «دسته‌بندی‌ها» شو و بساز.',
         noTasksInCatForPick: 'هنوز تسکی تو این دسته‌بندی ننوشتی.',
         addToToday: '+ اضافه به امروز',
-        toastTaskAddedToday: 'تسک برای امروز ثبت شد',
+        toastTaskAddedToday: 'به امروز اضافه شد',
         editTaskTitle: 'ویرایش تسک',
         editTaskSub: 'نام جدید تسک رو بنویس.',
-        toastTaskEdited: 'نام تسک ویرایش شد',
+        toastTaskEdited: 'ویرایش شد',
         deleteTaskTitle: 'حذف تسک',
         deleteTaskDesc: 'مطمئنی می‌خوای این تسک رو پاک کنی؟',
-        toastTaskDeleted: 'تسک پاک شد',
+        toastTaskDeleted: 'حذف شد',
 
         navHome: 'خانه',
         navNotes: 'یادداشت‌ها',
@@ -3951,10 +4015,10 @@
         newCatPlaceholder: 'اسم دسته جدید...',
         deleteNoteTitle: 'حذف یادداشت',
         deleteNoteDesc: 'مطمئنی می‌خوای این یادداشت رو پاک کنی؟',
-        toastNoteDeleted: 'یادداشت پاک شد',
+        toastNoteDeleted: 'حذف شد',
         deleteCatTitle: 'حذف دسته',
         deleteCatDesc: (name) => `مطمئنی می‌خوای دسته‌بندی «${name}» رو پاک کنی؟`,
-        toastCatDeleted: 'دسته پاک شد',
+        toastCatDeleted: 'دسته حذف شد',
 
         menuTheme: 'انتخاب تم',
         menuCategories: 'دسته‌بندی‌ها',
@@ -3965,16 +4029,16 @@
 
         newCatPagePlaceholder: 'اسم دسته‌بندی جدید...',
         noCatsYet: 'هنوز دسته‌بندی نساختی.',
-        catTasksSub: 'تسک‌های آماده برای انتخاب سریع تو باکس‌های روز.',
+        catTasksSub: 'تسک‌های آماده برای انتخاب سریع.',
         catDockPlaceholder: 'یه تسک برای این دسته بنویس...',
         catEmptySpace: 'هنوز تسکی تو این دسته نیست.<br>از کادر بالا اولین تسک رو بنویس.',
         catCountLabel: (n) => `${toFaNum(n)} تسک`,
         emptyLabel: 'خالی',
         deleteTplTaskTitle: 'حذف تسک از دسته',
         deleteTplTaskDesc: 'مطمئنی می‌خوای این تسک رو از لیست دسته‌بندی پاک کنی؟',
-        toastTplTaskDeleted: 'تسک از دسته پاک شد',
+        toastTplTaskDeleted: 'حذف شد',
 
-        statsSub: 'روی هر روز یا ماه بزن تا عملکرد دقیقش رو ببینی.',
+        statsSub: 'برای جزئیات روی هر ستون یا آمار بالا بزن.',
         periodWeek: 'هفتگی',
         periodMonth: 'ماهانه',
         periodYear: 'سالانه',
@@ -3991,7 +4055,7 @@
         moreTaskDetails: 'جزئیات تسک‌ها',
         itemCountLabel: (n) => `${toFaNum(n)} تسک`,
 
-        settingsSub: 'مدیریت رفتار باکس‌ها و فایل‌های اطلاعاتی برنامه.',
+        settingsSub: 'تنظیمات باکس‌ها، زبان و داده‌ها.',
         rollingTitle: 'رولینگ تسک',
         rollingDesc: 'انتقال تسک‌های انجام‌نشده به باکس بعدی',
         langLabel: 'زبان برنامه',
@@ -4002,18 +4066,18 @@
         restoreTitle: 'بازیابی اطلاعات',
         restoreDesc: (t, n) => `این بکاپ شامل ${toFaNum(t)} تسک و ${toFaNum(n)} یادداشت است. اطلاعات فعلی با این فایل جایگزین می‌شه.`,
         restoreAction: 'بازیابی',
-        toastBackupSaved: 'فایل بکاپ ذخیره شد',
-        toastBackupReady: 'فایل بکاپ آماده شد',
+        toastBackupSaved: 'بکاپ ذخیره شد',
+        toastBackupReady: 'بکاپ آماده شد',
         toastBackupFailed: 'ذخیره بکاپ انجام نشد',
         toastInvalidBackup: 'فایل انتخاب‌شده بکاپ معتبر NOX نیست',
         toastBackupReadError: 'خطا در خواندن فایل بکاپ',
-        toastRestoreSuccess: 'اطلاعات با موفقیت بازیابی شد',
+        toastRestoreSuccess: 'بازیابی انجام شد',
         toastRestoreError: 'خطا در بازیابی اطلاعات',
         purgeTitle: 'پاکسازی کامل اطلاعات',
         purgeDesc: 'مطمئنی می‌خوای همه چیو پاک کنی؟ این کار به معنای حذف تمام تسک‌ها، یادداشت‌ها، دسته‌بندی‌ها و آمار ثبت‌شده توسط تو تو برنامه‌ست و قابل برگشت نیست.',
-        toastPurged: 'همه اطلاعات پاک شد',
+        toastPurged: 'پاکسازی انجام شد',
 
-        guideSub: 'هر چی اینجا می‌زنی یا می‌نویسی فقط مشقیه و با خروج ریست می‌شه.',
+        guideSub: 'این بخش تمرینی است و چیزی ذخیره نمی‌شود.',
         guide1Title: 'سه باکسِ روز، فقط برای الان',
         guide1Text: 'روزت سه تکه‌ست: <strong>۰۹ تا ۱۵</strong>، <strong>۱۵ تا ۲۱</strong> و <strong>۲۱ تا ۰۰</strong>. فقط باکسِ همون ساعت کاملاً روشنه و باکس‌های دیگه کم‌رنگ می‌شن. تو فقط تو باکس فعال خودت می‌تونی تسک بنویسی، ویرایش یا پاک کنی تا درگیر برنامه‌ریزی الکی نشی. هر شب ساعت <strong>۰۲:۰۰ بامداد</strong> باکس‌ها برای روز جدید خالی می‌شن ولی سابقه‌ت برای آمار می‌مونه.',
         guide2Title: 'دسته‌بندی‌ها و انتخاب سریع تسک',
@@ -4123,13 +4187,13 @@
         noCatsForPick: 'No categories yet. Open "Categories" from the menu to create one.',
         noTasksInCatForPick: 'No tasks saved in this category yet.',
         addToToday: '+ Add to today',
-        toastTaskAddedToday: 'Task added to today',
+        toastTaskAddedToday: 'Added to today',
         editTaskTitle: 'Edit Task',
         editTaskSub: 'Enter the updated task name.',
-        toastTaskEdited: 'Task updated',
+        toastTaskEdited: 'Updated',
         deleteTaskTitle: 'Delete Task',
         deleteTaskDesc: 'Are you sure you want to delete this task?',
-        toastTaskDeleted: 'Task deleted',
+        toastTaskDeleted: 'Deleted',
 
         navHome: 'Home',
         navNotes: 'Notes',
@@ -4147,7 +4211,7 @@
         newCatPlaceholder: 'New category name...',
         deleteNoteTitle: 'Delete Note',
         deleteNoteDesc: 'Are you sure you want to delete this note?',
-        toastNoteDeleted: 'Note deleted',
+        toastNoteDeleted: 'Deleted',
         deleteCatTitle: 'Delete Category',
         deleteCatDesc: (name) => `Are you sure you want to delete "${name}"?`,
         toastCatDeleted: 'Category deleted',
@@ -4161,16 +4225,16 @@
 
         newCatPagePlaceholder: 'New category name...',
         noCatsYet: 'No categories created yet.',
-        catTasksSub: 'Ready-to-pick tasks for your daily boxes.',
+        catTasksSub: 'Quick-pick tasks for your daily boxes.',
         catDockPlaceholder: 'Add a task to this category...',
         catEmptySpace: 'No tasks in this category yet.<br>Use the bar above to add your first one.',
         catCountLabel: (n) => `${n} ${n === 1 ? 'task' : 'tasks'}`,
         emptyLabel: 'Empty',
         deleteTplTaskTitle: 'Remove Task',
         deleteTplTaskDesc: 'Remove this task from the category list?',
-        toastTplTaskDeleted: 'Removed from category',
+        toastTplTaskDeleted: 'Removed',
 
-        statsSub: 'Tap any day or month to see its exact breakdown.',
+        statsSub: 'Tap any bar or summary card for details.',
         periodWeek: 'Weekly',
         periodMonth: 'Monthly',
         periodYear: 'Yearly',
@@ -4187,7 +4251,7 @@
         moreTaskDetails: 'Task Details',
         itemCountLabel: (n) => `${n} ${n === 1 ? 'task' : 'tasks'}`,
 
-        settingsSub: 'Manage box behavior, language, and offline data.',
+        settingsSub: 'Boxes, language, and offline data.',
         rollingTitle: 'Rolling Tasks',
         rollingDesc: 'Move unfinished tasks to the next box automatically',
         langLabel: 'Language',
@@ -4198,18 +4262,18 @@
         restoreTitle: 'Restore Data',
         restoreDesc: (t, n) => `This backup contains ${t} tasks and ${n} notes. Your current data will be replaced.`,
         restoreAction: 'Restore',
-        toastBackupSaved: 'Backup file saved',
-        toastBackupReady: 'Backup file ready',
+        toastBackupSaved: 'Backup saved',
+        toastBackupReady: 'Backup ready',
         toastBackupFailed: 'Could not save backup',
         toastInvalidBackup: 'Selected file is not a valid NOX backup',
         toastBackupReadError: 'Error reading backup file',
-        toastRestoreSuccess: 'Data restored successfully',
+        toastRestoreSuccess: 'Restored',
         toastRestoreError: 'Error restoring data',
         purgeTitle: 'Purge All Data',
         purgeDesc: 'Are you sure you want to erase everything? This permanently deletes all your tasks, notes, categories, and stats.',
-        toastPurged: 'All data purged',
+        toastPurged: 'Purged',
 
-        guideSub: 'Everything you tap or type here is just practice and resets when you leave.',
+        guideSub: 'Practice sandbox — nothing is saved.',
         guide1Title: 'Three Daily Boxes, Focused on Now',
         guide1Text: 'Your day has three windows: <strong>09–15</strong>, <strong>15–21</strong>, and <strong>21–00</strong>. Only your current active box stays bright while inactive ones dim down. You can only add, edit, or delete tasks in the active box so you never over-plan the rest of the day. At <strong>02:00 AM</strong>, boxes reset for the new day while keeping history for stats.',
         guide2Title: 'Categories & Quick Task Picking',
@@ -4285,14 +4349,19 @@
       });
     }
 
-    function preloadLocalAssets() {
-      const darkImg = new Image();
-      darkImg.decoding = 'sync';
-      darkImg.src = './darkperpbg.png';
+    function getStoredThemeSync() {
+      try {
+        return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      } catch {
+        return 'dark';
+      }
+    }
 
-      const lightImg = new Image();
-      lightImg.decoding = 'sync';
-      lightImg.src = './lightwarmbg.png';
+    function preloadPrimaryAssets(theme) {
+      const activeTheme = theme === 'light' ? 'light' : 'dark';
+      const primaryImg = new Image();
+      primaryImg.decoding = 'sync';
+      primaryImg.src = activeTheme === 'light' ? './lightwarmbg.png' : './darkperpbg.png';
 
       const fontReady = (document.fonts && typeof document.fonts.load === 'function')
         ? Promise.all([
@@ -4301,10 +4370,22 @@
           ])
         : Promise.resolve();
 
-      return Promise.all([waitImageDecode(darkImg), waitImageDecode(lightImg), fontReady]);
+      return Promise.all([waitImageDecode(primaryImg), fontReady]);
     }
 
-    const initialAssetsPromise = preloadLocalAssets();
+    function preloadSecondaryWallpaperLast(activeTheme) {
+      const secondarySrc = activeTheme === 'light' ? './darkperpbg.png' : './lightwarmbg.png';
+      const loadSecondary = () => {
+        const img = new Image();
+        img.decoding = 'async';
+        img.src = secondarySrc;
+      };
+      if (typeof requestIdleCallback === 'function') {
+        requestIdleCallback(loadSecondary, { timeout: 2000 });
+      } else {
+        setTimeout(loadSecondary, 400);
+      }
+    }
 
 
     function setupSplashVideo() {
@@ -6019,12 +6100,19 @@
     }
 
     function enableNoteEditMode() {
-      setNoteEditorMode(false);
+      const savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
       const bodyInput = document.getElementById('editor-note-body');
-      setTimeout(() => {
-        bodyInput.focus();
-        bodyInput.setSelectionRange(bodyInput.value.length, bodyInput.value.length);
-      }, 80);
+      const readonlyBody = document.getElementById('readonly-note-body');
+      const targetHeight = readonlyBody ? Math.max(260, readonlyBody.offsetHeight + 24) : 260;
+
+      setNoteEditorMode(false);
+      bodyInput.style.minHeight = `${targetHeight}px`;
+
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+        bodyInput.focus({ preventScroll: true });
+        window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+      });
     }
 
     async function openNoteEditor(noteId) {
@@ -6049,6 +6137,7 @@
       } else {
         titleInput.value = '';
         bodyInput.value = '';
+        bodyInput.style.minHeight = '260px';
         editorNoteCatId = null;
         dateEl.textContent = formatLocalDate(new Date());
         delBtn.style.display = 'none';
@@ -6501,10 +6590,19 @@
         `;
       };
 
+      const pctVal = slotTasks.length ? Math.round((doneList.length / slotTasks.length) * 100) : 0;
+      const pctSign = currentLang === 'fa' ? '٪' : '%';
       document.getElementById('stats-slot-wrap').style.setProperty('--stats-accent', cat.color);
       document.getElementById('stats-slot-cat-pill').innerHTML = `<span class="cat-pill-dot" style="background:${cat.color}"></span>${escapeHtml(cat.name)}`;
       document.getElementById('stats-slot-title').textContent = dateLabel || cat.name;
-      document.getElementById('stats-slot-sub').textContent = cat.name;
+      document.getElementById('stats-slot-sub').innerHTML = `
+        <span>${escapeHtml(cat.name)}</span>
+        <div class="stats-slot-pills">
+          <span class="stats-mini-pill" style="color:${cat.color}; border-color:${cat.color}44;">${t('doneTasksSection')}: ${fmtNum(doneList.length)}</span>
+          <span class="stats-mini-pill">${t('undoneTasksSection')}: ${fmtNum(undoneList.length)}</span>
+          <span class="stats-mini-pill">${fmtNum(pctVal)}${pctSign}</span>
+        </div>
+      `;
       document.getElementById('stats-slot-body').innerHTML =
         renderSectionCard(t('doneTasksSection'), doneList, true) +
         renderSectionCard(t('undoneTasksSection'), undoneList, false);
@@ -6753,12 +6851,13 @@
 
       await syncDayAndRolling();
       await Promise.all([
-        initialAssetsPromise,
+        preloadPrimaryAssets(initialTheme),
         renderBadges()
       ]);
       if (currentView !== 'view-home') showView('view-home');
       appReady = true;
       maybeHideSplash();
+      preloadSecondaryWallpaperLast(initialTheme);
     }
 
     startApp();
