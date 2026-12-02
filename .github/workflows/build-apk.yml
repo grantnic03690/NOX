@@ -116,7 +116,16 @@ jobs:
       - name: Build signed release APK
         env:
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-        run: cd android && ./gradlew assembleRelease
+        run: |
+          cd android
+          cat << 'EOF' >> gradle.properties
+          org.gradle.daemon=false
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          systemProp.org.gradle.internal.http.connectionTimeout=120000
+          systemProp.org.gradle.internal.http.socketTimeout=120000
+          EOF
+          rm -rf ~/.gradle/caches/modules-2/modules-2.lock ~/.gradle/wrapper/dists/*/*.lck
+          ./gradlew assembleRelease --no-daemon --stacktrace || ./gradlew assembleRelease --no-daemon --refresh-dependencies
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
