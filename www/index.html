@@ -1111,11 +1111,22 @@
       min-width: 0;
     }
 
+    .task-content {
+      flex: 1;
+      min-width: 0;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+    }
+
     .task-text {
       font-size: 0.92rem;
       cursor: pointer;
       word-break: break-word;
       display: block;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     .task-item.done .task-text {
@@ -4360,7 +4371,9 @@
         boxCountLbl: 'تعداد باکس‌ها',
         boxStartLbl: 'شروع',
         boxEndLbl: 'پایان',
+        colorModeLbl: 'رنگ:',
         autoColorLbl: 'خودکار',
+        manualColorLbl: 'دستی',
         defaultBtn: 'پیش‌فرض',
         boxOverlapErr: 'ساعت باکس‌ها نباید با هم تداخل داشته باشد.',
         boxOrderErr: 'ساعت پایان باید بعد از ساعت شروع باشد.',
@@ -4582,7 +4595,9 @@
         boxCountLbl: 'Number of Boxes',
         boxStartLbl: 'Start',
         boxEndLbl: 'End',
+        colorModeLbl: 'Color:',
         autoColorLbl: 'Auto',
+        manualColorLbl: 'Manual',
         defaultBtn: 'Default',
         boxOverlapErr: 'Box time windows must not overlap.',
         boxOrderErr: 'End time must be after start time.',
@@ -6300,9 +6315,9 @@
         onConfirm: async () => {
           task.pinned = !isPinned;
           await dbPut('tasks', task);
-          await syncPinnedNotification();
           renderCurrentBoxTasks();
           showToast(task.pinned ? t('toastPinned') : t('toastUnpinned'));
+          await syncPinnedNotification();
         }
       });
     }
@@ -6314,23 +6329,32 @@
         let triggered = false;
         const tid = Number(el.dataset.taskId);
 
-        const startPress = () => {
+        const startPress = (ev) => {
           triggered = false;
           clearTimeout(pressTimer);
           pressTimer = setTimeout(() => {
             triggered = true;
             promptPinTask(tid);
-          }, 520);
+          }, 480);
         };
 
         const cancelPress = () => {
           clearTimeout(pressTimer);
         };
 
-        el.addEventListener('pointerdown', startPress);
-        el.addEventListener('pointerup', cancelPress);
-        el.addEventListener('pointerleave', cancelPress);
-        el.addEventListener('pointercancel', cancelPress);
+        el.addEventListener('touchstart', startPress, { passive: true });
+        el.addEventListener('touchend', cancelPress, { passive: true });
+        el.addEventListener('touchmove', cancelPress, { passive: true });
+        el.addEventListener('touchcancel', cancelPress, { passive: true });
+        el.addEventListener('mousedown', startPress);
+        el.addEventListener('mouseup', cancelPress);
+        el.addEventListener('mouseleave', cancelPress);
+        el.addEventListener('contextmenu', (ev) => {
+          ev.preventDefault();
+          triggered = true;
+          clearTimeout(pressTimer);
+          promptPinTask(tid);
+        });
         el.addEventListener('click', (ev) => {
           if (triggered) {
             ev.preventDefault();
@@ -7343,12 +7367,17 @@
 
       cardsEl.innerHTML = draftBoxConfig.map((cfg, idx) => {
         const vis = resolveBoxVisuals(cfg);
-        const swatchesHtml = CURATED_BOX_COLORS.map(c => {
-          const isLight = getStoredThemeSync() === 'light';
-          const dotColor = isLight ? c.light : c.dark;
-          const isSel = cfg.colorKey === c.key;
-          return `<button type="button" class="box-color-dot-btn ${isSel ? 'selected' : ''}" style="background:${dotColor};" onclick="selectDraftBoxColor(${idx}, '${c.key}')" aria-label="${c.key}"></button>`;
-        }).join('');
+        const isManual = !!cfg.manualMode;
+        const swatchesHtml = isManual
+          ? `<div style="display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:10px; width:100%;">` +
+            CURATED_BOX_COLORS.map(c => {
+              const isLight = getStoredThemeSync() === 'light';
+              const dotColor = isLight ? c.light : c.dark;
+              const isSel = cfg.colorKey === c.key;
+              return `<button type="button" class="box-color-dot-btn ${isSel ? 'selected' : ''}" style="background:${dotColor};" onclick="selectDraftBoxColor(${idx}, '${c.key}')" aria-label="${c.key}"></button>`;
+            }).join('') +
+            `</div>`
+          : '';
 
         return `
           <div class="box-config-card" style="border-right-color:${vis.rim};">
@@ -7370,7 +7399,9 @@
               </div>
             </div>
             <div class="box-swatch-row">
-              <button type="button" class="box-auto-chip ${!cfg.colorKey ? 'active' : ''}" onclick="selectDraftBoxColor(${idx}, null)">${t('autoColorLbl')}</button>
+              <span style="font-size:0.76rem; font-weight:700; color:var(--text-muted); margin-left:2px;">${t('colorModeLbl')}</span>
+              <button type="button" class="box-auto-chip ${!isManual ? 'active' : ''}" onclick="setDraftColorMode(${idx}, false)">${t('autoColorLbl')}</button>
+              <button type="button" class="box-auto-chip ${isManual ? 'active' : ''}" onclick="setDraftColorMode(${idx}, true)">${t('manualColorLbl')}</button>
               ${swatchesHtml}
             </div>
           </div>
@@ -7384,8 +7415,20 @@
       renderBoxConfigPage();
     }
 
+    function setDraftColorMode(idx, manual) {
+      if (!draftBoxConfig[idx]) return;
+      draftBoxConfig[idx].manualMode = manual;
+      if (!manual) {
+        draftBoxConfig[idx].colorKey = null;
+      } else if (!draftBoxConfig[idx].colorKey) {
+        draftBoxConfig[idx].colorKey = CURATED_BOX_COLORS[idx % CURATED_BOX_COLORS.length].key;
+      }
+      renderBoxConfigPage();
+    }
+
     function selectDraftBoxColor(idx, colorKey) {
       if (!draftBoxConfig[idx]) return;
+      draftBoxConfig[idx].manualMode = true;
       draftBoxConfig[idx].colorKey = colorKey;
       renderBoxConfigPage();
     }
