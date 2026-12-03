@@ -6062,17 +6062,17 @@
             </div>
             ${!locked ? `
               <div class="task-actions">
-                <button class="del-btn" onclick="openEditTaskModal(${task.id})" aria-label="Edit">
+                <button class="del-btn" onclick="event.stopPropagation(); openEditTaskModal(${task.id})" aria-label="Edit">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
                 </button>
-                <button class="del-btn" onclick="requestDeleteTask(${task.id})" aria-label="Delete">
+                <button class="del-btn" onclick="event.stopPropagation(); requestDeleteTask(${task.id})" aria-label="Delete">
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
                 </button>
               </div>
             ` : (isBoxExpired(currentBoxId) ? `
               <div class="task-actions">
-                <button class="del-btn" onclick="requestDeleteTask(${task.id})" aria-label="Delete">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+                <button class="del-btn" style="color: var(--danger); opacity: 1;" onclick="event.stopPropagation(); requestDeleteTask(${task.id})" aria-label="Delete">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
                 </button>
               </div>
             ` : '')}
