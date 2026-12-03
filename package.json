@@ -13,5 +13,6 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^6.0.0"
+    "@capacitor/local-notifications": "^6.0.0"
   }
 }
