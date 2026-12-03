@@ -3797,7 +3797,7 @@
           </p>
           <div class="guide-demo-row">
             <span class="guide-demo-label" id="guide-rolling-demo-lbl">رولینگ تسک (تست)</span>
-            <button type="button" class="toggle-switch" id="guide-demo-switch" onclick="toggleGuideDemoSwitch()" aria-label="تست رولینگ تسک"></button>
+            <button type="button" class="toggle-switch" id="guide-demo-switch" role="switch" aria-checked="false" onclick="toggleGuideDemoSwitch()" aria-label="تست رولینگ تسک"></button>
           </div>
           <button type="button" class="guide-replay-btn" id="guide-replay-btn" onclick="replaySpotlightTourFromGuide()">پخش دوباره تور راهنما</button>
         </div>
@@ -3825,7 +3825,7 @@
                 <span class="drawer-toggle-desc" id="settings-rolling-desc">انتقال تسک‌های انجام‌نشده به باکس بعدی</span>
               </span>
             </span>
-            <span class="toggle-switch" id="rolling-toggle-switch"></span>
+            <span class="toggle-switch" id="rolling-toggle-switch" role="switch" aria-checked="false"></span>
           </button>
         </div>
 
@@ -3870,7 +3870,7 @@
               <span class="drawer-toggle-desc" id="settings-adv-desc">تنظیم تعداد، ساعت و رنگ باکس‌ها</span>
             </span>
           </span>
-          <span class="toggle-switch" id="adv-toggle-switch"></span>
+          <span class="toggle-switch" id="adv-toggle-switch" role="switch" aria-checked="false"></span>
         </button>
 
         <button class="drawer-item" id="settings-box-config-btn" style="display: none;" onclick="openBoxConfigPage()">
@@ -5466,13 +5466,13 @@
       guideDemoSwitchOn = false;
       const sw = document.getElementById('guide-demo-switch');
       const inp = document.getElementById('guide-demo-input');
-      if (sw) sw.classList.remove('on');
+      if (sw) { sw.classList.remove('on'); sw.setAttribute('aria-checked', 'false'); }
       if (inp) inp.value = '';
     }
 
     function toggleGuideDemoSwitch() {
       guideDemoSwitchOn = !guideDemoSwitchOn;
-      document.getElementById('guide-demo-switch').classList.toggle('on', guideDemoSwitchOn);
+      { const gsw = document.getElementById('guide-demo-switch'); gsw.classList.toggle('on', guideDemoSwitchOn); gsw.setAttribute('aria-checked', String(guideDemoSwitchOn)); }
     }
 
     // ==================== بکاپ، بازیابی و پاکسازی ====================
@@ -5722,7 +5722,7 @@
 
     function updateRollingToggleUI() {
       const sw = document.getElementById('rolling-toggle-switch');
-      if (sw) sw.classList.toggle('on', rollingTasksEnabled);
+      if (sw) { sw.classList.toggle('on', rollingTasksEnabled); sw.setAttribute('aria-checked', String(rollingTasksEnabled)); }
     }
 
     async function toggleRollingTasks() {
@@ -6052,6 +6052,7 @@
           </li>
         `;
       }).join('');
+      attachLongPressHandlers(listEl);
     }
 
     // ==================== مودال نوشتن تسک جدید و انتخاب از دسته‌بندی ====================
@@ -7108,7 +7109,7 @@
       let bodyHtml = `
         <div class="stats-detail-switch-card" onclick="toggleStatsOverallDetails()">
           <span class="stats-modal-toggle-lbl">${t('moreTaskDetails')}</span>
-          <span class="toggle-switch ${statsOverallDetailsOpen ? 'on' : ''}"></span>
+          <span class="toggle-switch ${statsOverallDetailsOpen ? 'on' : ''}" role="switch" aria-checked="${statsOverallDetailsOpen ? 'true' : 'false'}"></span>
         </div>
       `;
 
@@ -7304,7 +7305,7 @@
     function updateAdvancedModeUI() {
       const sw = document.getElementById('adv-toggle-switch');
       const cfgBtn = document.getElementById('settings-box-config-btn');
-      if (sw) sw.classList.toggle('on', advancedModeEnabled);
+      if (sw) { sw.classList.toggle('on', advancedModeEnabled); sw.setAttribute('aria-checked', String(advancedModeEnabled)); }
       if (cfgBtn) cfgBtn.style.display = advancedModeEnabled ? 'flex' : 'none';
     }
 
