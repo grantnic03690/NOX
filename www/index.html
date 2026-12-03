@@ -2843,6 +2843,9 @@
     }
 
     .modal-box {
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
       background: var(--surface-solid);
       border: 1px solid var(--border);
       border-radius: 26px;
@@ -4860,6 +4863,9 @@
     }
 
     function openConfirmModal({ title, desc, okText, cancelText, onConfirm }) {
+      if (window.getSelection) {
+        try { window.getSelection().removeAllRanges(); } catch {}
+      }
       pendingConfirmAction = onConfirm;
       document.getElementById('confirm-modal-title').textContent = title;
       document.getElementById('confirm-modal-desc').textContent = desc;
@@ -6279,9 +6285,12 @@
       if (!lnPlugin || typeof lnPlugin.schedule !== 'function') return;
 
       try {
-        if (typeof lnPlugin.requestPermissions === 'function' && pinned.length > 0) {
-          const perm = await lnPlugin.requestPermissions();
-          if (perm && perm.display === 'denied') return;
+        if (typeof lnPlugin.checkPermissions === 'function' && typeof lnPlugin.requestPermissions === 'function' && pinned.length > 0) {
+          const curPerm = await lnPlugin.checkPermissions().catch(() => null);
+          if (!curPerm || curPerm.display !== 'granted') {
+            const reqPerm = await lnPlugin.requestPermissions().catch(() => null);
+            if (reqPerm && reqPerm.display === 'denied') return;
+          }
         }
         if (typeof lnPlugin.cancel === 'function') {
           await lnPlugin.cancel({ notifications: [{ id: 9001 }] }).catch(() => {});
@@ -6298,7 +6307,8 @@
             title: t('pinnedNotifTitle'),
             body: bodyLines,
             ongoing: true,
-            autoCancel: false
+            autoCancel: false,
+            schedule: { at: new Date(Date.now() + 200) }
           }]
         });
       } catch {}
@@ -6331,19 +6341,23 @@
         const tid = Number(el.dataset.taskId);
 
         const startPress = (ev) => {
+          if (ev.cancelable) ev.preventDefault();
           triggered = false;
           clearTimeout(pressTimer);
           pressTimer = setTimeout(() => {
             triggered = true;
+            if (window.getSelection) {
+              try { window.getSelection().removeAllRanges(); } catch {}
+            }
             promptPinTask(tid);
-          }, 480);
+          }, 420);
         };
 
         const cancelPress = () => {
           clearTimeout(pressTimer);
         };
 
-        el.addEventListener('touchstart', startPress, { passive: true });
+        el.addEventListener('touchstart', startPress, { passive: false });
         el.addEventListener('touchend', cancelPress, { passive: true });
         el.addEventListener('touchmove', cancelPress, { passive: true });
         el.addEventListener('touchcancel', cancelPress, { passive: true });
