@@ -6037,11 +6037,11 @@
       listEl.innerHTML = tasks.map(task => {
         const cats = getTaskCatIds(task).map(id => catMap[id]).filter(Boolean);
         return `
-          <li class="task-item ${task.done ? 'done' : ''}">
+          <li class="task-item ${task.done ? 'done' : ''}" data-task-id="${task.id}">
             <button class="check-btn" onclick="toggleTask(${task.id}, ${!task.done})" aria-label="Check">
               ${task.done ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
             </button>
-            <div class="task-content" data-task-id="${task.id}" onclick="toggleTask(${task.id}, ${!task.done})">
+            <div class="task-content" onclick="toggleTask(${task.id}, ${!task.done})">
               <span class="task-text">${task.pinned ? '<span class="task-pin-dot"></span>' : ''}${escapeHtml(task.text)}</span>
               ${cats.length ? `<div class="task-cat-tags">${cats.map(c => `<span class="task-cat-tag" style="color:${c.color}">${escapeHtml(c.name)}</span>`).join('')}</div>` : ''}
             </div>
@@ -6277,28 +6277,51 @@
       if (e.key === 'Enter') submitEditTaskModal();
     });
 
-    async function syncPinnedNotification() {
+    let pinnedNotifListenerBound = false;
+
+    function bindPinnedNotificationPersistence(lnPlugin) {
+      if (pinnedNotifListenerBound || !lnPlugin || typeof lnPlugin.addListener !== 'function') return;
+      pinnedNotifListenerBound = true;
+      try {
+        lnPlugin.addListener('localNotificationActionPerformed', async (event) => {
+          const nid = event && event.notification && event.notification.id;
+          if (nid === 9001) {
+            await syncPinnedNotification(true);
+          }
+        });
+      } catch {}
+    }
+
+    async function syncPinnedNotification(forceReSchedule = false) {
       const allTasks = await dbGetAll('tasks');
       const pinned = allTasks.filter(tsk => !tsk.archived && tsk.pinned && !tsk.done);
       const lnPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
 
       if (!lnPlugin || typeof lnPlugin.schedule !== 'function') return;
+      bindPinnedNotificationPersistence(lnPlugin);
 
       try {
-        if (typeof lnPlugin.checkPermissions === 'function' && typeof lnPlugin.requestPermissions === 'function' && pinned.length > 0) {
+        if (pinned.length > 0 && typeof lnPlugin.checkPermissions === 'function') {
           const curPerm = await lnPlugin.checkPermissions().catch(() => null);
-          if (!curPerm || curPerm.display !== 'granted') {
+          if (curPerm && curPerm.display !== 'granted' && typeof lnPlugin.requestPermissions === 'function') {
             const reqPerm = await lnPlugin.requestPermissions().catch(() => null);
             if (reqPerm && reqPerm.display === 'denied') return;
           }
         }
-        if (typeof lnPlugin.cancel === 'function') {
+
+        if (pinned.length === 0) {
+          if (typeof lnPlugin.cancel === 'function') {
+            await lnPlugin.cancel({ notifications: [{ id: 9001 }] }).catch(() => {});
+          }
+          return;
+        }
+
+        if (forceReSchedule && typeof lnPlugin.cancel === 'function') {
           await lnPlugin.cancel({ notifications: [{ id: 9001 }] }).catch(() => {});
         }
-        if (pinned.length === 0) return;
 
         const bodyLines = pinned.length === 1
-          ? pinned[0].text
+          ? `• ${pinned[0].text}`
           : pinned.map((p, idx) => `${fmtNum(idx + 1)}. ${p.text}`).join('\n');
 
         await lnPlugin.schedule({
@@ -6306,9 +6329,12 @@
             id: 9001,
             title: t('pinnedNotifTitle'),
             body: bodyLines,
+            largeBody: bodyLines,
+            summaryText: `${fmtNum(pinned.length)} ${currentLang === 'fa' ? 'تسک فعال' : 'active'}`,
             ongoing: true,
             autoCancel: false,
-            schedule: { at: new Date(Date.now() + 200) }
+            silent: true,
+            schedule: { at: new Date(Date.now() + 10), allowWhileIdle: true }
           }]
         });
       } catch {}
@@ -6335,13 +6361,24 @@
 
     function attachLongPressHandlers(listEl) {
       if (!listEl) return;
-      listEl.querySelectorAll('.task-content[data-task-id]').forEach(el => {
+      listEl.querySelectorAll('.task-item[data-task-id]').forEach(el => {
         let pressTimer = null;
         let triggered = false;
+        let startX = 0;
+        let startY = 0;
         const tid = Number(el.dataset.taskId);
 
+        const isInteractiveChild = (target) => Boolean(target && target.closest('button'));
+
         const startPress = (ev) => {
-          if (ev.cancelable) ev.preventDefault();
+          if (isInteractiveChild(ev.target)) return;
+          if (ev.touches && ev.touches[0]) {
+            startX = ev.touches[0].clientX;
+            startY = ev.touches[0].clientY;
+          } else {
+            startX = ev.clientX || 0;
+            startY = ev.clientY || 0;
+          }
           triggered = false;
           clearTimeout(pressTimer);
           pressTimer = setTimeout(() => {
@@ -6350,21 +6387,33 @@
               try { window.getSelection().removeAllRanges(); } catch {}
             }
             promptPinTask(tid);
-          }, 420);
+          }, 380);
+        };
+
+        const movePress = (ev) => {
+          if (!pressTimer || !ev.touches || !ev.touches[0]) return;
+          const dx = Math.abs(ev.touches[0].clientX - startX);
+          const dy = Math.abs(ev.touches[0].clientY - startY);
+          if (dx > 12 || dy > 12) {
+            clearTimeout(pressTimer);
+            pressTimer = null;
+          }
         };
 
         const cancelPress = () => {
           clearTimeout(pressTimer);
+          pressTimer = null;
         };
 
-        el.addEventListener('touchstart', startPress, { passive: false });
+        el.addEventListener('touchstart', startPress, { passive: true });
+        el.addEventListener('touchmove', movePress, { passive: true });
         el.addEventListener('touchend', cancelPress, { passive: true });
-        el.addEventListener('touchmove', cancelPress, { passive: true });
         el.addEventListener('touchcancel', cancelPress, { passive: true });
         el.addEventListener('mousedown', startPress);
         el.addEventListener('mouseup', cancelPress);
         el.addEventListener('mouseleave', cancelPress);
         el.addEventListener('contextmenu', (ev) => {
+          if (isInteractiveChild(ev.target)) return;
           ev.preventDefault();
           triggered = true;
           clearTimeout(pressTimer);
