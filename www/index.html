@@ -3081,6 +3081,153 @@
     }
 
 
+
+    .task-pin-dot {
+      display: inline-block;
+      width: 6.5px;
+      height: 6.5px;
+      border-radius: 50%;
+      background: var(--active-box-color, var(--accent));
+      margin-right: 7px;
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+
+    [dir="ltr"] .task-pin-dot {
+      margin-right: 0;
+      margin-left: 7px;
+    }
+
+    .box-config-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+    }
+
+    .box-config-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .box-config-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.94rem;
+      font-weight: 700;
+    }
+
+    .box-config-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .box-config-field label {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
+    }
+
+    .box-config-select {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 13px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      outline: none;
+    }
+
+    .box-swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .box-auto-chip {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .box-auto-chip.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .box-color-dot-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border);
+      cursor: pointer;
+      position: relative;
+      transition: transform 0.12s ease-out;
+    }
+
+    .box-color-dot-btn.selected {
+      transform: scale(1.16);
+      box-shadow: 0 0 0 2px var(--text);
+    }
+
+    .box-count-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px 15px;
+      margin-bottom: 14px;
+    }
+
+    .stepper-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stepper-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .stepper-btn:active {
+      opacity: 0.75;
+    }
+
   </style>
 </head>
 <body>
@@ -3700,6 +3847,59 @@
             پاکسازی
           </button>
         </div>
+
+        <div class="drawer-divider"></div>
+        <div class="drawer-hint" id="settings-adv-label">حالت پیشرفته</div>
+
+        <button class="drawer-item" id="settings-adv-btn" onclick="toggleAdvancedMode()">
+          <span class="drawer-item-right">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <span class="drawer-toggle-text">
+              <span id="settings-adv-title">حالت پیشرفته</span>
+              <span class="drawer-toggle-desc" id="settings-adv-desc">تنظیم تعداد، ساعت و رنگ باکس‌ها</span>
+            </span>
+          </span>
+          <span class="toggle-switch" id="adv-toggle-switch"></span>
+        </button>
+
+        <button class="drawer-item" id="settings-box-config-btn" style="display: none;" onclick="openBoxConfigPage()">
+          <span class="drawer-item-right">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+            <span id="settings-box-config-lbl">تنظیم باکس‌ها</span>
+          </span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ویو ۸: تنظیم باکس‌ها (حالت پیشرفته) -->
+    <section id="view-box-config" class="view">
+      <div class="detail-header">
+        <button class="back-btn" onclick="goBack()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          بازگشت
+        </button>
+        <span class="optional-pill" id="box-config-count-pill"></span>
+      </div>
+      <div class="subpage-wrap">
+        <h2 class="page-heading" id="box-config-heading">تنظیم باکس‌ها</h2>
+        <p class="page-sub" id="box-config-sub">تعداد (۱ تا ۶) و بازه غیرهمپوشان هر باکس را مشخص کن.</p>
+
+        <div class="box-count-stepper">
+          <span style="font-size: 0.88rem; font-weight: 700;" id="box-count-label">تعداد باکس‌ها</span>
+          <div class="stepper-controls">
+            <button type="button" class="stepper-btn" onclick="changeBoxCount(-1)" aria-label="Decrease">−</button>
+            <span id="box-count-val" style="font-size: 0.94rem; font-weight: 800; min-width: 22px; text-align: center;">۳</span>
+            <button type="button" class="stepper-btn" onclick="changeBoxCount(1)" aria-label="Increase">+</button>
+          </div>
+        </div>
+
+        <div id="box-config-cards"></div>
+
+        <div class="modal-actions-row">
+          <button type="button" class="btn-modal-cancel" id="box-config-reset-btn" onclick="resetBoxConfigToDefault()">پیش‌فرض</button>
+          <button type="button" class="btn-modal-confirm" id="box-config-save-btn" onclick="saveBoxConfigFromPage()">ذخیره</button>
+        </div>
       </div>
     </section>
   </div>
@@ -4118,7 +4318,33 @@
         tourLangDesc: 'اینجا هر وقت بخوای می‌تونی زبان کل برنامه رو بین فارسی و انگلیسی عوض کنی.',
         tour7Step: 'تنظیمات • اطلاعات',
         tour7Title: 'بکاپ و پاکسازی',
-        tour7Desc: 'با «بکاپ» می‌تونی از اطلاعاتت فایل بگیری، با «بازیابی» برشون گردونی و با «پاکسازی» همه داده‌های ثبت‌شده رو صفر کنی.'
+        tour7Desc: 'با «بکاپ» می‌تونی از اطلاعاتت فایل بگیری، با «بازیابی» برشون گردونی و با «پاکسازی» همه داده‌های ثبت‌شده رو صفر کنی.',
+        pinTaskTitle: 'پین در نوتیفیکیشن',
+        pinTaskDesc: 'این تسک در نوتیفیکیشن گوشی پین شود؟',
+        unpinTaskTitle: 'حذف از پین',
+        unpinTaskDesc: 'این تسک از نوتیفیکیشن برداشته شود؟',
+        pinAction: 'پین کن',
+        unpinAction: 'بردار',
+        toastPinned: 'پین شد',
+        toastUnpinned: 'از پین خارج شد',
+        pinnedNotifTitle: 'تسک‌های پین‌شده • NOX',
+        advLabel: 'حالت پیشرفته',
+        advTitle: 'حالت پیشرفته',
+        advDesc: 'تنظیم تعداد، ساعت و رنگ باکس‌ها',
+        toastAdvOn: 'حالت پیشرفته فعال شد',
+        toastAdvOff: 'حالت پیشرفته غیرفعال شد',
+        boxConfigLbl: 'تنظیم باکس‌ها',
+        boxConfigSub: 'تعداد (۱ تا ۶) و بازه غیرهمپوشان هر باکس را مشخص کن.',
+        boxCountLbl: 'تعداد باکس‌ها',
+        boxStartLbl: 'شروع',
+        boxEndLbl: 'پایان',
+        autoColorLbl: 'خودکار',
+        defaultBtn: 'پیش‌فرض',
+        boxOverlapErr: 'ساعت باکس‌ها نباید با هم تداخل داشته باشد.',
+        boxOrderErr: 'ساعت پایان باید بعد از ساعت شروع باشد.',
+        toastBoxSaved: 'تنظیمات باکس‌ها ذخیره شد',
+        toastBoxReset: 'به حالت پیش‌فرض برگشت',
+        dynamicBoxNames: ['باکس اول', 'باکس دوم', 'باکس سوم', 'باکس چهارم', 'باکس پنجم', 'باکس ششم']
       },
       en: {
         offlineFooter: 'Offline & Lightweight',
@@ -4314,7 +4540,33 @@
         tourLangDesc: 'Switch the entire app between Persian and English anytime right here.',
         tour7Step: 'Settings • Data',
         tour7Title: 'Backup & Purge',
-        tour7Desc: 'Export or restore a backup file anytime, or wipe all your logged data clean with Purge.'
+        tour7Desc: 'Export or restore a backup file anytime, or wipe all your logged data clean with Purge.',
+        pinTaskTitle: 'Pin to Notification',
+        pinTaskDesc: 'Keep this task pinned in your notification shade?',
+        unpinTaskTitle: 'Unpin Task',
+        unpinTaskDesc: 'Remove this task from your notifications?',
+        pinAction: 'Pin',
+        unpinAction: 'Unpin',
+        toastPinned: 'Pinned',
+        toastUnpinned: 'Unpinned',
+        pinnedNotifTitle: 'Pinned Tasks • NOX',
+        advLabel: 'Advanced Mode',
+        advTitle: 'Advanced Mode',
+        advDesc: 'Customize box count, hours, and colors',
+        toastAdvOn: 'Advanced mode enabled',
+        toastAdvOff: 'Advanced mode disabled',
+        boxConfigLbl: 'Configure Boxes',
+        boxConfigSub: 'Set box count (1–6) and non-overlapping time windows.',
+        boxCountLbl: 'Number of Boxes',
+        boxStartLbl: 'Start',
+        boxEndLbl: 'End',
+        autoColorLbl: 'Auto',
+        defaultBtn: 'Default',
+        boxOverlapErr: 'Box time windows must not overlap.',
+        boxOrderErr: 'End time must be after start time.',
+        toastBoxSaved: 'Boxes updated',
+        toastBoxReset: 'Reset to default',
+        dynamicBoxNames: ['Box One', 'Box Two', 'Box Three', 'Box Four', 'Box Five', 'Box Six']
       }
     };
 
@@ -4446,44 +4698,143 @@
 
     const CAT_COLORS = ['#f7c96e', '#a855f7', '#5ec4ff', '#10b981', '#f43f7e', '#fb923c', '#818cf8'];
 
-    const BOX_WINDOWS = {
-      box1: { startNoxHour: 7, endNoxHour: 13 },
-      box2: { startNoxHour: 13, endNoxHour: 19 },
-      box3: { startNoxHour: 19, endNoxHour: 22 }
-    };
+    // 6 رنگ خودکار بر اساس ساعتِ شروع باکس (در بازه ساعتی ۰ تا ۲۳)
+    const AUTO_TIME_PALETTES = [
+      { id: 'dawn',   minHour: 4,  maxHour: 8,  dark: '#fbbf24', light: '#b45309', iconType: 'sun' },
+      { id: 'morn',   minHour: 8,  maxHour: 12, dark: '#f7c96e', light: '#c2410c', iconType: 'sun' },
+      { id: 'noon',   minHour: 12, maxHour: 16, dark: '#38bdf8', light: '#0369a1', iconType: 'sun' },
+      { id: 'after',  minHour: 16, maxHour: 19, dark: '#a855f7', light: '#6d28d9', iconType: 'halfsun' },
+      { id: 'dusk',   minHour: 19, maxHour: 22, dark: '#fb7185', light: '#be123c', iconType: 'halfsun' },
+      { id: 'night',  minHour: 22, maxHour: 25, dark: '#5ec4ff', light: '#0369a1', iconType: 'moon' }
+    ];
+
+    // 10 رنگ ثابتِ بلوری/شفاف برای انتخاب اختیاری در حالت پیشرفته
+    const CURATED_BOX_COLORS = [
+      { key: 'amber',   dark: '#f7c96e', light: '#c2410c' },
+      { key: 'violet',  dark: '#a855f7', light: '#6d28d9' },
+      { key: 'sky',     dark: '#5ec4ff', light: '#0369a1' },
+      { key: 'emerald', dark: '#34d399', light: '#047857' },
+      { key: 'rose',    dark: '#fb7185', light: '#be123c' },
+      { key: 'coral',   dark: '#fb923c', light: '#c2410c' },
+      { key: 'indigo',  dark: '#818cf8', light: '#4338ca' },
+      { key: 'teal',    dark: '#2dd4bf', light: '#0f766e' },
+      { key: 'fuchsia', dark: '#e879f9', light: '#a21caf' },
+      { key: 'lime',    dark: '#a3e635', light: '#4d7c0f' }
+    ];
+
+    const DEFAULT_BOX_CONFIG = [
+      { id: 'box1', startHour: 9,  endHour: 15, colorKey: null },
+      { id: 'box2', startHour: 15, endHour: 21, colorKey: null },
+      { id: 'box3', startHour: 21, endHour: 24, colorKey: null }
+    ];
+
+    let advancedModeEnabled = false;
+    let activeBoxConfig = DEFAULT_BOX_CONFIG.map(x => ({ ...x }));
+    let draftBoxConfig = [];
+
+    function formatHourLabel(h) {
+      const safeH = ((h % 24) + 24) % 24;
+      const str = `${String(safeH).padStart(2, '0')}:00`;
+      return currentLang === 'fa' ? toFaNum(str) : str;
+    }
+
+    function getAutoPaletteForHour(startHour) {
+      const h = ((startHour % 24) + 24) % 24;
+      for (const p of AUTO_TIME_PALETTES) {
+        if (h >= p.minHour && h < p.maxHour) return p;
+      }
+      return AUTO_TIME_PALETTES[5];
+    }
+
+    function hexToRgba(hex, alpha) {
+      const clean = (hex || '#a855f7').replace('#', '');
+      const num = parseInt(clean, 16);
+      const r = (num >> 16) & 255;
+      const g = (num >> 8) & 255;
+      const b = num & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function resolveBoxVisuals(cfg) {
+      const isLight = getStoredThemeSync() === 'light';
+      const autoPal = getAutoPaletteForHour(cfg.startHour);
+      const preset = cfg.colorKey ? CURATED_BOX_COLORS.find(c => c.key === cfg.colorKey) : null;
+      const hex = preset ? (isLight ? preset.light : preset.dark) : (isLight ? autoPal.light : autoPal.dark);
+      const rim = hexToRgba(hex, isLight ? 0.52 : 0.34);
+      const glow = hexToRgba(hex, isLight ? 0.16 : 0.12);
+
+      let icon = '';
+      if (autoPal.iconType === 'moon') {
+        icon = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
+      } else if (autoPal.iconType === 'halfsun') {
+        icon = `<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 15a4.5 4.5 0 0 1 9 0" fill="currentColor"></path><line x1="12" y1="5.2" x2="12" y2="7.2"></line><line x1="5.8" y1="8.8" x2="7.2" y2="10.2"></line><line x1="18.2" y1="8.8" x2="16.8" y2="10.2"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="6.5" y1="18.3" x2="17.5" y2="18.3" opacity="0.55"></line></svg>`;
+      } else {
+        icon = `<svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><line x1="12" y1="2.4" x2="12" y2="4.6"></line><line x1="12" y1="19.4" x2="12" y2="21.6"></line><line x1="4.93" y1="4.93" x2="6.45" y2="6.45"></line><line x1="17.55" y1="17.55" x2="19.07" y2="19.07"></line><line x1="2.4" y1="12" x2="4.6" y2="12"></line><line x1="19.4" y1="12" x2="21.6" y2="12"></line><line x1="4.93" y1="19.07" x2="6.45" y2="17.55"></line><line x1="17.55" y1="6.45" x2="19.07" y2="4.93"></line></svg>`;
+      }
+
+      return { hex, rim, glow, icon };
+    }
 
     function getBoxMeta(boxId) {
-      const map = {
-        box1: {
-          title: t('box1Title'), time: t('box1Time'),
-          colorVar: 'var(--box1)', rimVar: 'var(--box1-rim)', glowVar: 'var(--box1-glow)',
-          icon: `<svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><line x1="12" y1="2.4" x2="12" y2="4.6"></line><line x1="12" y1="19.4" x2="12" y2="21.6"></line><line x1="4.93" y1="4.93" x2="6.45" y2="6.45"></line><line x1="17.55" y1="17.55" x2="19.07" y2="19.07"></line><line x1="2.4" y1="12" x2="4.6" y2="12"></line><line x1="19.4" y1="12" x2="21.6" y2="12"></line><line x1="4.93" y1="19.07" x2="6.45" y2="17.55"></line><line x1="17.55" y1="6.45" x2="19.07" y2="4.93"></line></svg>`
-        },
-        box2: {
-          title: t('box2Title'), time: t('box2Time'),
-          colorVar: 'var(--box2)', rimVar: 'var(--box2-rim)', glowVar: 'var(--box2-glow)',
-          icon: `<svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 15a4.5 4.5 0 0 1 9 0" fill="currentColor"></path><line x1="12" y1="5.2" x2="12" y2="7.2"></line><line x1="5.8" y1="8.8" x2="7.2" y2="10.2"></line><line x1="18.2" y1="8.8" x2="16.8" y2="10.2"></line><line x1="3" y1="15" x2="21" y2="15"></line><line x1="6.5" y1="18.3" x2="17.5" y2="18.3" opacity="0.55"></line></svg>`
-        },
-        box3: {
-          title: t('box3Title'), time: t('box3Time'),
-          colorVar: 'var(--box3)', rimVar: 'var(--box3-rim)', glowVar: 'var(--box3-glow)',
-          icon: `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`
-        }
+      const idx = Math.max(0, activeBoxConfig.findIndex(x => x.id === boxId));
+      const cfg = activeBoxConfig[idx] || DEFAULT_BOX_CONFIG[0];
+      const names = t('dynamicBoxNames') || ['باکس اول', 'باکس دوم', 'باکس سوم'];
+      const title = names[idx] || `${currentLang === 'fa' ? 'باکس' : 'Box'} ${fmtNum(idx + 1)}`;
+      const time = `${formatHourLabel(cfg.startHour)} ${currentLang === 'fa' ? 'تا' : 'to'} ${formatHourLabel(cfg.endHour)}`;
+      const vis = resolveBoxVisuals(cfg);
+      return {
+        title,
+        time,
+        colorVar: vis.hex,
+        rimVar: vis.rim,
+        glowVar: vis.glow,
+        icon: vis.icon
       };
-      return map[boxId];
     }
 
     function getBoxLockState(boxId, dateObj = new Date()) {
-      const win = BOX_WINDOWS[boxId];
-      if (!win) return { locked: false, reason: '' };
-      const nh = getNoxHour(dateObj);
-      if (nh >= win.endNoxHour) {
+      const cfg = activeBoxConfig.find(x => x.id === boxId);
+      if (!cfg) return { locked: false, reason: '' };
+      const h = dateObj.getHours();
+      if (h >= cfg.endHour) {
         return { locked: true, reason: t('boxEnded') };
       }
-      if (nh < win.startNoxHour) {
+      if (h < cfg.startHour) {
         return { locked: true, reason: t('boxNotYet') };
       }
       return { locked: false, reason: '' };
+    }
+
+    function renderHomeBoxesDOM() {
+      const container = document.querySelector('#home-boxes-stage .boxes-container');
+      if (!container) return;
+      const names = t('dynamicBoxNames') || ['باکس اول', 'باکس دوم', 'باکس سوم'];
+      container.innerHTML = activeBoxConfig.map((cfg, idx) => {
+        const meta = getBoxMeta(cfg.id);
+        const title = names[idx] || meta.title;
+        return `
+          <div class="box-row" id="box-row-${cfg.id}" style="--box-color: ${meta.colorVar};">
+            <span class="timeline-node"></span>
+            <div class="box-card" style="--box-color: ${meta.colorVar}; --box-rim: ${meta.rimVar}; --box-glow: ${meta.glowVar};" onclick="openBox('${cfg.id}')">
+              <div class="box-left">
+                <div class="chevron-pill">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                </div>
+                <span class="box-badge" id="badge-${cfg.id}"></span>
+              </div>
+              <div class="box-right">
+                <div class="box-info">
+                  <div class="box-name-row"><div class="box-name">${escapeHtml(title)}</div><span class="box-now-dot"></span></div>
+                  <div class="box-time">${escapeHtml(meta.time)}</div>
+                </div>
+                <span class="box-sep"></span>
+                <div class="box-icon">${meta.icon}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      attachLongPressHandlers(listEl);
     }
 
     function openConfirmModal({ title, desc, okText, cancelText, onConfirm }) {
@@ -4645,14 +4996,7 @@
       setRandomHeroPhrase();
       updateDeviceDate();
 
-      ['box1', 'box2', 'box3'].forEach(boxId => {
-        const meta = getBoxMeta(boxId);
-        const row = document.getElementById('box-row-' + boxId);
-        if (row) {
-          row.querySelector('.box-name').textContent = meta.title;
-          row.querySelector('.box-time').textContent = meta.time;
-        }
-      });
+      renderHomeBoxesDOM();
 
       // دکمه‌های بازگشت
       const backIconSvg = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>`;
@@ -4715,6 +5059,15 @@
       document.getElementById('settings-backup-btn').lastChild.textContent = ' ' + t('backupBtn');
       document.getElementById('settings-restore-btn').lastChild.textContent = ' ' + t('restoreBtn');
       document.getElementById('settings-purge-btn').lastChild.textContent = ' ' + t('purgeBtn');
+      document.getElementById('settings-adv-label').textContent = t('advLabel');
+      document.getElementById('settings-adv-title').textContent = t('advTitle');
+      document.getElementById('settings-adv-desc').textContent = t('advDesc');
+      document.getElementById('settings-box-config-lbl').textContent = t('boxConfigLbl');
+      document.getElementById('box-config-heading').textContent = t('boxConfigLbl');
+      document.getElementById('box-config-sub').textContent = t('boxConfigSub');
+      document.getElementById('box-count-label').textContent = t('boxCountLbl');
+      document.getElementById('box-config-reset-btn').textContent = t('defaultBtn');
+      document.getElementById('box-config-save-btn').textContent = t('save');
 
       // منوی همبرگری
       document.getElementById('drawer-theme-lbl').textContent = t('menuTheme');
@@ -5295,12 +5648,13 @@
         }
 
         if (rollingTasksEnabled && !tsk.done) {
+          const curHour = now.getHours();
           let targetBox = tsk.box;
-          if (targetBox === 'box1' && noxHour >= BOX_WINDOWS.box1.endNoxHour) {
-            targetBox = 'box2';
-          }
-          if (targetBox === 'box2' && noxHour >= BOX_WINDOWS.box2.endNoxHour) {
-            targetBox = 'box3';
+          for (let i = 0; i < activeBoxConfig.length - 1; i++) {
+            const bCfg = activeBoxConfig[i];
+            if (targetBox === bCfg.id && curHour >= bCfg.endHour) {
+              targetBox = activeBoxConfig[i + 1].id;
+            }
           }
           if (targetBox !== tsk.box) {
             tsk.box = targetBox;
@@ -5414,6 +5768,10 @@
       }
       if (currentView === 'view-notes' && notesSearchOpen) {
         closeNotesSearch();
+        return true;
+      }
+      if (currentView === 'view-box-config') {
+        showView('view-settings');
         return true;
       }
       if (currentView === 'view-stats-slot' || currentView === 'view-stats-overall') {
@@ -5588,10 +5946,10 @@
 
     function updateBoxWindowsUI(dateObj = new Date()) {
       const allActiveInTour = Boolean(spotlightPhase);
-      ['box1', 'box2', 'box3'].forEach(boxId => {
-        const row = document.getElementById('box-row-' + boxId);
+      activeBoxConfig.forEach(cfg => {
+        const row = document.getElementById('box-row-' + cfg.id);
         if (!row) return;
-        const locked = allActiveInTour ? false : getBoxLockState(boxId, dateObj).locked;
+        const locked = allActiveInTour ? false : getBoxLockState(cfg.id, dateObj).locked;
         row.classList.toggle('inactive-window', locked);
       });
     }
@@ -5599,10 +5957,11 @@
     async function renderBadges() {
       updateBoxWindowsUI();
       const tasks = (await dbGetAll('tasks')).filter(tsk => !tsk.archived);
-      ['box1', 'box2', 'box3'].forEach(boxId => {
-        const list = tasks.filter(tsk => tsk.box === boxId);
+      activeBoxConfig.forEach(cfg => {
+        const list = tasks.filter(tsk => tsk.box === cfg.id);
         const done = list.filter(tsk => tsk.done).length;
-        const badge = document.getElementById('badge-' + boxId);
+        const badge = document.getElementById('badge-' + cfg.id);
+        if (!badge) return;
         if (list.length > 0) {
           badge.textContent = `${fmtNum(done)}/${fmtNum(list.length)}`;
           badge.classList.add('show');
@@ -5654,8 +6013,8 @@
             <button class="check-btn" onclick="toggleTask(${task.id}, ${!task.done})" aria-label="Check">
               ${task.done ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
             </button>
-            <div class="task-content" onclick="toggleTask(${task.id}, ${!task.done})">
-              <span class="task-text">${escapeHtml(task.text)}</span>
+            <div class="task-content" data-task-id="${task.id}" onclick="toggleTask(${task.id}, ${!task.done})">
+              <span class="task-text">${task.pinned ? '<span class="task-pin-dot"></span>' : ''}${escapeHtml(task.text)}</span>
               ${cats.length ? `<div class="task-cat-tags">${cats.map(c => `<span class="task-cat-tag" style="color:${c.color}">${escapeHtml(c.name)}</span>`).join('')}</div>` : ''}
             </div>
             ${locked ? '' : `
@@ -5889,11 +6248,99 @@
       if (e.key === 'Enter') submitEditTaskModal();
     });
 
+    async function syncPinnedNotification() {
+      const allTasks = await dbGetAll('tasks');
+      const pinned = allTasks.filter(tsk => !tsk.archived && tsk.pinned && !tsk.done);
+      const lnPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+
+      if (!lnPlugin || typeof lnPlugin.schedule !== 'function') return;
+
+      try {
+        if (typeof lnPlugin.requestPermissions === 'function' && pinned.length > 0) {
+          const perm = await lnPlugin.requestPermissions();
+          if (perm && perm.display === 'denied') return;
+        }
+        if (typeof lnPlugin.cancel === 'function') {
+          await lnPlugin.cancel({ notifications: [{ id: 9001 }] }).catch(() => {});
+        }
+        if (pinned.length === 0) return;
+
+        const bodyLines = pinned.length === 1
+          ? pinned[0].text
+          : pinned.map((p, idx) => `${fmtNum(idx + 1)}. ${p.text}`).join('\n');
+
+        await lnPlugin.schedule({
+          notifications: [{
+            id: 9001,
+            title: t('pinnedNotifTitle'),
+            body: bodyLines,
+            ongoing: true,
+            autoCancel: false
+          }]
+        });
+      } catch {}
+    }
+
+    async function promptPinTask(taskId) {
+      const task = await dbGet('tasks', taskId);
+      if (!task) return;
+      const isPinned = !!task.pinned;
+      openConfirmModal({
+        title: isPinned ? t('unpinTaskTitle') : t('pinTaskTitle'),
+        desc: isPinned ? t('unpinTaskDesc') : t('pinTaskDesc'),
+        okText: isPinned ? t('unpinAction') : t('pinAction'),
+        cancelText: t('cancel'),
+        onConfirm: async () => {
+          task.pinned = !isPinned;
+          await dbPut('tasks', task);
+          await syncPinnedNotification();
+          renderCurrentBoxTasks();
+          showToast(task.pinned ? t('toastPinned') : t('toastUnpinned'));
+        }
+      });
+    }
+
+    function attachLongPressHandlers(listEl) {
+      if (!listEl) return;
+      listEl.querySelectorAll('.task-content[data-task-id]').forEach(el => {
+        let pressTimer = null;
+        let triggered = false;
+        const tid = Number(el.dataset.taskId);
+
+        const startPress = () => {
+          triggered = false;
+          clearTimeout(pressTimer);
+          pressTimer = setTimeout(() => {
+            triggered = true;
+            promptPinTask(tid);
+          }, 520);
+        };
+
+        const cancelPress = () => {
+          clearTimeout(pressTimer);
+        };
+
+        el.addEventListener('pointerdown', startPress);
+        el.addEventListener('pointerup', cancelPress);
+        el.addEventListener('pointerleave', cancelPress);
+        el.addEventListener('pointercancel', cancelPress);
+        el.addEventListener('click', (ev) => {
+          if (triggered) {
+            ev.preventDefault();
+            ev.stopImmediatePropagation();
+            triggered = false;
+          }
+        }, true);
+      });
+    }
+
     async function toggleTask(id, done) {
       const task = await dbGet('tasks', id);
       if (!task) return;
       task.done = done;
+      if (done && task.pinned) task.pinned = false;
       await dbPut('tasks', task);
+      await syncPinnedNotification();
       renderCurrentBoxTasks();
       renderBadges();
     }
@@ -5911,6 +6358,7 @@
             return;
           }
           await dbDelete('tasks', id);
+          await syncPinnedNotification();
           renderCurrentBoxTasks();
           renderBadges();
           showToast(t('toastTaskDeleted'));
@@ -6822,19 +7270,169 @@
       }).join('');
     }
 
+    function updateAdvancedModeUI() {
+      const sw = document.getElementById('adv-toggle-switch');
+      const cfgBtn = document.getElementById('settings-box-config-btn');
+      if (sw) sw.classList.toggle('on', advancedModeEnabled);
+      if (cfgBtn) cfgBtn.style.display = advancedModeEnabled ? 'flex' : 'none';
+    }
+
+    async function toggleAdvancedMode() {
+      advancedModeEnabled = !advancedModeEnabled;
+      updateAdvancedModeUI();
+      await dbPut('settings', { key: 'advancedMode', value: advancedModeEnabled });
+      if (!advancedModeEnabled) {
+        activeBoxConfig = DEFAULT_BOX_CONFIG.map(x => ({ ...x }));
+        await dbPut('settings', { key: 'boxConfig', value: activeBoxConfig });
+      }
+      showToast(advancedModeEnabled ? t('toastAdvOn') : t('toastAdvOff'));
+      renderHomeBoxesDOM();
+      renderBadges();
+    }
+
+    function openBoxConfigPage() {
+      draftBoxConfig = activeBoxConfig.map(x => ({ ...x }));
+      renderBoxConfigPage();
+      showView('view-box-config');
+    }
+
+    function changeBoxCount(delta) {
+      const nextCount = Math.min(6, Math.max(1, draftBoxConfig.length + delta));
+      if (nextCount === draftBoxConfig.length) return;
+      if (nextCount < draftBoxConfig.length) {
+        draftBoxConfig = draftBoxConfig.slice(0, nextCount);
+      } else {
+        while (draftBoxConfig.length < nextCount) {
+          const prev = draftBoxConfig[draftBoxConfig.length - 1];
+          const startH = prev ? Math.min(23, prev.endHour) : 9;
+          const endH = Math.min(24, startH + 2);
+          draftBoxConfig.push({
+            id: 'box' + (draftBoxConfig.length + 1),
+            startHour: startH,
+            endHour: endH > startH ? endH : 24,
+            colorKey: null
+          });
+        }
+      }
+      renderBoxConfigPage();
+    }
+
+    function renderBoxConfigPage() {
+      const countEl = document.getElementById('box-count-val');
+      const pillEl = document.getElementById('box-config-count-pill');
+      const cardsEl = document.getElementById('box-config-cards');
+      const names = t('dynamicBoxNames') || ['باکس اول', 'باکس دوم', 'باکس سوم', 'باکس چهارم', 'باکس پنجم', 'باکس ششم'];
+
+      if (countEl) countEl.textContent = fmtNum(draftBoxConfig.length);
+      if (pillEl) pillEl.textContent = `${fmtNum(draftBoxConfig.length)} / ${fmtNum(6)}`;
+
+      const hourOptions = (selected) => {
+        let opts = '';
+        for (let h = 0; h <= 24; h++) {
+          opts += `<option value="${h}" ${h === selected ? 'selected' : ''}>${escapeHtml(formatHourLabel(h))}</option>`;
+        }
+        return opts;
+      };
+
+      cardsEl.innerHTML = draftBoxConfig.map((cfg, idx) => {
+        const vis = resolveBoxVisuals(cfg);
+        const swatchesHtml = CURATED_BOX_COLORS.map(c => {
+          const isLight = getStoredThemeSync() === 'light';
+          const dotColor = isLight ? c.light : c.dark;
+          const isSel = cfg.colorKey === c.key;
+          return `<button type="button" class="box-color-dot-btn ${isSel ? 'selected' : ''}" style="background:${dotColor};" onclick="selectDraftBoxColor(${idx}, '${c.key}')" aria-label="${c.key}"></button>`;
+        }).join('');
+
+        return `
+          <div class="box-config-card" style="border-right-color:${vis.rim};">
+            <div class="box-config-head">
+              <span class="box-config-title">
+                <span class="cat-pill-dot" style="background:${vis.hex}; width:10px; height:10px;"></span>
+                <span>${escapeHtml(names[idx] || ('Box ' + (idx + 1)))}</span>
+              </span>
+              <span style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(formatHourLabel(cfg.startHour))} - ${escapeHtml(formatHourLabel(cfg.endHour))}</span>
+            </div>
+            <div class="box-config-grid">
+              <div class="box-config-field">
+                <label>${t('boxStartLbl')}</label>
+                <select class="box-config-select" onchange="updateDraftBoxHour(${idx}, 'startHour', Number(this.value))">${hourOptions(cfg.startHour)}</select>
+              </div>
+              <div class="box-config-field">
+                <label>${t('boxEndLbl')}</label>
+                <select class="box-config-select" onchange="updateDraftBoxHour(${idx}, 'endHour', Number(this.value))">${hourOptions(cfg.endHour)}</select>
+              </div>
+            </div>
+            <div class="box-swatch-row">
+              <button type="button" class="box-auto-chip ${!cfg.colorKey ? 'active' : ''}" onclick="selectDraftBoxColor(${idx}, null)">${t('autoColorLbl')}</button>
+              ${swatchesHtml}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function updateDraftBoxHour(idx, field, val) {
+      if (!draftBoxConfig[idx]) return;
+      draftBoxConfig[idx][field] = val;
+      renderBoxConfigPage();
+    }
+
+    function selectDraftBoxColor(idx, colorKey) {
+      if (!draftBoxConfig[idx]) return;
+      draftBoxConfig[idx].colorKey = colorKey;
+      renderBoxConfigPage();
+    }
+
+    function resetBoxConfigToDefault() {
+      draftBoxConfig = DEFAULT_BOX_CONFIG.map(x => ({ ...x }));
+      renderBoxConfigPage();
+      showToast(t('toastBoxReset'));
+    }
+
+    async function saveBoxConfigFromPage() {
+      for (let i = 0; i < draftBoxConfig.length; i++) {
+        const c = draftBoxConfig[i];
+        if (c.endHour <= c.startHour) {
+          showToast(t('boxOrderErr'));
+          return;
+        }
+        if (i > 0 && c.startHour < draftBoxConfig[i - 1].endHour) {
+          showToast(t('boxOverlapErr'));
+          return;
+        }
+      }
+      activeBoxConfig = draftBoxConfig.map(x => ({ ...x }));
+      await dbPut('settings', { key: 'boxConfig', value: activeBoxConfig });
+      renderHomeBoxesDOM();
+      renderBadges();
+      showToast(t('toastBoxSaved'));
+      showView('view-settings');
+    }
+
     async function startApp() {
       setupHardwareBackButton();
       await initDB();
 
-      const [savedTheme, savedRolling, onboardingFlag, savedLang] = await Promise.all([
+      const [savedTheme, savedRolling, onboardingFlag, savedLang, savedAdv, savedBoxCfg] = await Promise.all([
         dbGet('settings', 'theme'),
         dbGet('settings', 'rollingTasks'),
         dbGet('settings', 'onboardingDone'),
-        dbGet('settings', 'language')
+        dbGet('settings', 'language'),
+        dbGet('settings', 'advancedMode'),
+        dbGet('settings', 'boxConfig')
       ]);
 
       rollingTasksEnabled = !!(savedRolling && savedRolling.value === true);
       updateRollingToggleUI();
+
+      advancedModeEnabled = !!(savedAdv && savedAdv.value === true);
+      if (advancedModeEnabled && Array.isArray(savedBoxCfg && savedBoxCfg.value) && savedBoxCfg.value.length > 0) {
+        activeBoxConfig = savedBoxCfg.value.slice(0, 6);
+      } else {
+        activeBoxConfig = DEFAULT_BOX_CONFIG.map(x => ({ ...x }));
+      }
+      updateAdvancedModeUI();
+      renderHomeBoxesDOM();
 
       const initialLang = savedLang && savedLang.value === 'en' ? 'en' : 'fa';
       selectedOnboardingLang = initialLang;
