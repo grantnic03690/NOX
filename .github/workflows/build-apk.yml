@@ -53,6 +53,7 @@ jobs:
           src = p.read_text(encoding="utf-8")
           is_kt = p.suffix == ".kt"
 
+          import base64
           if is_kt:
               imports = "\n".join([
                   "import android.Manifest",
@@ -69,55 +70,7 @@ jobs:
                   "import androidx.core.app.NotificationCompat",
                   "import androidx.core.content.ContextCompat",
               ])
-              bridge_code = """
-    inner class NoxPinBridge {
-        @JavascriptInterface
-        fun syncPinned(title: String, body: String, count: Int) {
-            runOnUiThread {
-                val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-                val channelId = "nox_pinned_tasks"
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    val ch = NotificationChannel(channelId, "Pinned Tasks", NotificationManager.IMPORTANCE_LOW).apply {
-                        setShowBadge(false)
-                        enableVibration(false)
-                    }
-                    nm.createNotificationChannel(ch)
-                }
-                if (count <= 0 || body.isBlank()) {
-                    nm.cancel(9001)
-                    return@runOnUiThread
-                }
-                if (Build.VERSION.SDK_INT >= 33 &&
-                    ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-                    ActivityCompat.requestPermissions(this@MainActivity, arrayOf(Manifest.permission.POST_NOTIFICATIONS), 901)
-                }
-                val openIntent = Intent(this@MainActivity, MainActivity::class.java).apply {
-                    flags = Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP
-                }
-                val piFlags = PendingIntent.FLAG_UPDATE_CURRENT or (if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) PendingIntent.FLAG_IMMUTABLE else 0)
-                val pi = PendingIntent.getActivity(this@MainActivity, 0, openIntent, piFlags)
-                val notif = NotificationCompat.Builder(this@MainActivity, channelId)
-                    .setSmallIcon(applicationInfo.icon)
-                    .setContentTitle(title)
-                    .setContentText(body.lines().firstOrNull() ?: body)
-                    .setStyle(NotificationCompat.BigTextStyle().bigText(body))
-                    .setOngoing(true)
-                    .setOnlyAlertOnce(true)
-                    .setAutoCancel(false)
-                    .setPriority(NotificationCompat.PRIORITY_LOW)
-                    .setCategory(NotificationCompat.CATEGORY_STATUS)
-                    .setContentIntent(pi)
-                    .build()
-                nm.notify(9001, notif)
-            }
-        }
-    }
-
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        bridge?.webView?.addJavascriptInterface(NoxPinBridge(), "NoxNativePin")
-    }
-"""
+              bridge_code = base64.b64decode("CiAgICBpbm5lciBjbGFzcyBOb3hQaW5CcmlkZ2UgewogICAgICAgIEBKYXZhc2NyaXB0SW50ZXJmYWNlCiAgICAgICAgZnVuIHN5bmNQaW5uZWQodGl0bGU6IFN0cmluZywgYm9keTogU3RyaW5nLCBjb3VudDogSW50KSB7CiAgICAgICAgICAgIHJ1bk9uVWlUaHJlYWQgewogICAgICAgICAgICAgICAgdmFsIG5tID0gZ2V0U3lzdGVtU2VydmljZShDb250ZXh0Lk5PVElGSUNBVElPTl9TRVJWSUNFKSBhcyBOb3RpZmljYXRpb25NYW5hZ2VyCiAgICAgICAgICAgICAgICB2YWwgY2hhbm5lbElkID0gIm5veF9waW5uZWRfdGFza3MiCiAgICAgICAgICAgICAgICBpZiAoQnVpbGQuVkVSU0lPTi5TREtfSU5UID49IEJ1aWxkLlZFUlNJT05fQ09ERVMuTykgewogICAgICAgICAgICAgICAgICAgIHZhbCBjaCA9IE5vdGlmaWNhdGlvbkNoYW5uZWwoY2hhbm5lbElkLCAiUGlubmVkIFRhc2tzIiwgTm90aWZpY2F0aW9uTWFuYWdlci5JTVBPUlRBTkNFX0xPVykuYXBwbHkgewogICAgICAgICAgICAgICAgICAgICAgICBzZXRTaG93QmFkZ2UoZmFsc2UpCiAgICAgICAgICAgICAgICAgICAgICAgIGVuYWJsZVZpYnJhdGlvbihmYWxzZSkKICAgICAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICAgICAgbm0uY3JlYXRlTm90aWZpY2F0aW9uQ2hhbm5lbChjaCkKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGlmIChjb3VudCA8PSAwIHx8IGJvZHkuaXNCbGFuaygpKSB7CiAgICAgICAgICAgICAgICAgICAgbm0uY2FuY2VsKDkwMDEpCiAgICAgICAgICAgICAgICAgICAgcmV0dXJuQHJ1bk9uVWlUaHJlYWQKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGlmIChCdWlsZC5WRVJTSU9OLlNES19JTlQgPj0gMzMgJiYKICAgICAgICAgICAgICAgICAgICBDb250ZXh0Q29tcGF0LmNoZWNrU2VsZlBlcm1pc3Npb24odGhpc0BNYWluQWN0aXZpdHksIE1hbmlmZXN0LnBlcm1pc3Npb24uUE9TVF9OT1RJRklDQVRJT05TKSAhPSBQYWNrYWdlTWFuYWdlci5QRVJNSVNTSU9OX0dSQU5URUQpIHsKICAgICAgICAgICAgICAgICAgICBBY3Rpdml0eUNvbXBhdC5yZXF1ZXN0UGVybWlzc2lvbnModGhpc0BNYWluQWN0aXZpdHksIGFycmF5T2YoTWFuaWZlc3QucGVybWlzc2lvbi5QT1NUX05PVElGSUNBVElPTlMpLCA5MDEpCiAgICAgICAgICAgICAgICB9CiAgICAgICAgICAgICAgICB2YWwgb3BlbkludGVudCA9IEludGVudCh0aGlzQE1haW5BY3Rpdml0eSwgTWFpbkFjdGl2aXR5OjpjbGFzcy5qYXZhKS5hcHBseSB7CiAgICAgICAgICAgICAgICAgICAgZmxhZ3MgPSBJbnRlbnQuRkxBR19BQ1RJVklUWV9TSU5HTEVfVE9QIG9yIEludGVudC5GTEFHX0FDVElWSVRZX0NMRUFSX1RPUAogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgdmFsIHBpRmxhZ3MgPSBQZW5kaW5nSW50ZW50LkZMQUdfVVBEQVRFX0NVUlJFTlQgb3IgKGlmIChCdWlsZC5WRVJTSU9OLlNES19JTlQgPj0gQnVpbGQuVkVSU0lPTl9DT0RFUy5NKSBQZW5kaW5nSW50ZW50LkZMQUdfSU1NVVRBQkxFIGVsc2UgMCkKICAgICAgICAgICAgICAgIHZhbCBwaSA9IFBlbmRpbmdJbnRlbnQuZ2V0QWN0aXZpdHkodGhpc0BNYWluQWN0aXZpdHksIDAsIG9wZW5JbnRlbnQsIHBpRmxhZ3MpCiAgICAgICAgICAgICAgICB2YWwgbm90aWYgPSBOb3RpZmljYXRpb25Db21wYXQuQnVpbGRlcih0aGlzQE1haW5BY3Rpdml0eSwgY2hhbm5lbElkKQogICAgICAgICAgICAgICAgICAgIC5zZXRTbWFsbEljb24oYXBwbGljYXRpb25JbmZvLmljb24pCiAgICAgICAgICAgICAgICAgICAgLnNldENvbnRlbnRUaXRsZSh0aXRsZSkKICAgICAgICAgICAgICAgICAgICAuc2V0Q29udGVudFRleHQoYm9keS5saW5lcygpLmZpcnN0T3JOdWxsKCkgPzogYm9keSkKICAgICAgICAgICAgICAgICAgICAuc2V0U3R5bGUoTm90aWZpY2F0aW9uQ29tcGF0LkJpZ1RleHRTdHlsZSgpLmJpZ1RleHQoYm9keSkpCiAgICAgICAgICAgICAgICAgICAgLnNldE9uZ29pbmcodHJ1ZSkKICAgICAgICAgICAgICAgICAgICAuc2V0T25seUFsZXJ0T25jZSh0cnVlKQogICAgICAgICAgICAgICAgICAgIC5zZXRBdXRvQ2FuY2VsKGZhbHNlKQogICAgICAgICAgICAgICAgICAgIC5zZXRQcmlvcml0eShOb3RpZmljYXRpb25Db21wYXQuUFJJT1JJVFlfTE9XKQogICAgICAgICAgICAgICAgICAgIC5zZXRDYXRlZ29yeShOb3RpZmljYXRpb25Db21wYXQuQ0FURUdPUllfU1RBVFVTKQogICAgICAgICAgICAgICAgICAgIC5zZXRDb250ZW50SW50ZW50KHBpKQogICAgICAgICAgICAgICAgICAgIC5idWlsZCgpCiAgICAgICAgICAgICAgICBubS5ub3RpZnkoOTAwMSwgbm90aWYpCiAgICAgICAgICAgIH0KICAgICAgICB9CiAgICB9CgogICAgb3ZlcnJpZGUgZnVuIG9uQ3JlYXRlKHNhdmVkSW5zdGFuY2VTdGF0ZTogQnVuZGxlPykgewogICAgICAgIHN1cGVyLm9uQ3JlYXRlKHNhdmVkSW5zdGFuY2VTdGF0ZSkKICAgICAgICBicmlkZ2U/LndlYlZpZXc/LmFkZEphdmFzY3JpcHRJbnRlcmZhY2UoTm94UGluQnJpZGdlKCksICJOb3hOYXRpdmVQaW4iKQogICAgfQo=").decode("utf-8")
           else:
               imports = "\n".join([
                   "import android.Manifest;",
@@ -134,55 +87,7 @@ jobs:
                   "import androidx.core.app.NotificationCompat;",
                   "import androidx.core.content.ContextCompat;",
               ])
-              bridge_code = """
-    public class NoxPinBridge {
-        @JavascriptInterface
-        public void syncPinned(final String title, final String body, final int count) {
-            runOnUiThread(() -> {
-                NotificationManager nm = (NotificationManager) getSystemService(Context.NOTIFICATION_SERVICE);
-                String channelId = "nox_pinned_tasks";
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                    NotificationChannel ch = new NotificationChannel(channelId, "Pinned Tasks", NotificationManager.IMPORTANCE_LOW);
-                    ch.setShowBadge(false);
-                    ch.enableVibration(false);
-                    nm.createNotificationChannel(ch);
-                }
-                if (count <= 0 || body == null || body.trim().isEmpty()) {
-                    nm.cancel(9001);
-                    return;
-                }
-                if (Build.VERSION.SDK_INT >= 33 &&
-                    ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) {
-                    ActivityCompat.requestPermissions(MainActivity.this, new String[]{Manifest.permission.POST_NOTIFICATIONS}, 901);
-                }
-                Intent openIntent = new Intent(MainActivity.this, MainActivity.class);
-                openIntent.setFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP | Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                int piFlags = PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M ? PendingIntent.FLAG_IMMUTABLE : 0);
-                PendingIntent pi = PendingIntent.getActivity(MainActivity.this, 0, openIntent, piFlags);
-                NotificationCompat.Builder builder = new NotificationCompat.Builder(MainActivity.this, channelId)
-                    .setSmallIcon(getApplicationInfo().icon)
-                    .setContentTitle(title)
-                    .setContentText(body.split("\\n")[0])
-                    .setStyle(new NotificationCompat.BigTextStyle().bigText(body))
-                    .setOngoing(true)
-                    .setOnlyAlertOnce(true)
-                    .setAutoCancel(false)
-                    .setPriority(NotificationCompat.PRIORITY_LOW)
-                    .setCategory(NotificationCompat.CATEGORY_STATUS)
-                    .setContentIntent(pi);
-                nm.notify(9001, builder.build());
-            });
-        }
-    }
-
-    @Override
-    public void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        if (this.bridge != null && this.bridge.getWebView() != null) {
-            this.bridge.getWebView().addJavascriptInterface(new NoxPinBridge(), "NoxNativePin");
-        }
-    }
-"""
+              bridge_code = base64.b64decode("CiAgICBwdWJsaWMgY2xhc3MgTm94UGluQnJpZGdlIHsKICAgICAgICBASmF2YXNjcmlwdEludGVyZmFjZQogICAgICAgIHB1YmxpYyB2b2lkIHN5bmNQaW5uZWQoZmluYWwgU3RyaW5nIHRpdGxlLCBmaW5hbCBTdHJpbmcgYm9keSwgZmluYWwgaW50IGNvdW50KSB7CiAgICAgICAgICAgIHJ1bk9uVWlUaHJlYWQoKCkgLT4gewogICAgICAgICAgICAgICAgTm90aWZpY2F0aW9uTWFuYWdlciBubSA9IChOb3RpZmljYXRpb25NYW5hZ2VyKSBnZXRTeXN0ZW1TZXJ2aWNlKENvbnRleHQuTk9USUZJQ0FUSU9OX1NFUlZJQ0UpOwogICAgICAgICAgICAgICAgU3RyaW5nIGNoYW5uZWxJZCA9ICJub3hfcGlubmVkX3Rhc2tzIjsKICAgICAgICAgICAgICAgIGlmIChCdWlsZC5WRVJTSU9OLlNES19JTlQgPj0gQnVpbGQuVkVSU0lPTl9DT0RFUy5PKSB7CiAgICAgICAgICAgICAgICAgICAgTm90aWZpY2F0aW9uQ2hhbm5lbCBjaCA9IG5ldyBOb3RpZmljYXRpb25DaGFubmVsKGNoYW5uZWxJZCwgIlBpbm5lZCBUYXNrcyIsIE5vdGlmaWNhdGlvbk1hbmFnZXIuSU1QT1JUQU5DRV9MT1cpOwogICAgICAgICAgICAgICAgICAgIGNoLnNldFNob3dCYWRnZShmYWxzZSk7CiAgICAgICAgICAgICAgICAgICAgY2guZW5hYmxlVmlicmF0aW9uKGZhbHNlKTsKICAgICAgICAgICAgICAgICAgICBubS5jcmVhdGVOb3RpZmljYXRpb25DaGFubmVsKGNoKTsKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIGlmIChjb3VudCA8PSAwIHx8IGJvZHkgPT0gbnVsbCB8fCBib2R5LnRyaW0oKS5pc0VtcHR5KCkpIHsKICAgICAgICAgICAgICAgICAgICBubS5jYW5jZWwoOTAwMSk7CiAgICAgICAgICAgICAgICAgICAgcmV0dXJuOwogICAgICAgICAgICAgICAgfQogICAgICAgICAgICAgICAgaWYgKEJ1aWxkLlZFUlNJT04uU0RLX0lOVCA+PSAzMyAmJgogICAgICAgICAgICAgICAgICAgIENvbnRleHRDb21wYXQuY2hlY2tTZWxmUGVybWlzc2lvbihNYWluQWN0aXZpdHkudGhpcywgTWFuaWZlc3QucGVybWlzc2lvbi5QT1NUX05PVElGSUNBVElPTlMpICE9IFBhY2thZ2VNYW5hZ2VyLlBFUk1JU1NJT05fR1JBTlRFRCkgewogICAgICAgICAgICAgICAgICAgIEFjdGl2aXR5Q29tcGF0LnJlcXVlc3RQZXJtaXNzaW9ucyhNYWluQWN0aXZpdHkudGhpcywgbmV3IFN0cmluZ1tde01hbmlmZXN0LnBlcm1pc3Npb24uUE9TVF9OT1RJRklDQVRJT05TfSwgOTAxKTsKICAgICAgICAgICAgICAgIH0KICAgICAgICAgICAgICAgIEludGVudCBvcGVuSW50ZW50ID0gbmV3IEludGVudChNYWluQWN0aXZpdHkudGhpcywgTWFpbkFjdGl2aXR5LmNsYXNzKTsKICAgICAgICAgICAgICAgIG9wZW5JbnRlbnQuc2V0RmxhZ3MoSW50ZW50LkZMQUdfQUNUSVZJVFlfU0lOR0xFX1RPUCB8IEludGVudC5GTEFHX0FDVElWSVRZX0NMRUFSX1RPUCk7CiAgICAgICAgICAgICAgICBpbnQgcGlGbGFncyA9IFBlbmRpbmdJbnRlbnQuRkxBR19VUERBVEVfQ1VSUkVOVCB8IChCdWlsZC5WRVJTSU9OLlNES19JTlQgPj0gQnVpbGQuVkVSU0lPTl9DT0RFUy5NID8gUGVuZGluZ0ludGVudC5GTEFHX0lNTVVUQUJMRSA6IDApOwogICAgICAgICAgICAgICAgUGVuZGluZ0ludGVudCBwaSA9IFBlbmRpbmdJbnRlbnQuZ2V0QWN0aXZpdHkoTWFpbkFjdGl2aXR5LnRoaXMsIDAsIG9wZW5JbnRlbnQsIHBpRmxhZ3MpOwogICAgICAgICAgICAgICAgTm90aWZpY2F0aW9uQ29tcGF0LkJ1aWxkZXIgYnVpbGRlciA9IG5ldyBOb3RpZmljYXRpb25Db21wYXQuQnVpbGRlcihNYWluQWN0aXZpdHkudGhpcywgY2hhbm5lbElkKQogICAgICAgICAgICAgICAgICAgIC5zZXRTbWFsbEljb24oZ2V0QXBwbGljYXRpb25JbmZvKCkuaWNvbikKICAgICAgICAgICAgICAgICAgICAuc2V0Q29udGVudFRpdGxlKHRpdGxlKQogICAgICAgICAgICAgICAgICAgIC5zZXRDb250ZW50VGV4dChib2R5LnNwbGl0KCJcbiIpWzBdKQogICAgICAgICAgICAgICAgICAgIC5zZXRTdHlsZShuZXcgTm90aWZpY2F0aW9uQ29tcGF0LkJpZ1RleHRTdHlsZSgpLmJpZ1RleHQoYm9keSkpCiAgICAgICAgICAgICAgICAgICAgLnNldE9uZ29pbmcodHJ1ZSkKICAgICAgICAgICAgICAgICAgICAuc2V0T25seUFsZXJ0T25jZSh0cnVlKQogICAgICAgICAgICAgICAgICAgIC5zZXRBdXRvQ2FuY2VsKGZhbHNlKQogICAgICAgICAgICAgICAgICAgIC5zZXRQcmlvcml0eShOb3RpZmljYXRpb25Db21wYXQuUFJJT1JJVFlfTE9XKQogICAgICAgICAgICAgICAgICAgIC5zZXRDYXRlZ29yeShOb3RpZmljYXRpb25Db21wYXQuQ0FURUdPUllfU1RBVFVTKQogICAgICAgICAgICAgICAgICAgIC5zZXRDb250ZW50SW50ZW50KHBpKTsKICAgICAgICAgICAgICAgIG5tLm5vdGlmeSg5MDAxLCBidWlsZGVyLmJ1aWxkKCkpOwogICAgICAgICAgICB9KTsKICAgICAgICB9CiAgICB9CgogICAgQE92ZXJyaWRlCiAgICBwdWJsaWMgdm9pZCBvbkNyZWF0ZShCdW5kbGUgc2F2ZWRJbnN0YW5jZVN0YXRlKSB7CiAgICAgICAgc3VwZXIub25DcmVhdGUoc2F2ZWRJbnN0YW5jZVN0YXRlKTsKICAgICAgICBpZiAodGhpcy5icmlkZ2UgIT0gbnVsbCAmJiB0aGlzLmJyaWRnZS5nZXRXZWJWaWV3KCkgIT0gbnVsbCkgewogICAgICAgICAgICB0aGlzLmJyaWRnZS5nZXRXZWJWaWV3KCkuYWRkSmF2YXNjcmlwdEludGVyZmFjZShuZXcgTm94UGluQnJpZGdlKCksICJOb3hOYXRpdmVQaW4iKTsKICAgICAgICB9CiAgICB9Cg==").decode("utf-8")
 
           lines = src.splitlines()
           pkg_idx = next((i for i, l in enumerate(lines) if l.startswith("package ")), 0)
