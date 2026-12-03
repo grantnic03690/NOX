@@ -28,12 +28,12 @@
       --border: rgba(255, 255, 255, 0.075);
       --accent: #a855f7;
       --accent-soft: rgba(168, 85, 247, 0.16);
-      --box1: #f7c96e;
-      --box1-rim: rgba(247, 201, 110, 0.32);
-      --box1-glow: rgba(247, 201, 110, 0.11);
-      --box2: #5eead4;
-      --box2-rim: rgba(94, 234, 212, 0.32);
-      --box2-glow: rgba(94, 234, 212, 0.11);
+      --box1: #fde073;
+      --box1-rim: rgba(253, 224, 115, 0.34);
+      --box1-glow: rgba(253, 224, 115, 0.12);
+      --box2: #d4a72c;
+      --box2-rim: rgba(212, 167, 44, 0.34);
+      --box2-glow: rgba(212, 167, 44, 0.12);
       --box3: #a855f7;
       --box3-rim: rgba(168, 85, 247, 0.36);
       --box3-glow: rgba(168, 85, 247, 0.13);
@@ -60,12 +60,12 @@
       --border: rgba(28, 25, 23, 0.12);
       --accent: #7c3aed;
       --accent-soft: rgba(124, 58, 237, 0.14);
-      --box1: #c2410c;
-      --box1-rim: rgba(194, 65, 12, 0.52);
-      --box1-glow: rgba(194, 65, 12, 0.16);
-      --box2: #0f766e;
-      --box2-rim: rgba(15, 118, 110, 0.52);
-      --box2-glow: rgba(15, 118, 110, 0.16);
+      --box1: #d97706;
+      --box1-rim: rgba(217, 119, 6, 0.52);
+      --box1-glow: rgba(217, 119, 6, 0.16);
+      --box2: #9a6700;
+      --box2-rim: rgba(154, 103, 0, 0.52);
+      --box2-glow: rgba(154, 103, 0, 0.16);
       --box3: #6d28d9;
       --box3-rim: rgba(109, 40, 217, 0.52);
       --box3-glow: rgba(109, 40, 217, 0.16);
@@ -3846,6 +3846,14 @@
           </div>
         </div>
 
+        <button class="drawer-item" id="settings-box-config-btn" style="display: none;" onclick="openBoxConfigPage()">
+          <span class="drawer-item-right">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
+            <span id="settings-box-config-lbl">تنظیم باکس‌ها</span>
+          </span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        </button>
+
         <div class="drawer-divider"></div>
         <div class="drawer-hint" id="settings-data-label">مدیریت داده‌ها</div>
 
@@ -3881,13 +3889,7 @@
           <span class="toggle-switch" id="adv-toggle-switch" role="switch" aria-checked="false"></span>
         </button>
 
-        <button class="drawer-item" id="settings-box-config-btn" style="display: none;" onclick="openBoxConfigPage()">
-          <span class="drawer-item-right">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
-            <span id="settings-box-config-lbl">تنظیم باکس‌ها</span>
-          </span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-        </button>
+
       </div>
     </section>
 
@@ -6050,7 +6052,7 @@
               <span class="task-text">${task.pinned ? '<span class="task-pin-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3a1 1 0 0 1 .71.29l4 4a1 1 0 0 1-.42 1.66l-3.79 1.08-3.09 3.09 1.3 4.54a1 1 0 0 1-1.67.97L9.5 15.09 4.71 19.88a1 1 0 0 1-1.42-1.42l4.79-4.79-3.54-3.54a1 1 0 0 1 .97-1.67l4.54 1.3 3.09-3.09 1.08-3.79A1 1 0 0 1 16 3z"/></svg></span>' : ''}${escapeHtml(task.text)}</span>
               ${cats.length ? `<div class="task-cat-tags">${cats.map(c => `<span class="task-cat-tag" style="color:${c.color}">${escapeHtml(c.name)}</span>`).join('')}</div>` : ''}
             </div>
-            ${locked ? '' : `
+            ${!locked ? `
               <div class="task-actions">
                 <button class="del-btn" onclick="openEditTaskModal(${task.id})" aria-label="Edit">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
@@ -6059,7 +6061,13 @@
                   <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
                 </button>
               </div>
-            `}
+            ` : (lockState.reason === t('boxEnded') ? `
+              <div class="task-actions">
+                <button class="del-btn" onclick="requestDeleteTask(${task.id})" aria-label="Delete">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+                </button>
+              </div>
+            ` : '')}
           </li>
         `;
       }).join('');
@@ -6501,9 +6509,16 @@
         cancelText: t('nope'),
         onConfirm: async () => {
           const task = await dbGet('tasks', id);
-          if (!task || (!task.archived && getBoxLockState(task.box).locked)) {
+          if (!task) {
             renderCurrentBoxTasks();
             return;
+          }
+          if (!task.archived) {
+            const st = getBoxLockState(task.box);
+            if (st.locked && st.reason !== t('boxEnded')) {
+              renderCurrentBoxTasks();
+              return;
+            }
           }
           await dbDelete('tasks', id);
           await syncPinnedNotification();
