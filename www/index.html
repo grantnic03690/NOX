@@ -4362,10 +4362,10 @@
         unpinAction: 'بردار',
         toastPinned: 'پین شد',
         toastUnpinned: 'از پین خارج شد',
-        pinnedNotifTitle: 'تسک‌های پین‌شده • NOX',
+        pinnedNotifTitle: 'تسک‌ها',
         advLabel: 'حالت پیشرفته',
         advTitle: 'حالت پیشرفته',
-        advDesc: 'تنظیم تعداد، ساعت و رنگ باکس‌ها',
+        advDesc: 'تنظیم تعداد و ساعت باکس‌ها',
         toastAdvOn: 'حالت پیشرفته فعال شد',
         toastAdvOff: 'حالت پیشرفته غیرفعال شد',
         boxConfigLbl: 'تنظیم باکس‌ها',
@@ -4586,10 +4586,10 @@
         unpinAction: 'Unpin',
         toastPinned: 'Pinned',
         toastUnpinned: 'Unpinned',
-        pinnedNotifTitle: 'Pinned Tasks • NOX',
+        pinnedNotifTitle: 'Tasks',
         advLabel: 'Advanced Mode',
         advTitle: 'Advanced Mode',
-        advDesc: 'Customize box count, hours, and colors',
+        advDesc: 'Customize box count and hours',
         toastAdvOn: 'Advanced mode enabled',
         toastAdvOff: 'Advanced mode disabled',
         boxConfigLbl: 'Configure Boxes',
@@ -4723,34 +4723,20 @@
 
     const CAT_COLORS = ['#f7c96e', '#a855f7', '#5ec4ff', '#10b981', '#f43f7e', '#fb923c', '#818cf8'];
 
-    // 6 رنگ خودکار بر اساس ساعتِ شروع باکس (در بازه ساعتی ۰ تا ۲۳)
+    // رنگ‌بندی و آیکون‌های اصیل برنامه بر اساس بازه ساعتی (هماهنگ با تم تیره و تم روشن)
     const AUTO_TIME_PALETTES = [
-      { id: 'dawn',   minHour: 4,  maxHour: 8,  dark: '#fbbf24', light: '#b45309', iconType: 'sun' },
-      { id: 'morn',   minHour: 8,  maxHour: 12, dark: '#f7c96e', light: '#c2410c', iconType: 'sun' },
-      { id: 'noon',   minHour: 12, maxHour: 16, dark: '#38bdf8', light: '#0369a1', iconType: 'sun' },
-      { id: 'after',  minHour: 16, maxHour: 19, dark: '#a855f7', light: '#6d28d9', iconType: 'halfsun' },
-      { id: 'dusk',   minHour: 19, maxHour: 22, dark: '#fb7185', light: '#be123c', iconType: 'halfsun' },
-      { id: 'night',  minHour: 22, maxHour: 25, dark: '#5ec4ff', light: '#0369a1', iconType: 'moon' }
-    ];
-
-    // 10 رنگ ثابتِ بلوری/شفاف برای انتخاب اختیاری در حالت پیشرفته
-    const CURATED_BOX_COLORS = [
-      { key: 'amber',   dark: '#f7c96e', light: '#c2410c' },
-      { key: 'violet',  dark: '#a855f7', light: '#6d28d9' },
-      { key: 'sky',     dark: '#5ec4ff', light: '#0369a1' },
-      { key: 'emerald', dark: '#34d399', light: '#047857' },
-      { key: 'rose',    dark: '#fb7185', light: '#be123c' },
-      { key: 'coral',   dark: '#fb923c', light: '#c2410c' },
-      { key: 'indigo',  dark: '#818cf8', light: '#4338ca' },
-      { key: 'teal',    dark: '#2dd4bf', light: '#0f766e' },
-      { key: 'fuchsia', dark: '#e879f9', light: '#a21caf' },
-      { key: 'lime',    dark: '#a3e635', light: '#4d7c0f' }
+      // صبح تا ظهر (05:00 تا 15:00): طلایی در تاریک / نارنجی گرم در روشن + خورشید کامل
+      { id: 'morning', minHour: 5,  maxHour: 15, colorVar: 'var(--box1)', rimVar: 'var(--box1-rim)', glowVar: 'var(--box1-glow)', iconType: 'sun' },
+      // عصر تا شب (15:00 تا 21:00): بنفش در هر دو تم + نیم‌خورشید غروب
+      { id: 'evening', minHour: 15, maxHour: 21, colorVar: 'var(--box2)', rimVar: 'var(--box2-rim)', glowVar: 'var(--box2-glow)', iconType: 'halfsun' },
+      // شب و نیمه‌شب (21:00 تا 05:00): آبی آسمانی در هر دو تم + ماه
+      { id: 'night',   minHour: 21, maxHour: 29, colorVar: 'var(--box3)', rimVar: 'var(--box3-rim)', glowVar: 'var(--box3-glow)', iconType: 'moon' }
     ];
 
     const DEFAULT_BOX_CONFIG = [
-      { id: 'box1', startHour: 9,  endHour: 15, colorKey: null },
-      { id: 'box2', startHour: 15, endHour: 21, colorKey: null },
-      { id: 'box3', startHour: 21, endHour: 24, colorKey: null }
+      { id: 'box1', startHour: 9,  endHour: 15 },
+      { id: 'box2', startHour: 15, endHour: 21 },
+      { id: 'box3', startHour: 21, endHour: 24 }
     ];
 
     let advancedModeEnabled = false;
@@ -4765,29 +4751,13 @@
 
     function getAutoPaletteForHour(startHour) {
       const h = ((startHour % 24) + 24) % 24;
-      for (const p of AUTO_TIME_PALETTES) {
-        if (h >= p.minHour && h < p.maxHour) return p;
-      }
-      return AUTO_TIME_PALETTES[5];
-    }
-
-    function hexToRgba(hex, alpha) {
-      const clean = (hex || '#a855f7').replace('#', '');
-      const num = parseInt(clean, 16);
-      const r = (num >> 16) & 255;
-      const g = (num >> 8) & 255;
-      const b = num & 255;
-      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      if (h >= 5 && h < 15) return AUTO_TIME_PALETTES[0];
+      if (h >= 15 && h < 21) return AUTO_TIME_PALETTES[1];
+      return AUTO_TIME_PALETTES[2];
     }
 
     function resolveBoxVisuals(cfg) {
-      const isLight = getStoredThemeSync() === 'light';
       const autoPal = getAutoPaletteForHour(cfg.startHour);
-      const preset = cfg.colorKey ? CURATED_BOX_COLORS.find(c => c.key === cfg.colorKey) : null;
-      const hex = preset ? (isLight ? preset.light : preset.dark) : (isLight ? autoPal.light : autoPal.dark);
-      const rim = hexToRgba(hex, isLight ? 0.52 : 0.34);
-      const glow = hexToRgba(hex, isLight ? 0.16 : 0.12);
-
       let icon = '';
       if (autoPal.iconType === 'moon') {
         icon = `<svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>`;
@@ -4797,7 +4767,12 @@
         icon = `<svg width="27" height="27" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"></circle><line x1="12" y1="2.4" x2="12" y2="4.6"></line><line x1="12" y1="19.4" x2="12" y2="21.6"></line><line x1="4.93" y1="4.93" x2="6.45" y2="6.45"></line><line x1="17.55" y1="17.55" x2="19.07" y2="19.07"></line><line x1="2.4" y1="12" x2="4.6" y2="12"></line><line x1="19.4" y1="12" x2="21.6" y2="12"></line><line x1="4.93" y1="19.07" x2="6.45" y2="17.55"></line><line x1="17.55" y1="6.45" x2="19.07" y2="4.93"></line></svg>`;
       }
 
-      return { hex, rim, glow, icon };
+      return {
+        hex: autoPal.colorVar,
+        rim: autoPal.rimVar,
+        glow: autoPal.glowVar,
+        icon
+      };
     }
 
     function getBoxMeta(boxId) {
@@ -5871,6 +5846,9 @@
       const safeTheme = normalizeTheme(theme);
       applyThemeUI(safeTheme);
       await dbPut('settings', { key: 'theme', value: safeTheme });
+      renderHomeBoxesDOM();
+      renderBadges();
+      if (currentView === 'view-box-config') renderBoxConfigPage();
     }
 
     function updateWallpapersState(viewId) {
@@ -7451,8 +7429,7 @@
           draftBoxConfig.push({
             id: 'box' + (draftBoxConfig.length + 1),
             startHour: startH,
-            endHour: endH > startH ? endH : 24,
-            colorKey: null
+            endHour: endH > startH ? endH : 24
           });
         }
       }
@@ -7478,18 +7455,6 @@
 
       cardsEl.innerHTML = draftBoxConfig.map((cfg, idx) => {
         const vis = resolveBoxVisuals(cfg);
-        const isManual = !!cfg.manualMode;
-        const swatchesHtml = isManual
-          ? `<div style="display:flex; flex-wrap:wrap; align-items:center; gap:7px; margin-top:10px; width:100%;">` +
-            CURATED_BOX_COLORS.map(c => {
-              const isLight = getStoredThemeSync() === 'light';
-              const dotColor = isLight ? c.light : c.dark;
-              const isSel = cfg.colorKey === c.key;
-              return `<button type="button" class="box-color-dot-btn ${isSel ? 'selected' : ''}" style="background:${dotColor};" onclick="selectDraftBoxColor(${idx}, '${c.key}')" aria-label="${c.key}"></button>`;
-            }).join('') +
-            `</div>`
-          : '';
-
         return `
           <div class="box-config-card" style="border-right-color:${vis.rim};">
             <div class="box-config-head">
@@ -7499,7 +7464,7 @@
               </span>
               <span style="font-size:0.74rem; color:var(--text-muted);">${escapeHtml(formatHourLabel(cfg.startHour))} - ${escapeHtml(formatHourLabel(cfg.endHour))}</span>
             </div>
-            <div class="box-config-grid">
+            <div class="box-config-grid" style="margin-bottom: 0;">
               <div class="box-config-field">
                 <label>${t('boxStartLbl')}</label>
                 <select class="box-config-select" onchange="updateDraftBoxHour(${idx}, 'startHour', Number(this.value))">${hourOptions(cfg.startHour)}</select>
@@ -7509,12 +7474,6 @@
                 <select class="box-config-select" onchange="updateDraftBoxHour(${idx}, 'endHour', Number(this.value))">${hourOptions(cfg.endHour)}</select>
               </div>
             </div>
-            <div class="box-swatch-row">
-              <span style="font-size:0.76rem; font-weight:700; color:var(--text-muted); margin-left:2px;">${t('colorModeLbl')}</span>
-              <button type="button" class="box-auto-chip ${!isManual ? 'active' : ''}" onclick="setDraftColorMode(${idx}, false)">${t('autoColorLbl')}</button>
-              <button type="button" class="box-auto-chip ${isManual ? 'active' : ''}" onclick="setDraftColorMode(${idx}, true)">${t('manualColorLbl')}</button>
-              ${swatchesHtml}
-            </div>
           </div>
         `;
       }).join('');
@@ -7523,24 +7482,6 @@
     function updateDraftBoxHour(idx, field, val) {
       if (!draftBoxConfig[idx]) return;
       draftBoxConfig[idx][field] = val;
-      renderBoxConfigPage();
-    }
-
-    function setDraftColorMode(idx, manual) {
-      if (!draftBoxConfig[idx]) return;
-      draftBoxConfig[idx].manualMode = manual;
-      if (!manual) {
-        draftBoxConfig[idx].colorKey = null;
-      } else if (!draftBoxConfig[idx].colorKey) {
-        draftBoxConfig[idx].colorKey = CURATED_BOX_COLORS[idx % CURATED_BOX_COLORS.length].key;
-      }
-      renderBoxConfigPage();
-    }
-
-    function selectDraftBoxColor(idx, colorKey) {
-      if (!draftBoxConfig[idx]) return;
-      draftBoxConfig[idx].manualMode = true;
-      draftBoxConfig[idx].colorKey = colorKey;
       renderBoxConfigPage();
     }
 
@@ -7588,7 +7529,11 @@
 
       advancedModeEnabled = !!(savedAdv && savedAdv.value === true);
       if (advancedModeEnabled && Array.isArray(savedBoxCfg && savedBoxCfg.value) && savedBoxCfg.value.length > 0) {
-        activeBoxConfig = savedBoxCfg.value.slice(0, 6);
+        activeBoxConfig = savedBoxCfg.value.slice(0, 6).map((b, i) => ({
+          id: b.id || ('box' + (i + 1)),
+          startHour: Number(b.startHour) || 0,
+          endHour: Number(b.endHour) || 24
+        }));
       } else {
         activeBoxConfig = DEFAULT_BOX_CONFIG.map(x => ({ ...x }));
       }
