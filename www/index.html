@@ -3096,20 +3096,19 @@
 
 
 
-    .task-pin-dot {
-      display: inline-block;
-      width: 6.5px;
-      height: 6.5px;
-      border-radius: 50%;
-      background: var(--active-box-color, var(--accent));
-      margin-right: 7px;
-      vertical-align: middle;
+    .task-pin-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--active-box-color, var(--accent));
+      margin-left: 9px;
+      vertical-align: -2px;
       flex-shrink: 0;
     }
 
-    [dir="ltr"] .task-pin-dot {
-      margin-right: 0;
-      margin-left: 7px;
+    [dir="ltr"] .task-pin-icon {
+      margin-left: 0;
+      margin-right: 9px;
     }
 
     .box-config-card {
@@ -6042,7 +6041,7 @@
               ${task.done ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
             </button>
             <div class="task-content" onclick="toggleTask(${task.id}, ${!task.done})">
-              <span class="task-text">${task.pinned ? '<span class="task-pin-dot"></span>' : ''}${escapeHtml(task.text)}</span>
+              <span class="task-text">${task.pinned ? '<span class="task-pin-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3a1 1 0 0 1 .71.29l4 4a1 1 0 0 1-.42 1.66l-3.79 1.08-3.09 3.09 1.3 4.54a1 1 0 0 1-1.67.97L9.5 15.09 4.71 19.88a1 1 0 0 1-1.42-1.42l4.79-4.79-3.54-3.54a1 1 0 0 1 .97-1.67l4.54 1.3 3.09-3.09 1.08-3.79A1 1 0 0 1 16 3z"/></svg></span>' : ''}${escapeHtml(task.text)}</span>
               ${cats.length ? `<div class="task-cat-tags">${cats.map(c => `<span class="task-cat-tag" style="color:${c.color}">${escapeHtml(c.name)}</span>`).join('')}</div>` : ''}
             </div>
             ${locked ? '' : `
@@ -6278,6 +6277,7 @@
     });
 
     let pinnedNotifListenerBound = false;
+    let pinnedChannelReady = false;
 
     function bindPinnedNotificationPersistence(lnPlugin) {
       if (pinnedNotifListenerBound || !lnPlugin || typeof lnPlugin.addListener !== 'function') return;
@@ -6292,52 +6292,99 @@
       } catch {}
     }
 
+    async function ensurePinnedChannel(lnPlugin) {
+      if (pinnedChannelReady || !lnPlugin || typeof lnPlugin.createChannel !== 'function') return;
+      try {
+        await lnPlugin.createChannel({
+          id: 'nox_pinned_tasks',
+          name: 'Pinned Tasks',
+          description: 'Ongoing pinned tasks from NOX',
+          importance: 3,
+          visibility: 1,
+          vibration: false
+        });
+        pinnedChannelReady = true;
+      } catch {}
+    }
+
     async function syncPinnedNotification(forceReSchedule = false) {
       const allTasks = await dbGetAll('tasks');
       const pinned = allTasks.filter(tsk => !tsk.archived && tsk.pinned && !tsk.done);
+      const bodyLines = pinned.length === 1
+        ? `• ${pinned[0].text}`
+        : pinned.map((p, idx) => `${fmtNum(idx + 1)}. ${p.text}`).join('\n');
+
+      // 1) Native Android JavascriptInterface bridge (instant NotificationCompat ongoing notification)
+      if (window.NoxNativePin && typeof window.NoxNativePin.syncPinned === 'function') {
+        try {
+          window.NoxNativePin.syncPinned(
+            pinned.length > 0 ? t('pinnedNotifTitle') : '',
+            pinned.length > 0 ? bodyLines : '',
+            pinned.length
+          );
+          return;
+        } catch {}
+      }
+
+      // 2) Capacitor LocalNotifications plugin (if installed)
       const lnPlugin = window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
-
-      if (!lnPlugin || typeof lnPlugin.schedule !== 'function') return;
-      bindPinnedNotificationPersistence(lnPlugin);
-
-      try {
-        if (pinned.length > 0 && typeof lnPlugin.checkPermissions === 'function') {
-          const curPerm = await lnPlugin.checkPermissions().catch(() => null);
-          if (curPerm && curPerm.display !== 'granted' && typeof lnPlugin.requestPermissions === 'function') {
-            const reqPerm = await lnPlugin.requestPermissions().catch(() => null);
-            if (reqPerm && reqPerm.display === 'denied') return;
+      if (lnPlugin && typeof lnPlugin.schedule === 'function') {
+        bindPinnedNotificationPersistence(lnPlugin);
+        try {
+          if (pinned.length > 0 && typeof lnPlugin.checkPermissions === 'function') {
+            const curPerm = await lnPlugin.checkPermissions().catch(() => null);
+            if (curPerm && curPerm.display !== 'granted' && typeof lnPlugin.requestPermissions === 'function') {
+              const reqPerm = await lnPlugin.requestPermissions().catch(() => null);
+              if (reqPerm && reqPerm.display === 'denied') return;
+            }
           }
-        }
 
-        if (pinned.length === 0) {
-          if (typeof lnPlugin.cancel === 'function') {
+          if (pinned.length === 0) {
+            if (typeof lnPlugin.cancel === 'function') {
+              await lnPlugin.cancel({ notifications: [{ id: 9001 }] }).catch(() => {});
+            }
+            return;
+          }
+
+          await ensurePinnedChannel(lnPlugin);
+          if (forceReSchedule && typeof lnPlugin.cancel === 'function') {
             await lnPlugin.cancel({ notifications: [{ id: 9001 }] }).catch(() => {});
           }
+
+          await lnPlugin.schedule({
+            notifications: [{
+              id: 9001,
+              channelId: 'nox_pinned_tasks',
+              title: t('pinnedNotifTitle'),
+              body: bodyLines,
+              largeBody: bodyLines,
+              summaryText: `${fmtNum(pinned.length)} ${currentLang === 'fa' ? 'تسک فعال' : 'active'}`,
+              ongoing: true,
+              autoCancel: false,
+              silent: true
+            }]
+          });
           return;
-        }
+        } catch {}
+      }
 
-        if (forceReSchedule && typeof lnPlugin.cancel === 'function') {
-          await lnPlugin.cancel({ notifications: [{ id: 9001 }] }).catch(() => {});
-        }
-
-        const bodyLines = pinned.length === 1
-          ? `• ${pinned[0].text}`
-          : pinned.map((p, idx) => `${fmtNum(idx + 1)}. ${p.text}`).join('\n');
-
-        await lnPlugin.schedule({
-          notifications: [{
-            id: 9001,
-            title: t('pinnedNotifTitle'),
-            body: bodyLines,
-            largeBody: bodyLines,
-            summaryText: `${fmtNum(pinned.length)} ${currentLang === 'fa' ? 'تسک فعال' : 'active'}`,
-            ongoing: true,
-            autoCancel: false,
-            silent: true,
-            schedule: { at: new Date(Date.now() + 10), allowWhileIdle: true }
-          }]
-        });
-      } catch {}
+      // 3) Standard Web Notification fallback if granted in WebView
+      if (typeof Notification !== 'undefined') {
+        try {
+          if (pinned.length === 0) return;
+          if (Notification.permission === 'default') {
+            await Notification.requestPermission().catch(() => {});
+          }
+          if (Notification.permission === 'granted') {
+            new Notification(t('pinnedNotifTitle'), {
+              body: bodyLines,
+              tag: 'nox-pinned-tasks',
+              renotify: true,
+              requireInteraction: true
+            });
+          }
+        } catch {}
+      }
     }
 
     async function promptPinTask(taskId) {
