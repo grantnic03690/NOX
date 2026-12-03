@@ -4117,11 +4117,33 @@
 
     let guideDemoSwitchOn = false;
 
-    const MIN_SPLASH_MS = 2000;
+    const MIN_SPLASH_MS = 1400;
+    const MAX_SPLASH_MS = 2600;
     let videoPlayStartedAt = null;
     let appReady = false;
     let splashHidden = false;
     let splashHideTimer = null;
+
+    function forceDismissSplash() {
+      if (splashHidden) return;
+      splashHidden = true;
+      clearTimeout(splashHideTimer);
+      const overlay = document.getElementById('splash-overlay');
+      if (!overlay) return;
+      overlay.classList.add('hide');
+      setTimeout(() => {
+        const vid = document.getElementById('splash-video');
+        if (vid) {
+          vid.pause();
+          vid.removeAttribute('src');
+          vid.load();
+        }
+        overlay.remove();
+      }, 390);
+    }
+
+    // تایمر اطمینان مطلق: تحت هیچ شرایطی صفحه لودینگ بیشتر از ۲.۶ ثانیه باز نمی‌ماند
+    setTimeout(forceDismissSplash, MAX_SPLASH_MS);
 
     const I18N = {
       fa: {
@@ -4677,21 +4699,7 @@
         splashHideTimer = setTimeout(maybeHideSplash, remaining);
         return;
       }
-      splashHidden = true;
-      const overlay = document.getElementById('splash-overlay');
-      if (!overlay) return;
-      requestAnimationFrame(() => {
-        overlay.classList.add('hide');
-        setTimeout(() => {
-          const vid = document.getElementById('splash-video');
-          if (vid) {
-            vid.pause();
-            vid.removeAttribute('src');
-            vid.load();
-          }
-          overlay.remove();
-        }, 390);
-      });
+      requestAnimationFrame(forceDismissSplash);
     }
 
     setupSplashVideo();
@@ -4834,7 +4842,6 @@
           </div>
         `;
       }).join('');
-      attachLongPressHandlers(listEl);
     }
 
     function openConfirmModal({ title, desc, okText, cancelText, onConfirm }) {
@@ -7458,7 +7465,11 @@
       preloadSecondaryWallpaperLast(initialTheme);
     }
 
-    startApp();
+    startApp().catch((err) => {
+      console.error('NOX startup error:', err);
+      appReady = true;
+      forceDismissSplash();
+    });
   </script>
 </body>
 </html>
