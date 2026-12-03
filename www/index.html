@@ -3855,6 +3855,20 @@
         </button>
 
         <div class="drawer-divider"></div>
+        <div class="drawer-hint" id="settings-adv-label">حالت پیشرفته</div>
+
+        <button class="drawer-item" id="settings-adv-btn" onclick="toggleAdvancedMode()">
+          <span class="drawer-item-right">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+            <span class="drawer-toggle-text">
+              <span id="settings-adv-title">حالت پیشرفته</span>
+              <span class="drawer-toggle-desc" id="settings-adv-desc">تنظیم تعداد، ساعت و رنگ باکس‌ها</span>
+            </span>
+          </span>
+          <span class="toggle-switch" id="adv-toggle-switch" role="switch" aria-checked="false"></span>
+        </button>
+
+                <div class="drawer-divider"></div>
         <div class="drawer-hint" id="settings-data-label">مدیریت داده‌ها</div>
 
         <div id="settings-backup-slot">
@@ -3874,22 +3888,6 @@
             پاکسازی
           </button>
         </div>
-
-        <div class="drawer-divider"></div>
-        <div class="drawer-hint" id="settings-adv-label">حالت پیشرفته</div>
-
-        <button class="drawer-item" id="settings-adv-btn" onclick="toggleAdvancedMode()">
-          <span class="drawer-item-right">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
-            <span class="drawer-toggle-text">
-              <span id="settings-adv-title">حالت پیشرفته</span>
-              <span class="drawer-toggle-desc" id="settings-adv-desc">تنظیم تعداد، ساعت و رنگ باکس‌ها</span>
-            </span>
-          </span>
-          <span class="toggle-switch" id="adv-toggle-switch" role="switch" aria-checked="false"></span>
-        </button>
-
-
       </div>
     </section>
 
@@ -5665,9 +5663,13 @@
 
         const taskDay = tsk.noxDay || getNoxDayKey(new Date(tsk.createdAt || now.getTime()));
         if (taskDay !== currentNoxDay) {
-          tsk.archived = true;
-          tsk.noxDay = taskDay;
-          toUpdate.push(tsk);
+          if (getTaskCatIds(tsk).length === 0) {
+            await dbDelete('tasks', tsk.id);
+          } else {
+            tsk.archived = true;
+            tsk.noxDay = taskDay;
+            toUpdate.push(tsk);
+          }
           changed = true;
           continue;
         }
@@ -6510,20 +6512,20 @@
         onConfirm: async () => {
           const task = await dbGet('tasks', id);
           if (!task) {
-            renderCurrentBoxTasks();
+            await renderCurrentBoxTasks();
             return;
           }
           if (!task.archived) {
             const st = getBoxLockState(task.box);
             if (st.locked && st.reason !== t('boxEnded')) {
-              renderCurrentBoxTasks();
+              await renderCurrentBoxTasks();
               return;
             }
           }
           await dbDelete('tasks', id);
           await syncPinnedNotification();
-          renderCurrentBoxTasks();
-          renderBadges();
+          await renderCurrentBoxTasks();
+          await renderBadges();
           showToast(t('toastTaskDeleted'));
         }
       });
