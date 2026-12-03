@@ -29,14 +29,17 @@
       --accent: #a855f7;
       --accent-soft: rgba(168, 85, 247, 0.16);
       --box1: #f7c96e;
-      --box1-rim: rgba(247, 201, 110, 0.3);
-      --box1-glow: rgba(247, 201, 110, 0.1);
-      --box2: #a855f7;
-      --box2-rim: rgba(168, 85, 247, 0.34);
-      --box2-glow: rgba(168, 85, 247, 0.12);
-      --box3: #5ec4ff;
-      --box3-rim: rgba(94, 196, 255, 0.3);
-      --box3-glow: rgba(94, 196, 255, 0.1);
+      --box1-rim: rgba(247, 201, 110, 0.32);
+      --box1-glow: rgba(247, 201, 110, 0.11);
+      --box2: #5eead4;
+      --box2-rim: rgba(94, 234, 212, 0.32);
+      --box2-glow: rgba(94, 234, 212, 0.11);
+      --box3: #a855f7;
+      --box3-rim: rgba(168, 85, 247, 0.36);
+      --box3-glow: rgba(168, 85, 247, 0.13);
+      --box4: #4f86f7;
+      --box4-rim: rgba(79, 134, 247, 0.36);
+      --box4-glow: rgba(79, 134, 247, 0.13);
       --danger: #ef4444;
       --purge-soft: rgba(248, 113, 113, 0.12);
       --purge-border: rgba(248, 113, 113, 0.28);
@@ -60,12 +63,15 @@
       --box1: #c2410c;
       --box1-rim: rgba(194, 65, 12, 0.52);
       --box1-glow: rgba(194, 65, 12, 0.16);
-      --box2: #6d28d9;
-      --box2-rim: rgba(109, 40, 217, 0.52);
-      --box2-glow: rgba(109, 40, 217, 0.16);
-      --box3: #0369a1;
-      --box3-rim: rgba(3, 105, 161, 0.52);
-      --box3-glow: rgba(3, 105, 161, 0.16);
+      --box2: #0f766e;
+      --box2-rim: rgba(15, 118, 110, 0.52);
+      --box2-glow: rgba(15, 118, 110, 0.16);
+      --box3: #6d28d9;
+      --box3-rim: rgba(109, 40, 217, 0.52);
+      --box3-glow: rgba(109, 40, 217, 0.16);
+      --box4: #1d4ed8;
+      --box4-rim: rgba(29, 78, 216, 0.52);
+      --box4-glow: rgba(29, 78, 216, 0.16);
       --purge-soft: rgba(220, 38, 38, 0.09);
       --purge-border: rgba(220, 38, 38, 0.24);
       --purge-text: #dc2626;
@@ -4723,14 +4729,12 @@
 
     const CAT_COLORS = ['#f7c96e', '#a855f7', '#5ec4ff', '#10b981', '#f43f7e', '#fb923c', '#818cf8'];
 
-    // رنگ‌بندی و آیکون‌های اصیل برنامه بر اساس بازه ساعتی (هماهنگ با تم تیره و تم روشن)
+    // 4 فاز نوری روز: صبح (طلایی)، ظهر/بعدازظهر (فیروزه‌ای شفاف)، عصر (بنفش برند)، شب (آبی تیره)
     const AUTO_TIME_PALETTES = [
-      // صبح تا ظهر (05:00 تا 15:00): طلایی در تاریک / نارنجی گرم در روشن + خورشید کامل
-      { id: 'morning', minHour: 5,  maxHour: 15, colorVar: 'var(--box1)', rimVar: 'var(--box1-rim)', glowVar: 'var(--box1-glow)', iconType: 'sun' },
-      // عصر تا شب (15:00 تا 21:00): بنفش در هر دو تم + نیم‌خورشید غروب
-      { id: 'evening', minHour: 15, maxHour: 21, colorVar: 'var(--box2)', rimVar: 'var(--box2-rim)', glowVar: 'var(--box2-glow)', iconType: 'halfsun' },
-      // شب و نیمه‌شب (21:00 تا 05:00): آبی آسمانی در هر دو تم + ماه
-      { id: 'night',   minHour: 21, maxHour: 29, colorVar: 'var(--box3)', rimVar: 'var(--box3-rim)', glowVar: 'var(--box3-glow)', iconType: 'moon' }
+      { id: 'morning',   minHour: 5,  maxHour: 12, colorVar: 'var(--box1)', rimVar: 'var(--box1-rim)', glowVar: 'var(--box1-glow)', iconType: 'sun' },
+      { id: 'afternoon', minHour: 12, maxHour: 17, colorVar: 'var(--box2)', rimVar: 'var(--box2-rim)', glowVar: 'var(--box2-glow)', iconType: 'sun' },
+      { id: 'evening',   minHour: 17, maxHour: 21, colorVar: 'var(--box3)', rimVar: 'var(--box3-rim)', glowVar: 'var(--box3-glow)', iconType: 'halfsun' },
+      { id: 'night',     minHour: 21, maxHour: 29, colorVar: 'var(--box4)', rimVar: 'var(--box4-rim)', glowVar: 'var(--box4-glow)', iconType: 'moon' }
     ];
 
     const DEFAULT_BOX_CONFIG = [
@@ -4751,9 +4755,31 @@
 
     function getAutoPaletteForHour(startHour) {
       const h = ((startHour % 24) + 24) % 24;
-      if (h >= 5 && h < 15) return AUTO_TIME_PALETTES[0];
-      if (h >= 15 && h < 21) return AUTO_TIME_PALETTES[1];
-      return AUTO_TIME_PALETTES[2];
+      if (h >= 5 && h < 12) return AUTO_TIME_PALETTES[0];
+      if (h >= 12 && h < 17) return AUTO_TIME_PALETTES[1];
+      if (h >= 17 && h < 21) return AUTO_TIME_PALETTES[2];
+      return AUTO_TIME_PALETTES[3];
+    }
+
+    function updateTimelineRailGradient(dateObj = new Date()) {
+      const rail = document.querySelector('#home-boxes-stage .timeline-rail');
+      if (!rail) return;
+      const count = activeBoxConfig.length;
+      if (count === 0) {
+        rail.style.background = 'transparent';
+        return;
+      }
+      const allActiveInTour = Boolean(spotlightPhase);
+      const stops = ['transparent 0%'];
+      activeBoxConfig.forEach((cfg, idx) => {
+        const vis = resolveBoxVisuals(cfg);
+        const locked = allActiveInTour ? false : getBoxLockState(cfg.id, dateObj).locked;
+        const pct = count === 1 ? 50 : Math.round(16 + (idx / (count - 1)) * 68);
+        const alphaPct = locked ? 26 : 62;
+        stops.push(`color-mix(in srgb, ${vis.hex} ${alphaPct}%, transparent) ${pct}%`);
+      });
+      stops.push('transparent 100%');
+      rail.style.background = `linear-gradient(180deg, ${stops.join(', ')})`;
     }
 
     function resolveBoxVisuals(cfg) {
@@ -4834,6 +4860,7 @@
           </div>
         `;
       }).join('');
+      updateTimelineRailGradient();
     }
 
     function openConfirmModal({ title, desc, okText, cancelText, onConfirm }) {
@@ -5957,6 +5984,7 @@
         const locked = allActiveInTour ? false : getBoxLockState(cfg.id, dateObj).locked;
         row.classList.toggle('inactive-window', locked);
       });
+      updateTimelineRailGradient(dateObj);
     }
 
     async function renderBadges() {
