@@ -6049,33 +6049,44 @@
         return;
       }
 
+      const cfg = activeBoxConfig.find(x => x.id === currentBoxId);
+      const boxExpired = cfg ? (new Date().getHours() >= Number(cfg.endHour)) : false;
+
       listEl.innerHTML = tasks.map(task => {
         const cats = getTaskCatIds(task).map(id => catMap[id]).filter(Boolean);
+        const delIconSvg = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>';
+        let actionsHtml = '';
+        if (!locked) {
+          actionsHtml = `
+            <div class="task-actions">
+              <button type="button" class="del-btn" onclick="event.stopPropagation(); openEditTaskModal(${task.id})" aria-label="Edit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              </button>
+              <button type="button" class="del-btn" onclick="event.stopPropagation(); requestDeleteTask(${task.id})" aria-label="Delete">
+                ${delIconSvg}
+              </button>
+            </div>
+          `;
+        } else if (boxExpired) {
+          actionsHtml = `
+            <div class="task-actions">
+              <button type="button" class="del-btn" style="color: var(--danger); opacity: 1;" onclick="event.stopPropagation(); requestDeleteTask(${task.id})" aria-label="Delete">
+                ${delIconSvg}
+              </button>
+            </div>
+          `;
+        }
+
         return `
           <li class="task-item ${task.done ? 'done' : ''}" data-task-id="${task.id}">
-            <button class="check-btn" onclick="toggleTask(${task.id}, ${!task.done})" aria-label="Check">
+            <button type="button" class="check-btn" onclick="toggleTask(${task.id}, ${!task.done})" aria-label="Check">
               ${task.done ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
             </button>
             <div class="task-content" onclick="toggleTask(${task.id}, ${!task.done})">
               <span class="task-text">${task.pinned ? '<span class="task-pin-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3a1 1 0 0 1 .71.29l4 4a1 1 0 0 1-.42 1.66l-3.79 1.08-3.09 3.09 1.3 4.54a1 1 0 0 1-1.67.97L9.5 15.09 4.71 19.88a1 1 0 0 1-1.42-1.42l4.79-4.79-3.54-3.54a1 1 0 0 1 .97-1.67l4.54 1.3 3.09-3.09 1.08-3.79A1 1 0 0 1 16 3z"/></svg></span>' : ''}${escapeHtml(task.text)}</span>
               ${cats.length ? `<div class="task-cat-tags">${cats.map(c => `<span class="task-cat-tag" style="color:${c.color}">${escapeHtml(c.name)}</span>`).join('')}</div>` : ''}
             </div>
-            ${!locked ? `
-              <div class="task-actions">
-                <button class="del-btn" onclick="event.stopPropagation(); openEditTaskModal(${task.id})" aria-label="Edit">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
-                </button>
-                <button class="del-btn" onclick="event.stopPropagation(); requestDeleteTask(${task.id})" aria-label="Delete">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
-                </button>
-              </div>
-            ` : (isBoxExpired(currentBoxId) ? `
-              <div class="task-actions">
-                <button class="del-btn" style="color: var(--danger); opacity: 1;" onclick="event.stopPropagation(); requestDeleteTask(${task.id})" aria-label="Delete">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
-                </button>
-              </div>
-            ` : '')}
+            ${actionsHtml}
           </li>
         `;
       }).join('');
@@ -6522,8 +6533,11 @@
             return;
           }
           if (!task.archived) {
-            const st = getBoxLockState(task.box);
-            if (st.locked && !isBoxExpired(task.box)) {
+            const cfg = activeBoxConfig.find(x => x.id === task.box);
+            const curH = new Date().getHours();
+            const expired = cfg ? (curH >= cfg.endHour) : false;
+            const notStarted = cfg ? (curH < cfg.startHour) : false;
+            if (notStarted && !expired) {
               await renderCurrentBoxTasks();
               return;
             }
