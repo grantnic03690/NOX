@@ -4821,7 +4821,11 @@
     function isBoxExpired(boxId, dateObj = new Date()) {
       const cfg = activeBoxConfig.find(x => x.id === boxId);
       if (!cfg) return false;
-      return dateObj.getHours() >= cfg.endHour;
+      const h = dateObj.getHours();
+      if (h >= cfg.endHour) return true;
+      // بازه 00:00 تا 02:00 قبل از ریست روزانه: باکس‌های روز/عصر/شبِ همین روزِ NOX قبلاً تموم شده‌اند
+      if (h < 2 && cfg.endHour <= 24 && cfg.startHour >= 4) return true;
+      return false;
     }
 
     function getBoxLockState(boxId, dateObj = new Date()) {
@@ -6049,8 +6053,11 @@
         return;
       }
 
-      const cfg = activeBoxConfig.find(x => x.id === currentBoxId);
-      const boxExpired = cfg ? (new Date().getHours() >= Number(cfg.endHour)) : false;
+      const curIdx = activeBoxConfig.findIndex(x => x.id === currentBoxId);
+      const cfg = curIdx >= 0 ? activeBoxConfig[curIdx] : null;
+      const curH = new Date().getHours();
+      const laterBoxIsActiveOrDone = activeBoxConfig.slice(curIdx + 1).some(b => curH >= b.startHour);
+      const boxExpired = isBoxExpired(currentBoxId) || laterBoxIsActiveOrDone;
 
       listEl.innerHTML = tasks.map(task => {
         const cats = getTaskCatIds(task).map(id => catMap[id]).filter(Boolean);
@@ -6533,11 +6540,11 @@
             return;
           }
           if (!task.archived) {
-            const cfg = activeBoxConfig.find(x => x.id === task.box);
+            const tIdx = activeBoxConfig.findIndex(x => x.id === task.box);
             const curH = new Date().getHours();
-            const expired = cfg ? (curH >= cfg.endHour) : false;
-            const notStarted = cfg ? (curH < cfg.startHour) : false;
-            if (notStarted && !expired) {
+            const laterActive = tIdx >= 0 && activeBoxConfig.slice(tIdx + 1).some(b => curH >= b.startHour);
+            const st = getBoxLockState(task.box);
+            if (st.locked && !isBoxExpired(task.box) && !laterActive) {
               await renderCurrentBoxTasks();
               return;
             }
