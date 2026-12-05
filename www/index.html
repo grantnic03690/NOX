@@ -724,7 +724,7 @@
       to { opacity: 1; transform: translate3d(0, 0, 0); }
     }
 
-    /* اسلات نگه‌دارنده تایم‌لاین و باکس‌ها (همیشه مرکز عمودیِ فضای بین تیتر و نوار پایین) */
+    /* اسلات نگه‌دارنده باکس‌ها */
     #boxes-stage-slot {
       margin: auto 0;
       width: 100%;
@@ -737,35 +737,25 @@
     .boxes-stage {
       position: relative;
       direction: ltr;
-      padding: 14px 34px 18px 22px;
+      padding: 12px 20px 18px;
       border-radius: 28px;
     }
 
     body.tour-boxes-mode .boxes-stage {
-      padding: 6px 34px 10px 22px;
+      padding: 6px 20px 10px;
     }
 
-    .timeline-rail {
-      position: absolute;
-      top: 0;
-      bottom: 4px;
-      right: 17px;
-      width: 1px;
-      background: linear-gradient(
-        180deg,
-        transparent 0%,
-        rgba(247, 201, 110, 0.42) 18%,
-        rgba(168, 85, 247, 0.5) 50%,
-        rgba(94, 196, 255, 0.42) 82%,
-        transparent 100%
-      );
-      pointer-events: none;
+    .timeline-rail,
+    .timeline-node,
+    .box-now-dot,
+    .box-sep {
+      display: none !important;
     }
 
     .boxes-container {
       display: flex;
       flex-direction: column;
-      gap: 17px;
+      gap: 16px;
     }
 
     body.tour-boxes-mode .boxes-container {
@@ -780,117 +770,58 @@
       position: relative;
     }
 
-    .timeline-node {
-      position: absolute;
-      right: -21px;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 8.5px;
-      height: 8.5px;
-      border-radius: 50%;
-      background: var(--box-color);
-      pointer-events: none;
-      transition: opacity 0.2s ease-out;
-    }
-
-    .box-row:not(.inactive-window) .timeline-node {
-      box-shadow: 0 0 0 4px var(--box-glow);
-    }
-
-    .box-row:not(.inactive-window) .box-card {
-      border-color: var(--box-rim);
-    }
-
-    .box-now-dot {
-      display: none;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: var(--box-color);
-      flex-shrink: 0;
-      margin-right: 6px;
-    }
-
-    [dir="ltr"] .box-now-dot {
-      margin-right: 0;
-      margin-left: 6px;
-    }
-
-    .box-row:not(.inactive-window) .box-now-dot {
-      display: inline-block;
-    }
-
     .box-name-row {
       display: flex;
       align-items: center;
       margin-bottom: 1px;
     }
 
-    .box-row.inactive-window .timeline-node {
-      opacity: 0.32;
-    }
-
     .box-row.inactive-window .box-icon,
-    .box-row.inactive-window .box-badge,
+    .box-row.inactive-window .box-progress-wrap,
     .box-row.inactive-window .box-info,
-    .box-row.inactive-window .chevron-pill,
-    .box-row.inactive-window .box-sep {
-      opacity: 0.54;
+    .box-row.inactive-window .chevron-pill {
+      opacity: 0.72;
     }
 
     .box-row.inactive-window .box-card {
-      opacity: 0.76;
       border-color: var(--border);
-      border-right-color: var(--border);
       background: var(--surface);
+    }
+
+    .box-row:not(.inactive-window) .box-card {
+      border-color: var(--box-rim);
+      box-shadow: 0 0 24px -6px var(--box-glow);
     }
 
     /* در تم روشن: باکس فعال برجسته و باکس‌های غیرفعال خوانا با کنتراست متعادل */
     [data-theme="light"] .box-row:not(.inactive-window) .box-card {
       border-width: 1.4px;
       border-color: var(--box-rim);
-      border-right-width: 3px;
-      border-right-color: var(--box-color);
       background:
-        radial-gradient(circle at 90% 50%, var(--box-glow) 0%, transparent 52%),
+        radial-gradient(circle at 82% 50%, var(--box-glow) 0%, transparent 56%),
         #fffdf9;
     }
 
-    [data-theme="light"] .box-row.inactive-window .timeline-node {
-      opacity: 0.4;
-    }
-
-    [data-theme="light"] .box-row.inactive-window .box-icon,
-    [data-theme="light"] .box-row.inactive-window .box-badge,
-    [data-theme="light"] .box-row.inactive-window .box-info,
-    [data-theme="light"] .box-row.inactive-window .chevron-pill,
-    [data-theme="light"] .box-row.inactive-window .box-sep {
-      opacity: 0.62;
-    }
-
     [data-theme="light"] .box-row.inactive-window .box-card {
-      opacity: 0.8;
-      background: rgba(255, 253, 249, 0.82);
+      background: rgba(255, 253, 249, 0.85);
       border-color: rgba(28, 25, 23, 0.11);
-      border-right-color: rgba(28, 25, 23, 0.11);
     }
 
     .box-card {
       position: relative;
       direction: ltr;
       background:
-        radial-gradient(circle at 92% 50%, var(--box-glow) 0%, transparent 36%),
+        radial-gradient(circle at 82% 50%, var(--box-glow) 0%, transparent 45%),
         var(--surface);
       border: 1px solid var(--border);
-      border-right-color: var(--box-rim);
       border-radius: 999px;
-      padding: 16px 20px 16px 14px;
+      padding: 16px 22px 16px 15px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.1s ease-out;
+      transition: transform 0.1s ease-out, border-color 0.2s ease-out;
     }
 
     .box-card:active {
@@ -900,14 +831,15 @@
     .box-left {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 14px;
+      min-width: 0;
     }
 
     .chevron-pill {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.035);
+      background: rgba(255, 255, 255, 0.04);
       color: var(--text-muted);
       display: flex;
       align-items: center;
@@ -919,19 +851,40 @@
       background: rgba(20, 22, 34, 0.055);
     }
 
-    .box-badge {
-      font-size: 0.7rem;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 99px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid var(--border);
-      color: var(--box-color);
-      display: none;
+    .box-progress-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      min-width: 66px;
     }
 
-    .box-badge.show {
+    .box-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      line-height: 1.1;
       display: inline-block;
+    }
+
+    .box-progress-track {
+      width: 64px;
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.1);
+      overflow: hidden;
+    }
+
+    [data-theme="light"] .box-progress-track {
+      background: rgba(28, 25, 23, 0.12);
+    }
+
+    .box-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: var(--box-color);
+      transition: width 0.28s var(--ease-fast);
     }
 
     .box-right {
@@ -946,7 +899,7 @@
     }
 
     .box-name {
-      font-size: 1.04rem;
+      font-size: 1.06rem;
       font-weight: 700;
       margin-bottom: 1px;
     }
@@ -956,20 +909,9 @@
       color: var(--text-muted);
     }
 
-    .box-sep {
-      width: 1px;
-      height: 30px;
-      background: rgba(255, 255, 255, 0.06);
-      flex-shrink: 0;
-    }
-
-    [data-theme="light"] .box-sep {
-      background: rgba(20, 22, 34, 0.09);
-    }
-
     .box-icon {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -4848,20 +4790,23 @@
         const title = names[idx] || meta.title;
         return `
           <div class="box-row" id="box-row-${cfg.id}" style="--box-color: ${meta.colorVar};">
-            <span class="timeline-node"></span>
             <div class="box-card" style="--box-color: ${meta.colorVar}; --box-rim: ${meta.rimVar}; --box-glow: ${meta.glowVar};" onclick="openBox('${cfg.id}')">
               <div class="box-left">
                 <div class="chevron-pill">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
                 </div>
-                <span class="box-badge" id="badge-${cfg.id}"></span>
+                <div class="box-progress-wrap">
+                  <span class="box-badge" id="badge-${cfg.id}">${fmtNum(0)}/${fmtNum(0)}</span>
+                  <div class="box-progress-track">
+                    <div class="box-progress-fill" id="progress-fill-${cfg.id}" style="width: 0%;"></div>
+                  </div>
+                </div>
               </div>
               <div class="box-right">
                 <div class="box-info">
-                  <div class="box-name-row"><div class="box-name">${escapeHtml(title)}</div><span class="box-now-dot"></span></div>
+                  <div class="box-name-row"><div class="box-name">${escapeHtml(title)}</div></div>
                   <div class="box-time">${escapeHtml(meta.time)}</div>
                 </div>
-                <span class="box-sep"></span>
                 <div class="box-icon">${meta.icon}</div>
               </div>
             </div>
@@ -4949,7 +4894,22 @@
       return currentLang === 'fa' ? 'fa-IR' : 'en-US';
     }
 
+    function formatNumericJalaliDate(dateObj) {
+      const d = new Date(dateObj);
+      const j = gregorianToJalali(d.getFullYear(), d.getMonth() + 1, d.getDate());
+      const mm = String(j.jm).padStart(2, '0');
+      const dd = String(j.jd).padStart(2, '0');
+      return toFaNum(`${j.jy}/${mm}/${dd}`);
+    }
+
     function formatLocalDate(dateObj) {
+      if (currentLang === 'fa') {
+        return formatNumericJalaliDate(dateObj);
+      }
+      return DATE_FORMATTERS.enFullDate.format(dateObj);
+    }
+
+    function formatReadableDate(dateObj) {
       return (currentLang === 'fa' ? DATE_FORMATTERS.faFullDate : DATE_FORMATTERS.enFullDate).format(dateObj);
     }
 
@@ -5161,7 +5121,7 @@
           const note = await dbGet('notes', editingNoteId);
           if (note) await renderNoteReadonlyView(note);
         } else {
-          document.getElementById('editor-note-date').textContent = formatLocalDate(new Date());
+          document.getElementById('editor-note-date').textContent = formatReadableDate(new Date());
         }
       }
     }
@@ -6006,12 +5966,14 @@
         const list = tasks.filter(tsk => tsk.box === cfg.id);
         const done = list.filter(tsk => tsk.done).length;
         const badge = document.getElementById('badge-' + cfg.id);
-        if (!badge) return;
-        if (list.length > 0) {
+        const fill = document.getElementById('progress-fill-' + cfg.id);
+        if (badge) {
           badge.textContent = `${fmtNum(done)}/${fmtNum(list.length)}`;
           badge.classList.add('show');
-        } else {
-          badge.classList.remove('show');
+        }
+        if (fill) {
+          const pct = list.length > 0 ? Math.round((done / list.length) * 100) : 0;
+          fill.style.width = `${pct}%`;
         }
       });
     }
@@ -6662,7 +6624,7 @@
       }
 
       container.innerHTML = filtered.map(note => {
-        const dateStr = formatLocalDate(new Date(note.createdAt));
+        const dateStr = formatReadableDate(new Date(note.createdAt));
         const cat = note.categoryId ? catMap[note.categoryId] : null;
         const hasTitle = note.title && note.title.trim().length > 0;
 
@@ -6715,7 +6677,7 @@
       const hasTitle = note.title && note.title.trim().length > 0;
       titleEl.textContent = hasTitle ? note.title : t('untitledNote');
       bodyEl.textContent = note.text || '';
-      dateEl.textContent = formatLocalDate(new Date(note.createdAt));
+      dateEl.textContent = formatReadableDate(new Date(note.createdAt));
 
       if (note.categoryId) {
         const cat = await dbGet('noteCategories', note.categoryId);
@@ -6766,7 +6728,7 @@
         titleInput.value = note.title || '';
         bodyInput.value = note.text || '';
         editorNoteCatId = note.categoryId || null;
-        dateEl.textContent = formatLocalDate(new Date(note.createdAt));
+        dateEl.textContent = formatReadableDate(new Date(note.createdAt));
         delBtn.style.display = 'flex';
         await renderNoteReadonlyView(note);
         await updateEditorCatTriggerUI();
