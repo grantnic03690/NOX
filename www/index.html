@@ -2521,22 +2521,26 @@
       top: 0;
       right: 0;
       height: 100%;
-      width: 294px;
-      max-width: 85vw;
-      background: #0a0a12;
+      width: 250px;
+      max-width: 72vw;
+      background: rgba(10, 10, 18, 0.8);
       border-left: 1px solid var(--border);
       transform: translate3d(100%, 0, 0);
       transition: transform 0.26s var(--ease-fast);
       z-index: 60;
       display: flex;
       flex-direction: column;
-      padding: 22px 16px;
+      padding: 22px 14px;
       overflow-y: auto;
       will-change: transform;
     }
 
     [data-theme="light"] .drawer {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.8);
+    }
+
+    .drawer > * {
+      opacity: 1;
     }
 
     .drawer.open {
