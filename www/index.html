@@ -835,14 +835,15 @@
       position: relative;
       direction: ltr;
       background:
-        radial-gradient(circle at 82% 50%, var(--box-glow) 0%, transparent 45%),
+        radial-gradient(circle at 85% 50%, var(--box-glow) 0%, transparent 48%),
         var(--surface);
       border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 16px 22px 16px 15px;
+      border-radius: 22px;
+      padding: 15px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
       cursor: pointer;
       overflow: hidden;
       transition: transform 0.1s ease-out, border-color 0.2s ease-out, box-shadow 0.2s ease-out;
@@ -880,22 +881,23 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 6px;
-      min-width: 66px;
+      min-width: 74px;
     }
 
     .box-badge {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
-      color: var(--text-muted);
-      line-height: 1.1;
+      color: var(--text);
+      opacity: 0.86;
+      line-height: 1.15;
       display: inline-block;
     }
 
     .box-progress-track {
-      width: 64px;
-      height: 4px;
+      width: 72px;
+      height: 5px;
       border-radius: 99px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(255, 255, 255, 0.09);
       overflow: hidden;
     }
 
@@ -1414,12 +1416,12 @@
 
     .note-card {
       content-visibility: auto;
-      contain-intrinsic-size: 110px;
+      contain-intrinsic-size: 106px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 15px 16px;
-      margin-bottom: 11px;
+      border-radius: 18px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
       cursor: pointer;
     }
 
@@ -1550,8 +1552,7 @@
       top: 0;
       z-index: 25;
       background: color-mix(in srgb, var(--bg) 88%, transparent);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+
     }
 
     .note-editor-page {
@@ -1717,25 +1718,34 @@
     /* دسته‌بندی‌ها و صفحه‌بندی */
     .quick-cat-row {
       display: flex;
-      gap: 10px;
+      align-items: center;
+      gap: 8px;
       margin-bottom: 14px;
+    }
+
+    .quick-cat-row .btn-small {
+      height: 44px;
+      padding: 0 14px;
+      border-radius: 14px;
+      font-size: 0.8rem;
+      font-weight: 600;
     }
 
     .cat-folder-list {
       display: flex;
       flex-direction: column;
-      gap: 10px;
+      gap: 8px;
     }
 
     .cat-folder-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 14px 16px;
+      border-radius: 16px;
+      padding: 11px 14px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       cursor: pointer;
     }
 
@@ -1753,13 +1763,13 @@
     .cat-folder-right {
       display: flex;
       align-items: center;
-      gap: 11px;
+      gap: 10px;
       min-width: 0;
       flex: 1;
     }
 
     .cat-folder-name {
-      font-size: 0.94rem;
+      font-size: 0.9rem;
       font-weight: 700;
       word-break: break-word;
     }
@@ -1772,9 +1782,18 @@
     }
 
     .cat-folder-count {
-      font-size: 0.74rem;
+      font-size: 0.69rem;
+      font-weight: 600;
       color: var(--text-muted);
-      margin-left: 2px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      line-height: 1.4;
+    }
+
+    [data-theme="light"] .cat-folder-count {
+      background: var(--surface-2);
     }
 
     /* فضای اختصاصی داخل هر دسته‌بندی: مینیمال، تمیز و متفاوت از صفحه لیست دسته‌ها */
@@ -2035,9 +2054,9 @@
     .cat-stat-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 16px;
-      margin-bottom: 14px;
+      border-radius: 18px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
     }
 
     .cat-stat-head {
@@ -2465,14 +2484,15 @@
       background: none;
       border: none;
       color: var(--text-muted);
-      padding: 15px 10px;
+      height: 50px;
+      padding: 0 12px;
       display: flex;
       flex-direction: row;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 8px;
       font-family: inherit;
-      font-size: 0.87rem;
+      font-size: 0.85rem;
       font-weight: 600;
       cursor: pointer;
       border-radius: 999px;
@@ -2502,12 +2522,16 @@
     .drawer-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.82);
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       transition: opacity 0.2s linear, visibility 0.2s linear;
       z-index: 50;
+    }
+
+    [data-theme="light"] .drawer-backdrop {
+      background: rgba(15, 17, 26, 0.68);
     }
 
     .drawer-backdrop.open {
@@ -2521,22 +2545,22 @@
       top: 0;
       right: 0;
       height: 100%;
-      width: 250px;
-      max-width: 72vw;
-      background: rgba(10, 10, 18, 0.8);
+      width: 268px;
+      max-width: 78vw;
+      background: rgba(9, 9, 16, 0.97);
       border-left: 1px solid var(--border);
       transform: translate3d(100%, 0, 0);
       transition: transform 0.26s var(--ease-fast);
       z-index: 60;
       display: flex;
       flex-direction: column;
-      padding: 22px 14px;
+      padding: 22px 15px 18px;
       overflow-y: auto;
       will-change: transform;
     }
 
     [data-theme="light"] .drawer {
-      background: rgba(255, 255, 255, 0.8);
+      background: rgba(255, 253, 249, 0.97);
     }
 
     .drawer > * {
@@ -2552,36 +2576,37 @@
       justify-content: space-between;
       align-items: center;
       padding-bottom: 14px;
-      margin-bottom: 16px;
+      margin-bottom: 18px;
       border-bottom: 1px solid var(--border);
     }
 
     .drawer-header h2 {
       font-size: 1rem;
-      letter-spacing: 0.4px;
+      font-weight: 700;
+      letter-spacing: 0.6px;
     }
 
     .drawer-item {
       width: 100%;
-      background: rgba(255, 255, 255, 0.04);
+      background: rgba(255, 255, 255, 0.03);
       border: 1px solid var(--border);
       color: var(--text);
-      padding: 13px 14px;
-      border-radius: 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
       font-family: inherit;
-      font-size: 0.87rem;
+      font-size: 0.86rem;
       font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       text-align: right;
     }
 
     [data-theme="light"] .drawer-item {
-      background: var(--surface-2);
+      background: rgba(242, 236, 226, 0.72);
     }
 
     .drawer-item-right {
@@ -2742,20 +2767,26 @@
 
     .drawer-purge-btn {
       width: 100%;
-      background: var(--purge-soft);
-      border: 1px solid var(--purge-border);
-      color: var(--purge-text);
-      padding: 11px 12px;
+      background: rgba(224, 112, 112, 0.08);
+      border: 1px solid rgba(224, 112, 112, 0.22);
+      color: #d48282;
+      padding: 12px 14px;
       border-radius: 14px;
       font-family: inherit;
-      font-size: 0.8rem;
-      font-weight: 700;
+      font-size: 0.82rem;
+      font-weight: 600;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      margin-top: 4px;
+      gap: 7px;
+      margin-top: 6px;
+    }
+
+    [data-theme="light"] .drawer-purge-btn {
+      background: rgba(185, 74, 74, 0.07);
+      border-color: rgba(185, 74, 74, 0.2);
+      color: #a84444;
     }
 
     .drawer-purge-btn:active {
@@ -2763,9 +2794,10 @@
     }
 
     .drawer-footer {
-      padding-top: 12px;
+      margin-top: auto;
+      padding-top: 16px;
       border-top: 1px solid var(--border);
-      font-size: 0.74rem;
+      font-size: 0.72rem;
       color: var(--text-muted);
       text-align: center;
     }
@@ -3215,6 +3247,28 @@
       opacity: 0.75;
     }
 
+
+    @media (max-width: 375px) {
+      .boxes-stage {
+        padding: 10px 14px 12px;
+      }
+      .box-card {
+        padding: 13px 14px;
+        gap: 8px;
+      }
+      .box-progress-wrap {
+        min-width: 60px;
+      }
+      .box-progress-track {
+        width: 58px;
+      }
+      .box-right {
+        gap: 10px;
+      }
+      .hero-heading-row h1 {
+        font-size: 1.65rem;
+      }
+    }
   </style>
 </head>
 <body>
