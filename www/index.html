@@ -7256,9 +7256,10 @@
         }
       } else if (period === 'month') {
         if (isFa) {
-          // روز ۱ تا ۳۰ ماه جاری شمسی، از ۱ تا ۳۰ با خوانش منطقی
           const curJ = gregorianToJalali(today.getFullYear(), today.getMonth() + 1, today.getDate());
-          for (let dayNum = 1; dayNum <= 30; dayNum++) {
+          const isLeap = ((curJ.jy % 33) in { 1: 1, 5: 1, 9: 1, 13: 1, 17: 1, 22: 1, 26: 1, 30: 1 });
+          const daysInMonth = (curJ.jm <= 6) ? 31 : ((curJ.jm <= 11) ? 30 : (isLeap ? 30 : 29));
+          for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
             slots.push({
               key: `j-${curJ.jy}-${curJ.jm}-${dayNum}`,
               short: '',
@@ -7544,12 +7545,20 @@
         let defaultDate = '';
 
         if (currentStatsPeriod === 'month') {
+          const totalBoxes = slots.length;
+          const numRows = Math.max(1, Math.ceil(totalBoxes / 10));
           const cells = slots.map((s, idx) => {
             const b = bucket[s.key] || { total: 0, done: 0 };
             const hasTasks = b.total > 0;
             const pct = hasTasks ? Math.round((b.done / b.total) * 100) : 0;
             const statText = hasTasks ? t('slotStatFormat', b.done, b.total, pct) : t('noTasksSlot');
-            const bgStyle = hasTasks ? `background: ${cat.color}; opacity: ${0.28 + (pct / 100) * 0.72};` : '';
+            const rowFromBottom = Math.floor(idx / 10);
+            const colFromRight = idx % 10;
+            const cssRow = numRows - rowFromBottom;
+            const cssCol = colFromRight + 1;
+            const bgStyle = hasTasks
+              ? `grid-row: ${cssRow}; grid-column: ${cssCol}; background: ${cat.color}; opacity: ${0.28 + (pct / 100) * 0.72};`
+              : `grid-row: ${cssRow}; grid-column: ${cssCol};`;
             const isSelected = idx === selectedIdx;
             if (isSelected) {
               defaultHasTasks = hasTasks;
