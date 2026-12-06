@@ -204,7 +204,7 @@
       width: 3px;
       height: 34px;
       border-radius: 99px;
-      background: linear-gradient(180deg, #c084fc 0%, var(--accent) 100%);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 72%, #ffffff) 0%, var(--accent) 100%);
       flex-shrink: 0;
     }
 
@@ -381,7 +381,7 @@
       background:
         radial-gradient(circle at 92% 50%, var(--box-glow) 0%, transparent 36%),
         var(--surface-solid) !important;
-      outline: 1.5px solid rgba(168, 85, 247, 0.65);
+      outline: 1.5px solid color-mix(in srgb, var(--accent) 65%, transparent);
       outline-offset: 0px;
     }
 
@@ -424,7 +424,7 @@
       width: calc(100% - 40px);
       max-width: 420px;
       background: var(--surface-solid);
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
       border-radius: 26px;
       padding: 15px 18px 14px;
       z-index: 85;
@@ -538,6 +538,8 @@
 
     .wallpaper-dark {
       background-image: url('./darkperpbg.png');
+      filter: hue-rotate(var(--wallpaper-hue, 0deg)) saturate(var(--wallpaper-sat, 1));
+      transition: opacity 0.18s linear, filter 0.25s ease-out;
     }
 
     .wallpaper-light {
@@ -670,7 +672,7 @@
       width: 3px;
       height: 34px;
       border-radius: 99px;
-      background: linear-gradient(180deg, #c084fc 0%, #8b5cf6 100%);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 72%, #ffffff) 0%, var(--accent) 100%);
       flex-shrink: 0;
     }
 
@@ -1197,7 +1199,7 @@
       align-items: center;
       gap: 5px;
       background: var(--accent-soft);
-      border: 1px solid rgba(168, 85, 247, 0.35);
+      border: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
       color: var(--accent);
       padding: 6px 11px;
       border-radius: 999px;
@@ -1319,7 +1321,7 @@
 
     .search-icon-btn.active {
       color: var(--accent);
-      border-color: rgba(168, 85, 247, 0.45);
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
       background: var(--accent-soft);
     }
 
@@ -1403,7 +1405,7 @@
 
     .note-filter-chip.active {
       background: var(--accent-soft);
-      border-color: rgba(168, 85, 247, 0.45);
+      border-color: color-mix(in srgb, var(--accent) 45%, transparent);
       color: var(--accent);
     }
 
@@ -1497,8 +1499,8 @@
       height: 52px;
       padding: 0 20px;
       border-radius: 999px;
-      border: 1px solid rgba(192, 132, 252, 0.35);
-      background: linear-gradient(135deg, #a855f7 0%, #7c3aed 100%);
+      border: 1px solid color-mix(in srgb, var(--accent) 40%, #ffffff);
+      background: var(--accent);
       color: #ffffff;
       font-family: inherit;
       font-size: 0.86rem;
@@ -2200,7 +2202,7 @@
 
     .flow-summary.clickable:active {
       transform: scale(0.99);
-      border-color: rgba(168, 85, 247, 0.35);
+      border-color: color-mix(in srgb, var(--accent) 35%, transparent);
     }
 
     .flow-summary-chev {
@@ -2472,7 +2474,7 @@
       width: 76px;
       height: 2.8px;
       border-radius: 99px;
-      background: #a855f7;
+      background: var(--accent);
     }
 
     .bottom-nav[data-active="notes"] .nav-indicator {
@@ -2508,7 +2510,7 @@
     }
 
     .nav-item.active {
-      color: #a855f7;
+      color: var(--accent);
     }
 
     .task-actions {
@@ -3269,6 +3271,44 @@
         font-size: 1.65rem;
       }
     }
+
+    .accent-swatch-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+    }
+
+    .accent-swatch-list {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .accent-swatch-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      padding: 0;
+      position: relative;
+      transition: transform 0.14s ease-out, box-shadow 0.14s ease-out;
+    }
+
+    .accent-swatch-btn:active {
+      transform: scale(0.92);
+    }
+
+    .accent-swatch-btn.selected {
+      transform: scale(1.14);
+      box-shadow: 0 0 0 2px var(--surface-solid), 0 0 0 4px var(--text);
+    }
   </style>
 </head>
 <body>
@@ -3868,6 +3908,15 @@
           </div>
         </div>
 
+        <div id="settings-accent-slot">
+          <div class="drawer-divider"></div>
+          <div class="drawer-hint" id="settings-accent-label">رنگ اصلی برنامه</div>
+          <div class="accent-swatch-bar">
+            <span style="font-size: 0.84rem; font-weight: 600;" id="settings-accent-name">بنفش</span>
+            <div class="accent-swatch-list" id="accent-swatch-list"></div>
+          </div>
+        </div>
+
         <button class="drawer-item" id="settings-box-config-btn" style="display: none;" onclick="openBoxConfigPage()">
           <span class="drawer-item-right">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"></rect><rect x="14" y="3" width="7" height="7" rx="1.5"></rect><rect x="3" y="14" width="7" height="7" rx="1.5"></rect><rect x="14" y="14" width="7" height="7" rx="1.5"></rect></svg>
@@ -4322,6 +4371,8 @@
         rollingTitle: 'رولینگ تسک',
         rollingDesc: 'انتقال تسک‌های انجام‌نشده به باکس بعدی',
         langLabel: 'زبان برنامه',
+        accentLabel: 'رنگ اصلی برنامه',
+        accentNames: { purple: 'بنفش', orange: 'نارنجی', blue: 'آبی', emerald: 'سبز', rose: 'سرخابی', gold: 'طلایی' },
         dataMgmtLabel: 'مدیریت داده‌ها',
         backupBtn: 'بکاپ',
         restoreBtn: 'بازیابی',
@@ -4546,6 +4597,8 @@
         rollingTitle: 'Rolling Tasks',
         rollingDesc: 'Move unfinished tasks to the next box automatically',
         langLabel: 'Language',
+        accentLabel: 'Accent Color',
+        accentNames: { purple: 'Purple', orange: 'Orange', blue: 'Blue', emerald: 'Emerald', rose: 'Rose', gold: 'Gold' },
         dataMgmtLabel: 'Data Management',
         backupBtn: 'Backup',
         restoreBtn: 'Restore',
@@ -5134,6 +5187,9 @@
       document.getElementById('settings-rolling-title').textContent = t('rollingTitle');
       document.getElementById('settings-rolling-desc').textContent = t('rollingDesc');
       document.getElementById('settings-lang-label').textContent = t('langLabel');
+      const accLbl = document.getElementById('settings-accent-label');
+      if (accLbl) accLbl.textContent = t('accentLabel');
+      renderAccentSwatches();
       document.getElementById('settings-data-label').textContent = t('dataMgmtLabel');
       document.getElementById('settings-backup-btn').lastChild.textContent = ' ' + t('backupBtn');
       document.getElementById('settings-restore-btn').lastChild.textContent = ' ' + t('restoreBtn');
@@ -5648,11 +5704,13 @@
           }
         }
 
-        const [savedTheme, savedRolling, savedLang] = await Promise.all([
+        const [savedTheme, savedRolling, savedLang, savedAccent] = await Promise.all([
           dbGet('settings', 'theme'),
           dbGet('settings', 'rollingTasks'),
-          dbGet('settings', 'language')
+          dbGet('settings', 'language'),
+          dbGet('settings', 'accentColor')
         ]);
+        if (savedAccent && savedAccent.value) currentAccent = savedAccent.value;
         if (savedLang && savedLang.value) applyLanguageUI(savedLang.value);
         if (savedTheme && savedTheme.value) applyThemeUI(savedTheme.value);
         rollingTasksEnabled = !!(savedRolling && savedRolling.value === true);
@@ -5911,6 +5969,49 @@
       if (e.key === 'Escape') handleBackAction();
     });
 
+    const ACCENT_PRESETS = {
+      purple:  { dark: '#a855f7', light: '#7c3aed', hue: '0deg',    sat: '1' },
+      orange:  { dark: '#f97316', light: '#ea580c', hue: '115deg',  sat: '1.15' },
+      blue:    { dark: '#3b82f6', light: '#2563eb', hue: '-52deg',  sat: '1.08' },
+      emerald: { dark: '#10b981', light: '#059669', hue: '-122deg', sat: '1.02' },
+      rose:    { dark: '#f43f5e', light: '#e11d48', hue: '68deg',   sat: '1.12' },
+      gold:    { dark: '#eab308', light: '#ca8a04', hue: '142deg',  sat: '1.05' }
+    };
+    let currentAccent = 'purple';
+
+    function renderAccentSwatches() {
+      const listEl = document.getElementById('accent-swatch-list');
+      const nameEl = document.getElementById('settings-accent-name');
+      const names = t('accentNames') || {};
+      if (nameEl) nameEl.textContent = names[currentAccent] || currentAccent;
+      if (!listEl) return;
+      const isLight = getStoredThemeSync() === 'light';
+      listEl.innerHTML = Object.entries(ACCENT_PRESETS).map(([key, cfg]) => {
+        const swatchHex = isLight ? cfg.light : cfg.dark;
+        const selected = key === currentAccent ? 'selected' : '';
+        return `<button type="button" class="accent-swatch-btn ${selected}" style="background:${swatchHex};" onclick="setAccentColor('${key}')" aria-label="${escapeHtml(names[key] || key)}"></button>`;
+      }).join('');
+    }
+
+    function applyAccentUI(accentKey, themeOverride) {
+      const safeKey = ACCENT_PRESETS[accentKey] ? accentKey : 'purple';
+      currentAccent = safeKey;
+      const preset = ACCENT_PRESETS[safeKey];
+      const activeTheme = themeOverride || getStoredThemeSync();
+      const hex = activeTheme === 'light' ? preset.light : preset.dark;
+      const root = document.documentElement;
+      root.style.setProperty('--accent', hex);
+      root.style.setProperty('--accent-soft', `color-mix(in srgb, ${hex} 16%, transparent)`);
+      root.style.setProperty('--wallpaper-hue', preset.hue);
+      root.style.setProperty('--wallpaper-sat', preset.sat);
+      renderAccentSwatches();
+    }
+
+    async function setAccentColor(accentKey) {
+      applyAccentUI(accentKey);
+      await dbPut('settings', { key: 'accentColor', value: currentAccent });
+    }
+
     function normalizeTheme(theme) {
       return theme === 'light' ? 'light' : 'dark';
     }
@@ -5921,6 +6022,7 @@
       document.querySelectorAll('#theme-accordion .theme-btn').forEach(btn => {
         btn.classList.toggle('selected', btn.dataset.setTheme === safeTheme);
       });
+      applyAccentUI(currentAccent, safeTheme);
     }
 
     async function setTheme(theme) {
@@ -7782,13 +7884,14 @@
       setupHardwareBackButton();
       await initDB();
 
-      const [savedTheme, savedRolling, onboardingFlag, savedLang, savedAdv, savedBoxCfg] = await Promise.all([
+      const [savedTheme, savedRolling, onboardingFlag, savedLang, savedAdv, savedBoxCfg, savedAccent] = await Promise.all([
         dbGet('settings', 'theme'),
         dbGet('settings', 'rollingTasks'),
         dbGet('settings', 'onboardingDone'),
         dbGet('settings', 'language'),
         dbGet('settings', 'advancedMode'),
-        dbGet('settings', 'boxConfig')
+        dbGet('settings', 'boxConfig'),
+        dbGet('settings', 'accentColor')
       ]);
 
       rollingTasksEnabled = !!(savedRolling && savedRolling.value === true);
@@ -7813,6 +7916,7 @@
 
       const initialTheme = savedTheme && savedTheme.value ? normalizeTheme(savedTheme.value) : 'dark';
       selectedOnboardingTheme = initialTheme;
+      if (savedAccent && savedAccent.value) currentAccent = savedAccent.value;
       applyThemeUI(initialTheme);
 
       const isFirstTime = !(onboardingFlag && onboardingFlag.value === true) && !(savedTheme && savedTheme.value);
