@@ -538,12 +538,14 @@
 
     .wallpaper-dark {
       background-image: url('./darkperpbg.png');
-      filter: hue-rotate(var(--wallpaper-hue, 0deg)) saturate(var(--wallpaper-sat, 1));
+      filter: hue-rotate(var(--wallpaper-hue, 0deg)) saturate(var(--wallpaper-sat, 0.95));
       transition: opacity 0.18s linear, filter 0.25s ease-out;
     }
 
     .wallpaper-light {
       background-image: url('./lightwarmbg.png');
+      filter: hue-rotate(var(--wallpaper-hue, 0deg)) saturate(var(--wallpaper-sat, 0.92));
+      transition: opacity 0.18s linear, filter 0.25s ease-out;
     }
 
     html:not([data-theme="light"]) .wallpaper-dark {
@@ -5970,12 +5972,12 @@
     });
 
     const ACCENT_PRESETS = {
-      purple:  { dark: '#a855f7', light: '#7c3aed', hue: '0deg',    sat: '1' },
-      orange:  { dark: '#f97316', light: '#ea580c', hue: '115deg',  sat: '1.15' },
-      blue:    { dark: '#3b82f6', light: '#2563eb', hue: '-52deg',  sat: '1.08' },
-      emerald: { dark: '#10b981', light: '#059669', hue: '-122deg', sat: '1.02' },
-      rose:    { dark: '#f43f5e', light: '#e11d48', hue: '68deg',   sat: '1.12' },
-      gold:    { dark: '#eab308', light: '#ca8a04', hue: '142deg',  sat: '1.05' }
+      purple:  { dark: '#a78bfa', light: '#6d28d9', hue: '0deg',    sat: '0.96' },
+      orange:  { dark: '#fb923c', light: '#c2410c', hue: '112deg',  sat: '0.98' },
+      blue:    { dark: '#60a5fa', light: '#1d4ed8', hue: '-68deg',  sat: '0.95' },
+      emerald: { dark: '#34d399', light: '#047857', hue: '-128deg', sat: '0.92' },
+      rose:    { dark: '#fb7185', light: '#be123c', hue: '64deg',   sat: '0.96' },
+      gold:    { dark: '#facc15', light: '#a16207', hue: '138deg',  sat: '0.95' }
     };
     let currentAccent = 'purple';
 
