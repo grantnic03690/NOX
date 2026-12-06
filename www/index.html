@@ -798,14 +798,42 @@
       box-shadow: none;
     }
 
-    /* باکس فعال: حاشیه و درخشش ملایم هماهنگ با رنگ اصلی (--accent)، آیکون و نوار پیشرفت خنثی */
+    /* باکس فعال: حاشیه و حجم لیکویید ملایم هماهنگ با رنگ اصلی (--accent) */
+    @keyframes activeLiquidDrift {
+      0% {
+        transform: translate3d(18%, -10%, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(-24%, 12%, 0) scale(1.12);
+      }
+      100% {
+        transform: translate3d(18%, -10%, 0) scale(1);
+      }
+    }
+
     .box-row:not(.inactive-window) .box-card {
       border-width: 1.35px;
       border-color: color-mix(in srgb, var(--accent) 55%, transparent);
-      background:
-        radial-gradient(circle at 85% 50%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 54%),
-        var(--surface);
+      background: var(--surface);
       box-shadow: 0 0 26px -6px color-mix(in srgb, var(--accent) 24%, transparent);
+    }
+
+    .box-row:not(.inactive-window) .box-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .box-row:not(.inactive-window) .box-card::before {
+      content: '';
+      position: absolute;
+      inset: -38% -18%;
+      border-radius: 50%;
+      background:
+        radial-gradient(ellipse 72% 68% at 62% 50%, color-mix(in srgb, var(--accent) 24%, transparent) 0%, color-mix(in srgb, var(--accent) 9%, transparent) 52%, transparent 78%);
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+      animation: activeLiquidDrift 9s var(--ease-liquid) infinite;
     }
 
     .box-row:not(.inactive-window) .box-icon {
@@ -816,10 +844,13 @@
     [data-theme="light"] .box-row:not(.inactive-window) .box-card {
       border-width: 1.45px;
       border-color: color-mix(in srgb, var(--accent) 58%, transparent);
-      background:
-        radial-gradient(circle at 85% 50%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 58%),
-        #fffdf9;
+      background: #fffdf9;
       box-shadow: 0 0 22px -6px color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+
+    [data-theme="light"] .box-row:not(.inactive-window) .box-card::before {
+      background:
+        radial-gradient(ellipse 72% 68% at 62% 50%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, color-mix(in srgb, var(--accent) 7%, transparent) 54%, transparent 80%);
     }
 
     [data-theme="light"] .box-row.inactive-window .box-icon,
