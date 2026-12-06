@@ -28,18 +28,18 @@
       --border: rgba(255, 255, 255, 0.075);
       --accent: #a855f7;
       --accent-soft: rgba(168, 85, 247, 0.16);
-      --box1: #fde073;
-      --box1-rim: rgba(253, 224, 115, 0.34);
-      --box1-glow: rgba(253, 224, 115, 0.12);
-      --box2: #b86814;
-      --box2-rim: rgba(184, 104, 20, 0.42);
-      --box2-glow: rgba(184, 104, 20, 0.15);
-      --box3: #a855f7;
-      --box3-rim: rgba(168, 85, 247, 0.36);
-      --box3-glow: rgba(168, 85, 247, 0.13);
-      --box4: #4f86f7;
-      --box4-rim: rgba(79, 134, 247, 0.36);
-      --box4-glow: rgba(79, 134, 247, 0.13);
+      --box1: #cbd5e1;
+      --box1-rim: color-mix(in srgb, var(--accent) 45%, transparent);
+      --box1-glow: color-mix(in srgb, var(--accent) 14%, transparent);
+      --box2: #cbd5e1;
+      --box2-rim: color-mix(in srgb, var(--accent) 45%, transparent);
+      --box2-glow: color-mix(in srgb, var(--accent) 14%, transparent);
+      --box3: #cbd5e1;
+      --box3-rim: color-mix(in srgb, var(--accent) 45%, transparent);
+      --box3-glow: color-mix(in srgb, var(--accent) 14%, transparent);
+      --box4: #cbd5e1;
+      --box4-rim: color-mix(in srgb, var(--accent) 45%, transparent);
+      --box4-glow: color-mix(in srgb, var(--accent) 14%, transparent);
       --danger: #ef4444;
       --purge-soft: rgba(248, 113, 113, 0.12);
       --purge-border: rgba(248, 113, 113, 0.28);
@@ -60,18 +60,18 @@
       --border: rgba(28, 25, 23, 0.12);
       --accent: #7c3aed;
       --accent-soft: rgba(124, 58, 237, 0.14);
-      --box1: #eab308;
-      --box1-rim: rgba(234, 179, 8, 0.52);
-      --box1-glow: rgba(234, 179, 8, 0.16);
-      --box2: #9a4508;
-      --box2-rim: rgba(154, 69, 8, 0.55);
-      --box2-glow: rgba(154, 69, 8, 0.16);
-      --box3: #6d28d9;
-      --box3-rim: rgba(109, 40, 217, 0.52);
-      --box3-glow: rgba(109, 40, 217, 0.16);
-      --box4: #1d4ed8;
-      --box4-rim: rgba(29, 78, 216, 0.52);
-      --box4-glow: rgba(29, 78, 216, 0.16);
+      --box1: #44403c;
+      --box1-rim: color-mix(in srgb, var(--accent) 48%, transparent);
+      --box1-glow: color-mix(in srgb, var(--accent) 14%, transparent);
+      --box2: #44403c;
+      --box2-rim: color-mix(in srgb, var(--accent) 48%, transparent);
+      --box2-glow: color-mix(in srgb, var(--accent) 14%, transparent);
+      --box3: #44403c;
+      --box3-rim: color-mix(in srgb, var(--accent) 48%, transparent);
+      --box3-glow: color-mix(in srgb, var(--accent) 14%, transparent);
+      --box4: #44403c;
+      --box4-rim: color-mix(in srgb, var(--accent) 48%, transparent);
+      --box4-glow: color-mix(in srgb, var(--accent) 14%, transparent);
       --purge-soft: rgba(220, 38, 38, 0.09);
       --purge-border: rgba(220, 38, 38, 0.24);
       --purge-text: #dc2626;
@@ -781,16 +781,15 @@
       margin-bottom: 1px;
     }
 
-    /* باکس‌های غیرفعال: کاهش ۳۰ درصدی اشباع رنگ و آرام‌سازی بصری */
+    /* باکس‌های غیرفعال: خنثی و کم‌تنش */
     .box-row.inactive-window .box-icon,
     .box-row.inactive-window .box-progress-wrap {
-      filter: saturate(0.6);
-      opacity: 0.72;
+      opacity: 0.62;
     }
 
     .box-row.inactive-window .box-info,
     .box-row.inactive-window .chevron-pill {
-      opacity: 0.72;
+      opacity: 0.68;
     }
 
     .box-row.inactive-window .box-card {
@@ -799,34 +798,33 @@
       box-shadow: none;
     }
 
-    /* باکس فعال: افزایش ملایم رنگ، سایه و بوردر برای وضوح بدون تندی */
+    /* باکس فعال: حاشیه و درخشش ملایم هماهنگ با رنگ اصلی (--accent)، آیکون و نوار پیشرفت خنثی */
     .box-row:not(.inactive-window) .box-card {
-      border-width: 1.4px;
-      border-color: color-mix(in srgb, var(--box-color) 62%, transparent);
+      border-width: 1.35px;
+      border-color: color-mix(in srgb, var(--accent) 55%, transparent);
       background:
-        radial-gradient(circle at 82% 50%, color-mix(in srgb, var(--box-color) 20%, transparent) 0%, transparent 50%),
+        radial-gradient(circle at 85% 50%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 54%),
         var(--surface);
-      box-shadow: 0 0 28px -4px color-mix(in srgb, var(--box-color) 26%, transparent);
+      box-shadow: 0 0 26px -6px color-mix(in srgb, var(--accent) 24%, transparent);
     }
 
     .box-row:not(.inactive-window) .box-icon {
-      filter: saturate(1.12) brightness(1.06);
+      color: var(--text);
+      opacity: 0.94;
     }
 
-    /* در تم روشن: باکس فعال برجسته و باکس‌های غیرفعال خوانا با کنتراست متعادل */
     [data-theme="light"] .box-row:not(.inactive-window) .box-card {
-      border-width: 1.5px;
-      border-color: color-mix(in srgb, var(--box-color) 65%, transparent);
+      border-width: 1.45px;
+      border-color: color-mix(in srgb, var(--accent) 58%, transparent);
       background:
-        radial-gradient(circle at 82% 50%, color-mix(in srgb, var(--box-color) 18%, transparent) 0%, transparent 56%),
+        radial-gradient(circle at 85% 50%, color-mix(in srgb, var(--accent) 14%, transparent) 0%, transparent 58%),
         #fffdf9;
-      box-shadow: 0 0 24px -5px color-mix(in srgb, var(--box-color) 24%, transparent);
+      box-shadow: 0 0 22px -6px color-mix(in srgb, var(--accent) 20%, transparent);
     }
 
     [data-theme="light"] .box-row.inactive-window .box-icon,
     [data-theme="light"] .box-row.inactive-window .box-progress-wrap {
-      filter: saturate(0.6);
-      opacity: 0.75;
+      opacity: 0.64;
     }
 
     [data-theme="light"] .box-row.inactive-window .box-card {
@@ -6120,12 +6118,12 @@
       currentBoxId = boxId;
       const meta = getBoxMeta(boxId);
       const detailView = document.getElementById('view-box-detail');
-      detailView.style.setProperty('--active-box-color', meta.colorVar);
-      detailView.style.setProperty('--active-box-rim', meta.rimVar);
-      detailView.style.setProperty('--active-box-glow', meta.glowVar);
+      detailView.style.setProperty('--active-box-color', 'var(--accent)');
+      detailView.style.setProperty('--active-box-rim', 'color-mix(in srgb, var(--accent) 45%, transparent)');
+      detailView.style.setProperty('--active-box-glow', 'var(--accent-soft)');
 
       const fabTask = document.getElementById('fab-new-task');
-      fabTask.style.setProperty('--fab-task-bg', meta.colorVar);
+      fabTask.style.setProperty('--fab-task-bg', 'var(--accent)');
 
       document.getElementById('detail-icon').innerHTML = meta.icon;
       document.getElementById('detail-title').textContent = meta.title;
