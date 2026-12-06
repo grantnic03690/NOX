@@ -801,13 +801,13 @@
     /* باکس فعال: حاشیه و حجم لیکویید ملایم هماهنگ با رنگ اصلی (--accent) */
     @keyframes activeLiquidDrift {
       0% {
-        transform: translate3d(18%, -10%, 0) scale(1);
+        transform: translate3d(26%, -12%, 0) scale(1.04);
       }
       50% {
-        transform: translate3d(-24%, 12%, 0) scale(1.12);
+        transform: translate3d(-28%, 14%, 0) scale(1.18);
       }
       100% {
-        transform: translate3d(18%, -10%, 0) scale(1);
+        transform: translate3d(26%, -12%, 0) scale(1.04);
       }
     }
 
@@ -826,14 +826,17 @@
     .box-row:not(.inactive-window) .box-card::before {
       content: '';
       position: absolute;
-      inset: -38% -18%;
+      top: -42%;
+      bottom: -42%;
+      left: -24%;
+      right: -24%;
       border-radius: 50%;
       background:
-        radial-gradient(ellipse 72% 68% at 62% 50%, color-mix(in srgb, var(--accent) 24%, transparent) 0%, color-mix(in srgb, var(--accent) 9%, transparent) 52%, transparent 78%);
+        radial-gradient(ellipse 76% 72% at 50% 50%, color-mix(in srgb, var(--accent) 28%, transparent) 0%, color-mix(in srgb, var(--accent) 12%, transparent) 54%, transparent 80%);
       pointer-events: none;
       z-index: 0;
       will-change: transform;
-      animation: activeLiquidDrift 9s var(--ease-liquid) infinite;
+      animation: activeLiquidDrift 6.5s ease-in-out infinite;
     }
 
     .box-row:not(.inactive-window) .box-icon {
