@@ -503,9 +503,9 @@
     }
 
     .tour-card-next {
-      background: var(--accent);
-      color: #ffffff;
-      border: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
       padding: 7px 19px;
       border-radius: 999px;
       font-family: inherit;
@@ -1151,14 +1151,14 @@
       bottom: 26px;
       left: 50%;
       transform: translate3d(-50%, 10px, 0);
-      height: 52px;
-      padding: 0 24px;
+      height: 50px;
+      padding: 0 22px;
       border-radius: 999px;
-      border: none;
-      background: var(--fab-task-bg, var(--accent));
-      color: #ffffff;
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border));
+      background: color-mix(in srgb, var(--surface-solid) 86%, var(--accent) 14%);
+      color: var(--text);
       font-family: inherit;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -1167,7 +1167,11 @@
       z-index: 32;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.18s ease-out, transform 0.2s var(--ease-fast);
+      transition: opacity 0.18s ease-out, transform 0.2s var(--ease-fast), border-color 0.2s ease-out, background-color 0.2s ease-out;
+    }
+
+    .fab-new-task svg {
+      color: var(--accent);
     }
 
     .fab-new-task.visible {
@@ -1496,14 +1500,14 @@
       position: fixed;
       bottom: 92px;
       left: max(22px, calc(50% - 216px));
-      height: 52px;
+      height: 50px;
       padding: 0 20px;
       border-radius: 999px;
-      border: 1px solid color-mix(in srgb, var(--accent) 40%, #ffffff);
-      background: var(--accent);
-      color: #ffffff;
+      border: 1px solid color-mix(in srgb, var(--accent) 55%, var(--border));
+      background: color-mix(in srgb, var(--surface-solid) 86%, var(--accent) 14%);
+      color: var(--text);
       font-family: inherit;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 700;
       display: flex;
       align-items: center;
@@ -1513,7 +1517,11 @@
       opacity: 0;
       pointer-events: none;
       transform: translate3d(0, 10px, 0);
-      transition: opacity 0.18s ease-out, transform 0.2s var(--ease-fast);
+      transition: opacity 0.18s ease-out, transform 0.2s var(--ease-fast), border-color 0.2s ease-out, background-color 0.2s ease-out;
+    }
+
+    .fab-new-note svg {
+      color: var(--accent);
     }
 
     .fab-new-note.visible {
@@ -1534,9 +1542,9 @@
     }
 
     .btn-note-save {
-      background: var(--accent);
-      color: #ffffff;
-      border: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
       padding: 8px 18px;
       border-radius: 999px;
       font-family: inherit;
@@ -2911,9 +2919,9 @@
     }
 
     .btn-modal-confirm {
-      background: var(--accent);
-      color: #ffffff;
-      border: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
     }
 
     .btn-modal-danger {
@@ -2980,9 +2988,9 @@
     }
 
     .btn-small {
-      background: var(--accent);
-      color: #ffffff;
-      border: none;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
       padding: 0 15px;
       border-radius: 14px;
       font-family: inherit;
