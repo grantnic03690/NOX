@@ -798,36 +798,18 @@
       box-shadow: none;
     }
 
-    /* باکس فعال: بلور نرم و ارگانیک با حرکت چندجهته و انقباض/انبساط در محدوده کادر */
-    @keyframes activeOrganicBlur {
-      0% {
-        transform: translate3d(22%, -18%, 0) scaleX(0.84) scaleY(1.12);
-        opacity: 0.72;
-      }
-      25% {
-        transform: translate3d(-20%, -22%, 0) scaleX(1.16) scaleY(0.82);
-        opacity: 0.96;
-      }
-      50% {
-        transform: translate3d(-24%, 20%, 0) scaleX(0.86) scaleY(1.14);
-        opacity: 0.8;
-      }
-      75% {
-        transform: translate3d(18%, 22%, 0) scaleX(1.14) scaleY(0.84);
-        opacity: 1;
-      }
-      100% {
-        transform: translate3d(22%, -18%, 0) scaleX(0.84) scaleY(1.12);
-        opacity: 0.72;
-      }
-    }
-
+    /* باکس فعال: بلور نرم و حجیم با حرکت رندوم، آرام و یکنواخت در جهات مختلف و گوشه‌ها */
     .box-row:not(.inactive-window) .box-card {
       border-width: 1.35px;
       border-color: color-mix(in srgb, var(--accent) 55%, transparent);
       background: var(--surface);
       box-shadow: 0 0 24px -8px color-mix(in srgb, var(--accent) 20%, transparent);
       overflow: hidden;
+      --liq-x: 0%;
+      --liq-y: 0%;
+      --liq-sx: 1;
+      --liq-sy: 1;
+      --liq-op: 0.9;
     }
 
     .box-row:not(.inactive-window) .box-card > * {
@@ -838,15 +820,19 @@
     .box-row:not(.inactive-window) .box-card::before {
       content: '';
       position: absolute;
-      inset: 8px 18px;
-      border-radius: 999px;
+      width: 78%;
+      height: 155%;
+      left: 11%;
+      top: -27.5%;
+      border-radius: 50%;
       background:
-        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 26%, transparent) 0%, color-mix(in srgb, var(--accent) 10%, transparent) 52%, transparent 76%);
-      filter: blur(12px);
+        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 32%, transparent) 0%, color-mix(in srgb, var(--accent) 14%, transparent) 48%, transparent 78%);
+      filter: blur(22px);
       pointer-events: none;
       z-index: 0;
       will-change: transform, opacity;
-      animation: activeOrganicBlur 12s ease-in-out infinite;
+      transform: translate3d(var(--liq-x), var(--liq-y), 0) scale(var(--liq-sx), var(--liq-sy));
+      opacity: var(--liq-op);
     }
 
     .box-row:not(.inactive-window) .box-icon {
@@ -4967,6 +4953,96 @@
       }
       return { locked: false, reason: '' };
     }
+
+    const activeLiquidState = new WeakMap();
+
+    function pickNextLiquidTarget(cur) {
+      // Pick random points including corners and varied non-square angles
+      const corners = [
+        { x: 26, y: -22 },
+        { x: -26, y: -22 },
+        { x: -26, y: 22 },
+        { x: 26, y: 22 }
+      ];
+      const useCorner = Math.random() < 0.65;
+      let tx, ty;
+      if (useCorner) {
+        const c = corners[Math.floor(Math.random() * corners.length)];
+        tx = c.x + (Math.random() * 8 - 4);
+        ty = c.y + (Math.random() * 8 - 4);
+      } else {
+        tx = Math.random() * 52 - 26;
+        ty = Math.random() * 44 - 22;
+      }
+      const tsx = 0.82 + Math.random() * 0.44;
+      const tsy = 0.82 + Math.random() * 0.44;
+      const topVal = 0.76 + Math.random() * 0.24;
+      return { tx, ty, tsx, tsy, top: topVal };
+    }
+
+    let lastLiquidFrameTs = 0;
+    function stepActiveLiquidCards(ts) {
+      if (!lastLiquidFrameTs) lastLiquidFrameTs = ts;
+      const dt = Math.min(0.06, Math.max(0.001, (ts - lastLiquidFrameTs) / 1000));
+      lastLiquidFrameTs = ts;
+
+      const cards = document.querySelectorAll('.box-row:not(.inactive-window) .box-card');
+      cards.forEach(card => {
+        let st = activeLiquidState.get(card);
+        if (!st) {
+          st = {
+            x: Math.random() * 40 - 20,
+            y: Math.random() * 32 - 16,
+            sx: 1,
+            sy: 1,
+            op: 0.88,
+            tx: 0,
+            ty: 0,
+            tsx: 1.05,
+            tsy: 0.95,
+            top: 0.92
+          };
+          const nxt = pickNextLiquidTarget(st);
+          Object.assign(st, nxt);
+          activeLiquidState.set(card, st);
+        }
+
+        const dx = st.tx - st.x;
+        const dy = st.ty - st.y;
+        const dist = Math.hypot(dx, dy);
+        // Steady slow speed (% per second)
+        const speed = 7.5;
+        const stepDist = speed * dt;
+
+        if (dist <= stepDist || dist < 0.15) {
+          st.x = st.tx;
+          st.y = st.ty;
+          const nxt = pickNextLiquidTarget(st);
+          st.tx = nxt.tx;
+          st.ty = nxt.ty;
+          st.tsx = nxt.tsx;
+          st.tsy = nxt.tsy;
+          st.top = nxt.top;
+        } else {
+          st.x += (dx / dist) * stepDist;
+          st.y += (dy / dist) * stepDist;
+        }
+
+        const scaleRate = Math.min(1, dt * 0.45);
+        st.sx += (st.tsx - st.sx) * scaleRate;
+        st.sy += (st.tsy - st.sy) * scaleRate;
+        st.op += (st.top - st.op) * scaleRate;
+
+        card.style.setProperty('--liq-x', `${st.x.toFixed(2)}%`);
+        card.style.setProperty('--liq-y', `${st.y.toFixed(2)}%`);
+        card.style.setProperty('--liq-sx', st.sx.toFixed(3));
+        card.style.setProperty('--liq-sy', st.sy.toFixed(3));
+        card.style.setProperty('--liq-op', st.op.toFixed(3));
+      });
+
+      requestAnimationFrame(stepActiveLiquidCards);
+    }
+    requestAnimationFrame(stepActiveLiquidCards);
 
     function renderHomeBoxesDOM() {
       const container = document.querySelector('#home-boxes-stage .boxes-container');
