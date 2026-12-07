@@ -798,16 +798,19 @@
       box-shadow: none;
     }
 
-    /* باکس فعال: حاشیه و حجم لیکویید ملایم هماهنگ با رنگ اصلی (--accent) */
+    /* باکس فعال: حاشیه و بلور نرم و بسیار آرام داخل کادر باکس */
     @keyframes activeLiquidDrift {
       0% {
-        transform: translate3d(26%, -12%, 0) scale(1.04);
+        transform: translate3d(6%, 0, 0) scale(0.96);
+        opacity: 0.78;
       }
       50% {
-        transform: translate3d(-28%, 14%, 0) scale(1.18);
+        transform: translate3d(-6%, 0, 0) scale(1.04);
+        opacity: 1;
       }
       100% {
-        transform: translate3d(26%, -12%, 0) scale(1.04);
+        transform: translate3d(6%, 0, 0) scale(0.96);
+        opacity: 0.78;
       }
     }
 
@@ -815,7 +818,8 @@
       border-width: 1.35px;
       border-color: color-mix(in srgb, var(--accent) 55%, transparent);
       background: var(--surface);
-      box-shadow: 0 0 26px -6px color-mix(in srgb, var(--accent) 24%, transparent);
+      box-shadow: 0 0 24px -8px color-mix(in srgb, var(--accent) 20%, transparent);
+      overflow: hidden;
     }
 
     .box-row:not(.inactive-window) .box-card > * {
@@ -826,17 +830,14 @@
     .box-row:not(.inactive-window) .box-card::before {
       content: '';
       position: absolute;
-      top: -42%;
-      bottom: -42%;
-      left: -24%;
-      right: -24%;
-      border-radius: 50%;
+      inset: 0;
+      border-radius: inherit;
       background:
-        radial-gradient(ellipse 76% 72% at 50% 50%, color-mix(in srgb, var(--accent) 28%, transparent) 0%, color-mix(in srgb, var(--accent) 12%, transparent) 54%, transparent 80%);
+        radial-gradient(ellipse 78% 120% at 68% 50%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, color-mix(in srgb, var(--accent) 6%, transparent) 58%, transparent 85%);
       pointer-events: none;
       z-index: 0;
-      will-change: transform;
-      animation: activeLiquidDrift 6.5s ease-in-out infinite;
+      will-change: transform, opacity;
+      animation: activeLiquidDrift 11s ease-in-out infinite;
     }
 
     .box-row:not(.inactive-window) .box-icon {
