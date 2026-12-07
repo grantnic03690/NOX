@@ -798,19 +798,27 @@
       box-shadow: none;
     }
 
-    /* باکس فعال: حاشیه و بلور نرم و بسیار آرام داخل کادر باکس */
-    @keyframes activeLiquidDrift {
+    /* باکس فعال: بلور نرم و ارگانیک با حرکت چندجهته و انقباض/انبساط در محدوده کادر */
+    @keyframes activeOrganicBlur {
       0% {
-        transform: translate3d(6%, 0, 0) scale(0.96);
-        opacity: 0.78;
+        transform: translate3d(22%, -18%, 0) scaleX(0.84) scaleY(1.12);
+        opacity: 0.72;
+      }
+      25% {
+        transform: translate3d(-20%, -22%, 0) scaleX(1.16) scaleY(0.82);
+        opacity: 0.96;
       }
       50% {
-        transform: translate3d(-6%, 0, 0) scale(1.04);
+        transform: translate3d(-24%, 20%, 0) scaleX(0.86) scaleY(1.14);
+        opacity: 0.8;
+      }
+      75% {
+        transform: translate3d(18%, 22%, 0) scaleX(1.14) scaleY(0.84);
         opacity: 1;
       }
       100% {
-        transform: translate3d(6%, 0, 0) scale(0.96);
-        opacity: 0.78;
+        transform: translate3d(22%, -18%, 0) scaleX(0.84) scaleY(1.12);
+        opacity: 0.72;
       }
     }
 
@@ -830,14 +838,15 @@
     .box-row:not(.inactive-window) .box-card::before {
       content: '';
       position: absolute;
-      inset: 0;
-      border-radius: inherit;
+      inset: 8px 18px;
+      border-radius: 999px;
       background:
-        radial-gradient(ellipse 78% 120% at 68% 50%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, color-mix(in srgb, var(--accent) 6%, transparent) 58%, transparent 85%);
+        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 26%, transparent) 0%, color-mix(in srgb, var(--accent) 10%, transparent) 52%, transparent 76%);
+      filter: blur(12px);
       pointer-events: none;
       z-index: 0;
       will-change: transform, opacity;
-      animation: activeLiquidDrift 11s ease-in-out infinite;
+      animation: activeOrganicBlur 12s ease-in-out infinite;
     }
 
     .box-row:not(.inactive-window) .box-icon {
