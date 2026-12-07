@@ -537,13 +537,13 @@
     }
 
     .wallpaper-dark {
-      background-image: url('./darkperpbg.png');
+      background-image: var(--dark-wallpaper, url('./darkperpbg.png'));
       filter: hue-rotate(var(--wallpaper-hue, 0deg)) saturate(var(--wallpaper-sat, 0.95));
       transition: opacity 0.18s linear, filter 0.25s ease-out;
     }
 
     .wallpaper-light {
-      background-image: url('./lightwarmbg.png');
+      background-image: var(--light-wallpaper, url('./lightwarmbg.png'));
       filter: hue-rotate(var(--wallpaper-hue, 0deg)) saturate(var(--wallpaper-sat, 0.92));
       transition: opacity 0.18s linear, filter 0.25s ease-out;
     }
@@ -2956,6 +2956,40 @@
       font-weight: 700;
     }
 
+    .bg-variant-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .bg-variant-btn {
+      background: var(--surface);
+      border: 1.3px solid var(--border);
+      color: var(--text);
+      border-radius: 18px;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.18s ease-out, background-color 0.18s ease-out, transform 0.12s ease-out;
+    }
+
+    .bg-variant-btn:active {
+      transform: scale(0.97);
+    }
+
+    .bg-variant-btn.selected {
+      border-color: var(--accent);
+      background: color-mix(in srgb, var(--surface) 84%, var(--accent) 16%);
+      color: var(--accent);
+    }
+
     .drawer-divider {
       height: 1px;
       background: var(--border);
@@ -4275,6 +4309,18 @@
           </button>
         </div>
 
+        <div class="appearance-section-label" id="appearance-bg-label">پس‌زمینه</div>
+        <div class="bg-variant-grid" id="bg-variant-grid">
+          <button type="button" class="bg-variant-btn selected" id="bg-var-1" onclick="setWallpaperVariant(1)">
+            <span id="bg-var-1-lbl">پس‌زمینه ۱</span>
+            <span class="drawer-theme-dot"></span>
+          </button>
+          <button type="button" class="bg-variant-btn" id="bg-var-2" onclick="setWallpaperVariant(2)">
+            <span id="bg-var-2-lbl">پس‌زمینه ۲</span>
+            <span class="drawer-theme-dot"></span>
+          </button>
+        </div>
+
         <div class="appearance-section-label" id="appearance-accent-label">رنگ اصلی (Accent)</div>
         <div class="accent-grid" id="accent-swatch-list"></div>
       </div>
@@ -4657,6 +4703,9 @@
         appearancePreviewTag: 'پیش‌نمایش زنده',
         appearancePreviewTitle: 'باکس فعال روز',
         appearanceThemeLabel: 'تم کلی برنامه',
+        appearanceBgLabel: 'پس‌زمینه',
+        bgVar1Label: 'پس‌زمینه ۱',
+        bgVar2Label: 'پس‌زمینه ۲',
         appearanceAccentLabel: 'رنگ اصلی (Accent)',
         themeDarkShort: 'کم‌فشار و عمیق برای چشم',
         themeLightShort: 'گرم، ساده و تمیز',
@@ -4891,6 +4940,9 @@
         appearancePreviewTag: 'Live Preview',
         appearancePreviewTitle: 'Active Daily Box',
         appearanceThemeLabel: 'Overall Theme',
+        appearanceBgLabel: 'Wallpaper',
+        bgVar1Label: 'Wallpaper 1',
+        bgVar2Label: 'Wallpaper 2',
         appearanceAccentLabel: 'Accent Color',
         themeDarkShort: 'Low-glare dark canvas',
         themeLightShort: 'Warm, clean & minimal',
@@ -5028,7 +5080,7 @@
       const activeTheme = theme === 'light' ? 'light' : 'dark';
       const primaryImg = new Image();
       primaryImg.decoding = 'sync';
-      primaryImg.src = activeTheme === 'light' ? './lightwarmbg.png' : './darkperpbg.png';
+      primaryImg.src = getCurrentWallpaperSrc(activeTheme);
 
       const fontReady = (document.fonts && typeof document.fonts.load === 'function')
         ? Promise.all([
@@ -5041,7 +5093,7 @@
     }
 
     function preloadSecondaryWallpaperLast(activeTheme) {
-      const secondarySrc = activeTheme === 'light' ? './darkperpbg.png' : './lightwarmbg.png';
+      const secondarySrc = activeTheme === 'light' ? getCurrentWallpaperSrc('dark') : getCurrentWallpaperSrc('light');
       const loadSecondary = () => {
         const img = new Image();
         img.decoding = 'async';
@@ -5584,6 +5636,12 @@
       if (appPrevSub) appPrevSub.textContent = t('box1Time');
       const appThemeLbl = document.getElementById('appearance-theme-label');
       if (appThemeLbl) appThemeLbl.textContent = t('appearanceThemeLabel');
+      const appBgLbl = document.getElementById('appearance-bg-label');
+      if (appBgLbl) appBgLbl.textContent = t('appearanceBgLabel');
+      const bg1Lbl = document.getElementById('bg-var-1-lbl');
+      if (bg1Lbl) bg1Lbl.textContent = t('bgVar1Label');
+      const bg2Lbl = document.getElementById('bg-var-2-lbl');
+      if (bg2Lbl) bg2Lbl.textContent = t('bgVar2Label');
       const appAccLbl = document.getElementById('appearance-accent-label');
       if (appAccLbl) appAccLbl.textContent = t('appearanceAccentLabel');
       const tcDarkTitle = document.getElementById('theme-card-dark-title');
@@ -6436,6 +6494,33 @@
         btn.classList.toggle('selected', btn.dataset.setTheme === safeTheme);
       });
       applyAccentUI(currentAccent, safeTheme);
+    }
+
+    let currentWallpaperVariant = 1;
+
+    function getCurrentWallpaperSrc(themeOverride) {
+      const activeTheme = normalizeTheme(themeOverride || getStoredThemeSync());
+      if (activeTheme === 'light') {
+        return currentWallpaperVariant === 2 ? './lightwarm2bg.png' : './lightwarmbg.png';
+      }
+      return currentWallpaperVariant === 2 ? './darkperp2bg.png' : './darkperpbg.png';
+    }
+
+    function applyWallpaperVariantUI(variantOverride) {
+      const v = Number(variantOverride || currentWallpaperVariant) === 2 ? 2 : 1;
+      currentWallpaperVariant = v;
+      const root = document.documentElement;
+      root.style.setProperty('--dark-wallpaper', `url('${v === 2 ? './darkperp2bg.png' : './darkperpbg.png'}')`);
+      root.style.setProperty('--light-wallpaper', `url('${v === 2 ? './lightwarm2bg.png' : './lightwarmbg.png'}')`);
+      const b1 = document.getElementById('bg-var-1');
+      const b2 = document.getElementById('bg-var-2');
+      if (b1) b1.classList.toggle('selected', v === 1);
+      if (b2) b2.classList.toggle('selected', v === 2);
+    }
+
+    async function setWallpaperVariant(variant) {
+      applyWallpaperVariantUI(variant);
+      await dbPut('settings', { key: 'wallpaperVariant', value: currentWallpaperVariant });
     }
 
     async function setTheme(theme) {
@@ -8299,14 +8384,15 @@
       setupHardwareBackButton();
       await initDB();
 
-      const [savedTheme, savedRolling, onboardingFlag, savedLang, savedAdv, savedBoxCfg, savedAccent] = await Promise.all([
+      const [savedTheme, savedRolling, onboardingFlag, savedLang, savedAdv, savedBoxCfg, savedAccent, savedWpVar] = await Promise.all([
         dbGet('settings', 'theme'),
         dbGet('settings', 'rollingTasks'),
         dbGet('settings', 'onboardingDone'),
         dbGet('settings', 'language'),
         dbGet('settings', 'advancedMode'),
         dbGet('settings', 'boxConfig'),
-        dbGet('settings', 'accentColor')
+        dbGet('settings', 'accentColor'),
+        dbGet('settings', 'wallpaperVariant')
       ]);
 
       rollingTasksEnabled = !!(savedRolling && savedRolling.value === true);
@@ -8332,6 +8418,7 @@
       const initialTheme = savedTheme && savedTheme.value ? normalizeTheme(savedTheme.value) : 'dark';
       selectedOnboardingTheme = initialTheme;
       if (savedAccent && savedAccent.value) currentAccent = savedAccent.value;
+      applyWallpaperVariantUI(savedWpVar && savedWpVar.value === 2 ? 2 : 1);
       applyThemeUI(initialTheme);
 
       const isFirstTime = !(onboardingFlag && onboardingFlag.value === true) && !(savedTheme && savedTheme.value);
