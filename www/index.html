@@ -798,7 +798,7 @@
       box-shadow: none;
     }
 
-    /* باکس فعال: بلور نرم و حجیم با حرکت رندوم، آرام و یکنواخت در جهات مختلف و گوشه‌ها */
+    /* باکس فعال: بلور بسیار نرم و حجیم (حداقل ۵۰٪ پوشش در مرکز) با حرکت رندوم و آرام */
     .box-row:not(.inactive-window) .box-card {
       border-width: 1.35px;
       border-color: color-mix(in srgb, var(--accent) 55%, transparent);
@@ -809,7 +809,7 @@
       --liq-y: 0%;
       --liq-sx: 1;
       --liq-sy: 1;
-      --liq-op: 0.9;
+      --liq-op: 0.94;
     }
 
     .box-row:not(.inactive-window) .box-card > * {
@@ -820,14 +820,14 @@
     .box-row:not(.inactive-window) .box-card::before {
       content: '';
       position: absolute;
-      width: 78%;
-      height: 155%;
-      left: 11%;
-      top: -27.5%;
+      width: 112%;
+      height: 220%;
+      left: -6%;
+      top: -60%;
       border-radius: 50%;
       background:
-        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 32%, transparent) 0%, color-mix(in srgb, var(--accent) 14%, transparent) 48%, transparent 78%);
-      filter: blur(22px);
+        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 34%, transparent) 0%, color-mix(in srgb, var(--accent) 18%, transparent) 44%, color-mix(in srgb, var(--accent) 6%, transparent) 66%, transparent 86%);
+      filter: blur(44px);
       pointer-events: none;
       z-index: 0;
       will-change: transform, opacity;
@@ -849,7 +849,8 @@
 
     [data-theme="light"] .box-row:not(.inactive-window) .box-card::before {
       background:
-        radial-gradient(ellipse 72% 68% at 62% 50%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, color-mix(in srgb, var(--accent) 7%, transparent) 54%, transparent 80%);
+        radial-gradient(circle at 50% 50%, color-mix(in srgb, var(--accent) 24%, transparent) 0%, color-mix(in srgb, var(--accent) 12%, transparent) 46%, transparent 84%);
+      filter: blur(44px);
     }
 
     [data-theme="light"] .box-row.inactive-window .box-icon,
