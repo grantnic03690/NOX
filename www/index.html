@@ -4922,6 +4922,7 @@
         defaultBtn: 'پیش‌فرض',
         boxOverlapErr: 'ساعت باکس‌ها نباید با هم تداخل داشته باشد.',
         boxOrderErr: 'ساعت پایان باید بعد از ساعت شروع باشد.',
+        boxResetZoneErr: 'بازه ۰۱:۰۰ تا ۰۳:۰۰ بامداد برای ریست روزانه رزرو است و نمی‌تواند در باکس‌ها باشد.',
         toastBoxSaved: 'تنظیمات باکس‌ها ذخیره شد',
         toastBoxReset: 'به حالت پیش‌فرض برگشت',
         dynamicBoxNames: ['باکس اول', 'باکس دوم', 'باکس سوم', 'باکس چهارم', 'باکس پنجم', 'باکس ششم']
@@ -5170,6 +5171,7 @@
         defaultBtn: 'Default',
         boxOverlapErr: 'Box time windows must not overlap.',
         boxOrderErr: 'End time must be after start time.',
+        boxResetZoneErr: '01:00 to 03:00 AM is reserved for the daily reset and cannot be used.',
         toastBoxSaved: 'Boxes updated',
         toastBoxReset: 'Reset to default',
         dynamicBoxNames: ['Box One', 'Box Two', 'Box Three', 'Box Four', 'Box Five', 'Box Six']
@@ -5429,12 +5431,29 @@
     }
 
     let lastLiquidFrameTs = 0;
+    let liquidRafId = null;
+
+    function ensureLiquidLoopRunning() {
+      if (liquidRafId !== null) return;
+      if (document.hidden || currentView !== 'view-home') return;
+      lastLiquidFrameTs = 0;
+      liquidRafId = requestAnimationFrame(stepActiveLiquidCards);
+    }
+
     function stepActiveLiquidCards(ts) {
+      liquidRafId = null;
+      if (document.hidden || currentView !== 'view-home') {
+        lastLiquidFrameTs = 0;
+        return;
+      }
+      const cards = document.querySelectorAll('.box-row:not(.inactive-window) .box-card');
+      if (cards.length === 0) {
+        lastLiquidFrameTs = 0;
+        return;
+      }
       if (!lastLiquidFrameTs) lastLiquidFrameTs = ts;
       const dt = Math.min(0.06, Math.max(0.001, (ts - lastLiquidFrameTs) / 1000));
       lastLiquidFrameTs = ts;
-
-      const cards = document.querySelectorAll('.box-row:not(.inactive-window) .box-card');
       cards.forEach(card => {
         let st = activeLiquidState.get(card);
         if (!st) {
@@ -5488,9 +5507,9 @@
         card.style.setProperty('--liq-op', st.op.toFixed(3));
       });
 
-      requestAnimationFrame(stepActiveLiquidCards);
+      liquidRafId = requestAnimationFrame(stepActiveLiquidCards);
     }
-    requestAnimationFrame(stepActiveLiquidCards);
+    ensureLiquidLoopRunning();
 
     function renderHomeBoxesDOM() {
       const container = document.querySelector('#home-boxes-stage .boxes-container');
@@ -5902,9 +5921,18 @@
 
     const dbOp = (store, mode, fn) => new Promise((resolve, reject) => {
       const tx = db.transaction(store, mode);
+      let reqResult;
       const req = fn(tx.objectStore(store));
-      req.onsuccess = () => resolve(req.result);
+      req.onsuccess = () => {
+        reqResult = req.result;
+        if (mode === 'readonly') resolve(reqResult);
+      };
       req.onerror = () => reject(req.error);
+      if (mode !== 'readonly') {
+        tx.oncomplete = () => resolve(reqResult);
+      }
+      tx.onerror = () => reject(tx.error);
+      tx.onabort = () => reject(tx.error || new Error('Transaction aborted'));
     });
 
     const dbGet = (s, k) => dbOp(s, 'readonly', st => st.get(k));
@@ -6346,12 +6374,24 @@
       try {
         const stores = ['settings', 'tasks', 'notes', 'categories', 'noteCategories'];
         for (const s of stores) {
-          await dbClear(s);
-          const items = Array.isArray(data[s]) ? data[s] : [];
-          for (const item of items) {
-            await dbPut(s, item);
+          if (data[s] !== undefined && !Array.isArray(data[s])) {
+            throw new Error('Invalid backup structure');
           }
         }
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(stores, 'readwrite');
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error || new Error('Restore aborted'));
+          for (const s of stores) {
+            const store = tx.objectStore(s);
+            store.clear();
+            const items = Array.isArray(data[s]) ? data[s] : [];
+            for (const item of items) {
+              if (item && typeof item === 'object') store.put(item);
+            }
+          }
+        });
 
         const [savedTheme, savedRolling, savedLang, savedAccent] = await Promise.all([
           dbGet('settings', 'theme'),
@@ -6484,7 +6524,10 @@
 
     window.addEventListener('focus', runPeriodicSync);
     document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) runPeriodicSync();
+      if (!document.hidden) {
+        runPeriodicSync();
+        ensureLiquidLoopRunning();
+      }
     });
     setInterval(runPeriodicSync, 30000);
 
@@ -6751,6 +6794,7 @@
       const canAddTask = (viewId === 'view-box-detail' && currentBoxId && !getBoxLockState(currentBoxId).locked);
       document.getElementById('fab-new-task').classList.toggle('visible', canAddTask);
       window.scrollTo({ top: 0, behavior: 'instant' });
+      if (viewId === 'view-home') ensureLiquidLoopRunning();
     }
 
     async function switchTab(tab) {
@@ -7746,7 +7790,7 @@
             <span>${escapeHtml(c.name)}</span>
             <span class="cat-pill-dot" style="background:${c.color}"></span>
           </button>
-          <button class="del-btn" onclick="requestDeleteNoteCategory(${c.id}, '${escapeHtml(c.name)}')" aria-label="Delete">
+          <button class="del-btn" onclick="requestDeleteNoteCategory(${c.id})" aria-label="Delete">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
           </button>
         </div>
@@ -7786,7 +7830,9 @@
       if (e.key === 'Enter') createAndSelectNoteCategory();
     });
 
-    function requestDeleteNoteCategory(catId, catName = '') {
+    async function requestDeleteNoteCategory(catId) {
+      const cat = await dbGet('noteCategories', catId);
+      const catName = cat ? (cat.name || '') : '';
       openConfirmModal({
         title: t('deleteCatTitle'),
         desc: t('deleteCatDesc', catName),
@@ -7889,7 +7935,7 @@
             </div>
             <div class="cat-folder-left">
               <span class="cat-folder-count">${t('catCountLabel', count)}</span>
-              <button class="del-btn" onclick="event.stopPropagation(); requestDeleteCategory(${c.id}, '${escapeHtml(c.name)}')" aria-label="Delete">
+              <button class="del-btn" onclick="event.stopPropagation(); requestDeleteCategory(${c.id})" aria-label="Delete">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
               </button>
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
@@ -7958,7 +8004,9 @@
       }
     });
 
-    function requestDeleteCategory(catId, catName = '') {
+    async function requestDeleteCategory(catId) {
+      const cat = await dbGet('categories', catId);
+      const catName = cat ? (cat.name || '') : '';
       openConfirmModal({
         title: t('deleteCatTitle'),
         desc: t('deleteCatDesc', catName),
@@ -8546,6 +8594,7 @@
       if (!advancedModeEnabled) {
         activeBoxConfig = DEFAULT_BOX_CONFIG.map(x => ({ ...x }));
         await dbPut('settings', { key: 'boxConfig', value: activeBoxConfig });
+        await migrateOrphanedTasks();
       }
       showToast(advancedModeEnabled ? t('toastAdvOn') : t('toastAdvOff'));
       renderHomeBoxesDOM();
@@ -8633,11 +8682,35 @@
       showToast(t('toastBoxReset'));
     }
 
+    async function migrateOrphanedTasks() {
+      if (!db || !activeBoxConfig.length) return;
+      const validIds = new Set(activeBoxConfig.map(b => b.id));
+      const fallbackBoxId = activeBoxConfig[activeBoxConfig.length - 1].id;
+      const allTasks = await dbGetAll('tasks');
+      const toMove = allTasks.filter(tsk => !tsk.archived && !validIds.has(tsk.box));
+      if (toMove.length === 0) return;
+      await new Promise((resolve, reject) => {
+        const tx = db.transaction('tasks', 'readwrite');
+        const store = tx.objectStore('tasks');
+        for (const tsk of toMove) {
+          tsk.box = fallbackBoxId;
+          store.put(tsk);
+        }
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+        tx.onabort = () => reject(tx.error || new Error('Transaction aborted'));
+      });
+    }
+
     async function saveBoxConfigFromPage() {
       for (let i = 0; i < draftBoxConfig.length; i++) {
         const c = draftBoxConfig[i];
         if (c.endHour <= c.startHour) {
           showToast(t('boxOrderErr'));
+          return;
+        }
+        if (c.startHour < 3 && c.endHour > 1) {
+          showToast(t('boxResetZoneErr'));
           return;
         }
         if (i > 0 && c.startHour < draftBoxConfig[i - 1].endHour) {
@@ -8647,6 +8720,7 @@
       }
       activeBoxConfig = draftBoxConfig.map(x => ({ ...x }));
       await dbPut('settings', { key: 'boxConfig', value: activeBoxConfig });
+      await migrateOrphanedTasks();
       renderHomeBoxesDOM();
       renderBadges();
       showToast(t('toastBoxSaved'));
