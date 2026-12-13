@@ -44,8 +44,8 @@
       --purge-soft: rgba(248, 113, 113, 0.12);
       --purge-border: rgba(248, 113, 113, 0.28);
       --purge-text: #f87171;
-      --ease-fast: cubic-bezier(0.42, 0, 0.25, 1);
-      --ease-liquid: cubic-bezier(0.45, 0.05, 0.35, 1);
+      --ease-fast: cubic-bezier(0.25, 0.9, 0.3, 1);
+      --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     [data-theme="light"] {
@@ -150,7 +150,7 @@
       pointer-events: none;
       transform: translate3d(36px, 0, 0) scale(0.985);
       will-change: transform, opacity;
-      transition: transform 0.84s var(--ease-liquid), opacity 0.66s ease-out, visibility 0.66s ease-out;
+      transition: transform 0.36s var(--ease-liquid), opacity 0.28s ease-out, visibility 0.28s ease-out;
     }
 
     .full-theme-screen.exit-back {
@@ -344,7 +344,7 @@
       visibility: hidden;
       pointer-events: auto;
       will-change: opacity;
-      transition: opacity 0.54s ease-out, visibility 0.54s ease-out;
+      transition: opacity 0.26s ease-out, visibility 0.26s ease-out;
     }
 
     [data-theme="light"] .tour-scrim {
@@ -363,7 +363,7 @@
       opacity: 0;
       visibility: hidden;
       will-change: opacity;
-      transition: opacity 0.45s ease-out, visibility 0.45s ease-out;
+      transition: opacity 0.22s ease-out, visibility 0.22s ease-out;
     }
 
     .spotlight-portal.show {
@@ -437,7 +437,7 @@
       transform: translate3d(-50%, var(--card-y, 0px), 0) scaleY(var(--card-sy, 1));
       transform-origin: var(--card-origin, center center);
       will-change: transform, opacity;
-      transition: transform 0.84s var(--ease-liquid), opacity 0.51s ease-out, visibility 0.51s ease-out;
+      transition: transform 0.24s var(--ease-liquid), opacity 0.22s ease-out, visibility 0.22s ease-out;
     }
 
     .tour-floating-card.show {
@@ -729,7 +729,7 @@
 
     .view.active {
       display: block;
-      animation: viewFade 0.42s var(--ease-liquid) both;
+      animation: viewFade 0.24s var(--ease-liquid) both;
     }
 
     #view-home.active,
@@ -1214,7 +1214,7 @@
       z-index: 32;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.27s ease-out, transform 0.3s var(--ease-fast), border-color 0.3s ease-out, background-color 0.3s ease-out;
+      transition: opacity 0.2s ease-out, transform 0.22s var(--ease-liquid);
     }
 
     .fab-new-task svg {
@@ -1564,7 +1564,7 @@
       opacity: 0;
       pointer-events: none;
       transform: translate3d(0, 10px, 0);
-      transition: opacity 0.27s ease-out, transform 0.3s var(--ease-fast), border-color 0.3s ease-out, background-color 0.3s ease-out;
+      transition: opacity 0.2s ease-out, transform 0.22s var(--ease-liquid);
     }
 
     .fab-new-note svg {
@@ -1867,12 +1867,12 @@
     #note-edit-view,
     #new-task-create-form,
     #new-task-cat-picker-form {
-      animation: viewFade 0.32s var(--ease-liquid) both;
+      animation: viewFade 0.2s var(--ease-liquid) both;
     }
 
     #cat-detail-mode {
       padding-bottom: 36px;
-      animation: viewFade 0.34s var(--ease-liquid) both;
+      animation: viewFade 0.22s var(--ease-liquid) both;
     }
 
     .cat-space-hero {
@@ -1928,7 +1928,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      animation: viewFade 0.32s var(--ease-liquid) both;
+      animation: viewFade 0.2s var(--ease-liquid) both;
     }
 
     .cat-space-item-right {
@@ -2497,7 +2497,7 @@
       max-width: 432px;
       z-index: 30;
       opacity: 1;
-      transition: opacity 0.24s ease-out, transform 0.27s var(--ease-fast);
+      transition: opacity 0.18s ease-out, transform 0.2s var(--ease-liquid);
     }
 
     .bottom-nav-wrap.nav-hidden {
@@ -2527,7 +2527,7 @@
       justify-content: center;
       pointer-events: none;
       transform: translateX(0);
-      transition: transform 0.33s var(--ease-fast);
+      transition: transform 0.24s var(--ease-liquid);
     }
 
     .nav-indicator::after {
@@ -2589,7 +2589,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.3s linear, visibility 0.3s linear;
+      transition: opacity 0.22s ease-out, visibility 0.22s ease-out;
       z-index: 50;
     }
 
@@ -2613,7 +2613,7 @@
       background: rgba(9, 9, 16, 0.97);
       border-left: 1px solid var(--border);
       transform: translate3d(100%, 0, 0);
-      transition: transform 0.39s var(--ease-fast);
+      transition: transform 0.28s var(--ease-liquid);
       z-index: 60;
       display: flex;
       flex-direction: column;
@@ -3105,7 +3105,7 @@
       z-index: 200;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.27s ease-out, transform 0.3s var(--ease-fast);
+      transition: opacity 0.2s ease-out, transform 0.22s var(--ease-liquid);
     }
 
     .toast.show {
@@ -3126,7 +3126,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.27s ease-out, visibility 0.27s ease-out;
+      transition: opacity 0.2s ease-out, visibility 0.2s ease-out;
     }
 
     .modal-overlay.show {
@@ -3148,7 +3148,7 @@
       max-height: 85vh;
       overflow-y: auto;
       transform: translate3d(0, 10px, 0) scale(0.97);
-      transition: transform 0.3s var(--ease-fast);
+      transition: transform 0.22s var(--ease-liquid);
     }
 
     .modal-overlay.show .modal-box {
@@ -3595,19 +3595,10 @@
       box-shadow: 0 0 0 2px var(--surface-solid), 0 0 0 4px var(--text);
     }
   
-    /* ترنزیشن یکپارچه و نرم برای کل برنامه (باز کردن، بستن، تغییر تم، حذف و کلیک) */
-    body {
-      transition: background-color 0.42s var(--ease-liquid), color 0.36s var(--ease-liquid);
-    }
-
-    @keyframes itemFadeIn {
-      from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.985); }
-      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
-    }
-
+    /* ترنزیشن سبک و بهینه (فقط روی GPU برای جلوگیری از لگ) */
     .item-removing {
       opacity: 0 !important;
-      transform: translate3d(0, -6px, 0) scale(0.95) !important;
+      transform: translate3d(0, -6px, 0) scale(0.96) !important;
       max-height: 0 !important;
       min-height: 0 !important;
       margin-top: 0 !important;
@@ -3618,33 +3609,43 @@
       overflow: hidden !important;
       pointer-events: none !important;
       transition:
-        opacity 0.3s var(--ease-liquid),
-        transform 0.34s var(--ease-liquid),
-        max-height 0.36s var(--ease-liquid),
-        margin 0.36s var(--ease-liquid),
-        padding 0.36s var(--ease-liquid),
-        border-width 0.3s var(--ease-liquid) !important;
+        opacity 0.2s ease-out,
+        transform 0.22s var(--ease-liquid),
+        max-height 0.24s var(--ease-liquid),
+        margin 0.24s var(--ease-liquid),
+        padding 0.24s var(--ease-liquid) !important;
     }
 
     .task-item,
     .note-card,
     .cat-folder-card,
     .cat-space-item,
-    .cat-stat-card,
-    .stats-section-card,
-    .stats-overall-cat-card,
-    .stats-page-task-item,
-    .box-config-card,
-    .guide-step-card,
     .past-done-item,
-    .modal-cat-row {
-      animation: itemFadeIn 0.34s var(--ease-liquid) both;
-      transition:
-        background-color 0.28s var(--ease-liquid),
-        border-color 0.28s var(--ease-liquid),
-        transform 0.22s var(--ease-liquid),
-        opacity 0.28s var(--ease-liquid),
-        box-shadow 0.28s var(--ease-liquid);
+    .drawer-item,
+    .drawer-subtle-btn,
+    .drawer-purge-btn,
+    .back-btn,
+    .btn-note-edit,
+    .btn-note-save,
+    .btn-small,
+    .btn-past-done,
+    .btn-modal-cancel,
+    .btn-modal-confirm,
+    .btn-modal-danger,
+    .modal-done-btn,
+    .fts-next-btn,
+    .fts-skip-btn,
+    .tour-card-next,
+    .guide-replay-btn,
+    .nav-item,
+    .period-btn,
+    .note-filter-chip,
+    .search-icon-btn,
+    .note-cat-trigger,
+    .del-btn,
+    .menu-btn,
+    .stepper-btn {
+      transition: transform 0.14s var(--ease-fast), opacity 0.16s ease-out;
     }
 
     .task-item:active,
@@ -3675,92 +3676,11 @@
     .note-cat-trigger:active,
     .del-btn:active,
     .menu-btn:active {
-      transform: scale(0.965);
-    }
-
-    .back-btn,
-    .menu-btn,
-    .del-btn,
-    .btn-note-edit,
-    .btn-note-save,
-    .btn-small,
-    .btn-past-done,
-    .btn-modal-cancel,
-    .btn-modal-confirm,
-    .btn-modal-danger,
-    .modal-done-btn,
-    .fts-skip-btn,
-    .fts-next-btn,
-    .tour-card-next,
-    .tour-card-skip,
-    .guide-replay-btn,
-    .drawer-item,
-    .drawer-subtle-btn,
-    .drawer-purge-btn,
-    .nav-item,
-    .period-btn,
-    .note-filter-chip,
-    .modal-cat-opt,
-    .search-icon-btn,
-    .search-clear-btn,
-    .note-cat-trigger,
-    .stepper-btn,
-    .box-auto-chip,
-    .stats-detail-switch-card,
-    .optional-pill,
-    .detail-progress,
-    .detail-banner {
-      transition:
-        background-color 0.28s var(--ease-liquid),
-        border-color 0.28s var(--ease-liquid),
-        color 0.26s var(--ease-liquid),
-        transform 0.22s var(--ease-liquid),
-        opacity 0.26s var(--ease-liquid),
-        box-shadow 0.28s var(--ease-liquid);
-    }
-
-    input[type="text"],
-    textarea,
-    .box-config-select {
-      transition:
-        border-color 0.28s var(--ease-liquid),
-        background-color 0.28s var(--ease-liquid),
-        color 0.26s var(--ease-liquid),
-        box-shadow 0.28s var(--ease-liquid);
-    }
-
-    .box-row .box-icon,
-    .box-row .box-progress-wrap,
-    .box-row .box-info,
-    .box-row .chevron-pill,
-    .task-text {
-      transition: opacity 0.34s var(--ease-liquid), color 0.28s var(--ease-liquid);
+      transform: scale(0.97);
     }
 
     .mini-bar-fill {
-      transition: height 0.42s var(--ease-liquid), background-color 0.3s var(--ease-liquid);
-    }
-
-    .mini-bar-track,
-    .mini-bar-lbl,
-    .matrix-cell {
-      transition: box-shadow 0.26s var(--ease-liquid), opacity 0.28s var(--ease-liquid), transform 0.22s var(--ease-liquid), color 0.26s var(--ease-liquid), background-color 0.28s var(--ease-liquid);
-    }
-
-    .mini-bar-col:active .mini-bar-track,
-    .matrix-cell:active {
-      transform: scale(0.92);
-    }
-
-    .appearance-preview-card,
-    .appearance-preview-box,
-    .appearance-preview-line,
-    .appearance-preview-pill,
-    .appearance-preview-tag {
-      transition:
-        background-color 0.36s var(--ease-liquid),
-        border-color 0.36s var(--ease-liquid),
-        color 0.32s var(--ease-liquid);
+      transition: height 0.28s var(--ease-liquid);
     }
 </style>
 </head>
@@ -5637,7 +5557,7 @@
         el.style.maxHeight = `${el.offsetHeight}px`;
         el.offsetHeight; // force reflow
         el.classList.add('item-removing');
-        setTimeout(resolve, 330);
+        setTimeout(resolve, 240);
       });
     }
 
@@ -6144,28 +6064,19 @@
     }
 
     function animateFloatingCardTo(card, targetPosClass) {
-      const posOffsetMap = {
-        'pos-top': -54,
-        'pos-mid': 0,
-        'pos-bottom': 54
-      };
-      const prevOffset = posOffsetMap[lastCardPosition] || 0;
-      const nextOffset = posOffsetMap[targetPosClass] || 0;
-      const deltaY = prevOffset - nextOffset;
-
       card.classList.remove('pos-top', 'pos-mid', 'pos-bottom');
       card.classList.add(targetPosClass);
 
       card.style.transition = 'none';
-      card.style.setProperty('--card-y', `${deltaY}px`);
-      card.style.setProperty('--card-sy', deltaY !== 0 ? '1.2' : '1.05');
+      card.style.opacity = '0';
+      card.style.setProperty('--card-y', '10px');
+      card.style.setProperty('--card-sy', '1');
+      card.offsetHeight;
 
-      requestAnimationFrame(() => {
-        card.style.transition = 'transform 0.84s var(--ease-liquid), opacity 0.51s ease-out, visibility 0.51s ease-out';
-        card.style.setProperty('--card-y', '0px');
-        card.style.setProperty('--card-sy', '1');
-        card.classList.add('show');
-      });
+      card.style.transition = 'transform 0.24s var(--ease-liquid), opacity 0.22s ease-out, visibility 0.22s ease-out';
+      card.style.opacity = '';
+      card.style.setProperty('--card-y', '0px');
+      card.classList.add('show');
 
       lastCardPosition = targetPosClass;
     }
@@ -6305,7 +6216,7 @@
     function handleMenuButtonClick() {
       if (spotlightPhase === 'menu_wait') {
         toggleDrawer(true);
-        setTimeout(() => startSpotlightPhase('appearance_menu'), 340);
+        setTimeout(() => startSpotlightPhase('appearance_menu'), 220);
         return;
       }
       if (spotlightPhase) return;
@@ -6848,9 +6759,9 @@
       document.getElementById('nav-notes').classList.toggle('active', tab === 'notes');
       if (tab === 'home') {
         currentBoxId = null;
-        await syncDayAndRolling();
         showView('view-home');
         renderBadges();
+        syncDayAndRolling().then(changed => { if (changed) renderBadges(); });
       } else {
         showView('view-notes');
         renderNotes();
@@ -6863,7 +6774,7 @@
         restoreLiftedElement();
       }
       toggleDrawer(false);
-      await syncDayAndRolling();
+      syncDayAndRolling();
       if (page === 'appearance') {
         applyThemeUI(getStoredThemeSync());
         showView('view-appearance');
@@ -6891,7 +6802,6 @@
     }
 
     async function openBox(boxId) {
-      await syncDayAndRolling();
       currentBoxId = boxId;
       const meta = getBoxMeta(boxId);
       const detailView = document.getElementById('view-box-detail');
@@ -6907,6 +6817,7 @@
       document.getElementById('detail-time').textContent = meta.time;
       showView('view-box-detail');
       renderCurrentBoxTasks();
+      syncDayAndRolling().then(changed => { if (changed && currentBoxId === boxId) renderCurrentBoxTasks(); });
     }
 
     function updateBoxWindowsUI(dateObj = new Date()) {
