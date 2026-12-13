@@ -110,7 +110,7 @@
       opacity: 1;
       transform: translate3d(0, 0, 0);
       will-change: opacity;
-      transition: opacity 0.38s ease-out;
+      transition: opacity 0.57s ease-out;
     }
 
     #splash-overlay.hide {
@@ -125,7 +125,7 @@
       display: block;
       opacity: 0;
       will-change: opacity;
-      transition: opacity 0.34s ease-out;
+      transition: opacity 0.51s ease-out;
     }
 
     #splash-overlay video.ready {
@@ -150,7 +150,7 @@
       pointer-events: none;
       transform: translate3d(36px, 0, 0) scale(0.985);
       will-change: transform, opacity;
-      transition: transform 0.56s var(--ease-liquid), opacity 0.44s ease-out, visibility 0.44s ease-out;
+      transition: transform 0.84s var(--ease-liquid), opacity 0.66s ease-out, visibility 0.66s ease-out;
     }
 
     .full-theme-screen.exit-back {
@@ -268,7 +268,7 @@
       justify-content: space-between;
       gap: 14px;
       text-align: right;
-      transition: border-color 0.22s ease-out, background-color 0.22s ease-out;
+      transition: border-color 0.33s ease-out, background-color 0.33s ease-out;
     }
 
     .fts-option-card.selected {
@@ -344,7 +344,7 @@
       visibility: hidden;
       pointer-events: auto;
       will-change: opacity;
-      transition: opacity 0.36s ease-out, visibility 0.36s ease-out;
+      transition: opacity 0.54s ease-out, visibility 0.54s ease-out;
     }
 
     [data-theme="light"] .tour-scrim {
@@ -363,7 +363,7 @@
       opacity: 0;
       visibility: hidden;
       will-change: opacity;
-      transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
+      transition: opacity 0.45s ease-out, visibility 0.45s ease-out;
     }
 
     .spotlight-portal.show {
@@ -437,7 +437,7 @@
       transform: translate3d(-50%, var(--card-y, 0px), 0) scaleY(var(--card-sy, 1));
       transform-origin: var(--card-origin, center center);
       will-change: transform, opacity;
-      transition: transform 0.56s var(--ease-liquid), opacity 0.34s ease-out, visibility 0.34s ease-out;
+      transition: transform 0.84s var(--ease-liquid), opacity 0.51s ease-out, visibility 0.51s ease-out;
     }
 
     .tour-floating-card.show {
@@ -536,19 +536,19 @@
       z-index: 0;
       pointer-events: none;
       opacity: 0;
-      transition: opacity 0.18s linear;
+      transition: opacity 0.27s linear;
     }
 
     .wallpaper-dark {
       background-image: var(--dark-wallpaper, url('./darkperpbg.png'));
       filter: hue-rotate(var(--wallpaper-hue, 0deg)) saturate(var(--wallpaper-sat, 0.95));
-      transition: opacity 0.18s linear, filter 0.25s ease-out;
+      transition: opacity 0.27s linear, filter 0.375s ease-out;
     }
 
     .wallpaper-light {
       background-image: var(--light-wallpaper, url('./lightwarmbg.png'));
       filter: hue-rotate(var(--wallpaper-hue, 0deg)) saturate(var(--wallpaper-sat, 0.92));
-      transition: opacity 0.18s linear, filter 0.25s ease-out;
+      transition: opacity 0.27s linear, filter 0.375s ease-out;
     }
 
     html:not([data-theme="light"]) .wallpaper-dark {
@@ -729,7 +729,7 @@
 
     .view.active {
       display: block;
-      animation: viewFade 0.24s ease-out both;
+      animation: viewFade 0.36s ease-out both;
     }
 
     #view-home.active,
@@ -895,7 +895,7 @@
       gap: 12px;
       cursor: pointer;
       overflow: hidden;
-      transition: transform 0.1s ease-out, border-color 0.2s ease-out, box-shadow 0.2s ease-out;
+      transition: transform 0.15s ease-out, border-color 0.3s ease-out, box-shadow 0.3s ease-out;
     }
 
     .box-card:active {
@@ -959,7 +959,7 @@
       width: 0%;
       border-radius: 99px;
       background: var(--box-color);
-      transition: width 0.28s var(--ease-fast);
+      transition: width 0.42s var(--ease-fast);
     }
 
     .box-right {
@@ -1121,7 +1121,7 @@
       cursor: pointer;
       flex-shrink: 0;
       color: #ffffff;
-      transition: background-color 0.15s ease-out, border-color 0.15s ease-out;
+      transition: background-color 0.225s ease-out, border-color 0.225s ease-out;
     }
 
     .task-item.done .check-btn {
@@ -1214,7 +1214,7 @@
       z-index: 32;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.18s ease-out, transform 0.2s var(--ease-fast), border-color 0.2s ease-out, background-color 0.2s ease-out;
+      transition: opacity 0.27s ease-out, transform 0.3s var(--ease-fast), border-color 0.3s ease-out, background-color 0.3s ease-out;
     }
 
     .fab-new-task svg {
@@ -1383,7 +1383,7 @@
       margin-bottom: 0;
       pointer-events: none;
       transform: translate3d(0, -4px, 0);
-      transition: max-height 0.2s var(--ease-fast), opacity 0.16s ease-out, transform 0.2s var(--ease-fast), margin-bottom 0.2s var(--ease-fast);
+      transition: max-height 0.3s var(--ease-fast), opacity 0.24s ease-out, transform 0.3s var(--ease-fast), margin-bottom 0.3s var(--ease-fast);
     }
 
     .notes-search-wrap.open {
@@ -1564,7 +1564,7 @@
       opacity: 0;
       pointer-events: none;
       transform: translate3d(0, 10px, 0);
-      transition: opacity 0.18s ease-out, transform 0.2s var(--ease-fast), border-color 0.2s ease-out, background-color 0.2s ease-out;
+      transition: opacity 0.27s ease-out, transform 0.3s var(--ease-fast), border-color 0.3s ease-out, background-color 0.3s ease-out;
     }
 
     .fab-new-note svg {
@@ -1867,12 +1867,12 @@
     #note-edit-view,
     #new-task-create-form,
     #new-task-cat-picker-form {
-      animation: viewFade 0.16s ease-out both;
+      animation: viewFade 0.24s ease-out both;
     }
 
     #cat-detail-mode {
       padding-bottom: 36px;
-      animation: viewFade 0.18s ease-out both;
+      animation: viewFade 0.27s ease-out both;
     }
 
     .cat-space-hero {
@@ -1928,7 +1928,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      animation: viewFade 0.16s ease-out both;
+      animation: viewFade 0.24s ease-out both;
     }
 
     .cat-space-item-right {
@@ -1981,7 +1981,7 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 16px;
-      transition: border-color 0.16s ease-out;
+      transition: border-color 0.24s ease-out;
     }
 
     .cat-inline-composer:focus-within {
@@ -2010,7 +2010,7 @@
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 0.1s ease-out, opacity 0.1s ease-out;
+      transition: transform 0.15s ease-out, opacity 0.15s ease-out;
     }
 
     .cat-dock-add-btn:active {
@@ -2228,7 +2228,7 @@
       border-top: 1px solid var(--border);
       min-height: 32px;
       border-radius: 12px;
-      transition: background-color 0.14s ease-out, color 0.14s ease-out;
+      transition: background-color 0.21s ease-out, color 0.21s ease-out;
     }
 
     .slot-readout.clickable {
@@ -2258,7 +2258,7 @@
 
     .flow-summary.clickable {
       cursor: pointer;
-      transition: transform 0.12s ease-out, border-color 0.16s ease-out;
+      transition: transform 0.18s ease-out, border-color 0.24s ease-out;
     }
 
     .flow-summary.clickable:active {
@@ -2497,7 +2497,7 @@
       max-width: 432px;
       z-index: 30;
       opacity: 1;
-      transition: opacity 0.16s ease-out, transform 0.18s var(--ease-fast);
+      transition: opacity 0.24s ease-out, transform 0.27s var(--ease-fast);
     }
 
     .bottom-nav-wrap.nav-hidden {
@@ -2527,7 +2527,7 @@
       justify-content: center;
       pointer-events: none;
       transform: translateX(0);
-      transition: transform 0.22s var(--ease-fast);
+      transition: transform 0.33s var(--ease-fast);
     }
 
     .nav-indicator::after {
@@ -2589,7 +2589,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.2s linear, visibility 0.2s linear;
+      transition: opacity 0.3s linear, visibility 0.3s linear;
       z-index: 50;
     }
 
@@ -2613,7 +2613,7 @@
       background: rgba(9, 9, 16, 0.97);
       border-left: 1px solid var(--border);
       transform: translate3d(100%, 0, 0);
-      transition: transform 0.26s var(--ease-fast);
+      transition: transform 0.39s var(--ease-fast);
       z-index: 60;
       display: flex;
       flex-direction: column;
@@ -2700,7 +2700,7 @@
       border: 1px solid var(--border);
       position: relative;
       flex-shrink: 0;
-      transition: background-color 0.15s ease;
+      transition: background-color 0.225s ease;
     }
 
     [data-theme="light"] .toggle-switch {
@@ -2716,7 +2716,7 @@
       height: 18px;
       border-radius: 50%;
       background: var(--text-muted);
-      transition: transform 0.15s var(--ease-fast);
+      transition: transform 0.225s var(--ease-fast);
     }
 
     .toggle-switch.on {
@@ -2867,7 +2867,7 @@
       align-items: flex-start;
       gap: 12px;
       text-align: right;
-      transition: border-color 0.18s ease-out, background-color 0.18s ease-out, transform 0.12s ease-out;
+      transition: border-color 0.27s ease-out, background-color 0.27s ease-out, transform 0.18s ease-out;
     }
 
     [dir="ltr"] .theme-mode-card {
@@ -2909,7 +2909,7 @@
       align-items: center;
       justify-content: center;
       color: transparent;
-      transition: background-color 0.16s ease-out, border-color 0.16s ease-out, color 0.16s ease-out;
+      transition: background-color 0.24s ease-out, border-color 0.24s ease-out, color 0.24s ease-out;
     }
 
     .theme-mode-card.selected .theme-mode-check {
@@ -2948,7 +2948,7 @@
       flex-direction: column;
       align-items: center;
       gap: 9px;
-      transition: border-color 0.18s ease-out, background-color 0.18s ease-out, transform 0.12s ease-out;
+      transition: border-color 0.27s ease-out, background-color 0.27s ease-out, transform 0.18s ease-out;
     }
 
     .accent-card-btn:active {
@@ -2965,7 +2965,7 @@
       height: 26px;
       border-radius: 50%;
       box-shadow: 0 0 0 2px var(--surface-solid);
-      transition: transform 0.16s ease-out, box-shadow 0.16s ease-out;
+      transition: transform 0.24s ease-out, box-shadow 0.24s ease-out;
     }
 
     .accent-card-btn.selected .accent-card-dot {
@@ -2999,7 +2999,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      transition: border-color 0.18s ease-out, background-color 0.18s ease-out, transform 0.12s ease-out;
+      transition: border-color 0.27s ease-out, background-color 0.27s ease-out, transform 0.18s ease-out;
     }
 
     .bg-variant-btn:active {
@@ -3105,7 +3105,7 @@
       z-index: 200;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.18s ease-out, transform 0.2s var(--ease-fast);
+      transition: opacity 0.27s ease-out, transform 0.3s var(--ease-fast);
     }
 
     .toast.show {
@@ -3126,7 +3126,7 @@
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
-      transition: opacity 0.18s ease-out, visibility 0.18s ease-out;
+      transition: opacity 0.27s ease-out, visibility 0.27s ease-out;
     }
 
     .modal-overlay.show {
@@ -3148,7 +3148,7 @@
       max-height: 85vh;
       overflow-y: auto;
       transform: translate3d(0, 10px, 0) scale(0.97);
-      transition: transform 0.2s var(--ease-fast);
+      transition: transform 0.3s var(--ease-fast);
     }
 
     .modal-overlay.show .modal-box {
@@ -3379,7 +3379,7 @@
       font-size: 0.84rem;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.16s ease-out, color 0.16s ease-out;
+      transition: background-color 0.24s ease-out, color 0.24s ease-out;
     }
 
     .lang-seg-btn.active {
@@ -3489,7 +3489,7 @@
       border: 1.5px solid var(--border);
       cursor: pointer;
       position: relative;
-      transition: transform 0.12s ease-out;
+      transition: transform 0.18s ease-out;
     }
 
     .box-color-dot-btn.selected {
@@ -3583,7 +3583,7 @@
       cursor: pointer;
       padding: 0;
       position: relative;
-      transition: transform 0.14s ease-out, box-shadow 0.14s ease-out;
+      transition: transform 0.21s ease-out, box-shadow 0.21s ease-out;
     }
 
     .accent-swatch-btn:active {
@@ -3594,7 +3594,175 @@
       transform: scale(1.14);
       box-shadow: 0 0 0 2px var(--surface-solid), 0 0 0 4px var(--text);
     }
-  </style>
+  
+    /* ترنزیشن یکپارچه و نرم برای کل برنامه (باز کردن، بستن، تغییر تم، حذف و کلیک) */
+    body {
+      transition: background-color 0.42s var(--ease-liquid), color 0.36s var(--ease-liquid);
+    }
+
+    @keyframes itemFadeIn {
+      from { opacity: 0; transform: translate3d(0, 8px, 0) scale(0.985); }
+      to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+    }
+
+    .item-removing {
+      opacity: 0 !important;
+      transform: translate3d(0, -6px, 0) scale(0.95) !important;
+      max-height: 0 !important;
+      min-height: 0 !important;
+      margin-top: 0 !important;
+      margin-bottom: 0 !important;
+      padding-top: 0 !important;
+      padding-bottom: 0 !important;
+      border-width: 0 !important;
+      overflow: hidden !important;
+      pointer-events: none !important;
+      transition:
+        opacity 0.3s var(--ease-liquid),
+        transform 0.34s var(--ease-liquid),
+        max-height 0.36s var(--ease-liquid),
+        margin 0.36s var(--ease-liquid),
+        padding 0.36s var(--ease-liquid),
+        border-width 0.3s var(--ease-liquid) !important;
+    }
+
+    .task-item,
+    .note-card,
+    .cat-folder-card,
+    .cat-space-item,
+    .cat-stat-card,
+    .stats-section-card,
+    .stats-overall-cat-card,
+    .stats-page-task-item,
+    .box-config-card,
+    .guide-step-card,
+    .past-done-item,
+    .modal-cat-row {
+      animation: itemFadeIn 0.34s var(--ease-liquid) both;
+      transition:
+        background-color 0.28s var(--ease-liquid),
+        border-color 0.28s var(--ease-liquid),
+        transform 0.22s var(--ease-liquid),
+        opacity 0.28s var(--ease-liquid),
+        box-shadow 0.28s var(--ease-liquid);
+    }
+
+    .task-item:active,
+    .note-card:active,
+    .cat-folder-card:active,
+    .cat-space-item:active,
+    .past-done-item:active,
+    .drawer-item:active,
+    .drawer-subtle-btn:active,
+    .drawer-purge-btn:active,
+    .back-btn:active,
+    .btn-note-edit:active,
+    .btn-note-save:active,
+    .btn-small:active,
+    .btn-past-done:active,
+    .btn-modal-cancel:active,
+    .btn-modal-confirm:active,
+    .btn-modal-danger:active,
+    .modal-done-btn:active,
+    .fts-next-btn:active,
+    .fts-skip-btn:active,
+    .tour-card-next:active,
+    .guide-replay-btn:active,
+    .nav-item:active,
+    .period-btn:active,
+    .note-filter-chip:active,
+    .search-icon-btn:active,
+    .note-cat-trigger:active,
+    .del-btn:active,
+    .menu-btn:active {
+      transform: scale(0.965);
+    }
+
+    .back-btn,
+    .menu-btn,
+    .del-btn,
+    .btn-note-edit,
+    .btn-note-save,
+    .btn-small,
+    .btn-past-done,
+    .btn-modal-cancel,
+    .btn-modal-confirm,
+    .btn-modal-danger,
+    .modal-done-btn,
+    .fts-skip-btn,
+    .fts-next-btn,
+    .tour-card-next,
+    .tour-card-skip,
+    .guide-replay-btn,
+    .drawer-item,
+    .drawer-subtle-btn,
+    .drawer-purge-btn,
+    .nav-item,
+    .period-btn,
+    .note-filter-chip,
+    .modal-cat-opt,
+    .search-icon-btn,
+    .search-clear-btn,
+    .note-cat-trigger,
+    .stepper-btn,
+    .box-auto-chip,
+    .stats-detail-switch-card,
+    .optional-pill,
+    .detail-progress,
+    .detail-banner {
+      transition:
+        background-color 0.28s var(--ease-liquid),
+        border-color 0.28s var(--ease-liquid),
+        color 0.26s var(--ease-liquid),
+        transform 0.22s var(--ease-liquid),
+        opacity 0.26s var(--ease-liquid),
+        box-shadow 0.28s var(--ease-liquid);
+    }
+
+    input[type="text"],
+    textarea,
+    .box-config-select {
+      transition:
+        border-color 0.28s var(--ease-liquid),
+        background-color 0.28s var(--ease-liquid),
+        color 0.26s var(--ease-liquid),
+        box-shadow 0.28s var(--ease-liquid);
+    }
+
+    .box-row .box-icon,
+    .box-row .box-progress-wrap,
+    .box-row .box-info,
+    .box-row .chevron-pill,
+    .task-text {
+      transition: opacity 0.34s var(--ease-liquid), color 0.28s var(--ease-liquid);
+    }
+
+    .mini-bar-fill {
+      transition: height 0.42s var(--ease-liquid), background-color 0.3s var(--ease-liquid);
+    }
+
+    .mini-bar-track,
+    .mini-bar-lbl,
+    .matrix-cell {
+      transition: box-shadow 0.26s var(--ease-liquid), opacity 0.28s var(--ease-liquid), transform 0.22s var(--ease-liquid), color 0.26s var(--ease-liquid), background-color 0.28s var(--ease-liquid);
+    }
+
+    .mini-bar-col:active .mini-bar-track,
+    .matrix-cell:active {
+      transform: scale(0.92);
+    }
+
+    .appearance-preview-card,
+    .appearance-preview-box,
+    .appearance-preview-line,
+    .appearance-preview-pill,
+    .appearance-preview-tag {
+      transition:
+        background-color 0.36s var(--ease-liquid),
+        border-color 0.36s var(--ease-liquid),
+        color 0.32s var(--ease-liquid);
+    }
+</style>
 </head>
 <body>
 
@@ -4108,33 +4276,31 @@
 
         <div class="guide-step-card">
           <div class="guide-step-head">
-            <span class="guide-step-num">۱</span>
-            <span class="guide-step-title" id="guide-step1-title">سه باکسِ روز، فقط برای الان</span>
+            <span class="guide-step-num" id="guide-num-1">۱</span>
+            <span class="guide-step-title" id="guide-step1-title">باکس‌های روز و پین در نوتیفیکیشن</span>
           </div>
           <p class="guide-step-text" id="guide-step1-text">
-            روزت سه تکه‌ست: <strong>۰۹ تا ۱۵</strong>، <strong>۱۵ تا ۲۱</strong> و <strong>۲۱ تا ۰۰</strong>.
-            فقط تو باکسِ همون ساعت می‌تونی تسک بنویسی، ویرایش یا پاک کنی تا درگیر برنامه‌ریزی الکی برای بقیه روز نشی. هر شب ساعت <strong>۰۲:۰۰ بامداد</strong> باکس‌ها برای روز جدید خالی می‌شن ولی سابقه‌ت برای آمار می‌مونه.
+            روزت به بازه‌های مشخص (پیش‌فرض ۰۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰) تقسیم می‌شه. فقط تو باکسِ فعال همین الان می‌تونی تسک بنویسی یا ویرایش کنی. اگه روی هر تسک <strong>نگه داری</strong>، می‌تونی تو نوتیفیکیشن گوشی پینش کنی تا جلوی چشمت بمونه. هر شب ساعت <strong>۰۲:۰۰ بامداد</strong> باکس‌ها برای روز جدید خالی می‌شن.
           </p>
         </div>
 
         <div class="guide-step-card">
           <div class="guide-step-head">
-            <span class="guide-step-num">۲</span>
+            <span class="guide-step-num" id="guide-num-2">۲</span>
             <span class="guide-step-title" id="guide-step2-title">دسته‌بندی‌ها و انتخاب سریع تسک</span>
           </div>
           <p class="guide-step-text" id="guide-step2-text">
-            از منو برو تو «دسته‌بندی‌ها»، یه دسته بساز و واردش شو تا تسک‌های ثابت یا تکراری‌ت رو از کادر بالاش بچینی.
-            بعداً تو هر باکس که روی «نوشتن تسک» زدی، می‌تونی یا تسک جدید بنویسی یا با <strong>«انتخاب از دسته‌بندی»</strong> خیلی سریع از لیست آماده‌ت برای امروز برداری.
+            از منو برو تو «دسته‌بندی‌ها»، یه دسته بساز و واردش شو تا تسک‌های ثابت یا تکراری‌ت رو بچینی. بعداً تو هر باکس که روی «نوشتن تسک» زدی، می‌تونی با <strong>«انتخاب از دسته‌بندی»</strong> خیلی سریع از لیست آماده‌ت برای امروز برداری.
           </p>
         </div>
 
         <div class="guide-step-card">
           <div class="guide-step-head">
-            <span class="guide-step-num">۳</span>
+            <span class="guide-step-num" id="guide-num-3">۳</span>
             <span class="guide-step-title" id="guide-step3-title">یادداشت‌ها (خواندنِ بی‌مزاحمت)</span>
           </div>
           <p class="guide-step-text" id="guide-step3-text">
-            یادداشت‌هات وقتی ذخیره می‌شن و دوباره بازشون می‌کنی، روی حالت <strong>فقط‌خواندنی</strong> باز می‌شن تا راحت بخونی و کیبورد الکی نپره بالا. هر وقت خواستی تغییرش بدی، دکمه <strong>«ویرایش»</strong> بالا رو بزن. دسته‌بندی و جستجو هم اختیاریه.
+            یادداشت‌های ذخیره‌شده تو حالت <strong>فقط‌خواندنی</strong> باز می‌شن تا راحت بخونی و کیبورد الکی نپره بالا. برای تغییرش دکمه <strong>«ویرایش»</strong> بالا رو بزن. دسته‌بندی و جستجو هم اختیاریه.
           </p>
           <div style="margin-top: 12px;">
             <input type="text" id="guide-demo-input" placeholder="اینجا یه متن الکی بنویس و امتحان کن...">
@@ -4143,12 +4309,21 @@
 
         <div class="guide-step-card">
           <div class="guide-step-head">
-            <span class="guide-step-num">۴</span>
-            <span class="guide-step-title" id="guide-step4-title">رولینگ تسک، زبان، آمار و تنظیمات</span>
+            <span class="guide-step-num" id="guide-num-4">۴</span>
+            <span class="guide-step-title" id="guide-step4-title">تم، پس‌زمینه، رنگ اصلی و آمار تایم‌لاین</span>
           </div>
           <p class="guide-step-text" id="guide-step4-text">
-            تو «تنظیمات» می‌تونی <strong>رولینگ تسک</strong> رو روشن کنی تا تسک‌های تیک‌نخورده بعد از تموم شدن وقت باکس خودکار برن باکس بعدی.
-            بکاپ، بازیابی و <strong>پاکسازی</strong> کامل هم همون‌جاست. آمار عملکرد هم از منو در دسترسته و کل برنامه کاملاً آفلاینه.
+            از منو وارد <strong>«انتخاب تم»</strong> شو تا با پیش‌نمایش زنده بین تم تاریک و روشن، ۲ پس‌زمینه مختلف و ۶ رنگ اصلی (Accent) انتخاب کنی. تو <strong>«آمار عملکرد»</strong> هم روی هر ستون یا کارت آمار بالا بزنی، گزارش دقیق همون هفته، ماه یا سال رو می‌بینی.
+          </p>
+        </div>
+
+        <div class="guide-step-card">
+          <div class="guide-step-head">
+            <span class="guide-step-num" id="guide-num-5">۵</span>
+            <span class="guide-step-title" id="guide-step5-title">رولینگ تسک، حالت پیشرفته و داده‌ها</span>
+          </div>
+          <p class="guide-step-text" id="guide-step5-text">
+            تو «تنظیمات» می‌تونی <strong>رولینگ تسک</strong> رو روشن کنی تا تسک‌های تیک‌نخورده خودکار برن باکس بعدی، یا <strong>حالت پیشرفته</strong> رو فعال کنی تا تعداد (۱ تا ۶) و ساعت باکس‌ها رو خودت بچینی. زبان، بکاپ، بازیابی و پاکسازی هم همون‌جاست.
           </p>
           <div class="guide-demo-row">
             <span class="guide-demo-label" id="guide-rolling-demo-lbl">رولینگ تسک (تست)</span>
@@ -4391,7 +4566,7 @@
       </button>
     </div>
 
-    <button class="drawer-item" onclick="openSubPage('appearance')">
+    <button class="drawer-item" id="drawer-appearance-btn" onclick="openSubPage('appearance')">
       <span class="drawer-item-right">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>
         <span id="drawer-theme-lbl">انتخاب تم</span>
@@ -4576,7 +4751,7 @@
           vid.load();
         }
         overlay.remove();
-      }, 390);
+      }, 580);
     }
 
     // تایمر اطمینان مطلق: تحت هیچ شرایطی صفحه لودینگ بیشتر از ۲.۶ ثانیه باز نمی‌ماند
@@ -4753,35 +4928,40 @@
         toastPurged: 'پاکسازی انجام شد',
 
         guideSub: 'این بخش تمرینی است و چیزی ذخیره نمی‌شود.',
-        guide1Title: 'سه باکسِ روز، فقط برای الان',
-        guide1Text: 'روزت سه تکه‌ست: <strong>۰۹ تا ۱۵</strong>، <strong>۱۵ تا ۲۱</strong> و <strong>۲۱ تا ۰۰</strong>. فقط باکسِ همون ساعت کاملاً روشنه و باکس‌های دیگه کم‌رنگ می‌شن. تو فقط تو باکس فعال خودت می‌تونی تسک بنویسی، ویرایش یا پاک کنی تا درگیر برنامه‌ریزی الکی نشی. هر شب ساعت <strong>۰۲:۰۰ بامداد</strong> باکس‌ها برای روز جدید خالی می‌شن ولی سابقه‌ت برای آمار می‌مونه.',
+        guide1Title: 'باکس‌های روز و پین در نوتیفیکیشن',
+        guide1Text: 'روزت به بازه‌های مشخص (پیش‌فرض <strong>۰۹ تا ۱۵</strong>، <strong>۱۵ تا ۲۱</strong> و <strong>۲۱ تا ۰۰</strong>) تقسیم می‌شه. فقط باکسِ فعال همین الان کاملاً روشنه و می‌تونی توش تسک بنویسی یا ویرایش کنی. اگه روی هر تسک <strong>نگه داری</strong>، می‌تونی تو نوتیفیکیشن گوشی پینش کنی تا جلوی چشمت بمونه. هر شب ساعت <strong>۰۲:۰۰ بامداد</strong> باکس‌ها برای روز جدید خالی می‌شن.',
         guide2Title: 'دسته‌بندی‌ها و انتخاب سریع تسک',
-        guide2Text: 'از منو برو تو «دسته‌بندی‌ها»، یه دسته بساز و واردش شو تا تسک‌های ثابت یا تکراری‌ت رو از کادر پایینش بچینی. بعداً تو هر باکس که روی «نوشتن تسک» زدی، می‌تونی یا تسک جدید بنویسی یا با <strong>«انتخاب از دسته‌بندی»</strong> خیلی سریع از لیست آماده‌ت برای امروز برداری.',
+        guide2Text: 'از منو برو تو «دسته‌بندی‌ها»، یه دسته بساز و واردش شو تا تسک‌های ثابت یا تکراری‌ت رو بچینی. بعداً تو هر باکس که روی «نوشتن تسک» زدی، می‌تونی یا تسک جدید بنویسی یا با <strong>«انتخاب از دسته‌بندی»</strong> خیلی سریع از لیست آماده‌ت برای امروز برداری.',
         guide3Title: 'یادداشت‌ها (خواندنِ بی‌مزاحمت)',
-        guide3Text: 'یادداشت‌هات وقتی ذخیره می‌شن و دوباره بازشون می‌کنی، روی حالت <strong>فقط‌خواندنی</strong> باز می‌شن تا راحت بخونی و کیبورد الکی نپره بالا. هر وقت خواستی تغییرش بدی، دکمه <strong>«ویرایش»</strong> بالا رو بزن. دسته‌بندی و جستجو هم اختیاریه.',
+        guide3Text: 'یادداشت‌هات وقتی ذخیره می‌شن و دوباره بازشون می‌کنی، روی حالت <strong>فقط‌خواندنی</strong> باز می‌شن تا راحت بخونی و کیبورد الکی نپره بالا. هر وقت خواستی تغییرش بدی یا متنی رو کپی کنی، دکمه <strong>«ویرایش»</strong> بالا رو بزن. دسته‌بندی و جستجو هم اختیاریه.',
         guide3Placeholder: 'اینجا یه متن الکی بنویس و امتحان کن...',
-        guide4Title: 'رولینگ تسک، زبان، آمار و تنظیمات',
-        guide4Text: 'تو «تنظیمات» می‌تونی <strong>رولینگ تسک</strong> رو روشن کنی تا تسک‌های تیک‌نخورده بعد از تموم شدن وقت باکس خودکار برن باکس بعدی، زبان برنامه رو بین فارسی و انگلیسی عوض کنی، یا از اطلاعاتت بکاپ بگیری و با <strong>پاکسازی</strong> همه‌چیو صفر کنی. آمار عملکرد هم از منو در دسترسته.',
+        guide4Title: 'تم، پس‌زمینه، رنگ اصلی و آمار تایم‌لاین',
+        guide4Text: 'از منو وارد <strong>«انتخاب تم»</strong> شو تا با پیش‌نمایش زنده بین تم تاریک و روشن، <strong>۲ پس‌زمینه مختلف</strong> و <strong>۶ رنگ اصلی (Accent)</strong> انتخاب کنی. تو <strong>«آمار عملکرد»</strong> هم روی هر ستون یا کارت آمار بالا بزنی، گزارش دقیق همون هفته، ماه یا سالی که توشی رو می‌بینی.',
+        guide5Title: 'رولینگ تسک، حالت پیشرفته و داده‌ها',
+        guide5Text: 'تو «تنظیمات» می‌تونی <strong>رولینگ تسک</strong> رو روشن کنی تا تسک‌های تیک‌نخورده خودکار برن باکس بعدی، یا <strong>حالت پیشرفته</strong> رو فعال کنی تا تعداد (۱ تا ۶) و ساعت باکس‌ها رو خودت بچینی. تغییر زبان، بکاپ، بازیابی و <strong>پاکسازی</strong> هم همون‌جاست.',
         guideRollingDemo: 'رولینگ تسک (تست)',
         replayTourBtn: 'پخش دوباره تور راهنما',
 
-        tour1Step: '۱ از ۵',
-        tour1Title: 'سه باکس برای سه تکه روز',
-        tour1Desc: 'کارهای روزت بین ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰ تقسیم می‌شن. باکس فعال همین الان کاملاً روشنه و بقیه کم‌رنگن. فقط تو باکس فعال می‌تونی تسک بنویسی یا پاک کنی و ساعت ۲ شب باکس‌ها برای روز جدید تمیز می‌شن.',
-        tour2Step: '۲ از ۵',
+        tour1Step: '۱ از ۷',
+        tour1Title: 'باکس‌های روز و پین تسک',
+        tour1Desc: 'روزت به سه بازه ۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰ تقسیم می‌شه و فقط باکس فعال الان روشنه. روی هر تسک نگه داری می‌تونی تو نوتیفیکیشن پینش کنی، و ساعت ۲ شب باکس‌ها برای روز جدید تمیز می‌شن.',
+        tour2Step: '۲ از ۷',
         tour2Title: 'یادداشت‌ها؛ ساده و بی‌حاشیه',
         tour2Desc: 'هر فکر یا ایده بلندتری رو اینجا می‌نویسی. یادداشت‌های ذخیره‌شده تو حالت فقط‌خواندنی باز می‌شن تا راحت بخونیشون، و دسته و جستجو هم اختیاریه.',
-        tour3Step: '۳ از ۵',
+        tour3Step: '۳ از ۷',
         tour3Title: 'این سه خط بالا منوی NOX است',
         tour3Desc: 'روش کلیک کن تا منو باز شه و گزینه‌هاش رو ببینی.',
         tour3Wait: 'روی دکمه منو بزن...',
-        tour4Step: '۴ از ۶',
-        tour4Title: 'چه چیزهایی توی منو هست؟',
-        tour4Desc: 'اینجا می‌تونی تم برنامه رو عوض کنی، از «آمار عملکرد» گزارش بگیری و از «آموزش استفاده» راهنما ببینی.',
-        tourCatStep: '۵ از ۶',
+        tourAppStep: '۴ از ۷',
+        tourAppTitle: 'صفحه اختصاصی تم، پس‌زمینه و رنگ',
+        tourAppDesc: 'از «انتخاب تم» می‌تونی با پیش‌نمایش زنده بین تم تاریک و روشن، ۲ پس‌زمینه مختلف و ۶ رنگ اصلی (Accent) انتخاب کنی.',
+        tour4Step: '۵ از ۷',
+        tour4Title: 'آمار تایم‌لاین و آموزش استفاده',
+        tour4Desc: 'تو «آمار عملکرد» می‌تونی روی هر ستون یا کارت آمار بالا بزنی تا گزارش دقیق همون هفته، ماه یا سال رو ببینی. «آموزش استفاده» هم همیشه در دسترسته.',
+        tourCatStep: '۶ از ۷',
         tourCatTitle: 'دسته‌بندی و لیست تسک‌های ثابت',
         tourCatDesc: 'تو «دسته‌بندی‌ها» می‌تونی دسته بسازی و بری داخلش تسک‌های ثابت یا تکراری‌ت رو بچینی تا تو باکس‌های روز با «انتخاب از دسته‌بندی» سریع بیاریشون.',
-        tour5Step: '۶ از ۶',
+        tour5Step: '۷ از ۷',
         tour5Title: 'حالا برو به تنظیمات',
         tour5Desc: 'روی گزینه «تنظیمات» بزن تا وارد بخش تنظیمات بشی.',
         tour5Wait: 'روی «تنظیمات» بزن...',
@@ -4791,6 +4971,9 @@
         tourLangStep: 'تنظیمات • زبان',
         tourLangTitle: 'زبان برنامه',
         tourLangDesc: 'اینجا هر وقت بخوای می‌تونی زبان کل برنامه رو بین فارسی و انگلیسی عوض کنی.',
+        tourAdvStep: 'تنظیمات • حالت پیشرفته',
+        tourAdvTitle: 'شخصی‌سازی باکس‌ها',
+        tourAdvDesc: 'با روشن کردن «حالت پیشرفته» می‌تونی تعداد باکس‌ها (۱ تا ۶) و ساعت شروع و پایان هر کدوم رو خودت تنظیم کنی.',
         tour7Step: 'تنظیمات • اطلاعات',
         tour7Title: 'بکاپ و پاکسازی',
         tour7Desc: 'با «بکاپ» می‌تونی از اطلاعاتت فایل بگیری، با «بازیابی» برشون گردونی و با «پاکسازی» همه داده‌های ثبت‌شده رو صفر کنی.',
@@ -4993,35 +5176,40 @@
         toastPurged: 'Purged',
 
         guideSub: 'Practice sandbox — nothing is saved.',
-        guide1Title: 'Three Daily Boxes, Focused on Now',
-        guide1Text: 'Your day has three windows: <strong>09–15</strong>, <strong>15–21</strong>, and <strong>21–00</strong>. Only your current active box stays bright while inactive ones dim down. You can only add, edit, or delete tasks in the active box so you never over-plan the rest of the day. At <strong>02:00 AM</strong>, boxes reset for the new day while keeping history for stats.',
+        guide1Title: 'Daily Boxes & Notification Pinning',
+        guide1Text: 'Your day is split into clear windows (default <strong>09–15</strong>, <strong>15–21</strong>, <strong>21–00</strong>). Only the active box stays bright for adding or editing tasks. <strong>Long-press any task</strong> to pin it to your notification shade until done. Boxes reset cleanly at <strong>02:00 AM</strong>.',
         guide2Title: 'Categories & Quick Task Picking',
-        guide2Text: 'Open "Categories" from the menu, create a category, and open it to add fixed or recurring tasks from the bar above. Later, when you tap "Write Task" inside a box, you can either type a new task or tap <strong>"Pick from Category"</strong> to drop one into today in two taps.',
+        guide2Text: 'Open "Categories" from the menu, create a category, and open it to add fixed or recurring tasks. Later, inside any box, tap "Write Task" and choose <strong>"Pick from Category"</strong> to add one to today in two taps.',
         guide3Title: 'Notes (Distraction-Free Reading)',
-        guide3Text: 'Saved notes open in <strong>Read-Only</strong> mode so you can read cleanly without the keyboard popping up. Tap <strong>"Edit"</strong> at the top whenever you want to make changes. Categories and instant search are optional.',
+        guide3Text: 'Saved notes open in <strong>Read-Only</strong> mode so you can read cleanly without the keyboard popping up. Tap <strong>"Edit"</strong> at the top whenever you want to edit or copy text. Categories and search are optional.',
         guide3Placeholder: 'Type anything here to test it out...',
-        guide4Title: 'Rolling Tasks, Language, Stats & Data',
-        guide4Text: 'In "Settings", you can enable <strong>Rolling Tasks</strong> so unfinished tasks automatically move to the next box when time runs out, switch the app language between Persian and English, or Backup, Restore, and <strong>Purge</strong> your offline data.',
+        guide4Title: 'Theme, Wallpaper, Accent & Timeline Stats',
+        guide4Text: 'Open <strong>"Theme"</strong> from the menu for a live preview of Dark/Light modes, <strong>2 wallpapers</strong>, and <strong>6 accent colors</strong>. In <strong>"Performance Stats"</strong>, tap any bar or the top summary card to see the exact breakdown for that week, month, or year.',
+        guide5Title: 'Rolling Tasks, Advanced Mode & Data',
+        guide5Text: 'In "Settings", turn on <strong>Rolling Tasks</strong> to auto-move unfinished tasks to the next box, or enable <strong>Advanced Mode</strong> to customize box count (1–6) and hours. Language, Backup, Restore, and <strong>Purge</strong> are right there too.',
         guideRollingDemo: 'Rolling Tasks (Practice)',
         replayTourBtn: 'Replay Guided Tour',
 
-        tour1Step: '1 of 5',
-        tour1Title: 'Three Boxes for Your Day',
-        tour1Desc: 'Your day is split into 09–15, 15–21, and 21–00. Your active window stays bright while others dim down. You can only add or delete tasks in the active box, and everything resets cleanly at 02:00 AM.',
-        tour2Step: '2 of 5',
+        tour1Step: '1 of 7',
+        tour1Title: 'Daily Boxes & Task Pinning',
+        tour1Desc: 'Your day is split into 09–15, 15–21, and 21–00 with only your active window lit up. Long-press any task to pin it in your notifications, and everything resets at 02:00 AM.',
+        tour2Step: '2 of 7',
         tour2Title: 'Notes — Simple & Read-Only First',
         tour2Desc: 'Write longer thoughts or ideas here. Saved notes open in read-only mode so you can read comfortably, with optional categories and search.',
-        tour3Step: '3 of 5',
+        tour3Step: '3 of 7',
         tour3Title: 'This Top Menu Opens NOX Tools',
         tour3Desc: 'Tap the menu icon to explore themes, categories, stats, and settings.',
         tour3Wait: 'Tap the menu button...',
-        tour4Step: '4 of 6',
-        tour4Title: 'What is Inside the Menu?',
-        tour4Desc: 'Switch themes, check optional "Performance Stats", or open the "User Guide" anytime.',
-        tourCatStep: '5 of 6',
+        tourAppStep: '4 of 7',
+        tourAppTitle: 'Theme, Wallpaper & Accent Studio',
+        tourAppDesc: 'Open "Theme" to preview and switch between Dark/Light modes, 2 wallpapers, and 6 accent colors.',
+        tour4Step: '5 of 7',
+        tour4Title: 'Timeline Stats & User Guide',
+        tour4Desc: 'In "Performance Stats", tap any bar or the top summary card to inspect that exact week, month, or year. "User Guide" is always here too.',
+        tourCatStep: '6 of 7',
         tourCatTitle: 'Categories & Fixed Task Lists',
         tourCatDesc: 'Create a category under "Categories" and open it to store fixed or recurring tasks—then pick them fast inside any box via "Pick from Category".',
-        tour5Step: '6 of 6',
+        tour5Step: '7 of 7',
         tour5Title: 'Now Open Settings',
         tour5Desc: 'Tap "Settings" at the bottom of the menu.',
         tour5Wait: 'Tap "Settings"...',
@@ -5031,6 +5219,9 @@
         tourLangStep: 'Settings • Language',
         tourLangTitle: 'App Language',
         tourLangDesc: 'Switch the entire app between Persian and English anytime right here.',
+        tourAdvStep: 'Settings • Advanced Mode',
+        tourAdvTitle: 'Custom Boxes & Hours',
+        tourAdvDesc: 'Enable "Advanced Mode" to customize how many boxes you have (1–6) and set your own start and end hours.',
         tour7Step: 'Settings • Data',
         tour7Title: 'Backup & Purge',
         tour7Desc: 'Export or restore a backup file anytime, or wipe all your logged data clean with Purge.',
@@ -5439,6 +5630,17 @@
       if (typeof fn === 'function') await fn();
     }
 
+    function animateRemoveElement(selector) {
+      return new Promise((resolve) => {
+        const el = typeof selector === 'string' ? document.querySelector(selector) : selector;
+        if (!el) return resolve();
+        el.style.maxHeight = `${el.offsetHeight}px`;
+        el.offsetHeight; // force reflow
+        el.classList.add('item-removing');
+        setTimeout(resolve, 330);
+      });
+    }
+
     function showToast(msg) {
       const el = document.getElementById('toast');
       el.textContent = msg;
@@ -5643,6 +5845,14 @@
       document.getElementById('guide-demo-input').placeholder = t('guide3Placeholder');
       document.getElementById('guide-step4-title').textContent = t('guide4Title');
       document.getElementById('guide-step4-text').innerHTML = t('guide4Text');
+      const g5t = document.getElementById('guide-step5-title');
+      if (g5t) g5t.textContent = t('guide5Title');
+      const g5x = document.getElementById('guide-step5-text');
+      if (g5x) g5x.innerHTML = t('guide5Text');
+      for (let i = 1; i <= 5; i++) {
+        const nEl = document.getElementById('guide-num-' + i);
+        if (nEl) nEl.textContent = fmtNum(i);
+      }
       document.getElementById('guide-rolling-demo-lbl').textContent = t('guideRollingDemo');
       document.getElementById('guide-replay-btn').textContent = t('replayTourBtn');
 
@@ -5931,7 +6141,7 @@
       card.style.setProperty('--card-sy', deltaY !== 0 ? '1.2' : '1.05');
 
       requestAnimationFrame(() => {
-        card.style.transition = 'transform 0.56s var(--ease-liquid), opacity 0.34s ease-out, visibility 0.34s ease-out';
+        card.style.transition = 'transform 0.84s var(--ease-liquid), opacity 0.51s ease-out, visibility 0.51s ease-out';
         card.style.setProperty('--card-y', '0px');
         card.style.setProperty('--card-sy', '1');
         card.classList.add('show');
@@ -5985,6 +6195,13 @@
         titleEl.textContent = t('tour3Title');
         descEl.textContent = t('tour3Desc');
         footerEl.innerHTML = `<span class="tour-card-wait-hint">${t('tour3Wait')}</span>`;
+      } else if (phase === 'appearance_menu') {
+        liftElementToSpotlight(document.getElementById('drawer-appearance-btn'), false);
+        targetPos = 'pos-bottom';
+        stepEl.textContent = t('tourAppStep');
+        titleEl.textContent = t('tourAppTitle');
+        descEl.textContent = t('tourAppDesc');
+        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('menu_guide')">${t('next')}</button>`;
       } else if (phase === 'menu_guide') {
         targetPos = 'pos-bottom';
         stepEl.textContent = t('tour4Step');
@@ -6019,6 +6236,15 @@
         stepEl.textContent = t('tourLangStep');
         titleEl.textContent = t('tourLangTitle');
         descEl.textContent = t('tourLangDesc');
+        footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('advanced')">${t('next')}</button>`;
+      } else if (phase === 'advanced') {
+        const advBtn = document.getElementById('settings-adv-btn');
+        if (advBtn) advBtn.scrollIntoView({ block: 'center', behavior: 'instant' });
+        liftElementToSpotlight(advBtn, false);
+        targetPos = 'pos-top';
+        stepEl.textContent = t('tourAdvStep');
+        titleEl.textContent = t('tourAdvTitle');
+        descEl.textContent = t('tourAdvDesc');
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('backup')">${t('next')}</button>`;
       } else if (phase === 'backup') {
         const backupSlot = document.getElementById('settings-backup-slot');
@@ -6057,7 +6283,7 @@
     function handleMenuButtonClick() {
       if (spotlightPhase === 'menu_wait') {
         toggleDrawer(true);
-        startSpotlightPhase('menu_guide');
+        setTimeout(() => startSpotlightPhase('appearance_menu'), 340);
         return;
       }
       if (spotlightPhase) return;
@@ -7222,6 +7448,7 @@
               return;
             }
           }
+          await animateRemoveElement(`.task-item[data-task-id="${id}"]`);
           await dbDelete('tasks', id);
           await syncPinnedNotification();
           await renderCurrentBoxTasks();
@@ -7342,7 +7569,7 @@
         const hasTitle = note.title && note.title.trim().length > 0;
 
         return `
-          <div class="note-card" onclick="openNoteEditor(${note.id})">
+          <div class="note-card" data-note-id="${note.id}" onclick="openNoteEditor(${note.id})">
             <div class="note-card-head">
               <div class="note-card-title">${hasTitle ? escapeHtml(note.title) : t('untitledNote')}</div>
               <button class="del-btn" onclick="event.stopPropagation(); requestDeleteNote(${note.id})" aria-label="Delete">
@@ -7562,6 +7789,7 @@
         okText: t('yesDelete'),
         cancelText: t('nope'),
         onConfirm: async () => {
+          await animateRemoveElement(`.note-card[data-note-id="${id}"]`);
           await dbDelete('notes', id);
           renderNotes();
           showToast(t('toastNoteDeleted'));
@@ -7580,7 +7808,7 @@
       `;
 
       const catBtns = cats.map(c => `
-        <div class="modal-cat-row">
+        <div class="modal-cat-row" data-note-cat-id="${c.id}">
           <button class="modal-cat-opt ${editorNoteCatId === c.id ? 'selected' : ''}" onclick="selectNoteCategory(${c.id})">
             <span>${escapeHtml(c.name)}</span>
             <span class="cat-pill-dot" style="background:${c.color}"></span>
@@ -7632,6 +7860,7 @@
         okText: t('yesDelete'),
         cancelText: t('nope'),
         onConfirm: async () => {
+          await animateRemoveElement(`.modal-cat-row[data-note-cat-id="${catId}"]`);
           await dbDelete('noteCategories', catId);
           const notes = await dbGetAll('notes');
           for (const n of notes) {
@@ -7692,7 +7921,7 @@
             `;
           } else {
             tasksListEl.innerHTML = tplTasks.map(item => `
-              <div class="cat-space-item">
+              <div class="cat-space-item" data-tpl-id="${item.id}">
                 <div class="cat-space-item-right">
                   <span class="cat-space-bullet"></span>
                   <span class="cat-space-text">${escapeHtml(item.text)}</span>
@@ -7720,7 +7949,7 @@
       foldersEl.innerHTML = categories.map(c => {
         const count = Array.isArray(c.tasks) ? c.tasks.length : 0;
         return `
-          <div class="cat-folder-card" onclick="openCategoryDetail(${c.id})">
+          <div class="cat-folder-card" data-cat-id="${c.id}" onclick="openCategoryDetail(${c.id})">
             <div class="cat-folder-right">
               <span class="cat-pill-dot" style="background:${c.color}; width:10px; height:10px;"></span>
               <span class="cat-folder-name">${escapeHtml(c.name)}</span>
@@ -7776,6 +8005,7 @@
         onConfirm: async () => {
           const cat = await dbGet('categories', catId);
           if (!cat || !Array.isArray(cat.tasks)) return;
+          await animateRemoveElement(`.cat-space-item[data-tpl-id="${itemId}"]`);
           cat.tasks = cat.tasks.filter(x => x.id !== itemId);
           await dbPut('categories', cat);
           renderCategoriesView();
@@ -7802,6 +8032,7 @@
         okText: t('yesDelete'),
         cancelText: t('nope'),
         onConfirm: async () => {
+          await animateRemoveElement(`.cat-folder-card[data-cat-id="${catId}"]`);
           await dbDelete('categories', catId);
           const tasks = await dbGetAll('tasks');
           for (const tsk of tasks) {
