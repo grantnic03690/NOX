@@ -4771,6 +4771,7 @@
         toastNoteDeleted: 'حذف شد',
         deleteCatTitle: 'حذف دسته',
         deleteCatDesc: (name) => `مطمئنی می‌خوای دسته‌بندی «${name}» رو پاک کنی؟`,
+        deleteTaskCatDesc: (name) => `مطمئنی می‌خوای دسته‌بندی «${name}» رو پاک کنی؟ با حذف این دسته، سابقه و آمار عملکرد مربوط بهش هم از بخش آمار پاک می‌شه.`,
         toastCatDeleted: 'دسته حذف شد',
 
         menuTheme: 'انتخاب تم',
@@ -4862,8 +4863,8 @@
         replayTourBtn: 'پخش دوباره تور راهنما',
 
         tour1Step: '۱ از ۵',
-        tour1Title: 'باکس‌های روز، پین و ریست ۲ شب',
-        tour1Desc: 'روزت به سه بازه تقسیم می‌شه و فقط باکس فعال الان روشنه؛ روی هر تسک نگه داری تو نوتیفیکیشن پین می‌شه. تسک‌های بدون دسته‌بندی ساعت ۲ شب کامل پاک می‌شن و سابقه‌شون نمی‌مونه، پس راحت هر چی خواستی بنویس.',
+        tour1Title: 'باکس‌های روز و پین تسک',
+        tour1Desc: 'اینجا خبری از لیست‌های انباشته‌شده دیروز نیست؛ هر روز با باکس‌های تازه شروع می‌شه تا فقط روی همین امروز تمرکز کنی. روی هر تسک نگه داری تو نوتیفیکیشن پین می‌شه.',
         tour2Step: '۲ از ۵',
         tour2Title: 'یادداشت‌ها؛ ساده و بی‌حاشیه',
         tour2Desc: 'هر فکر یا ایده بلندتری رو اینجا می‌نویسی. یادداشت‌های ذخیره‌شده تو حالت فقط‌خواندنی باز می‌شن تا راحت بخونیشون، و دسته و جستجو هم اختیاریه.',
@@ -4872,8 +4873,8 @@
         tour3Desc: 'روش بزن تا منو باز شه.',
         tour3Wait: 'روی دکمه منو بزن...',
         tourCatStep: '۴ از ۵',
-        tourCatTitle: 'دسته‌بندی؛ انتخاب سریع و حفظ آمار',
-        tourCatDesc: 'تو «دسته‌بندی‌ها» می‌تونی تسک‌های ثابتت رو بچینی تا تو باکس‌ها سریع بیاریشون. اگه می‌خوای آمار و سابقه‌ی یه تسک بعد از ساعت ۲ شب هم برات بمونه، کافیه از دسته‌بندی ثبتش کنی.',
+        tourCatTitle: 'دسته‌بندی؛ انتخاب سریع و ثبت آمار',
+        tourCatDesc: 'کارهای تکراری و مهمت رو اینجا بچین تا هم تو باکس‌ها سریع انتخابشون کنی، هم آمار عملکردت ثبت شه.',
         tour5Step: '۵ از ۵',
         tour5Title: 'حالا برو به تنظیمات',
         tour5Desc: 'روی گزینه «تنظیمات» بزن تا دو قابلیت مهمش رو ببینی.',
@@ -5014,6 +5015,7 @@
         toastNoteDeleted: 'Deleted',
         deleteCatTitle: 'Delete Category',
         deleteCatDesc: (name) => `Are you sure you want to delete "${name}"?`,
+        deleteTaskCatDesc: (name) => `Are you sure you want to delete "${name}"? Its history and performance stats will also be removed from Stats.`,
         toastCatDeleted: 'Category deleted',
 
         menuTheme: 'Theme',
@@ -5105,8 +5107,8 @@
         replayTourBtn: 'Replay Guided Tour',
 
         tour1Step: '1 of 5',
-        tour1Title: 'Daily Boxes, Pinning & 2 AM Reset',
-        tour1Desc: 'Your day is split into three blocks with only your active window lit up; long-press any task to pin it. Uncategorized tasks are completely erased at 2 AM with no history, so feel free to write anything.',
+        tour1Title: 'Daily Boxes & Task Pinning',
+        tour1Desc: 'No piled-up lists from yesterday—every day starts with fresh boxes so you only focus on today. Long-press any task to pin it in your notifications.',
         tour2Step: '2 of 5',
         tour2Title: 'Notes — Simple & Read-Only First',
         tour2Desc: 'Write longer thoughts or ideas here. Saved notes open in read-only mode so you can read comfortably, with optional categories and search.',
@@ -5116,7 +5118,7 @@
         tour3Wait: 'Tap the menu button...',
         tourCatStep: '4 of 5',
         tourCatTitle: 'Categories — Quick Pick & Stats',
-        tourCatDesc: 'Store fixed or recurring tasks under "Categories" to pick them fast in any box. Want a task to keep its stats and history after 2 AM? Just pick it from a category.',
+        tourCatDesc: 'Keep your recurring and important tasks here to pick them fast in any box and track your performance stats.',
         tour5Step: '5 of 5',
         tour5Title: 'Now Open Settings',
         tour5Desc: 'Tap "Settings" to see two key options.',
@@ -8087,7 +8089,7 @@
       const catName = cat ? (cat.name || '') : '';
       openConfirmModal({
         title: t('deleteCatTitle'),
-        desc: t('deleteCatDesc', catName),
+        desc: t('deleteTaskCatDesc', catName),
         okText: t('yesDelete'),
         cancelText: t('nope'),
         onConfirm: async () => {
