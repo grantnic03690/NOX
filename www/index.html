@@ -44,8 +44,8 @@
       --purge-soft: rgba(248, 113, 113, 0.12);
       --purge-border: rgba(248, 113, 113, 0.28);
       --purge-text: #f87171;
-      --ease-fast: cubic-bezier(0.2, 0.8, 0.2, 1);
-      --ease-liquid: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-fast: cubic-bezier(0.42, 0, 0.25, 1);
+      --ease-liquid: cubic-bezier(0.45, 0.05, 0.35, 1);
     }
 
     [data-theme="light"] {
@@ -729,7 +729,7 @@
 
     .view.active {
       display: block;
-      animation: viewFade 0.36s ease-out both;
+      animation: viewFade 0.42s var(--ease-liquid) both;
     }
 
     #view-home.active,
@@ -1867,12 +1867,12 @@
     #note-edit-view,
     #new-task-create-form,
     #new-task-cat-picker-form {
-      animation: viewFade 0.24s ease-out both;
+      animation: viewFade 0.32s var(--ease-liquid) both;
     }
 
     #cat-detail-mode {
       padding-bottom: 36px;
-      animation: viewFade 0.27s ease-out both;
+      animation: viewFade 0.34s var(--ease-liquid) both;
     }
 
     .cat-space-hero {
@@ -1928,7 +1928,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      animation: viewFade 0.24s ease-out both;
+      animation: viewFade 0.32s var(--ease-liquid) both;
     }
 
     .cat-space-item-right {
@@ -4577,7 +4577,7 @@
       </span>
     </button>
 
-    <button class="drawer-item" onclick="openSubPage('categories')">
+    <button class="drawer-item" id="drawer-cat-btn" onclick="openSubPage('categories')">
       <span class="drawer-item-right">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"></path><line x1="7" y1="7" x2="7.01" y2="7"></line></svg>
         <span id="drawer-cat-lbl">دسته‌بندی‌ها</span>
@@ -4585,7 +4585,7 @@
       <span class="drawer-sub-tag" id="drawer-cat-tag">اختیاری</span>
     </button>
 
-    <button class="drawer-item" onclick="openSubPage('stats')">
+    <button class="drawer-item" id="drawer-stats-btn" onclick="openSubPage('stats')">
       <span class="drawer-item-right">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
         <span id="drawer-stats-lbl">آمار عملکرد</span>
@@ -6077,10 +6077,13 @@
     function restoreLiftedElement() {
       const portal = document.getElementById('spotlight-portal');
       if (liftedState && liftedState.el) {
-        const { el, originParent, originNextSibling, prevCssText } = liftedState;
+        const { el, originParent, originNextSibling, prevCssText, placeholder } = liftedState;
         el.style.cssText = prevCssText;
         el.classList.remove('lifted-el', 'lifted-interactive');
-        if (originNextSibling && originNextSibling.parentNode === originParent) {
+        if (placeholder && placeholder.parentNode === originParent) {
+          originParent.insertBefore(el, placeholder);
+          placeholder.remove();
+        } else if (originNextSibling && originNextSibling.parentNode === originParent) {
           originParent.insertBefore(el, originNextSibling);
         } else {
           originParent.appendChild(el);
@@ -6095,13 +6098,30 @@
       restoreLiftedElement();
       if (!el) return;
       const rect = el.getBoundingClientRect();
+      const cs = window.getComputedStyle(el);
       const portal = document.getElementById('spotlight-portal');
+
+      const placeholder = document.createElement('div');
+      placeholder.style.width = `${Math.round(rect.width)}px`;
+      placeholder.style.height = `${Math.round(rect.height)}px`;
+      placeholder.style.marginTop = cs.marginTop;
+      placeholder.style.marginRight = cs.marginRight;
+      placeholder.style.marginBottom = cs.marginBottom;
+      placeholder.style.marginLeft = cs.marginLeft;
+      placeholder.style.flexShrink = '0';
+      placeholder.style.visibility = 'hidden';
+      placeholder.style.pointerEvents = 'none';
+
+      const originParent = el.parentNode;
+      const originNextSibling = el.nextSibling;
+      originParent.insertBefore(placeholder, el);
 
       liftedState = {
         el,
-        originParent: el.parentNode,
-        originNextSibling: el.nextSibling,
-        prevCssText: el.style.cssText
+        originParent,
+        originNextSibling,
+        prevCssText: el.style.cssText,
+        placeholder
       };
 
       el.classList.add('lifted-el');
@@ -6203,12 +6223,14 @@
         descEl.textContent = t('tourAppDesc');
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('menu_guide')">${t('next')}</button>`;
       } else if (phase === 'menu_guide') {
+        liftElementToSpotlight(document.getElementById('drawer-stats-btn'), false);
         targetPos = 'pos-bottom';
         stepEl.textContent = t('tour4Step');
         titleEl.textContent = t('tour4Title');
         descEl.textContent = t('tour4Desc');
         footerEl.innerHTML = `<button type="button" class="tour-card-next" onclick="startSpotlightPhase('cat_space')">${t('next')}</button>`;
       } else if (phase === 'cat_space') {
+        liftElementToSpotlight(document.getElementById('drawer-cat-btn'), false);
         targetPos = 'pos-bottom';
         stepEl.textContent = t('tourCatStep');
         titleEl.textContent = t('tourCatTitle');
