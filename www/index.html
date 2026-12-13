@@ -567,6 +567,19 @@
       opacity: 0.92;
     }
 
+    [data-theme="light"][data-wp-var="2"] .wallpaper-light {
+      opacity: 0.86;
+      filter: hue-rotate(var(--wallpaper-hue, 0deg)) saturate(0.72) brightness(1.18);
+    }
+
+    [data-theme="light"][data-wp-var="2"] .wallpaper-light::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(250, 247, 242, 0.78) 0%, rgba(250, 247, 242, 0.56) 52%, rgba(250, 247, 242, 0.7) 100%);
+      pointer-events: none;
+    }
+
     [data-theme="light"] .wallpaper-light.dimmed {
       opacity: 0.28;
     }
@@ -4698,6 +4711,9 @@
         undoneTasksSection: 'انجام‌نشده‌ها',
         noItemsInSection: 'موردی ثبت نشده.',
         allCategoriesOverview: 'عملکرد دسته‌بندی‌ها',
+        overviewWeekTitle: 'عملکرد این هفته',
+        overviewMonthTitle: 'عملکرد این ماه',
+        overviewYearTitle: 'عملکرد امسال',
         moreTaskDetails: 'جزئیات تسک‌ها',
         itemCountLabel: (n) => `${toFaNum(n)} تسک`,
 
@@ -4935,6 +4951,9 @@
         undoneTasksSection: 'Not Completed',
         noItemsInSection: 'No items here.',
         allCategoriesOverview: 'Categories Breakdown',
+        overviewWeekTitle: 'This Week Overview',
+        overviewMonthTitle: 'This Month Overview',
+        overviewYearTitle: 'This Year Overview',
         moreTaskDetails: 'Task Details',
         itemCountLabel: (n) => `${n} ${n === 1 ? 'task' : 'tasks'}`,
 
@@ -6519,6 +6538,7 @@
       const v = Number(variantOverride || currentWallpaperVariant) === 2 ? 2 : 1;
       currentWallpaperVariant = v;
       const root = document.documentElement;
+      root.setAttribute('data-wp-var', String(v));
       root.style.setProperty('--dark-wallpaper', `url('${v === 2 ? './darkperp2bg.png' : './darkperpbg.png'}')`);
       root.style.setProperty('--light-wallpaper', `url('${v === 2 ? './lightwarm2bg.png' : './lightwarmbg.png'}')`);
       const b1 = document.getElementById('bg-var-1');
@@ -8092,21 +8112,59 @@
       showView('view-stats-slot');
     }
 
+    function getTimelinePeriodInfo(period, slots) {
+      const first = slots[0] ? slots[0].full : '';
+      const last = slots[slots.length - 1] ? slots[slots.length - 1].full : '';
+      if (period === 'week') {
+        const range = (first && last) ? `${first} ${currentLang === 'fa' ? 'تا' : 'to'} ${last}` : t('periodWeek');
+        return { pill: t('periodWeek'), title: t('overviewWeekTitle'), range };
+      }
+      if (period === 'month') {
+        const curSlot = slots.find(s => s.isCurrent) || slots[slots.length - 1];
+        let range = curSlot ? curSlot.full : t('periodMonth');
+        if (currentLang === 'fa') {
+          const j = gregorianToJalali(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate());
+          range = `${JALALI_MONTH_NAMES[j.jm - 1]} ${toFaNum(j.jy)}`;
+        } else {
+          range = DATE_FORMATTERS.enMonthYear.format(new Date());
+        }
+        return { pill: t('periodMonth'), title: t('overviewMonthTitle'), range };
+      }
+      const yearStr = currentLang === 'fa'
+        ? `سال ${toFaNum(gregorianToJalali(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate()).jy)}`
+        : String(new Date().getFullYear());
+      return { pill: t('periodYear'), title: t('overviewYearTitle'), range: yearStr };
+    }
+
+    function filterTasksByTimelineSlots(tasks, period, slots) {
+      const slotKeys = new Set(slots.map(s => s.key));
+      return tasks.filter(tsk => {
+        const d = new Date(tsk.createdAt || 0);
+        const k = period === 'year' ? getStatMonthKey(d) : getStatDayKey(d);
+        return slotKeys.has(k);
+      });
+    }
+
     async function renderOverallStatsPageContent() {
       const [tasks, categories] = await Promise.all([dbGetAll('tasks'), dbGetAll('categories')]);
-      const daysMap = { week: 7, month: 30, year: 365 };
-      const cutoff = Date.now() - daysMap[currentStatsPeriod] * 24 * 60 * 60 * 1000;
-      const periodTasks = tasks.filter(tsk => (tsk.createdAt || 0) >= cutoff);
+      const slots = buildSlots(currentStatsPeriod);
+      const periodTasks = filterTasksByTimelineSlots(tasks, currentStatsPeriod, slots);
+      const totalDone = periodTasks.filter(tsk => tsk.done).length;
+      const totalUndone = periodTasks.length - totalDone;
+      const overallPct = periodTasks.length ? Math.round((totalDone / periodTasks.length) * 100) : 0;
+      const pctSign = currentLang === 'fa' ? '٪' : '%';
+      const info = getTimelinePeriodInfo(currentStatsPeriod, slots);
 
-      const periodLabelMap = {
-        week: t('periodWeek'),
-        month: t('periodMonth'),
-        year: t('periodYear')
-      };
-
-      document.getElementById('stats-overall-period-pill').textContent = periodLabelMap[currentStatsPeriod] || '';
-      document.getElementById('stats-overall-title').textContent = t('allCategoriesOverview');
-      document.getElementById('stats-overall-sub').textContent = periodLabelMap[currentStatsPeriod] || '';
+      document.getElementById('stats-overall-period-pill').textContent = info.pill;
+      document.getElementById('stats-overall-title').textContent = info.title;
+      document.getElementById('stats-overall-sub').innerHTML = `
+        <span>${escapeHtml(info.range)}</span>
+        <div class="stats-slot-pills">
+          <span class="stats-mini-pill" style="color:var(--accent); border-color:color-mix(in srgb, var(--accent) 40%, transparent);">${t('doneTasksSection')}: ${fmtNum(totalDone)}</span>
+          <span class="stats-mini-pill">${t('undoneTasksSection')}: ${fmtNum(totalUndone)}</span>
+          <span class="stats-mini-pill">${fmtNum(overallPct)}${pctSign}</span>
+        </div>
+      `;
 
       let bodyHtml = `
         <div class="stats-detail-switch-card" onclick="toggleStatsOverallDetails()">
@@ -8189,10 +8247,8 @@
 
     async function renderStatsView() {
       const [tasks, categories] = await Promise.all([dbGetAll('tasks'), dbGetAll('categories')]);
-      const daysMap = { week: 7, month: 30, year: 365 };
-      const cutoff = Date.now() - daysMap[currentStatsPeriod] * 24 * 60 * 60 * 1000;
-
-      const periodTasks = tasks.filter(tsk => (tsk.createdAt || 0) >= cutoff);
+      const slots = buildSlots(currentStatsPeriod);
+      const periodTasks = filterTasksByTimelineSlots(tasks, currentStatsPeriod, slots);
       const totalDone = periodTasks.filter(tsk => tsk.done).length;
       const overallPct = periodTasks.length ? Math.round((totalDone / periodTasks.length) * 100) : 0;
 
@@ -8221,7 +8277,6 @@
         return;
       }
 
-      const slots = buildSlots(currentStatsPeriod);
       const selectedIdx = Math.max(0, slots.findIndex(s => s.isCurrent));
 
       container.innerHTML = categories.map(cat => {
