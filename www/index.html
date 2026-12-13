@@ -4571,7 +4571,8 @@
       <p id="new-task-modal-box-name"></p>
 
       <div id="new-task-create-form">
-        <input type="text" id="new-task-name-input" placeholder="اسم تسک..." style="margin-bottom: 4px;">
+        <input type="text" id="new-task-name-input" placeholder="اسم تسک..." style="margin-bottom: 6px;">
+        <div id="new-task-ephemeral-hint" style="font-size: 0.72rem; color: var(--text-muted); text-align: center; opacity: 0.85;">تسک‌های آزاد فردا پاک می‌شن؛ برای ثبت آمار از دسته‌بندی بردار.</div>
         <div class="modal-actions-row">
           <button class="btn-modal-cancel" onclick="closeNewTaskModal()">لغو</button>
           <button class="btn-modal-confirm" onclick="submitNewTaskModal()">ثبت تسک</button>
@@ -4741,6 +4742,7 @@
         selectTask: 'انتخاب تسک',
         taskNamePlaceholder: 'اسم تسک...',
         submitTask: 'ثبت تسک',
+        ephemeralTaskHint: 'تسک‌های آزاد فردا پاک می‌شن؛ برای ثبت آمار از دسته‌بندی بردار.',
         noCatsForPick: 'هنوز دسته‌بندی‌ای نساختی. از منو وارد «دسته‌بندی‌ها» شو و بساز.',
         noTasksInCatForPick: 'هنوز تسکی تو این دسته‌بندی ننوشتی.',
         addToToday: '+ اضافه به امروز',
@@ -4985,6 +4987,7 @@
         selectTask: 'Choose Task',
         taskNamePlaceholder: 'Task name...',
         submitTask: 'Add Task',
+        ephemeralTaskHint: 'Quick tasks clear tomorrow; pick from a category to keep stats.',
         noCatsForPick: 'No categories yet. Open "Categories" from the menu to create one.',
         noTasksInCatForPick: 'No tasks saved in this category yet.',
         addToToday: '+ Add to today',
@@ -5846,6 +5849,8 @@
       document.querySelector('#restore-confirm-modal .btn-modal-confirm').textContent = t('restoreAction');
 
       document.getElementById('new-task-name-input').placeholder = t('taskNamePlaceholder');
+      const ephHint = document.getElementById('new-task-ephemeral-hint');
+      if (ephHint) ephHint.textContent = t('ephemeralTaskHint');
       document.querySelector('#new-task-create-form .btn-modal-cancel').textContent = t('cancel');
       document.querySelector('#new-task-create-form .btn-modal-confirm').textContent = t('submitTask');
       document.querySelector('#new-task-cat-picker-form .btn-modal-cancel').textContent = t('back');
@@ -6485,7 +6490,8 @@
         openedCategoryId = null;
 
         await migrateOrphanedTasks();
-      await syncDayAndRolling();
+        await syncDayAndRolling();
+        await syncPinnedNotification();
         switchTab('home');
         renderBadges();
         renderNotes();
@@ -6515,6 +6521,7 @@
           editingNoteId = null;
           editorNoteCatId = null;
           document.getElementById('notes-search-input').value = '';
+          await syncPinnedNotification();
           await switchTab('home');
           renderBadges();
           renderNotes();
@@ -6584,6 +6591,7 @@
           tx.onerror = () => reject(tx.error);
           tx.onabort = () => reject(tx.error || new Error('Sync aborted'));
         });
+        await syncPinnedNotification();
       }
 
       return changed;
@@ -8431,6 +8439,7 @@
     function filterTasksByTimelineSlots(tasks, period, slots) {
       const slotKeys = new Set(slots.map(s => s.key));
       return tasks.filter(tsk => {
+        if (getTaskCatIds(tsk).length === 0) return false;
         const d = new Date(tsk.createdAt || 0);
         const k = period === 'year' ? getStatMonthKey(d) : getStatDayKey(d);
         return slotKeys.has(k);
