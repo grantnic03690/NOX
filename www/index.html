@@ -96,6 +96,9 @@
       overflow-x: hidden;
       padding-bottom: 104px;
       line-height: 1.6;
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
     }
 
     /* ویدیو اسپلش - فید ریز تو ورود و خروج، بدون فریم خاکستریِ Play */
@@ -1676,6 +1679,13 @@
       scroll-margin-bottom: 180px;
     }
 
+    #view-note-editor.editing-mode #note-edit-view .note-title-input,
+    #view-note-editor.editing-mode #note-edit-view .note-body-input {
+      user-select: text;
+      -webkit-user-select: text;
+      -webkit-touch-callout: default;
+    }
+
     /* کارت‌های آموزش استفاده */
     .guide-step-card {
       background: var(--surface);
@@ -2003,7 +2013,6 @@
       line-height: 1.5;
       padding: 4px 0 12px;
       word-break: break-word;
-      user-select: text;
     }
 
     .note-readonly-meta {
@@ -2023,7 +2032,6 @@
       line-height: 1.9;
       white-space: pre-wrap;
       word-break: break-word;
-      user-select: text;
       flex: 1;
     }
 
@@ -7378,6 +7386,8 @@
 
     function setNoteEditorMode(isReadOnly) {
       noteEditorReadOnly = isReadOnly;
+      const editorView = document.getElementById('view-note-editor');
+      if (editorView) editorView.classList.toggle('editing-mode', !isReadOnly);
       document.getElementById('note-readonly-view').style.display = isReadOnly ? 'flex' : 'none';
       document.getElementById('note-edit-view').style.display = isReadOnly ? 'none' : 'flex';
       document.getElementById('editor-edit-btn').style.display = isReadOnly ? 'inline-block' : 'none';
