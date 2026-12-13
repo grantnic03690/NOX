@@ -3666,15 +3666,18 @@ function buildSlots(period) {
         });
       }
     } else {
+      // Current calendar week (Monday to Sunday)
+      const monIndex = (today.getDay() + 6) % 7;
+      const weekStart = new Date(today.getFullYear(), today.getMonth(), today.getDate() - monIndex);
       const wFmt = DATE_FORMATTERS.enWeekdayShort;
       const fFmt = DATE_FORMATTERS.enDayFull;
-      for (let i = 6; i >= 0; i--) {
-        const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(weekStart.getFullYear(), weekStart.getMonth(), weekStart.getDate() + i);
         slots.push({
           key: localDayKey(d),
           short: wFmt.format(d).slice(0, 3),
           full: fFmt.format(d),
-          isCurrent: i === 0
+          isCurrent: i === monIndex
         });
       }
     }
@@ -3692,14 +3695,18 @@ function buildSlots(period) {
         });
       }
     } else {
+      // Current calendar month (day 1 to last day of month)
+      const year = today.getFullYear();
+      const month = today.getMonth();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
       const fFmt = DATE_FORMATTERS.enMonthDay;
-      for (let i = 29; i >= 0; i--) {
-        const d = new Date(today.getFullYear(), today.getMonth(), today.getDate() - i);
+      for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+        const d = new Date(year, month, dayNum);
         slots.push({
           key: localDayKey(d),
           short: '',
           full: fFmt.format(d),
-          isCurrent: i === 0
+          isCurrent: dayNum === today.getDate()
         });
       }
     }
@@ -3716,15 +3723,17 @@ function buildSlots(period) {
         });
       }
     } else {
+      // Current calendar year (Jan to Dec)
+      const year = today.getFullYear();
       const mFmt = DATE_FORMATTERS.enMonthName;
       const fFmt = DATE_FORMATTERS.enMonthYear;
-      for (let i = 11; i >= 0; i--) {
-        const d = new Date(today.getFullYear(), today.getMonth() - i, 1);
+      for (let m = 0; m < 12; m++) {
+        const d = new Date(year, m, 1);
         slots.push({
           key: localMonthKey(d),
           short: mFmt.format(d).slice(0, 3),
           full: fFmt.format(d),
-          isCurrent: i === 0
+          isCurrent: m === today.getMonth()
         });
       }
     }
