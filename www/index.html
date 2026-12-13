@@ -4922,7 +4922,7 @@
         defaultBtn: 'پیش‌فرض',
         boxOverlapErr: 'ساعت باکس‌ها نباید با هم تداخل داشته باشد.',
         boxOrderErr: 'ساعت پایان باید بعد از ساعت شروع باشد.',
-        boxResetZoneErr: 'بازه ۰۱:۰۰ تا ۰۳:۰۰ بامداد برای ریست روزانه رزرو است و نمی‌تواند در باکس‌ها باشد.',
+        boxResetZoneErr: 'بازه ۰۰:۰۰ تا ۰۲:۰۰ بامداد برای ریست روزانه رزرو است و نمی‌تواند در باکس‌ها باشد.',
         toastBoxSaved: 'تنظیمات باکس‌ها ذخیره شد',
         toastBoxReset: 'به حالت پیش‌فرض برگشت',
         dynamicBoxNames: ['باکس اول', 'باکس دوم', 'باکس سوم', 'باکس چهارم', 'باکس پنجم', 'باکس ششم']
@@ -5171,7 +5171,7 @@
         defaultBtn: 'Default',
         boxOverlapErr: 'Box time windows must not overlap.',
         boxOrderErr: 'End time must be after start time.',
-        boxResetZoneErr: '01:00 to 03:00 AM is reserved for the daily reset and cannot be used.',
+        boxResetZoneErr: '00:00 to 02:00 AM is reserved for the daily reset and cannot be used.',
         toastBoxSaved: 'Boxes updated',
         toastBoxReset: 'Reset to default',
         dynamicBoxNames: ['Box One', 'Box Two', 'Box Three', 'Box Four', 'Box Five', 'Box Six']
@@ -5395,7 +5395,7 @@
       const cfg = activeBoxConfig.find(x => x.id === boxId);
       if (!cfg) return { locked: false, reason: '' };
       const h = dateObj.getHours();
-      if (h >= cfg.endHour) {
+      if (h < 2 || h >= cfg.endHour) {
         return { locked: true, reason: t('boxEnded') };
       }
       if (h < cfg.startHour) {
@@ -6374,7 +6374,7 @@
                 const sh = Number(b.startHour);
                 const eh = Number(b.endHour);
                 if (!Number.isInteger(sh) || !Number.isInteger(eh) || sh < 0 || eh > 24 || eh <= sh) return null;
-                if (sh < 3 && eh > 1) return null;
+                if (sh < 2) return null;
                 if (idx > 0 && sh < validBoxes[idx - 1].endHour) return null;
                 validBoxes.push({ id: bid, startHour: sh, endHour: eh });
               }
@@ -6423,12 +6423,31 @@
         }
         cleanData[s] = cleanList;
       }
+      const validCatIds = new Set(cleanData.categories.map(c => c.id));
+      const validNoteCatIds = new Set(cleanData.noteCategories.map(c => c.id));
+      for (const tsk of cleanData.tasks) {
+        if (Array.isArray(tsk.categoryIds)) {
+          tsk.categoryIds = tsk.categoryIds.filter(id => validCatIds.has(id));
+        }
+        if (tsk.categoryId !== undefined && !validCatIds.has(tsk.categoryId)) {
+          delete tsk.categoryId;
+        }
+      }
+      for (const n of cleanData.notes) {
+        if (n.categoryId !== null && n.categoryId !== undefined && !validNoteCatIds.has(n.categoryId)) {
+          n.categoryId = null;
+        }
+      }
       return cleanData;
     }
 
     document.getElementById('restore-file-input').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
+      if (file.size > 5 * 1024 * 1024) {
+        showToast(t('toastInvalidBackup'));
+        return;
+      }
       const reader = new FileReader();
       reader.onload = () => {
         try {
@@ -6539,6 +6558,7 @@
       const currentNoxDay = getNoxDayKey(now);
       const tasks = await dbGetAll('tasks');
       const toUpdate = [];
+      const toDeleteIds = [];
       let changed = false;
 
       for (const tsk of tasks) {
@@ -6547,7 +6567,7 @@
         const taskDay = tsk.noxDay || getNoxDayKey(new Date(tsk.createdAt || now.getTime()));
         if (taskDay !== currentNoxDay) {
           if (getTaskCatIds(tsk).length === 0) {
-            await dbDelete('tasks', tsk.id);
+            toDeleteIds.push(tsk.id);
           } else {
             tsk.archived = true;
             tsk.noxDay = taskDay;
@@ -6582,13 +6602,15 @@
         if (dirty) toUpdate.push(tsk);
       }
 
-      if (toUpdate.length > 0) {
+      if (toUpdate.length > 0 || toDeleteIds.length > 0) {
         await new Promise((resolve, reject) => {
           const tx = db.transaction('tasks', 'readwrite');
           const store = tx.objectStore('tasks');
           for (const item of toUpdate) store.put(item);
+          for (const id of toDeleteIds) store.delete(id);
           tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
+          tx.onabort = () => reject(tx.error || new Error('Sync aborted'));
         });
       }
 
@@ -8796,7 +8818,7 @@
           showToast(t('boxOrderErr'));
           return;
         }
-        if (c.startHour < 3 && c.endHour > 1) {
+        if (c.startHour < 2) {
           showToast(t('boxResetZoneErr'));
           return;
         }
@@ -8876,6 +8898,13 @@
       console.error('NOX startup error:', err);
       appReady = true;
       forceDismissSplash();
+      const wrap = document.querySelector('.app-content');
+      if (wrap) {
+        wrap.innerHTML = `<div style="margin:auto;padding:32px 24px;text-align:center;color:var(--text);">
+          <p style="margin-bottom:16px;font-size:0.92rem;color:var(--text-muted);">${currentLang === 'en' ? 'Could not initialize local storage.' : 'خطا در راه‌اندازی حافظه داخلی برنامه.'}</p>
+          <button onclick="location.reload()" style="padding:10px 22px;border-radius:999px;border:1px solid var(--border);background:var(--accent-soft);color:var(--accent);font-family:inherit;font-weight:700;cursor:pointer;">${currentLang === 'en' ? 'Retry' : 'تلاش مجدد'}</button>
+        </div>`;
+      }
     });
   </script>
 </body>
