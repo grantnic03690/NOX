@@ -6336,8 +6336,9 @@
     }
 
     const BACKUP_STORES = ['settings', 'tasks', 'notes', 'categories', 'noteCategories'];
-    const isValidHexColor = (c) => typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(c.trim());
+    const isValidHexColor = (c) => typeof c === 'string' && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(c.trim());
     const isPositiveInt = (v) => typeof v === 'number' && Number.isInteger(v) && v > 0;
+    const isValidTimestamp = (v) => typeof v === 'number' && Number.isFinite(v) && v > 0;
     const sanitizeBoxId = (id, idx) => (typeof id === 'string' && /^box[1-6]$/.test(id)) ? id : ('box' + (idx + 1));
 
     function validateAndSanitizeBackup(parsed) {
@@ -6360,12 +6361,24 @@
             if (typeof clean.key !== 'string' || !clean.key.trim()) return null;
             if (seenKeys.has(clean.key)) return null;
             seenKeys.add(clean.key);
-            if (clean.key === 'boxConfig' && Array.isArray(clean.value)) {
-              clean.value = clean.value.slice(0, 6).map((b, idx) => ({
-                id: sanitizeBoxId(b && b.id, idx),
-                startHour: Math.max(0, Math.min(24, Number(b && b.startHour) || 0)),
-                endHour: Math.max(0, Math.min(24, Number(b && b.endHour) || 24))
-              }));
+            if (clean.key === 'boxConfig') {
+              if (!Array.isArray(clean.value) || clean.value.length === 0 || clean.value.length > 6) return null;
+              const seenBoxIds = new Set();
+              const validBoxes = [];
+              for (let idx = 0; idx < clean.value.length; idx++) {
+                const b = clean.value[idx];
+                if (!b || typeof b !== 'object') return null;
+                const bid = sanitizeBoxId(b.id, idx);
+                if (seenBoxIds.has(bid)) return null;
+                seenBoxIds.add(bid);
+                const sh = Number(b.startHour);
+                const eh = Number(b.endHour);
+                if (!Number.isInteger(sh) || !Number.isInteger(eh) || sh < 0 || eh > 24 || eh <= sh) return null;
+                if (sh < 3 && eh > 1) return null;
+                if (idx > 0 && sh < validBoxes[idx - 1].endHour) return null;
+                validBoxes.push({ id: bid, startHour: sh, endHour: eh });
+              }
+              clean.value = validBoxes;
             }
           } else {
             if (!isPositiveInt(clean.id)) return null;
@@ -6373,6 +6386,10 @@
             seenKeys.add(clean.id);
 
             if (s === 'tasks') {
+              if (typeof clean.text !== 'string') return null;
+              clean.done = Boolean(clean.done);
+              clean.archived = Boolean(clean.archived);
+              clean.createdAt = isValidTimestamp(clean.createdAt) ? clean.createdAt : Date.now();
               clean.box = sanitizeBoxId(clean.box, 0);
               if (Array.isArray(clean.categoryIds)) {
                 clean.categoryIds = clean.categoryIds.filter(isPositiveInt);
@@ -6381,10 +6398,16 @@
                 delete clean.categoryId;
               }
             } else if (s === 'notes') {
+              if (clean.title !== undefined && typeof clean.title !== 'string') return null;
+              if (clean.text !== undefined && typeof clean.text !== 'string') return null;
+              clean.title = clean.title || '';
+              clean.text = clean.text || '';
+              clean.createdAt = isValidTimestamp(clean.createdAt) ? clean.createdAt : Date.now();
               if (clean.categoryId !== null && clean.categoryId !== undefined && !isPositiveInt(clean.categoryId)) {
                 clean.categoryId = null;
               }
             } else if (s === 'categories' || s === 'noteCategories') {
+              if (typeof clean.name !== 'string' || !clean.name.trim()) return null;
               if (!isValidHexColor(clean.color)) clean.color = getCategoryColor(i);
               if (s === 'categories' && Array.isArray(clean.tasks)) {
                 const validTpl = [];
