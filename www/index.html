@@ -5610,10 +5610,6 @@
       return `${shifted.getFullYear()}-${String(shifted.getMonth() + 1).padStart(2, '0')}-${String(shifted.getDate()).padStart(2, '0')}`;
     }
 
-    function getNoxHour(dateObj = new Date()) {
-      return (dateObj.getHours() - 2 + 24) % 24;
-    }
-
     const DATE_FORMATTERS = {
       faFullDate: new Intl.DateTimeFormat('fa-IR', { day: 'numeric', month: 'long', year: 'numeric' }),
       enFullDate: new Intl.DateTimeFormat('en-US', { day: 'numeric', month: 'long', year: 'numeric' }),
@@ -6339,6 +6335,35 @@
       input.click();
     }
 
+    const BACKUP_STORES = ['settings', 'tasks', 'notes', 'categories', 'noteCategories'];
+    const isValidHexColor = (c) => typeof c === 'string' && /^#[0-9a-fA-F]{3,8}$/.test(c.trim());
+    const sanitizeBoxId = (id, idx) => (typeof id === 'string' && /^box[1-6]$/.test(id)) ? id : ('box' + (idx + 1));
+
+    function isValidBackupPayload(parsed) {
+      if (!parsed || typeof parsed !== 'object' || parsed.app !== 'NOX') return false;
+      if (!parsed.data || typeof parsed.data !== 'object' || Array.isArray(parsed.data)) return false;
+      for (const s of BACKUP_STORES) {
+        if (!Array.isArray(parsed.data[s])) return false;
+      }
+      return true;
+    }
+
+    function sanitizeBackupItem(storeName, item, idx) {
+      if (!item || typeof item !== 'object' || Array.isArray(item)) return null;
+      const clean = { ...item };
+      if ((storeName === 'categories' || storeName === 'noteCategories') && !isValidHexColor(clean.color)) {
+        clean.color = getCategoryColor(idx);
+      }
+      if (storeName === 'settings' && clean.key === 'boxConfig' && Array.isArray(clean.value)) {
+        clean.value = clean.value.slice(0, 6).map((b, i) => ({
+          id: sanitizeBoxId(b && b.id, i),
+          startHour: Math.max(0, Math.min(24, Number(b && b.startHour) || 0)),
+          endHour: Math.max(0, Math.min(24, Number(b && b.endHour) || 24))
+        }));
+      }
+      return clean;
+    }
+
     document.getElementById('restore-file-input').addEventListener('change', (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
@@ -6346,13 +6371,13 @@
       reader.onload = () => {
         try {
           const parsed = JSON.parse(reader.result);
-          if (!parsed || parsed.app !== 'NOX' || !parsed.data) {
+          if (!isValidBackupPayload(parsed)) {
             showToast(t('toastInvalidBackup'));
             return;
           }
           pendingRestoreData = parsed.data;
-          const tCount = (parsed.data.tasks || []).length;
-          const nCount = (parsed.data.notes || []).length;
+          const tCount = parsed.data.tasks.length;
+          const nCount = parsed.data.notes.length;
           document.getElementById('restore-confirm-desc').textContent = t('restoreDesc', tCount, nCount);
           document.getElementById('restore-confirm-modal').classList.add('show');
         } catch {
@@ -6372,23 +6397,23 @@
       const data = pendingRestoreData;
       closeRestoreConfirmModal();
       try {
-        const stores = ['settings', 'tasks', 'notes', 'categories', 'noteCategories'];
-        for (const s of stores) {
-          if (data[s] !== undefined && !Array.isArray(data[s])) {
+        for (const s of BACKUP_STORES) {
+          if (!Array.isArray(data[s])) {
             throw new Error('Invalid backup structure');
           }
         }
         await new Promise((resolve, reject) => {
-          const tx = db.transaction(stores, 'readwrite');
+          const tx = db.transaction(BACKUP_STORES, 'readwrite');
           tx.oncomplete = () => resolve();
           tx.onerror = () => reject(tx.error);
           tx.onabort = () => reject(tx.error || new Error('Restore aborted'));
-          for (const s of stores) {
+          for (const s of BACKUP_STORES) {
             const store = tx.objectStore(s);
             store.clear();
-            const items = Array.isArray(data[s]) ? data[s] : [];
-            for (const item of items) {
-              if (item && typeof item === 'object') store.put(item);
+            const items = data[s];
+            for (let i = 0; i < items.length; i++) {
+              const clean = sanitizeBackupItem(s, items[i], i);
+              if (clean) store.put(clean);
             }
           }
         });
@@ -6407,7 +6432,8 @@
 
         openedCategoryId = null;
 
-        await syncDayAndRolling();
+        await migrateOrphanedTasks();
+      await syncDayAndRolling();
         switchTab('home');
         renderBadges();
         renderNotes();
@@ -6450,7 +6476,6 @@
       if (!db) return false;
       const now = new Date();
       const currentNoxDay = getNoxDayKey(now);
-      const noxHour = getNoxHour(now);
       const tasks = await dbGetAll('tasks');
       const toUpdate = [];
       let changed = false;
@@ -8685,7 +8710,8 @@
     async function migrateOrphanedTasks() {
       if (!db || !activeBoxConfig.length) return;
       const validIds = new Set(activeBoxConfig.map(b => b.id));
-      const fallbackBoxId = activeBoxConfig[activeBoxConfig.length - 1].id;
+      const activeBox = activeBoxConfig.find(b => !getBoxLockState(b.id).locked);
+      const fallbackBoxId = activeBox ? activeBox.id : activeBoxConfig[activeBoxConfig.length - 1].id;
       const allTasks = await dbGetAll('tasks');
       const toMove = allTasks.filter(tsk => !tsk.archived && !validIds.has(tsk.box));
       if (toMove.length === 0) return;
@@ -8748,9 +8774,9 @@
       advancedModeEnabled = !!(savedAdv && savedAdv.value === true);
       if (advancedModeEnabled && Array.isArray(savedBoxCfg && savedBoxCfg.value) && savedBoxCfg.value.length > 0) {
         activeBoxConfig = savedBoxCfg.value.slice(0, 6).map((b, i) => ({
-          id: b.id || ('box' + (i + 1)),
-          startHour: Number(b.startHour) || 0,
-          endHour: Number(b.endHour) || 24
+          id: sanitizeBoxId(b && b.id, i),
+          startHour: Number(b && b.startHour) || 0,
+          endHour: Number(b && b.endHour) || 24
         }));
       } else {
         activeBoxConfig = DEFAULT_BOX_CONFIG.map(x => ({ ...x }));
