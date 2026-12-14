@@ -300,8 +300,10 @@ const I18N = {
     autoColorLbl: 'خودکار',
     manualColorLbl: 'دستی',
     defaultBtn: 'پیش‌فرض',
-    boxOverlapErr: 'ساعت باکس‌ها نباید با هم تداخل داشته باشد.',
-    boxOrderErr: 'ساعت پایان باید بعد از ساعت شروع باشد.',
+    boxSameTimeErr: (name) => `تو ${name} ساعت شروع و پایان یکیه.`,
+    boxOrderErr: (name) => `تو ${name} ساعت پایان از شروع زودتره.`,
+    boxSeqErr: (cur, prev) => `ترتیب ساعت‌ها درست نیست؛ ${cur} زودتر از ${prev} شروع می‌شه.`,
+    boxOverlapErr: (cur, prev) => `${cur} با ${prev} تداخل داره؛ باید از پایان ${prev} به بعد شروع شه.`,
     boxResetZoneErr: 'بازه ۰۰:۰۰ تا ۰۲:۰۰ بامداد برای ریست روزانه رزرو است و نمی‌تواند در باکس‌ها باشد.',
     toastBoxSaved: 'تنظیمات باکس‌ها ذخیره شد',
     toastBoxReset: 'به حالت پیش‌فرض برگشت',
@@ -546,8 +548,10 @@ const I18N = {
     autoColorLbl: 'Auto',
     manualColorLbl: 'Manual',
     defaultBtn: 'Default',
-    boxOverlapErr: 'Box time windows must not overlap.',
-    boxOrderErr: 'End time must be after start time.',
+    boxSameTimeErr: (name) => `${name} has the same start and end time.`,
+    boxOrderErr: (name) => `In ${name}, end time is earlier than start time.`,
+    boxSeqErr: (cur, prev) => `Wrong order: ${cur} starts earlier than ${prev}.`,
+    boxOverlapErr: (cur, prev) => `${cur} overlaps with ${prev}; it must start after ${prev} ends.`,
     boxResetZoneErr: '00:00 to 02:00 AM is reserved for the daily reset and cannot be used.',
     toastBoxSaved: 'Boxes updated',
     toastBoxReset: 'Reset to default',
@@ -4138,9 +4142,9 @@ function renderBoxConfigPage() {
   if (countEl) countEl.textContent = fmtNum(draftBoxConfig.length);
   if (pillEl) pillEl.textContent = `${fmtNum(draftBoxConfig.length)} / ${fmtNum(6)}`;
 
-  const hourOptions = (selected) => {
+  const hourOptions = (selected, minH, maxH) => {
     let opts = '';
-    for (let h = 0; h <= 24; h++) {
+    for (let h = minH; h <= maxH; h++) {
       opts += `<option value="${h}" ${h === selected ? 'selected' : ''}>${escapeHtml(formatHourLabel(h))}</option>`;
     }
     return opts;
@@ -4160,11 +4164,11 @@ function renderBoxConfigPage() {
         <div class="box-config-grid" style="margin-bottom: 0;">
           <div class="box-config-field">
             <label>${t('boxStartLbl')}</label>
-            <select class="box-config-select" onchange="updateDraftBoxHour(${idx}, 'startHour', Number(this.value))">${hourOptions(cfg.startHour)}</select>
+            <select class="box-config-select" onchange="updateDraftBoxHour(${idx}, 'startHour', Number(this.value))">${hourOptions(cfg.startHour, 2, 24)}</select>
           </div>
           <div class="box-config-field">
             <label>${t('boxEndLbl')}</label>
-            <select class="box-config-select" onchange="updateDraftBoxHour(${idx}, 'endHour', Number(this.value))">${hourOptions(cfg.endHour)}</select>
+            <select class="box-config-select" onchange="updateDraftBoxHour(${idx}, 'endHour', Number(this.value))">${hourOptions(cfg.endHour, 2, 24)}</select>
           </div>
         </div>
       </div>
@@ -4206,19 +4210,33 @@ async function migrateOrphanedTasks() {
 }
 
 async function saveBoxConfigFromPage() {
+  const names = t('dynamicBoxNames') || ['باکس اول', 'باکس دوم', 'باکس سوم', 'باکس چهارم', 'باکس پنجم', 'باکس ششم'];
   for (let i = 0; i < draftBoxConfig.length; i++) {
     const c = draftBoxConfig[i];
-    if (c.endHour <= c.startHour) {
-      showToast(t('boxOrderErr'));
-      return;
-    }
+    const curName = names[i] || `${currentLang === 'fa' ? 'باکس' : 'Box'} ${fmtNum(i + 1)}`;
     if (c.startHour < 2) {
       showToast(t('boxResetZoneErr'));
       return;
     }
-    if (i > 0 && c.startHour < draftBoxConfig[i - 1].endHour) {
-      showToast(t('boxOverlapErr'));
+    if (c.startHour === c.endHour) {
+      showToast(t('boxSameTimeErr', curName));
       return;
+    }
+    if (c.endHour < c.startHour) {
+      showToast(t('boxOrderErr', curName));
+      return;
+    }
+    if (i > 0) {
+      const prev = draftBoxConfig[i - 1];
+      const prevName = names[i - 1] || `${currentLang === 'fa' ? 'باکس' : 'Box'} ${fmtNum(i)}`;
+      if (c.startHour < prev.startHour) {
+        showToast(t('boxSeqErr', curName, prevName));
+        return;
+      }
+      if (c.startHour < prev.endHour) {
+        showToast(t('boxOverlapErr', curName, prevName));
+        return;
+      }
     }
   }
   activeBoxConfig = draftBoxConfig.map(x => ({ ...x }));
