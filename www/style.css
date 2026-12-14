@@ -3734,3 +3734,71 @@ input[type="text"]:focus, textarea:focus {
 .mini-bar-fill {
   transition: height 0.28s var(--ease-liquid);
 }
+
+/* ==================== Full LTR Mirroring for English ==================== */
+[dir="ltr"] .top-bar {
+  flex-direction: row-reverse;
+}
+
+[dir="ltr"] .date-block {
+  text-align: right;
+}
+
+[dir="ltr"] .date-line {
+  justify-content: flex-end;
+}
+
+[dir="ltr"] .date-day {
+  direction: ltr;
+  text-align: right;
+}
+
+[dir="ltr"] .drawer {
+  right: auto;
+  left: 0;
+  border-left: none;
+  border-right: 1px solid var(--border);
+  transform: translate3d(-100%, 0, 0);
+}
+
+[dir="ltr"] .drawer.open {
+  transform: translate3d(0, 0, 0);
+}
+
+[dir="ltr"] .box-card {
+  flex-direction: row-reverse;
+}
+
+[dir="ltr"] .box-left {
+  flex-direction: row-reverse;
+}
+
+[dir="ltr"] .box-progress-wrap {
+  align-items: flex-end;
+}
+
+[dir="ltr"] .box-right {
+  flex-direction: row-reverse;
+}
+
+[dir="ltr"] .box-info {
+  direction: ltr;
+  text-align: left;
+}
+
+[dir="ltr"] .chevron-pill svg,
+[dir="ltr"] .slot-more-chev svg,
+[dir="ltr"] .flow-summary-chev svg,
+[dir="ltr"] #settings-box-config-btn > svg {
+  transform: scaleX(-1);
+}
+
+[dir="ltr"] .detail-banner {
+  border-right-color: var(--border);
+  border-left-color: var(--active-box-rim, var(--border));
+}
+
+[dir="ltr"] .fab-new-note {
+  left: auto;
+  right: max(22px, calc(50% - 216px));
+}
