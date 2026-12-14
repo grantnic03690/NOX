@@ -2,22 +2,31 @@
 
 **A lightweight, 100% offline daily time-boxing and notes app for Android.**
 
-Instead of a long to-do list that piles up from yesterday, split your day into clear time blocks and focus on what matters right now.
+Instead of an endless to-do list that drags yesterday's clutter into today, NOX splits your day into clear time blocks so you only focus on what matters right now.
 
 [🇮🇷 نسخه فارسی](#nox-فارسی)
 
+<p align="center">
+  <img src="screenshots/home-en.png" alt="NOX English UI" width="230" />
+  &nbsp;&nbsp;&nbsp;
+  <img src="screenshots/home-fa.png" alt="NOX Persian UI" width="230" />
+</p>
+
 ---
 
-## How It Works
+## Why NOX?
 
-- **Daily boxes:** Your day is split into blocks (`09:00–15:00`, `15:00–21:00`, `21:00–00:00` by default), with only the active window lit up.
-- **Today only vs. stats:** Tasks written directly in a box are just for today and clear after 2 AM. Pick from a category if you want stats and history kept.
-- **Notes:** Write longer thoughts and open saved notes in read-only mode so the keyboard doesn't pop up by accident.
-- **Extras you control:** Custom box hours/count (1–6), rolling tasks, notification pinning, dark/light themes, wallpapers, accents, Persian & English, and JSON backup/restore.
+Most productivity apps drown you in calendars, cloud sync, streaks, and infinite backlogs. NOX keeps only what helps you get through today:
+
+- **Clear daily blocks:** Your day is split into 3 windows (`09:00–15:00`, `15:00–21:00`, `21:00–00:00`) by default, with only the active block lit up.
+- **Fresh start every morning:** Quick tasks written directly in a box are just for today and clear after 2 AM—no guilt, no pile-up.
+- **Stats only when you want them:** Put recurring or important tasks in a **Category**. Pick them in two taps and NOX automatically keeps their weekly, monthly, and yearly stats.
+- **Calm notes:** Write longer thoughts freely. Saved notes open in read-only mode so the keyboard doesn't jump up while you're just reading.
+- **Yours to tweak:** Customize box count (1–6) and hours, turn on rolling tasks, long-press to pin a task to your notifications, switch Dark/Light themes, wallpapers, accents, English/Persian, and export offline JSON backups.
 
 ## Download
 
-Get the latest APK from [**Releases**](../../releases) (Android 9+).
+Grab the latest APK from [**Releases**](../../releases) (`Android 9+`).
 
 ---
 
@@ -25,19 +34,22 @@ Get the latest APK from [**Releases**](../../releases) (Android 9+).
 
 # NOX
 
-**یه اپ سبک و کاملاً آفلاین برای تقسیم روز به باکس‌های زمانی و یادداشت‌برداری تو اندروید.**
+**یه اپ سبک، مینیمال و کاملاً آفلاین برای تایم‌باکسینگ روزانه و یادداشت‌برداری تو اندروید.**
 
-به‌جای یه لیست بلند که کارهای دیروز رو هم می‌آره رو هم، روزت رو به چند بازه تقسیم کن و فقط رو همین الان تمرکز کن.
+به‌جای یه لیست بی‌پایان که کارهای عقب‌افتاده‌ی دیروز رو هم می‌آره جلوی چشمت، NOX روزت رو به چند بازه‌ی روشن تقسیم می‌کنه تا فقط روی همین الان تمرکز کنی.
 
-### چطور کار می‌کنه؟
+### چرا NOX؟
 
-- **باکس‌های روز:** روزت به بازه‌های مشخص تقسیم می‌شه (پیش‌فرض ۰۹ تا ۱۵، ۱۵ تا ۲۱ و ۲۱ تا ۰۰) و فقط باکس فعال الان روشنه.
-- **فقط امروز یا ثبت آمار:** تسک‌هایی که مستقیم تو باکس می‌نویسی فقط برای امروزن و بعد از ساعت ۲ شب پاک می‌شن. اگه می‌خوای آمار و سابقه‌ش بمونه، از دسته‌بندی بردار.
-- **یادداشت‌ها:** ایده‌ها و متن‌های بلندتر رو اینجا بنویس؛ نوت‌های ذخیره‌شده تو حالت فقط‌خواندنی باز می‌شن تا کیبورد الکی نپره بالا.
-- **تنظیمات دستِ خودت:** تغییر تعداد (۱ تا ۶) و ساعت باکس‌ها، رولینگ تسک، پین تو نوتیفیکیشن، تم تاریک و روشن، پس‌زمینه، رنگ اصلی، فارسی و انگلیسی، و بکاپ/بازیابی.
+بیشتر اپ‌های برنامه‌ریزی شلوغ و خسته‌کننده‌ن. NOX عمداً همه‌ی اضافه‌کاری‌ها رو حذف کرده و فقط همون چیزایی رو نگه داشته که واقعاً به کارت میاد:
+
+- **باکس‌های مشخص روز:** روزت به‌طور پیش‌فرض به ۳ بازه (`۰۹ تا ۱۵`، `۱۵ تا ۲۱` و `۲۱ تا ۰۰`) تقسیم می‌شه و فقط باکس فعالِ همین لحظه روشنه.
+- **شروع تازه هر روز:** تسک‌هایی که مستقیم تو باکس می‌نویسی فقط برای امروزن و بعد از ساعت ۲ شب پاک می‌شن تا راحت و بی‌وسواس هر چی خواستی ثبت کنی.
+- **آمارِ اختیاری و هدفمند:** کارهای ثابت و مهمت رو بذار تو **دسته‌بندی‌ها**؛ هم با دو لمس به امروز اضافه می‌شن، هم آمار هفتگی، ماهانه و سالانه‌شون برات ثبت می‌مونه.
+- **یادداشت‌های بی‌مزاحمت:** متن‌ها و ایده‌های بلندتر رو اینجا بنویس. نوت‌های ذخیره‌شده تو حالت فقط‌خواندنی باز می‌شن تا موقع خوندن، کیبورد الکی نپره بالا.
+- **دستِ خودته:** تنظیم تعداد (۱ تا ۶) و ساعت باکس‌ها، رولینگ تسک، پین کردن تسک تو نوتیفیکیشن، تم تاریک و روشن، پس‌زمینه، رنگ اصلی، فارسی (با تقویم شمسی) و انگلیسی، و بکاپ/بازیابی آفلاین.
 
 ### دانلود
 
-آخرین فایل APK رو از [**Releases**](../../releases) بگیر و نصب کن (اندروید ۹ به بالا).
+آخرین فایل APK رو از بخش [**Releases**](../../releases) بگیر و نصب کن (اندروید ۹ به بالا).
 
 </div>
