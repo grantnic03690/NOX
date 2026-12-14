@@ -3910,14 +3910,13 @@ async function renderOverallStatsPageContent() {
       let detailsHtml = '';
       if (statsOverallDetailsOpen) {
         const grouped = summarizeTaskNames(cTasks)
-          .filter(g => g.doneCount > 0)
-          .sort((a, b) => b.doneCount - a.doneCount);
+          .sort((a, b) => b.doneCount - a.doneCount || b.count - a.count);
         detailsHtml = `
           <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);">
             ${grouped.length ? grouped.map(g => `
               <div class="stats-page-task-item">
-                <span class="stats-modal-task-name">${escapeHtml(g.text)}</span>
-                <span class="stats-modal-task-stat" style="color:${cat.color}; display:inline-flex; align-items:center; gap:4px; direction:ltr;">
+                <span class="stats-modal-task-name" style="${g.doneCount === 0 ? 'color:var(--text-muted);' : ''}">${escapeHtml(g.text)}</span>
+                <span class="stats-modal-task-stat" style="color:${g.doneCount > 0 ? cat.color : 'var(--text-muted)'}; display:inline-flex; align-items:center; gap:4px; direction:ltr;">
                   <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
                   <span>${fmtNum(g.doneCount)}</span>
                 </span>
