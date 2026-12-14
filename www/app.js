@@ -1704,18 +1704,83 @@ function triggerRestorePicker() {
 }
 
 const BACKUP_STORES = ['settings', 'tasks', 'notes', 'categories', 'noteCategories'];
+const CURRENT_BACKUP_VERSION = 1;
+const ALLOWED_SETTING_KEYS = new Set([
+  'theme', 'rollingTasks', 'onboardingDone', 'language',
+  'advancedMode', 'boxConfig', 'accentColor', 'wallpaperVariant', 'firstBoxHintSeen'
+]);
+
 const isValidHexColor = (c) => typeof c === 'string' && /^#([0-9a-fA-F]{3}|[0-9a-fA-F]{4}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$/.test(c.trim());
 const isPositiveInt = (v) => typeof v === 'number' && Number.isInteger(v) && v > 0;
 const isValidTimestamp = (v) => typeof v === 'number' && Number.isFinite(v) && v > 0;
 const sanitizeBoxId = (id, idx) => (typeof id === 'string' && /^box[1-6]$/.test(id)) ? id : ('box' + (idx + 1));
 
+function validateBoxConfig(boxes) {
+  if (!Array.isArray(boxes) || boxes.length < 1 || boxes.length > 6) {
+    return { ok: false, code: 'count' };
+  }
+  const seenBoxIds = new Set();
+  const validBoxes = [];
+  for (let i = 0; i < boxes.length; i++) {
+    const b = boxes[i];
+    if (!b || typeof b !== 'object' || Array.isArray(b)) {
+      return { ok: false, code: 'invalid_item', index: i };
+    }
+    const bid = sanitizeBoxId(b.id, i);
+    if (seenBoxIds.has(bid)) {
+      return { ok: false, code: 'duplicate_id', index: i };
+    }
+    seenBoxIds.add(bid);
+
+    const sh = Number(b.startHour);
+    const eh = Number(b.endHour);
+    if (!Number.isInteger(sh) || !Number.isInteger(eh) || sh < 0 || sh > 24 || eh < 0 || eh > 24) {
+      return { ok: false, code: 'invalid_hour', index: i };
+    }
+    if (sh < 2) {
+      return { ok: false, code: 'reset_zone', index: i };
+    }
+    if (sh === eh) {
+      return { ok: false, code: 'same_time', index: i };
+    }
+    if (eh < sh) {
+      return { ok: false, code: 'order', index: i };
+    }
+    if (i > 0) {
+      const prev = validBoxes[i - 1];
+      if (sh < prev.startHour) {
+        return { ok: false, code: 'seq', index: i, prevIndex: i - 1 };
+      }
+      if (sh < prev.endHour) {
+        return { ok: false, code: 'overlap', index: i, prevIndex: i - 1 };
+      }
+    }
+    validBoxes.push({ id: bid, startHour: sh, endHour: eh });
+  }
+  return { ok: true, boxes: validBoxes };
+}
+
+function migrateBackupPayload(parsed) {
+  // Controlled migration path for older backup versions when schema evolves
+  let version = parsed.version;
+  let data = parsed.data;
+  if (version === CURRENT_BACKUP_VERSION) {
+    return data;
+  }
+  return null;
+}
+
 function validateAndSanitizeBackup(parsed) {
-  if (!parsed || typeof parsed !== 'object' || parsed.app !== 'NOX' || parsed.version !== 1) return null;
+  if (!parsed || typeof parsed !== 'object' || parsed.app !== 'NOX') return null;
+  if (!Number.isInteger(parsed.version) || parsed.version < 1 || parsed.version > CURRENT_BACKUP_VERSION) return null;
   if (!parsed.data || typeof parsed.data !== 'object' || Array.isArray(parsed.data)) return null;
+
+  const migratedData = migrateBackupPayload(parsed);
+  if (!migratedData || typeof migratedData !== 'object') return null;
 
   const cleanData = {};
   for (const s of BACKUP_STORES) {
-    const items = parsed.data[s];
+    const items = migratedData[s];
     if (!Array.isArray(items)) return null;
     const seenKeys = new Set();
     const cleanList = [];
@@ -1723,86 +1788,95 @@ function validateAndSanitizeBackup(parsed) {
     for (let i = 0; i < items.length; i++) {
       const item = items[i];
       if (!item || typeof item !== 'object' || Array.isArray(item)) return null;
-      const clean = { ...item };
 
       if (s === 'settings') {
-        if (typeof clean.key !== 'string' || !clean.key.trim()) return null;
-        if (seenKeys.has(clean.key)) return null;
-        seenKeys.add(clean.key);
-        if (clean.key === 'boxConfig') {
-          if (!Array.isArray(clean.value) || clean.value.length === 0 || clean.value.length > 6) return null;
-          const seenBoxIds = new Set();
-          const validBoxes = [];
-          for (let idx = 0; idx < clean.value.length; idx++) {
-            const b = clean.value[idx];
-            if (!b || typeof b !== 'object') return null;
-            const bid = sanitizeBoxId(b.id, idx);
-            if (seenBoxIds.has(bid)) return null;
-            seenBoxIds.add(bid);
-            const sh = Number(b.startHour);
-            const eh = Number(b.endHour);
-            if (!Number.isInteger(sh) || !Number.isInteger(eh) || sh < 0 || eh > 24 || eh <= sh) return null;
-            if (sh < 2) return null;
-            if (idx > 0 && sh < validBoxes[idx - 1].endHour) return null;
-            validBoxes.push({ id: bid, startHour: sh, endHour: eh });
-          }
-          clean.value = validBoxes;
+        if (typeof item.key !== 'string' || !item.key.trim()) return null;
+        const key = item.key.trim();
+        if (seenKeys.has(key)) return null;
+        seenKeys.add(key);
+
+        let value = item.value;
+        if (key === 'boxConfig') {
+          const res = validateBoxConfig(value);
+          if (!res.ok) return null;
+          value = res.boxes;
+        }
+        if (ALLOWED_SETTING_KEYS.has(key)) {
+          cleanList.push({ key, value });
         }
       } else {
-        if (!isPositiveInt(clean.id)) return null;
-        if (seenKeys.has(clean.id)) return null;
-        seenKeys.add(clean.id);
+        if (!isPositiveInt(item.id)) return null;
+        if (seenKeys.has(item.id)) return null;
+        seenKeys.add(item.id);
 
         if (s === 'tasks') {
-          if (typeof clean.text !== 'string') return null;
-          clean.done = Boolean(clean.done);
-          clean.archived = Boolean(clean.archived);
-          clean.createdAt = isValidTimestamp(clean.createdAt) ? clean.createdAt : Date.now();
-          clean.box = sanitizeBoxId(clean.box, 0);
-          if (Array.isArray(clean.categoryIds)) {
-            clean.categoryIds = clean.categoryIds.filter(isPositiveInt);
+          if (typeof item.text !== 'string') return null;
+          const catIds = Array.isArray(item.categoryIds)
+            ? item.categoryIds.filter(isPositiveInt)
+            : (isPositiveInt(item.categoryId) ? [item.categoryId] : []);
+          const cleanTask = {
+            id: item.id,
+            box: sanitizeBoxId(item.box, 0),
+            text: item.text,
+            done: Boolean(item.done),
+            archived: Boolean(item.archived),
+            pinned: Boolean(item.pinned),
+            categoryIds: catIds,
+            createdAt: isValidTimestamp(item.createdAt) ? item.createdAt : Date.now()
+          };
+          if (typeof item.noxDay === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(item.noxDay)) {
+            cleanTask.noxDay = item.noxDay;
           }
-          if (clean.categoryId !== undefined && !isPositiveInt(clean.categoryId)) {
-            delete clean.categoryId;
-          }
+          cleanList.push(cleanTask);
         } else if (s === 'notes') {
-          if (clean.title !== undefined && typeof clean.title !== 'string') return null;
-          if (clean.text !== undefined && typeof clean.text !== 'string') return null;
-          clean.title = clean.title || '';
-          clean.text = clean.text || '';
-          clean.createdAt = isValidTimestamp(clean.createdAt) ? clean.createdAt : Date.now();
-          if (clean.categoryId !== null && clean.categoryId !== undefined && !isPositiveInt(clean.categoryId)) {
-            clean.categoryId = null;
-          }
-        } else if (s === 'categories' || s === 'noteCategories') {
-          if (typeof clean.name !== 'string' || !clean.name.trim()) return null;
-          if (!isValidHexColor(clean.color)) clean.color = getCategoryColor(i);
-          if (s === 'categories' && Array.isArray(clean.tasks)) {
-            const validTpl = [];
-            for (const tpl of clean.tasks) {
+          if (item.title !== undefined && typeof item.title !== 'string') return null;
+          if (item.text !== undefined && typeof item.text !== 'string') return null;
+          const createdAt = isValidTimestamp(item.createdAt) ? item.createdAt : Date.now();
+          cleanList.push({
+            id: item.id,
+            title: item.title || '',
+            text: item.text || '',
+            categoryId: isPositiveInt(item.categoryId) ? item.categoryId : null,
+            createdAt,
+            updatedAt: isValidTimestamp(item.updatedAt) ? item.updatedAt : createdAt
+          });
+        } else if (s === 'categories') {
+          if (typeof item.name !== 'string' || !item.name.trim()) return null;
+          const validTpl = [];
+          if (Array.isArray(item.tasks)) {
+            for (const tpl of item.tasks) {
               if (!tpl || typeof tpl !== 'object' || !isPositiveInt(tpl.id) || typeof tpl.text !== 'string') return null;
               validTpl.push({ id: tpl.id, text: tpl.text });
             }
-            clean.tasks = validTpl;
           }
+          cleanList.push({
+            id: item.id,
+            name: item.name.trim(),
+            color: isValidHexColor(item.color) ? item.color.trim() : getCategoryColor(i),
+            tasks: validTpl,
+            createdAt: isValidTimestamp(item.createdAt) ? item.createdAt : Date.now()
+          });
+        } else if (s === 'noteCategories') {
+          if (typeof item.name !== 'string' || !item.name.trim()) return null;
+          cleanList.push({
+            id: item.id,
+            name: item.name.trim(),
+            color: isValidHexColor(item.color) ? item.color.trim() : getCategoryColor(i),
+            createdAt: isValidTimestamp(item.createdAt) ? item.createdAt : Date.now()
+          });
         }
       }
-      cleanList.push(clean);
     }
     cleanData[s] = cleanList;
   }
+
   const validCatIds = new Set(cleanData.categories.map(c => c.id));
   const validNoteCatIds = new Set(cleanData.noteCategories.map(c => c.id));
   for (const tsk of cleanData.tasks) {
-    if (Array.isArray(tsk.categoryIds)) {
-      tsk.categoryIds = tsk.categoryIds.filter(id => validCatIds.has(id));
-    }
-    if (tsk.categoryId !== undefined && !validCatIds.has(tsk.categoryId)) {
-      delete tsk.categoryId;
-    }
+    tsk.categoryIds = tsk.categoryIds.filter(id => validCatIds.has(id));
   }
   for (const n of cleanData.notes) {
-    if (n.categoryId !== null && n.categoryId !== undefined && !validNoteCatIds.has(n.categoryId)) {
+    if (n.categoryId !== null && !validNoteCatIds.has(n.categoryId)) {
       n.categoryId = null;
     }
   }
@@ -2694,6 +2768,11 @@ document.getElementById('edit-task-name-input').addEventListener('keydown', (e) 
 let pinnedNotifListenerBound = false;
 let pinnedChannelReady = false;
 
+function isExpectedPermissionError(err) {
+  const msg = String((err && (err.message || err.code || err)) || '').toLowerCase();
+  return msg.includes('permission') || msg.includes('denied') || msg.includes('not allowed');
+}
+
 function bindPinnedNotificationPersistence(lnPlugin) {
   if (pinnedNotifListenerBound || !lnPlugin || typeof lnPlugin.addListener !== 'function') return;
   pinnedNotifListenerBound = true;
@@ -2704,7 +2783,9 @@ function bindPinnedNotificationPersistence(lnPlugin) {
         await syncPinnedNotification(true);
       }
     });
-  } catch {}
+  } catch (err) {
+    console.error('[NOX:Notif] Failed to bind notification listener:', err);
+  }
 }
 
 async function ensurePinnedChannel(lnPlugin) {
@@ -2719,7 +2800,9 @@ async function ensurePinnedChannel(lnPlugin) {
       vibration: false
     });
     pinnedChannelReady = true;
-  } catch {}
+  } catch (err) {
+    console.error('[NOX:Notif] Failed to create notification channel:', err);
+  }
 }
 
 async function syncPinnedNotification(forceReSchedule = false) {
@@ -2738,7 +2821,11 @@ async function syncPinnedNotification(forceReSchedule = false) {
         pinned.length
       );
       return;
-    } catch {}
+    } catch (err) {
+      if (!isExpectedPermissionError(err)) {
+        console.error('[NOX:Notif] Native pin bridge error:', err);
+      }
+    }
   }
 
   // 2) Capacitor LocalNotifications plugin (if installed)
@@ -2747,23 +2834,35 @@ async function syncPinnedNotification(forceReSchedule = false) {
     bindPinnedNotificationPersistence(lnPlugin);
     try {
       if (pinned.length > 0 && typeof lnPlugin.checkPermissions === 'function') {
-        const curPerm = await lnPlugin.checkPermissions().catch(() => null);
+        const curPerm = await lnPlugin.checkPermissions().catch((err) => {
+          console.error('[NOX:Notif] checkPermissions failed:', err);
+          return null;
+        });
         if (curPerm && curPerm.display !== 'granted' && typeof lnPlugin.requestPermissions === 'function') {
-          const reqPerm = await lnPlugin.requestPermissions().catch(() => null);
+          const reqPerm = await lnPlugin.requestPermissions().catch((err) => {
+            if (!isExpectedPermissionError(err)) {
+              console.error('[NOX:Notif] requestPermissions failed:', err);
+            }
+            return null;
+          });
           if (reqPerm && reqPerm.display === 'denied') return;
         }
       }
 
       if (pinned.length === 0) {
         if (typeof lnPlugin.cancel === 'function') {
-          await lnPlugin.cancel({ notifications: [{ id: 9001 }] }).catch(() => {});
+          await lnPlugin.cancel({ notifications: [{ id: 9001 }] }).catch((err) => {
+            console.error('[NOX:Notif] Failed to cancel pinned notification:', err);
+          });
         }
         return;
       }
 
       await ensurePinnedChannel(lnPlugin);
       if (forceReSchedule && typeof lnPlugin.cancel === 'function') {
-        await lnPlugin.cancel({ notifications: [{ id: 9001 }] }).catch(() => {});
+        await lnPlugin.cancel({ notifications: [{ id: 9001 }] }).catch((err) => {
+          console.error('[NOX:Notif] Failed to clear notification before reschedule:', err);
+        });
       }
 
       await lnPlugin.schedule({
@@ -2780,7 +2879,11 @@ async function syncPinnedNotification(forceReSchedule = false) {
         }]
       });
       return;
-    } catch {}
+    } catch (err) {
+      if (!isExpectedPermissionError(err)) {
+        console.error('[NOX:Notif] LocalNotifications sync failed:', err);
+      }
+    }
   }
 
   // 3) Standard Web Notification fallback if granted in WebView
@@ -2798,7 +2901,11 @@ async function syncPinnedNotification(forceReSchedule = false) {
           requireInteraction: true
         });
       }
-    } catch {}
+    } catch (err) {
+      if (!isExpectedPermissionError(err)) {
+        console.error('[NOX:Notif] Web Notification fallback failed:', err);
+      }
+    }
   }
 }
 
@@ -4202,36 +4309,23 @@ async function migrateOrphanedTasks() {
 }
 
 async function saveBoxConfigFromPage() {
-  const names = t('dynamicBoxNames') || ['باکس اول', 'باکس دوم', 'باکس سوم', 'باکس چهارم', 'باکس پنجم', 'باکس ششم'];
-  for (let i = 0; i < draftBoxConfig.length; i++) {
-    const c = draftBoxConfig[i];
-    const curName = names[i] || `${currentLang === 'fa' ? 'باکس' : 'Box'} ${fmtNum(i + 1)}`;
-    if (c.startHour < 2) {
-      showToast(t('boxResetZoneErr'));
-      return;
-    }
-    if (c.startHour === c.endHour) {
-      showToast(t('boxSameTimeErr', curName));
-      return;
-    }
-    if (c.endHour < c.startHour) {
-      showToast(t('boxOrderErr', curName));
-      return;
-    }
-    if (i > 0) {
-      const prev = draftBoxConfig[i - 1];
-      const prevName = names[i - 1] || `${currentLang === 'fa' ? 'باکس' : 'Box'} ${fmtNum(i)}`;
-      if (c.startHour < prev.startHour) {
-        showToast(t('boxSeqErr', curName, prevName));
-        return;
-      }
-      if (c.startHour < prev.endHour) {
-        showToast(t('boxOverlapErr', curName, prevName));
-        return;
-      }
-    }
+  const res = validateBoxConfig(draftBoxConfig);
+  if (!res.ok) {
+    const names = t('dynamicBoxNames') || ['باکس اول', 'باکس دوم', 'باکس سوم', 'باکس چهارم', 'باکس پنجم', 'باکس ششم'];
+    const curName = typeof res.index === 'number'
+      ? (names[res.index] || `${currentLang === 'fa' ? 'باکس' : 'Box'} ${fmtNum(res.index + 1)}`)
+      : '';
+    const prevName = typeof res.prevIndex === 'number'
+      ? (names[res.prevIndex] || `${currentLang === 'fa' ? 'باکس' : 'Box'} ${fmtNum(res.prevIndex + 1)}`)
+      : '';
+    if (res.code === 'reset_zone') showToast(t('boxResetZoneErr'));
+    else if (res.code === 'same_time') showToast(t('boxSameTimeErr', curName));
+    else if (res.code === 'order') showToast(t('boxOrderErr', curName));
+    else if (res.code === 'seq') showToast(t('boxSeqErr', curName, prevName));
+    else showToast(t('boxOverlapErr', curName, prevName));
+    return;
   }
-  activeBoxConfig = draftBoxConfig.map(x => ({ ...x }));
+  activeBoxConfig = res.boxes;
   await dbPut('settings', { key: 'boxConfig', value: activeBoxConfig });
   await migrateOrphanedTasks();
   renderHomeBoxesDOM();
@@ -4261,12 +4355,14 @@ async function startApp() {
   updateRollingToggleUI();
 
   advancedModeEnabled = !!(savedAdv && savedAdv.value === true);
-  if (advancedModeEnabled && Array.isArray(savedBoxCfg && savedBoxCfg.value) && savedBoxCfg.value.length > 0) {
-    activeBoxConfig = savedBoxCfg.value.slice(0, 6).map((b, i) => ({
-      id: sanitizeBoxId(b && b.id, i),
-      startHour: Number(b && b.startHour) || 0,
-      endHour: Number(b && b.endHour) || 24
-    }));
+  if (advancedModeEnabled && savedBoxCfg && savedBoxCfg.value) {
+    const cfgCheck = validateBoxConfig(savedBoxCfg.value);
+    if (cfgCheck.ok) {
+      activeBoxConfig = cfgCheck.boxes;
+    } else {
+      console.warn('[NOX:Startup] Invalid saved boxConfig, falling back to defaults:', cfgCheck.code);
+      activeBoxConfig = DEFAULT_BOX_CONFIG.map(x => ({ ...x }));
+    }
   } else {
     activeBoxConfig = DEFAULT_BOX_CONFIG.map(x => ({ ...x }));
   }
