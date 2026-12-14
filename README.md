@@ -7,9 +7,7 @@ Instead of an endless to-do list that drags yesterday's clutter into today, NOX 
 [🇮🇷 نسخه فارسی](#nox-فارسی)
 
 <p align="center">
-  <img src="screenshots/home-en.png" alt="NOX English UI" width="230" />
-  &nbsp;&nbsp;&nbsp;
-  <img src="screenshots/home-fa.png" alt="NOX Persian UI" width="230" />
+  <img src="screenshots/home-en.png" alt="NOX English UI" width="240" />
 </p>
 
 ---
@@ -37,6 +35,10 @@ Grab the latest APK from [**Releases**](../../releases) (`Android 9+`).
 **یه اپ سبک، مینیمال و کاملاً آفلاین برای تایم‌باکسینگ روزانه و یادداشت‌برداری تو اندروید.**
 
 به‌جای یه لیست بی‌پایان که کارهای عقب‌افتاده‌ی دیروز رو هم می‌آره جلوی چشمت، NOX روزت رو به چند بازه‌ی روشن تقسیم می‌کنه تا فقط روی همین الان تمرکز کنی.
+
+<p align="center">
+  <img src="screenshots/home-fa.png" alt="رابط کاربری فارسی NOX" width="240" />
+</p>
 
 ### چرا NOX؟
 
