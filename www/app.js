@@ -2207,6 +2207,9 @@ function applyThemeUI(theme) {
     btn.classList.toggle('selected', btn.dataset.setTheme === safeTheme);
   });
   applyAccentUI(currentAccent, safeTheme);
+  if (window.NoxNativePin && typeof window.NoxNativePin.setNavBarTheme === 'function') {
+    try { window.NoxNativePin.setNavBarTheme(safeTheme === 'light'); } catch {}
+  }
 }
 
 let currentWallpaperVariant = 1;
