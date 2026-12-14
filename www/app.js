@@ -3909,29 +3909,18 @@ async function renderOverallStatsPageContent() {
 
       let detailsHtml = '';
       if (statsOverallDetailsOpen) {
-        const doneItems = cTasks.filter(x => x.done);
-        const undoneItems = cTasks.filter(x => !x.done);
+        const grouped = summarizeTaskNames(cTasks)
+          .filter(g => g.doneCount > 0)
+          .sort((a, b) => b.doneCount - a.doneCount);
         detailsHtml = `
           <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);">
-            <div class="stats-modal-section-title" style="margin-top: 0;">
-              <span>${t('doneTasksSection')}</span>
-              <span>${fmtNum(doneItems.length)}</span>
-            </div>
-            ${doneItems.length ? summarizeTaskNames(doneItems).map(g => `
+            ${grouped.length ? grouped.map(g => `
               <div class="stats-page-task-item">
                 <span class="stats-modal-task-name">${escapeHtml(g.text)}</span>
-                ${g.count > 1 ? `<span class="stats-modal-task-stat" style="color:${cat.color}">×${fmtNum(g.count)}</span>` : ''}
-              </div>
-            `).join('') : `<div class="stats-modal-empty" style="padding: 6px;">${t('noItemsInSection')}</div>`}
-
-            <div class="stats-modal-section-title">
-              <span>${t('undoneTasksSection')}</span>
-              <span>${fmtNum(undoneItems.length)}</span>
-            </div>
-            ${undoneItems.length ? summarizeTaskNames(undoneItems).map(g => `
-              <div class="stats-page-task-item">
-                <span class="stats-modal-task-name">${escapeHtml(g.text)}</span>
-                ${g.count > 1 ? `<span class="stats-modal-task-stat">×${fmtNum(g.count)}</span>` : ''}
+                <span class="stats-modal-task-stat" style="color:${cat.color}; display:inline-flex; align-items:center; gap:4px; direction:ltr;">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                  <span>${fmtNum(g.doneCount)}</span>
+                </span>
               </div>
             `).join('') : `<div class="stats-modal-empty" style="padding: 6px;">${t('noItemsInSection')}</div>`}
           </div>
