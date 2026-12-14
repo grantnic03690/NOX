@@ -3553,6 +3553,7 @@ function syncReadoutClickability(catId, el) {
   const readout = document.getElementById('readout-' + catId);
   if (!readout || !el) return;
   const hasTasks = el.dataset.hasTasks === '1';
+  readout.dataset.hasTasks = hasTasks ? '1' : '0';
   readout.dataset.slotKey = el.dataset.slotKey || '';
   readout.dataset.date = el.dataset.date || '';
   readout.classList.toggle('clickable', hasTasks);
