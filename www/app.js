@@ -239,19 +239,44 @@ const I18N = {
     purgeDesc: 'مطمئنی می‌خوای همه چیو پاک کنی؟ این کار به معنای حذف تمام تسک‌ها، یادداشت‌ها، دسته‌بندی‌ها و آمار ثبت‌شده توسط تو تو برنامه‌ست و قابل برگشت نیست.',
     toastPurged: 'پاکسازی انجام شد',
 
-    guidePill: 'راهنما',
-    guideSub: 'چرا NOX ساخته شد و چطور باهاش کار کنی.',
-    guidePhilTag: 'فلسفه NOX',
-    guidePhilTitle: 'چرا به‌جای لیستِ بلند، «باکس»؟',
-    guidePhilText: 'لیست‌های معمولی کل روزت رو پر می‌کنن و آخر شب فقط حس عقب‌موندن می‌دن. NOX روزت رو به چند بازه‌ی مشخص (باکس) تقسیم می‌کنه تا هر بار فقط به همین چند ساعتِ جلوت فکر کنی؛ نه کل هفته.',
-    guide1Title: 'باکس‌ها و ریست ۲ بامداد',
-    guide1Text: 'فقط تو <strong>باکسِ الان</strong> می‌تونی تسک اضافه، ویرایش یا پین کنی. تو باکس‌های گذشته فقط تیک‌زدن و حذف بازه، و باکس‌های آینده قفلن. تسک‌های سریع (بدون دسته) هر شب ساعت <strong>۰۲:۰۰</strong> پاک می‌شن تا فردا صفحه سفید باشه.',
-    guide2Title: 'دسته‌بندی و آمار عملکرد',
-    guide2Text: 'کارهای ثابت و مهمت رو تو «دسته‌بندی‌ها» ذخیره کن تا هم تو باکس‌ها سریع انتخابشون کنی، هم بعد از ۲ شب آرشیو بشن و سابقه‌شون تو <strong>آمار عملکرد</strong> بمونه.',
-    guide3Title: 'یادداشت‌های بی‌حاشیه',
-    guide3Text: 'برای متن‌ها و فکرهای بلندتر. یادداشت‌های ذخیره‌شده روی حالت <strong>فقط‌خواندنی</strong> باز می‌شن تا کیبورد مزاحمت نشه؛ هر وقت خواستی تغییرش بدی دکمه «ویرایش» رو بزن.',
-    guide4Title: 'پین، رولینگ و حالت پیشرفته',
-    guide4Text: 'روی هر تسک تو باکس فعال <strong>نگه داری</strong> تو نوتیفیکیشن پین می‌شه. از «تنظیمات» هم می‌تونی <strong>رولینگ تسک</strong> (انتقال کارهای تیک‌نخورده به باکس بعدی) یا <strong>حالت پیشرفته</strong> (چیدمان ۱ تا ۶ باکس دلخواه) رو روشن کنی.',
+    guidePill: 'پرسش و پاسخ',
+    guideSub: 'روی هر سوال بزن تا جوابش باز شه.',
+    guideQa: [
+      {
+        q: 'فلسفه‌ی NOX چیه و چرا ساخته شد؟',
+        a: `<p>بیشتر اپ‌های برنامه‌ریزی یه لیست بی‌پایان از کارهای کلِ هفته می‌ذارن جلوت. اول صبح با ذوق ۲۰ تا کار می‌نویسی، ولی شب که می‌بینی نصفش مونده، فقط شلوغیِ ذهن و حسِ عقب‌موندن می‌مونه.</p>
+<p>NOX روی یه اصلِ ساده ساخته شده: <strong>تو فقط می‌تونی تو همین بازه‌ی الان عمل کنی.</strong> به‌جای لیست‌های کش‌دار، روزت به چند بازه‌ی محدود (باکس) تقسیم می‌شه تا فقط به همین چند ساعتِ جلوت فکر کنی.</p>
+<p>باکس‌های آینده قفلن تا الکی برای بعداً خیال‌پردازی و شلوغ‌کاری نکنی، و هر شب ساعت <strong>۰۲:۰۰ بامداد</strong> روزت ریست می‌شه تا بدهی و عذاب‌وجدان دیروز نیاد تو فردا.</p>
+<p>اینجا نه خبری از اکانت و کلود و تبلیغه، نه استریک و امتیاز و شعارهای انگیزشیِ فیک — فقط یه ابزار ساکت، سبک و آفلاین که از سر راهت کنار می‌ره تا کارِ اصلیت رو انجام بدی.</p>`
+      },
+      {
+        q: 'باکس‌ها چطور کار می‌کنن؟ (الان، گذشته، آینده)',
+        a: `<p>تو <strong>باکسِ فعال (الان)</strong> همه‌چیز بازه: می‌تونی تسک اضافه کنی، ویرایش کنی، تیک بزنی، حذف کنی یا پین کنی.</p>
+<p>تو <strong>باکس‌های گذشته</strong> فقط تیک‌زدن و حذف بازه (اگه کاری رو یادت رفت تیک بزنی یا خواستی پاکش کنی)، ولی نمی‌تونی تسک جدید به گذشته اضافه کنی.</p>
+<p><strong>باکس‌های آینده</strong> تا وقتی ساعتشون نرسیده کامل قفلن.</p>`
+      },
+      {
+        q: 'فرق تسکِ سریع با دسته‌بندی چیه؟ آمار چطور ثبت می‌شه؟',
+        a: `<p>تسک‌هایی که مستقیم داخل یه باکس می‌نویسی (بدون دسته)، <strong>فقط برای امروزن</strong> و ساعت ۰۲:۰۰ بامداد کامل پاک می‌شن و هیچ سابقه‌ای ازشون نمی‌مونه تا راحت هر خُرده‌کاری خواستی بنویسی.</p>
+<p>ولی اگه تسک‌های ثابت و مهمت رو تو بخش <strong>دسته‌بندی‌ها</strong> ذخیره کنی و از اونجا انتخابشون کنی، بعد از ساعت ۲ شب آرشیو می‌شن و تعداد دفعات انجام‌شدن و انجام‌نشدنشون تو <strong>آمار عملکرد</strong> (هفتگی، ماهانه و سالانه) ثبت می‌شه.</p>`
+      },
+      {
+        q: 'پین کردن، رولینگ تسک و حالت پیشرفته چیه؟',
+        a: `<p><strong>پین در نوتیفیکیشن:</strong> روی هر تسک تو باکسِ فعال نگه دار تا تو نوار اعلان گوشی پین شه و جلوی چشمت بمونه.</p>
+<p><strong>رولینگ تسک:</strong> اگه از تنظیمات روشنش کنی، تسک‌های تیک‌نخورده وقتی ساعتِ باکسِ بعدی شروع شه، خودکار منتقل می‌شن به باکس جدید.</p>
+<p><strong>حالت پیشرفته:</strong> تو تنظیمات می‌تونی تعداد باکس‌ها (۱ تا ۶) و ساعت شروع و پایان هر کدوم رو خودت بچینی. بازه‌ی ۰۰:۰۰ تا ۰۲:۰۰ بامداد همیشه برای ریست روزانه رزرو می‌مونه.</p>`
+      },
+      {
+        q: 'یادداشت‌ها چطور کار می‌کنن؟ اگه وسط نوشتن اپ رو ببندم چی می‌شه؟',
+        a: `<p>یادداشت‌های ذخیره‌شده تو حالت <strong>فقط‌خواندنی</strong> باز می‌شن تا راحت بخونی و کیبورد الکی بالا نپره؛ هر وقت خواستی تغییرش بدی دکمه‌ی «ویرایش» بالا رو بزن.</p>
+<p>اگه وسط ویرایش دستت بخوره و دکمه بازگشت بزنی ازت می‌پرسه ذخیره کنه یا نه. اگه هم کلاً اپ رو از بیخ ببندی، پیش‌نویسش حفظ می‌شه و دفعه بعد خودکار ذخیره می‌شه.</p>`
+      },
+      {
+        q: 'اطلاعاتم کجا ذخیره می‌شه؟ چطور بکاپ بگیرم؟',
+        a: `<p>همه‌چیز ۱۰۰٪ <strong>آفلاین و فقط روی گوشی خودت</strong> ذخیره می‌شه و هیچ دیتایی جایی فرستاده نمی‌شه.</p>
+<p>هر وقت خواستی گوشی عوض کنی یا یه نسخه پشتیبان داشته باشی، از <strong>تنظیمات ← بکاپ</strong> یه فایل خروجی بگیر و بعداً با «بازیابی» دقیقاً همه‌چیز رو برگردون.</p>`
+      }
+    ],
     replayTourBtn: 'پخش دوباره تور راهنما',
 
     tour1Step: '۱ از ۵',
@@ -490,19 +515,44 @@ const I18N = {
     purgeDesc: 'Are you sure you want to erase everything? This permanently deletes all your tasks, notes, categories, and stats.',
     toastPurged: 'Purged',
 
-    guidePill: 'Guide',
-    guideSub: 'Why NOX exists and how to use it.',
-    guidePhilTag: 'Philosophy',
-    guidePhilTitle: 'Why Boxes Instead of Endless Lists?',
-    guidePhilText: 'Traditional to-do lists pile everything into one screen and leave you feeling behind. NOX splits your day into clear time windows (Boxes) so you only decide what matters in the current few hours.',
-    guide1Title: 'Boxes & 2 AM Reset',
-    guide1Text: 'Only the <strong>current box</strong> allows adding, editing, and pinning tasks. Past boxes allow checking off or deleting; future boxes stay locked. Quick (uncategorized) tasks wipe clean at <strong>02:00 AM</strong> so every day starts fresh.',
-    guide2Title: 'Categories & Performance Stats',
-    guide2Text: 'Save recurring or important tasks in Categories to pick them quickly inside any box. Unlike quick tasks, categorized tasks are archived at 2 AM and tracked in <strong>Performance Stats</strong>.',
-    guide3Title: 'Distraction-Free Notes',
-    guide3Text: 'A clean offline space for longer thoughts. Saved notes open in <strong>Read-Only</strong> mode so the keyboard stays out of your way until you tap Edit.',
-    guide4Title: 'Pinning, Rolling & Advanced Mode',
-    guide4Text: '<strong>Long-press</strong> any task in the active box to pin it in your notifications. In Settings, enable <strong>Rolling Tasks</strong> (moves unfinished tasks when the next box begins) or <strong>Advanced Mode</strong> (1–6 custom boxes).',
+    guidePill: 'Q&A',
+    guideSub: 'Tap any question to read the answer.',
+    guideQa: [
+      {
+        q: 'What is the philosophy behind NOX?',
+        a: `<p>Most productivity apps hand you an endless checklist of everything you wish you could do all week. By nightfall, half of it is still unchecked—leaving you with mental noise and guilt.</p>
+<p>NOX is built on a simpler truth: <strong>you can only act in the present window.</strong> Instead of sprawling lists, your day is divided into clear time blocks (Boxes) so you only decide what matters in the current few hours.</p>
+<p>Future boxes stay locked to stop over-planning, and every night at <strong>02:00 AM</strong> the day resets cleanly so yesterday’s unfinished clutter never leaks into tomorrow.</p>
+<p>No accounts, no cloud, no streaks, and no motivational hype—just a fast, quiet offline tool that stays out of your way so you can actually do the work.</p>`
+      },
+      {
+        q: 'How do Boxes work? (Active, Past, Future)',
+        a: `<p><strong>Active box:</strong> Full access—add, edit, check off, delete, or pin tasks.</p>
+<p><strong>Past boxes:</strong> Check off or delete only, in case you finished something late or want to clean it up.</p>
+<p><strong>Future boxes:</strong> Fully locked until their start time arrives.</p>`
+      },
+      {
+        q: 'Quick tasks vs. Categorized tasks & Stats',
+        a: `<p>Tasks written directly in a box (without a category) are <strong>for today only</strong>. They are wiped completely at 02:00 AM with no history kept, so you can jot down small things freely.</p>
+<p>Tasks picked from <strong>Categories</strong> are archived at 2 AM and tracked in <strong>Performance Stats</strong> across weekly, monthly, and yearly views.</p>`
+      },
+      {
+        q: 'What are Pinning, Rolling Tasks, and Advanced Mode?',
+        a: `<p><strong>Pin to Notification:</strong> Long-press any task in the active box to keep it visible in your notification shade.</p>
+<p><strong>Rolling Tasks:</strong> When enabled in Settings, unfinished tasks automatically move to the next box once that box begins.</p>
+<p><strong>Advanced Mode:</strong> Customize 1 to 6 boxes with your own hours in Settings. 00:00–02:00 AM always stays reserved for the daily reset.</p>`
+      },
+      {
+        q: 'How do Notes work? What if I close the app mid-edit?',
+        a: `<p>Saved notes open in <strong>Read-Only</strong> mode so the keyboard stays out of your way while reading. Tap <strong>Edit</strong> at the top whenever you want to make changes.</p>
+<p>Pressing Back with unsaved changes asks whether to save or discard. If you force-close the app mid-edit, your draft is automatically saved the next time you open NOX.</p>`
+      },
+      {
+        q: 'Where is my data stored? How does Backup work?',
+        a: `<p>Everything is stored <strong>100% offline on your device</strong>—no servers, no login, no tracking.</p>
+<p>Go to <strong>Settings → Backup</strong> anytime to export a single JSON file, and use <strong>Restore</strong> to bring everything back on a new device.</p>`
+      }
+    ],
     replayTourBtn: 'Replay Guided Tour',
 
     tour1Step: '1 of 5',
@@ -1638,39 +1688,49 @@ function handleMenuButtonClick() {
   toggleDrawer(true);
 }
 
-// ==================== صفحه آموزش و فلسفه NOX ====================
+// ==================== صفحه آموزش و فلسفه NOX (Q&A) ====================
 function resetGuideDemos() {}
+
+function toggleGuideQa(idx) {
+  const items = document.querySelectorAll('#view-guide .guide-qa-item');
+  items.forEach((el, i) => {
+    const isTarget = i === idx;
+    const willOpen = isTarget && !el.classList.contains('open');
+    el.classList.toggle('open', willOpen);
+    const btn = el.querySelector('.guide-qa-trigger');
+    if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+  });
+}
 
 function renderGuideView() {
   const pill = document.querySelector('#view-guide .optional-pill');
   if (pill) pill.textContent = t('guidePill');
   const wrap = document.querySelector('#view-guide .subpage-wrap');
   if (!wrap) return;
-  const steps = [
-    { title: t('guide1Title'), text: t('guide1Text') },
-    { title: t('guide2Title'), text: t('guide2Text') },
-    { title: t('guide3Title'), text: t('guide3Text') },
-    { title: t('guide4Title'), text: t('guide4Text') }
-  ];
+  const qaList = Array.isArray(t('guideQa')) ? t('guideQa') : [];
+  const chevSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
   wrap.innerHTML = `
     <h1 class="page-heading">${escapeHtml(t('menuGuide'))}</h1>
     <p class="page-sub">${escapeHtml(t('guideSub'))}</p>
 
-    <div class="guide-hero-card">
-      <span class="guide-hero-tag">${escapeHtml(t('guidePhilTag'))}</span>
-      <div class="guide-hero-title">${escapeHtml(t('guidePhilTitle'))}</div>
-      <div class="guide-hero-text">${escapeHtml(t('guidePhilText'))}</div>
-    </div>
-
-    ${steps.map(s => `
-      <div class="guide-step-card">
-        <div class="guide-step-head">
-          <span class="guide-step-dot"></span>
-          <span class="guide-step-title">${escapeHtml(s.title)}</span>
+    <div class="guide-qa-list">
+      ${qaList.map((item, idx) => `
+        <div class="guide-qa-item">
+          <button type="button" class="guide-qa-trigger" aria-expanded="false" onclick="toggleGuideQa(${idx})">
+            <span class="guide-qa-title-wrap">
+              <span class="guide-qa-dot"></span>
+              <span>${escapeHtml(item.q)}</span>
+            </span>
+            <span class="guide-qa-chev">${chevSvg}</span>
+          </button>
+          <div class="guide-qa-panel">
+            <div class="guide-qa-inner">
+              <div class="guide-qa-answer">${item.a}</div>
+            </div>
+          </div>
         </div>
-        <div class="guide-step-text">${s.text}</div>
-      </div>
-    `).join('')}
+      `).join('')}
+    </div>
 
     <button type="button" class="guide-replay-btn" onclick="replaySpotlightTourFromGuide()">${escapeHtml(t('replayTourBtn'))}</button>
   `;
