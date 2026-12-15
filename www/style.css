@@ -1688,32 +1688,20 @@ input[type="text"]:focus, textarea:focus {
   -webkit-touch-callout: default;
 }
 
-/* صفحه آموزش استفاده (Q&A آکاردئونی، بهینه و روان برای گوشی‌های ضعیف) */
+/* صفحه آموزش استفاده (کارت‌های Q&A + مودال اختصاصی تماماً GPU) */
 .guide-qa-list {
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.guide-qa-item {
+.guide-qa-card {
+  width: 100%;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 20px;
-  overflow: hidden;
-  contain: layout style;
-  transition: border-color 0.36s ease-out;
-}
-
-.guide-qa-item.open {
-  border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
-}
-
-.guide-qa-trigger {
-  width: 100%;
-  background: transparent;
-  border: none;
-  color: var(--text);
   padding: 15px 16px;
+  color: var(--text);
   font-family: inherit;
   font-size: 0.91rem;
   font-weight: 700;
@@ -1724,20 +1712,23 @@ input[type="text"]:focus, textarea:focus {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  transition: transform 0.14s var(--ease-fast), border-color 0.2s ease-out, background-color 0.2s ease-out;
 }
 
-[dir="ltr"] .guide-qa-trigger {
+[dir="ltr"] .guide-qa-card {
   text-align: left;
 }
 
-.guide-qa-trigger:active {
-  opacity: 0.82;
+.guide-qa-card:active {
+  transform: scale(0.98);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: var(--surface-hover);
 }
 
 .guide-qa-title-wrap {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
+  gap: 11px;
   flex: 1;
   min-width: 0;
 }
@@ -1746,15 +1737,9 @@ input[type="text"]:focus, textarea:focus {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--text-muted);
-  opacity: 0.55;
-  flex-shrink: 0;
-  transition: background-color 0.34s ease-out, opacity 0.34s ease-out;
-}
-
-.guide-qa-item.open .guide-qa-dot {
   background: var(--accent);
-  opacity: 1;
+  opacity: 0.85;
+  flex-shrink: 0;
 }
 
 .guide-qa-chev {
@@ -1763,50 +1748,145 @@ input[type="text"]:focus, textarea:focus {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  will-change: transform;
-  transition: transform 0.38s var(--ease-liquid), color 0.34s ease-out;
+  opacity: 0.72;
 }
 
-.guide-qa-item.open .guide-qa-chev {
-  transform: rotate(180deg);
-  color: var(--accent);
+[dir="ltr"] .guide-qa-chev svg {
+  transform: scaleX(-1);
 }
 
-.guide-qa-panel {
-  height: 0;
-  overflow: hidden;
-  transition: height 0.4s var(--ease-liquid);
-}
-
-.guide-qa-answer {
-  padding: 12px 0 16px;
-  margin: 0 16px;
-  font-size: 0.83rem;
-  color: var(--text-muted);
-  line-height: 1.85;
-  border-top: 1px solid var(--border);
+/* مودال اختصاصی نمایش جواب Q&A (فقط transform و opacity روی GPU، بدون ذره‌ای reflow) */
+.guide-qa-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 18px 16px 26px;
+  z-index: 130;
   opacity: 0;
-  transform: translate3d(0, -6px, 0);
-  will-change: transform, opacity;
-  transition: opacity 0.36s ease-out, transform 0.4s var(--ease-liquid);
+  visibility: hidden;
+  pointer-events: none;
+  will-change: opacity;
+  transition: opacity 0.28s ease-out, visibility 0.28s ease-out;
 }
 
-.guide-qa-item.open .guide-qa-answer {
+.guide-qa-modal-overlay.show {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  visibility: visible;
+  pointer-events: auto;
 }
 
-.guide-qa-answer p {
-  margin-bottom: 10px;
+.guide-qa-modal-card {
+  position: relative;
+  width: 100%;
+  max-width: 432px;
+  max-height: 78vh;
+  background: var(--surface-solid);
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--border));
+  border-radius: 28px;
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transform: translate3d(0, 26px, 0) scale(0.97);
+  will-change: transform;
+  transition: transform 0.34s var(--ease-liquid);
 }
 
-.guide-qa-answer p:last-child {
+.guide-qa-modal-overlay.show .guide-qa-modal-card {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.guide-qa-modal-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 88% 10%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 56%);
+  pointer-events: none;
+}
+
+.guide-qa-modal-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.guide-qa-modal-title-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  min-width: 0;
+}
+
+.guide-qa-modal-bar {
+  width: 3px;
+  height: 22px;
+  margin-top: 3px;
+  border-radius: 99px;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+.guide-qa-modal-title {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.guide-qa-modal-body {
+  position: relative;
+  z-index: 1;
+  overflow-y: auto;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.9;
+  padding-bottom: 6px;
+}
+
+.guide-qa-modal-body p {
+  margin-bottom: 11px;
+}
+
+.guide-qa-modal-body p:last-child {
   margin-bottom: 0;
 }
 
-.guide-qa-answer strong {
+.guide-qa-modal-body strong {
   color: var(--text);
   font-weight: 700;
+}
+
+.guide-qa-modal-close {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  margin-top: 16px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.14s var(--ease-fast), opacity 0.16s ease-out;
+}
+
+.guide-qa-modal-close:active {
+  transform: scale(0.97);
+  opacity: 0.85;
 }
 
 .guide-replay-btn {
