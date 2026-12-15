@@ -1688,78 +1688,118 @@ input[type="text"]:focus, textarea:focus {
   -webkit-touch-callout: default;
 }
 
-/* کارت‌های آموزش استفاده */
+/* صفحه آموزش استفاده (تمیز و بدون اضافه‌کاری) */
+.guide-hero-card {
+  position: relative;
+  background: var(--surface);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
+  border-radius: 24px;
+  padding: 18px 18px 16px;
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+
+.guide-hero-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 62%);
+  pointer-events: none;
+}
+
+.guide-hero-tag {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.guide-hero-title {
+  position: relative;
+  z-index: 1;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+
+.guide-hero-text {
+  position: relative;
+  z-index: 1;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.8;
+}
+
 .guide-step-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 20px;
   padding: 15px 16px;
-  margin-bottom: 12px;
+  margin-bottom: 10px;
 }
 
 .guide-step-head {
   display: flex;
   align-items: center;
   gap: 10px;
-  margin-bottom: 7px;
+  margin-bottom: 6px;
 }
 
-.guide-step-num {
-  width: 24px;
-  height: 24px;
+.guide-step-dot {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--accent-soft);
-  color: var(--accent);
-  font-size: 0.76rem;
-  font-weight: 700;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  background: var(--accent);
   flex-shrink: 0;
 }
 
 .guide-step-title {
-  font-size: 0.95rem;
+  font-size: 0.93rem;
   font-weight: 700;
+  color: var(--text);
 }
 
 .guide-step-text {
-  font-size: 0.83rem;
+  font-size: 0.82rem;
   color: var(--text-muted);
   line-height: 1.78;
 }
 
-.guide-demo-row {
-  margin-top: 12px;
-  padding-top: 11px;
-  border-top: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.guide-demo-label {
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
 .guide-replay-btn {
-  margin-top: 10px;
-  background: transparent;
+  width: 100%;
+  margin-top: 8px;
+  background: var(--surface);
   border: 1px solid var(--border);
-  color: var(--text-muted);
-  padding: 8px 14px;
-  border-radius: 999px;
+  color: var(--text);
+  padding: 13px 16px;
+  border-radius: 18px;
   font-family: inherit;
-  font-size: 0.76rem;
-  font-weight: 600;
+  font-size: 0.84rem;
+  font-weight: 700;
   cursor: pointer;
 }
 
 .guide-replay-btn:active {
-  color: var(--text);
-  background: var(--surface);
+  background: var(--surface-hover);
+}
+
+.task-item.task-locked-future .check-btn {
+  opacity: 0.35;
+  cursor: default;
+  pointer-events: none;
+}
+
+.task-item.task-locked-future .task-content {
+  cursor: default;
 }
 
 .empty-msg {
