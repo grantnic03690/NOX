@@ -1688,95 +1688,130 @@ input[type="text"]:focus, textarea:focus {
   -webkit-touch-callout: default;
 }
 
-/* صفحه آموزش استفاده (تمیز و بدون اضافه‌کاری) */
-.guide-hero-card {
-  position: relative;
-  background: var(--surface);
-  border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--border));
-  border-radius: 24px;
-  padding: 18px 18px 16px;
-  margin-bottom: 16px;
-  overflow: hidden;
+/* صفحه آموزش استفاده (Q&A آکاردئونی، خلوت و بدون اضافه‌کاری) */
+.guide-qa-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
 
-.guide-hero-card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(circle at 88% 18%, color-mix(in srgb, var(--accent) 18%, transparent) 0%, transparent 62%);
-  pointer-events: none;
-}
-
-.guide-hero-tag {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.72rem;
-  font-weight: 700;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid color-mix(in srgb, var(--accent) 32%, transparent);
-  padding: 3px 10px;
-  border-radius: 999px;
-  margin-bottom: 10px;
-}
-
-.guide-hero-title {
-  position: relative;
-  z-index: 1;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--text);
-  margin-bottom: 6px;
-}
-
-.guide-hero-text {
-  position: relative;
-  z-index: 1;
-  font-size: 0.84rem;
-  color: var(--text-muted);
-  line-height: 1.8;
-}
-
-.guide-step-card {
+.guide-qa-item {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 20px;
-  padding: 15px 16px;
-  margin-bottom: 10px;
+  overflow: hidden;
+  transition: border-color 0.24s ease-out, background-color 0.24s ease-out;
 }
 
-.guide-step-head {
+.guide-qa-item.open {
+  border-color: color-mix(in srgb, var(--accent) 42%, var(--border));
+}
+
+.guide-qa-trigger {
+  width: 100%;
+  background: transparent;
+  border: none;
+  color: var(--text);
+  padding: 15px 16px;
+  font-family: inherit;
+  font-size: 0.91rem;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: right;
+  cursor: pointer;
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 6px;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.guide-step-dot {
+[dir="ltr"] .guide-qa-trigger {
+  text-align: left;
+}
+
+.guide-qa-trigger:active {
+  opacity: 0.82;
+}
+
+.guide-qa-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+}
+
+.guide-qa-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent);
+  background: var(--text-muted);
+  opacity: 0.55;
   flex-shrink: 0;
+  transition: background-color 0.22s ease-out, opacity 0.22s ease-out;
 }
 
-.guide-step-title {
-  font-size: 0.93rem;
-  font-weight: 700;
-  color: var(--text);
+.guide-qa-item.open .guide-qa-dot {
+  background: var(--accent);
+  opacity: 1;
 }
 
-.guide-step-text {
-  font-size: 0.82rem;
+.guide-qa-chev {
   color: var(--text-muted);
-  line-height: 1.78;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.24s var(--ease-fast), color 0.22s ease-out;
+}
+
+.guide-qa-item.open .guide-qa-chev {
+  transform: rotate(180deg);
+  color: var(--accent);
+}
+
+.guide-qa-panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.26s var(--ease-liquid);
+}
+
+.guide-qa-item.open .guide-qa-panel {
+  grid-template-rows: 1fr;
+}
+
+.guide-qa-inner {
+  overflow: hidden;
+}
+
+.guide-qa-answer {
+  padding: 0 16px 16px;
+  font-size: 0.83rem;
+  color: var(--text-muted);
+  line-height: 1.85;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+  margin: 0 16px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.guide-qa-answer p {
+  margin-bottom: 10px;
+}
+
+.guide-qa-answer p:last-child {
+  margin-bottom: 0;
+}
+
+.guide-qa-answer strong {
+  color: var(--text);
+  font-weight: 700;
 }
 
 .guide-replay-btn {
   width: 100%;
-  margin-top: 8px;
+  margin-top: 16px;
   background: var(--surface);
   border: 1px solid var(--border);
   color: var(--text);
