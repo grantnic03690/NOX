@@ -239,19 +239,19 @@ const I18N = {
     purgeDesc: 'مطمئنی می‌خوای همه چیو پاک کنی؟ این کار به معنای حذف تمام تسک‌ها، یادداشت‌ها، دسته‌بندی‌ها و آمار ثبت‌شده توسط تو تو برنامه‌ست و قابل برگشت نیست.',
     toastPurged: 'پاکسازی انجام شد',
 
-    guideSub: 'این بخش تمرینی است و چیزی ذخیره نمی‌شود.',
-    guide1Title: 'باکس‌های روز، پین و ریست ۲ شب',
-    guide1Text: 'روزت به بازه‌های مشخص (پیش‌فرض <strong>۰۹ تا ۱۵</strong>، <strong>۱۵ تا ۲۱</strong> و <strong>۲۱ تا ۰۰</strong>) تقسیم می‌شه و فقط باکس فعال الان روشنه. روی هر تسک <strong>نگه داری</strong> می‌تونی تو نوتیفیکیشن پینش کنی. تسک‌های <strong>بدون دسته‌بندی</strong> ساعت <strong>۰۲:۰۰ بامداد</strong> کامل پاک می‌شن و تاریخچه‌شون نمی‌مونه تا راحت هر چی خواستی بنویسی.',
-    guide2Title: 'دسته‌بندی‌ها؛ انتخاب سریع و ثبت آمار',
-    guide2Text: 'از منو برو تو «دسته‌بندی‌ها»، یه دسته بساز و تسک‌های ثابت یا مهمت رو بچین. بعداً تو هر باکس با <strong>«انتخاب از دسته‌بندی»</strong> سریع بیاریشون. تسک‌هایی که <strong>دسته‌بندی دارن</strong> بعد از ساعت ۲ شب آرشیو می‌شن و آمار و سابقه‌شون برات می‌مونه.',
-    guide3Title: 'یادداشت‌ها (خواندنِ بی‌مزاحمت)',
-    guide3Text: 'یادداشت‌هات وقتی ذخیره می‌شن و دوباره بازشون می‌کنی، روی حالت <strong>فقط‌خواندنی</strong> باز می‌شن تا راحت بخونی و کیبورد الکی نپره بالا. هر وقت خواستی تغییرش بدی یا متنی رو کپی کنی، دکمه <strong>«ویرایش»</strong> بالا رو بزن. دسته‌بندی و جستجو هم اختیاریه.',
-    guide3Placeholder: 'اینجا یه متن الکی بنویس و امتحان کن...',
-    guide4Title: 'تم، پس‌زمینه، رنگ اصلی و آمار تایم‌لاین',
-    guide4Text: 'از منو وارد <strong>«انتخاب تم»</strong> شو تا با پیش‌نمایش زنده بین تم تاریک و روشن، <strong>۲ پس‌زمینه مختلف</strong> و <strong>۶ رنگ اصلی (Accent)</strong> انتخاب کنی. تو <strong>«آمار عملکرد»</strong> هم روی هر ستون یا کارت آمار بالا بزنی، گزارش دقیق همون هفته، ماه یا سالی که توشی رو می‌بینی.',
-    guide5Title: 'رولینگ تسک، حالت پیشرفته و داده‌ها',
-    guide5Text: 'تو «تنظیمات» می‌تونی <strong>رولینگ تسک</strong> رو روشن کنی تا تسک‌های تیک‌نخورده خودکار برن باکس بعدی، یا <strong>حالت پیشرفته</strong> رو فعال کنی تا تعداد (۱ تا ۶) و ساعت باکس‌ها رو خودت بچینی. تغییر زبان، بکاپ، بازیابی و <strong>پاکسازی</strong> هم همون‌جاست.',
-    guideRollingDemo: 'رولینگ تسک (تست)',
+    guidePill: 'راهنما',
+    guideSub: 'چرا NOX ساخته شد و چطور باهاش کار کنی.',
+    guidePhilTag: 'فلسفه NOX',
+    guidePhilTitle: 'چرا به‌جای لیستِ بلند، «باکس»؟',
+    guidePhilText: 'لیست‌های معمولی کل روزت رو پر می‌کنن و آخر شب فقط حس عقب‌موندن می‌دن. NOX روزت رو به چند بازه‌ی مشخص (باکس) تقسیم می‌کنه تا هر بار فقط به همین چند ساعتِ جلوت فکر کنی؛ نه کل هفته.',
+    guide1Title: 'باکس‌ها و ریست ۲ بامداد',
+    guide1Text: 'فقط تو <strong>باکسِ الان</strong> می‌تونی تسک اضافه، ویرایش یا پین کنی. تو باکس‌های گذشته فقط تیک‌زدن و حذف بازه، و باکس‌های آینده قفلن. تسک‌های سریع (بدون دسته) هر شب ساعت <strong>۰۲:۰۰</strong> پاک می‌شن تا فردا صفحه سفید باشه.',
+    guide2Title: 'دسته‌بندی و آمار عملکرد',
+    guide2Text: 'کارهای ثابت و مهمت رو تو «دسته‌بندی‌ها» ذخیره کن تا هم تو باکس‌ها سریع انتخابشون کنی، هم بعد از ۲ شب آرشیو بشن و سابقه‌شون تو <strong>آمار عملکرد</strong> بمونه.',
+    guide3Title: 'یادداشت‌های بی‌حاشیه',
+    guide3Text: 'برای متن‌ها و فکرهای بلندتر. یادداشت‌های ذخیره‌شده روی حالت <strong>فقط‌خواندنی</strong> باز می‌شن تا کیبورد مزاحمت نشه؛ هر وقت خواستی تغییرش بدی دکمه «ویرایش» رو بزن.',
+    guide4Title: 'پین، رولینگ و حالت پیشرفته',
+    guide4Text: 'روی هر تسک تو باکس فعال <strong>نگه داری</strong> تو نوتیفیکیشن پین می‌شه. از «تنظیمات» هم می‌تونی <strong>رولینگ تسک</strong> (انتقال کارهای تیک‌نخورده به باکس بعدی) یا <strong>حالت پیشرفته</strong> (چیدمان ۱ تا ۶ باکس دلخواه) رو روشن کنی.',
     replayTourBtn: 'پخش دوباره تور راهنما',
 
     tour1Step: '۱ از ۵',
@@ -490,19 +490,19 @@ const I18N = {
     purgeDesc: 'Are you sure you want to erase everything? This permanently deletes all your tasks, notes, categories, and stats.',
     toastPurged: 'Purged',
 
-    guideSub: 'Practice sandbox — nothing is saved.',
-    guide1Title: 'Daily Boxes, Pinning & 2 AM Reset',
-    guide1Text: 'Your day is split into clear windows (default <strong>09–15</strong>, <strong>15–21</strong>, <strong>21–00</strong>) with only the active box lit up. <strong>Long-press any task</strong> to pin it in your notifications. <strong>Uncategorized tasks</strong> are completely wiped at <strong>02:00 AM</strong> with no history kept, so you can jot down anything freely.',
-    guide2Title: 'Categories — Quick Pick & Stats History',
-    guide2Text: 'Open "Categories" from the menu to store fixed or recurring tasks, then pick them fast inside any box. Unlike quick tasks, <strong>categorized tasks</strong> are archived after 2 AM so their history and stats stay saved.',
-    guide3Title: 'Notes (Distraction-Free Reading)',
-    guide3Text: 'Saved notes open in <strong>Read-Only</strong> mode so you can read cleanly without the keyboard popping up. Tap <strong>"Edit"</strong> at the top whenever you want to edit or copy text. Categories and search are optional.',
-    guide3Placeholder: 'Type anything here to test it out...',
-    guide4Title: 'Theme, Wallpaper, Accent & Timeline Stats',
-    guide4Text: 'Open <strong>"Theme"</strong> from the menu for a live preview of Dark/Light modes, <strong>2 wallpapers</strong>, and <strong>6 accent colors</strong>. In <strong>"Performance Stats"</strong>, tap any bar or the top summary card to see the exact breakdown for that week, month, or year.',
-    guide5Title: 'Rolling Tasks, Advanced Mode & Data',
-    guide5Text: 'In "Settings", turn on <strong>Rolling Tasks</strong> to auto-move unfinished tasks to the next box, or enable <strong>Advanced Mode</strong> to customize box count (1–6) and hours. Language, Backup, Restore, and <strong>Purge</strong> are right there too.',
-    guideRollingDemo: 'Rolling Tasks (Practice)',
+    guidePill: 'Guide',
+    guideSub: 'Why NOX exists and how to use it.',
+    guidePhilTag: 'Philosophy',
+    guidePhilTitle: 'Why Boxes Instead of Endless Lists?',
+    guidePhilText: 'Traditional to-do lists pile everything into one screen and leave you feeling behind. NOX splits your day into clear time windows (Boxes) so you only decide what matters in the current few hours.',
+    guide1Title: 'Boxes & 2 AM Reset',
+    guide1Text: 'Only the <strong>current box</strong> allows adding, editing, and pinning tasks. Past boxes allow checking off or deleting; future boxes stay locked. Quick (uncategorized) tasks wipe clean at <strong>02:00 AM</strong> so every day starts fresh.',
+    guide2Title: 'Categories & Performance Stats',
+    guide2Text: 'Save recurring or important tasks in Categories to pick them quickly inside any box. Unlike quick tasks, categorized tasks are archived at 2 AM and tracked in <strong>Performance Stats</strong>.',
+    guide3Title: 'Distraction-Free Notes',
+    guide3Text: 'A clean offline space for longer thoughts. Saved notes open in <strong>Read-Only</strong> mode so the keyboard stays out of your way until you tap Edit.',
+    guide4Title: 'Pinning, Rolling & Advanced Mode',
+    guide4Text: '<strong>Long-press</strong> any task in the active box to pin it in your notifications. In Settings, enable <strong>Rolling Tasks</strong> (moves unfinished tasks when the next box begins) or <strong>Advanced Mode</strong> (1–6 custom boxes).',
     replayTourBtn: 'Replay Guided Tour',
 
     tour1Step: '1 of 5',
@@ -775,10 +775,9 @@ function isBoxExpired(boxId, dateObj = new Date()) {
   const cfg = activeBoxConfig.find(x => x.id === boxId);
   if (!cfg) return false;
   const h = dateObj.getHours();
-  if (h >= cfg.endHour) return true;
-  // بازه 00:00 تا 02:00 قبل از ریست روزانه: باکس‌های روز/عصر/شبِ همین روزِ NOX قبلاً تموم شده‌اند
-  if (h < 2 && cfg.endHour <= 24 && cfg.startHour >= 4) return true;
-  return false;
+  // بازه 00:00 تا 02:00 قبل از ریست روزانه: تمام باکس‌های روزِ جاری NOX به پایان رسیده‌اند
+  if (h < 2) return true;
+  return h >= cfg.endHour;
 }
 
 function getBoxLockState(boxId, dateObj = new Date()) {
@@ -792,6 +791,24 @@ function getBoxLockState(boxId, dateObj = new Date()) {
     return { locked: true, reason: t('boxNotYet') };
   }
   return { locked: false, reason: '' };
+}
+
+function getBoxAccess(boxId, dateObj = new Date()) {
+  const lockState = getBoxLockState(boxId, dateObj);
+  const isActive = !lockState.locked;
+  const isPast = !isActive && isBoxExpired(boxId, dateObj);
+  const isFuture = !isActive && !isPast;
+  return {
+    lockState,
+    isActive,
+    isPast,
+    isFuture,
+    canAdd: isActive,
+    canEdit: isActive,
+    canPin: isActive,
+    canToggle: isActive || isPast,
+    canDelete: isActive || isPast
+  };
 }
 
 const activeLiquidState = new WeakMap();
@@ -1171,28 +1188,7 @@ function applyLanguageUI(lang) {
   document.querySelector('.period-btn[data-period="year"]').textContent = t('periodYear');
 
   // صفحه آموزش استفاده
-  document.querySelector('#view-guide .optional-pill').textContent = t('safePractice');
-  document.querySelector('#view-guide .page-heading').textContent = t('menuGuide');
-  document.querySelector('#view-guide .page-sub').textContent = t('guideSub');
-  document.getElementById('guide-step1-title').textContent = t('guide1Title');
-  document.getElementById('guide-step1-text').innerHTML = t('guide1Text');
-  document.getElementById('guide-step2-title').textContent = t('guide2Title');
-  document.getElementById('guide-step2-text').innerHTML = t('guide2Text');
-  document.getElementById('guide-step3-title').textContent = t('guide3Title');
-  document.getElementById('guide-step3-text').innerHTML = t('guide3Text');
-  document.getElementById('guide-demo-input').placeholder = t('guide3Placeholder');
-  document.getElementById('guide-step4-title').textContent = t('guide4Title');
-  document.getElementById('guide-step4-text').innerHTML = t('guide4Text');
-  const g5t = document.getElementById('guide-step5-title');
-  if (g5t) g5t.textContent = t('guide5Title');
-  const g5x = document.getElementById('guide-step5-text');
-  if (g5x) g5x.innerHTML = t('guide5Text');
-  for (let i = 1; i <= 5; i++) {
-    const nEl = document.getElementById('guide-num-' + i);
-    if (nEl) nEl.textContent = fmtNum(i);
-  }
-  document.getElementById('guide-rolling-demo-lbl').textContent = t('guideRollingDemo');
-  document.getElementById('guide-replay-btn').textContent = t('replayTourBtn');
+  renderGuideView();
 
   // صفحه تنظیمات
   document.querySelector('#view-settings .page-heading').textContent = t('menuSettings');
@@ -1642,18 +1638,42 @@ function handleMenuButtonClick() {
   toggleDrawer(true);
 }
 
-// ==================== المان‌های تمرینی صفحه آموزش (صرفاً موقت) ====================
-function resetGuideDemos() {
-  guideDemoSwitchOn = false;
-  const sw = document.getElementById('guide-demo-switch');
-  const inp = document.getElementById('guide-demo-input');
-  if (sw) { sw.classList.remove('on'); sw.setAttribute('aria-checked', 'false'); }
-  if (inp) inp.value = '';
-}
+// ==================== صفحه آموزش و فلسفه NOX ====================
+function resetGuideDemos() {}
 
-function toggleGuideDemoSwitch() {
-  guideDemoSwitchOn = !guideDemoSwitchOn;
-  { const gsw = document.getElementById('guide-demo-switch'); gsw.classList.toggle('on', guideDemoSwitchOn); gsw.setAttribute('aria-checked', String(guideDemoSwitchOn)); }
+function renderGuideView() {
+  const pill = document.querySelector('#view-guide .optional-pill');
+  if (pill) pill.textContent = t('guidePill');
+  const wrap = document.querySelector('#view-guide .subpage-wrap');
+  if (!wrap) return;
+  const steps = [
+    { title: t('guide1Title'), text: t('guide1Text') },
+    { title: t('guide2Title'), text: t('guide2Text') },
+    { title: t('guide3Title'), text: t('guide3Text') },
+    { title: t('guide4Title'), text: t('guide4Text') }
+  ];
+  wrap.innerHTML = `
+    <h1 class="page-heading">${escapeHtml(t('menuGuide'))}</h1>
+    <p class="page-sub">${escapeHtml(t('guideSub'))}</p>
+
+    <div class="guide-hero-card">
+      <span class="guide-hero-tag">${escapeHtml(t('guidePhilTag'))}</span>
+      <div class="guide-hero-title">${escapeHtml(t('guidePhilTitle'))}</div>
+      <div class="guide-hero-text">${escapeHtml(t('guidePhilText'))}</div>
+    </div>
+
+    ${steps.map(s => `
+      <div class="guide-step-card">
+        <div class="guide-step-head">
+          <span class="guide-step-dot"></span>
+          <span class="guide-step-title">${escapeHtml(s.title)}</span>
+        </div>
+        <div class="guide-step-text">${s.text}</div>
+      </div>
+    `).join('')}
+
+    <button type="button" class="guide-replay-btn" onclick="replaySpotlightTourFromGuide()">${escapeHtml(t('replayTourBtn'))}</button>
+  `;
 }
 
 // ==================== بکاپ، بازیابی و پاکسازی ====================
@@ -2048,11 +2068,13 @@ async function syncDayAndRolling() {
 
     if (rollingTasksEnabled && !tsk.done) {
       const curHour = now.getHours();
+      const effectiveHour = curHour < 2 ? curHour + 24 : curHour;
       let targetBox = tsk.box;
       for (let i = 0; i < activeBoxConfig.length - 1; i++) {
         const bCfg = activeBoxConfig[i];
-        if (targetBox === bCfg.id && curHour >= bCfg.endHour) {
-          targetBox = activeBoxConfig[i + 1].id;
+        const nextCfg = activeBoxConfig[i + 1];
+        if (targetBox === bCfg.id && effectiveHour >= bCfg.endHour && effectiveHour >= nextCfg.startHour) {
+          targetBox = nextCfg.id;
         }
       }
       if (targetBox !== tsk.box) {
@@ -2437,7 +2459,7 @@ async function openSubPage(page) {
     showView('view-stats');
     renderStatsView();
   } else if (page === 'guide') {
-    resetGuideDemos();
+    renderGuideView();
     showView('view-guide');
   } else if (page === 'settings') {
     updateRollingToggleUI();
@@ -2549,17 +2571,13 @@ async function renderCurrentBoxTasks() {
     return;
   }
 
-  const curIdx = activeBoxConfig.findIndex(x => x.id === currentBoxId);
-  const cfg = curIdx >= 0 ? activeBoxConfig[curIdx] : null;
-  const curH = new Date().getHours();
-  const laterBoxIsActiveOrDone = activeBoxConfig.slice(curIdx + 1).some(b => curH >= b.startHour);
-  const boxExpired = isBoxExpired(currentBoxId) || laterBoxIsActiveOrDone;
+  const access = getBoxAccess(currentBoxId);
 
   listEl.innerHTML = tasks.map(task => {
     const cats = getTaskCatIds(task).map(id => catMap[id]).filter(Boolean);
     const delIconSvg = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>';
     let actionsHtml = '';
-    if (!locked) {
+    if (access.canEdit && access.canDelete) {
       actionsHtml = `
         <div class="task-actions">
           <button type="button" class="del-btn" onclick="event.stopPropagation(); openEditTaskModal(${task.id})" aria-label="Edit">
@@ -2570,7 +2588,7 @@ async function renderCurrentBoxTasks() {
           </button>
         </div>
       `;
-    } else if (boxExpired) {
+    } else if (access.canDelete) {
       actionsHtml = `
         <div class="task-actions">
           <button type="button" class="del-btn" style="color: var(--danger); opacity: 1;" onclick="event.stopPropagation(); requestDeleteTask(${task.id})" aria-label="Delete">
@@ -2580,12 +2598,13 @@ async function renderCurrentBoxTasks() {
       `;
     }
 
+    const toggleAttr = access.canToggle ? `onclick="toggleTask(${task.id}, ${!task.done})"` : '';
     return `
-      <li class="task-item ${task.done ? 'done' : ''}" data-task-id="${task.id}">
-        <button type="button" class="check-btn" onclick="toggleTask(${task.id}, ${!task.done})" aria-label="Check">
+      <li class="task-item ${task.done ? 'done' : ''} ${access.isFuture ? 'task-locked-future' : ''}" data-task-id="${task.id}">
+        <button type="button" class="check-btn" ${toggleAttr} ${access.canToggle ? '' : 'disabled'} aria-label="Check">
           ${task.done ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
         </button>
-        <div class="task-content" onclick="toggleTask(${task.id}, ${!task.done})">
+        <div class="task-content" ${toggleAttr}>
           <span class="task-text">${task.pinned ? '<span class="task-pin-icon" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M16 3a1 1 0 0 1 .71.29l4 4a1 1 0 0 1-.42 1.66l-3.79 1.08-3.09 3.09 1.3 4.54a1 1 0 0 1-1.67.97L9.5 15.09 4.71 19.88a1 1 0 0 1-1.42-1.42l4.79-4.79-3.54-3.54a1 1 0 0 1 .97-1.67l4.54 1.3 3.09-3.09 1.08-3.79A1 1 0 0 1 16 3z"/></svg></span>' : ''}${escapeHtml(task.text)}</span>
           ${cats.length ? `<div class="task-cat-tags">${cats.map(c => `<span class="task-cat-tag" style="color:${c.color}">${escapeHtml(c.name)}</span>`).join('')}</div>` : ''}
         </div>
@@ -2593,7 +2612,9 @@ async function renderCurrentBoxTasks() {
       </li>
     `;
   }).join('');
-  attachLongPressHandlers(listEl);
+  if (access.canPin) {
+    attachLongPressHandlers(listEl);
+  }
 }
 
 // ==================== مودال نوشتن تسک جدید و انتخاب از دسته‌بندی ====================
@@ -2959,6 +2980,7 @@ async function syncPinnedNotification(forceReSchedule = false) {
 async function promptPinTask(taskId) {
   const task = await dbGet('tasks', taskId);
   if (!task) return;
+  if (!task.archived && !getBoxAccess(task.box).canPin) return;
   const isPinned = !!task.pinned;
   openConfirmModal({
     title: isPinned ? t('unpinTaskTitle') : t('pinTaskTitle'),
@@ -3048,6 +3070,10 @@ function attachLongPressHandlers(listEl) {
 async function toggleTask(id, done) {
   const task = await dbGet('tasks', id);
   if (!task) return;
+  if (!task.archived && !getBoxAccess(task.box).canToggle) {
+    renderCurrentBoxTasks();
+    return;
+  }
   task.done = done;
   if (done && task.pinned) task.pinned = false;
   await dbPut('tasks', task);
@@ -3068,15 +3094,9 @@ function requestDeleteTask(id) {
         await renderCurrentBoxTasks();
         return;
       }
-      if (!task.archived) {
-        const tIdx = activeBoxConfig.findIndex(x => x.id === task.box);
-        const curH = new Date().getHours();
-        const laterActive = tIdx >= 0 && activeBoxConfig.slice(tIdx + 1).some(b => curH >= b.startHour);
-        const st = getBoxLockState(task.box);
-        if (st.locked && !isBoxExpired(task.box) && !laterActive) {
-          await renderCurrentBoxTasks();
-          return;
-        }
+      if (!task.archived && !getBoxAccess(task.box).canDelete) {
+        await renderCurrentBoxTasks();
+        return;
       }
       await animateRemoveElement(`.task-item[data-task-id="${id}"]`);
       await dbDelete('tasks', id);
