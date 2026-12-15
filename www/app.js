@@ -17,6 +17,9 @@ let toastTimer = null;
 let editingNoteId = null;
 let editorNoteCatId = null;
 let noteEditorReadOnly = false;
+let noteEditorInitialState = { title: '', text: '', categoryId: null };
+let pendingCancelAction = null;
+const NOTE_DRAFT_KEY = 'nox_note_draft';
 let notesSearchOpen = false;
 let notesSearchQuery = '';
 let activeNoteCatFilter = null;
@@ -154,6 +157,9 @@ const I18N = {
     newCatPlaceholder: 'اسم دسته جدید...',
     deleteNoteTitle: 'حذف یادداشت',
     deleteNoteDesc: 'مطمئنی می‌خوای این یادداشت رو پاک کنی؟',
+    unsavedNoteTitle: 'ذخیره تغییرات؟',
+    unsavedNoteDesc: 'تغییرات این یادداشت هنوز ذخیره نشده. می‌خوای ذخیره‌ش کنی؟',
+    discardNoteAction: 'ذخیره نکن',
     toastNoteDeleted: 'حذف شد',
     deleteCatTitle: 'حذف دسته',
     deleteCatDesc: (name) => `مطمئنی می‌خوای دسته‌بندی «${name}» رو پاک کنی؟`,
@@ -402,6 +408,9 @@ const I18N = {
     newCatPlaceholder: 'New category name...',
     deleteNoteTitle: 'Delete Note',
     deleteNoteDesc: 'Are you sure you want to delete this note?',
+    unsavedNoteTitle: 'Save changes?',
+    unsavedNoteDesc: 'You have unsaved changes in this note. Save before leaving?',
+    discardNoteAction: 'Discard',
     toastNoteDeleted: 'Deleted',
     deleteCatTitle: 'Delete Category',
     deleteCatDesc: (name) => `Are you sure you want to delete "${name}"?`,
@@ -927,20 +936,28 @@ function renderHomeBoxesDOM() {
   updateTimelineRailGradient();
 }
 
-function openConfirmModal({ title, desc, okText, cancelText, onConfirm }) {
+function openConfirmModal({ title, desc, okText, cancelText, onConfirm, onCancel }) {
   if (window.getSelection) {
     try { window.getSelection().removeAllRanges(); } catch {}
   }
   pendingConfirmAction = onConfirm;
+  pendingCancelAction = onCancel || null;
   document.getElementById('confirm-modal-title').textContent = title;
   document.getElementById('confirm-modal-desc').textContent = desc;
   document.getElementById('confirm-modal-ok').textContent = okText || t('confirm');
-  document.getElementById('confirm-modal-cancel').textContent = cancelText || t('no');
+  const cancelBtn = document.getElementById('confirm-modal-cancel');
+  cancelBtn.textContent = cancelText || t('no');
+  cancelBtn.onclick = async () => {
+    const fn = pendingCancelAction;
+    closeConfirmModal();
+    if (typeof fn === 'function') await fn();
+  };
   document.getElementById('confirm-modal').classList.add('show');
 }
 
 function closeConfirmModal() {
   pendingConfirmAction = null;
+  pendingCancelAction = null;
   document.getElementById('confirm-modal').classList.remove('show');
 }
 
@@ -1950,19 +1967,11 @@ async function confirmRestoreBackup() {
       }
     });
 
-    const [savedTheme, savedRolling, savedLang, savedAccent] = await Promise.all([
-      dbGet('settings', 'theme'),
-      dbGet('settings', 'rollingTasks'),
-      dbGet('settings', 'language'),
-      dbGet('settings', 'accentColor')
-    ]);
-    if (savedAccent && savedAccent.value) currentAccent = savedAccent.value;
-    if (savedLang && savedLang.value) applyLanguageUI(savedLang.value);
-    if (savedTheme && savedTheme.value) applyThemeUI(savedTheme.value);
-    rollingTasksEnabled = !!(savedRolling && savedRolling.value === true);
-    updateRollingToggleUI();
-
+    await loadAndApplyAllSettings();
+    clearNoteDraft();
     openedCategoryId = null;
+    editingNoteId = null;
+    editorNoteCatId = null;
 
     await migrateOrphanedTasks();
     await syncDayAndRolling();
@@ -2087,10 +2096,15 @@ async function runPeriodicSync() {
 
 window.addEventListener('focus', runPeriodicSync);
 document.addEventListener('visibilitychange', () => {
-  if (!document.hidden) {
+  if (document.hidden) {
+    syncNoteDraftToStorage();
+  } else {
     runPeriodicSync();
     ensureLiquidLoopRunning();
   }
+});
+window.addEventListener('pagehide', () => {
+  syncNoteDraftToStorage();
 });
 setInterval(runPeriodicSync, 30000);
 
@@ -2152,6 +2166,29 @@ function handleBackAction() {
     return true;
   }
   if (currentView === 'view-note-editor') {
+    if (!noteEditorReadOnly && isNoteEditorDirty()) {
+      openConfirmModal({
+        title: t('unsavedNoteTitle'),
+        desc: t('unsavedNoteDesc'),
+        okText: t('save'),
+        cancelText: t('discardNoteAction'),
+        onConfirm: async () => {
+          await saveNoteFromEditor();
+        },
+        onCancel: async () => {
+          clearNoteDraft();
+          if (editingNoteId !== null) {
+            await openNoteEditor(editingNoteId);
+          } else {
+            editingNoteId = null;
+            noteEditorReadOnly = false;
+            await switchTab('notes');
+          }
+        }
+      });
+      return true;
+    }
+    clearNoteDraft();
     if (editingNoteId !== null && !noteEditorReadOnly) {
       openNoteEditor(editingNoteId);
       return true;
@@ -3293,8 +3330,86 @@ function enableNoteEditMode() {
   }
 })();
 
+function isNoteEditorDirty() {
+  if (currentView !== 'view-note-editor' || noteEditorReadOnly) return false;
+  const titleEl = document.getElementById('editor-note-title');
+  const bodyEl = document.getElementById('editor-note-body');
+  const curTitle = (titleEl ? titleEl.value : '').trim();
+  const curText = (bodyEl ? bodyEl.value : '').trim();
+  const curCat = editorNoteCatId || null;
+  if (editingNoteId === null) {
+    return curTitle.length > 0 || curText.length > 0;
+  }
+  return (
+    curTitle !== (noteEditorInitialState.title || '').trim() ||
+    curText !== (noteEditorInitialState.text || '').trim() ||
+    curCat !== (noteEditorInitialState.categoryId || null)
+  );
+}
+
+function clearNoteDraft() {
+  try { localStorage.removeItem(NOTE_DRAFT_KEY); } catch {}
+}
+
+function syncNoteDraftToStorage() {
+  if (!isNoteEditorDirty()) {
+    clearNoteDraft();
+    return;
+  }
+  const titleEl = document.getElementById('editor-note-title');
+  const bodyEl = document.getElementById('editor-note-body');
+  const draft = {
+    noteId: editingNoteId,
+    title: (titleEl ? titleEl.value : '').trim(),
+    text: (bodyEl ? bodyEl.value : '').trim(),
+    categoryId: editorNoteCatId || null,
+    updatedAt: Date.now()
+  };
+  try { localStorage.setItem(NOTE_DRAFT_KEY, JSON.stringify(draft)); } catch {}
+}
+
+async function recoverNoteDraftIfAny() {
+  let raw = null;
+  try { raw = localStorage.getItem(NOTE_DRAFT_KEY); } catch {}
+  if (!raw) return;
+  clearNoteDraft();
+  try {
+    const draft = JSON.parse(raw);
+    if (!draft || typeof draft !== 'object') return;
+    const title = typeof draft.title === 'string' ? draft.title.trim() : '';
+    const text = typeof draft.text === 'string' ? draft.text.trim() : '';
+    if (!title && !text) return;
+    const categoryId = isPositiveInt(draft.categoryId) ? draft.categoryId : null;
+    const now = Date.now();
+    if (isPositiveInt(draft.noteId)) {
+      const existing = await dbGet('notes', draft.noteId);
+      if (existing) {
+        existing.title = title;
+        existing.text = text;
+        existing.categoryId = categoryId;
+        existing.updatedAt = now;
+        await dbPut('notes', existing);
+        return;
+      }
+    }
+    await dbAdd('notes', {
+      title,
+      text,
+      categoryId,
+      createdAt: now,
+      updatedAt: now
+    });
+  } catch (err) {
+    console.error('[NOX:NoteDraft] Failed to recover note draft:', err);
+  }
+}
+
+document.getElementById('editor-note-title').addEventListener('input', syncNoteDraftToStorage);
+document.getElementById('editor-note-body').addEventListener('input', syncNoteDraftToStorage);
+
 async function openNoteEditor(noteId) {
   editingNoteId = noteId;
+  clearNoteDraft();
   const titleInput = document.getElementById('editor-note-title');
   const bodyInput = document.getElementById('editor-note-body');
   const dateEl = document.getElementById('editor-note-date');
@@ -3306,6 +3421,11 @@ async function openNoteEditor(noteId) {
     titleInput.value = note.title || '';
     bodyInput.value = note.text || '';
     editorNoteCatId = note.categoryId || null;
+    noteEditorInitialState = {
+      title: note.title || '',
+      text: note.text || '',
+      categoryId: note.categoryId || null
+    };
     dateEl.textContent = formatReadableDate(new Date(note.createdAt));
     delBtn.style.display = 'flex';
     await renderNoteReadonlyView(note);
@@ -3317,6 +3437,7 @@ async function openNoteEditor(noteId) {
     bodyInput.value = '';
     bodyInput.style.minHeight = '260px';
     editorNoteCatId = null;
+    noteEditorInitialState = { title: '', text: '', categoryId: null };
     dateEl.textContent = formatLocalDate(new Date());
     delBtn.style.display = 'none';
     await updateEditorCatTriggerUI();
@@ -3327,6 +3448,7 @@ async function openNoteEditor(noteId) {
 }
 
 async function saveNoteFromEditor() {
+  clearNoteDraft();
   const title = document.getElementById('editor-note-title').value.trim();
   const text = document.getElementById('editor-note-body').value.trim();
   if (!title && !text) {
@@ -3367,6 +3489,7 @@ function requestDeleteEditingNote() {
     okText: t('yesDelete'),
     cancelText: t('nope'),
     onConfirm: async () => {
+      clearNoteDraft();
       await dbDelete('notes', id);
       editingNoteId = null;
       switchTab('notes');
@@ -3428,6 +3551,7 @@ function closeNoteCatModal() {
 async function selectNoteCategory(catId) {
   editorNoteCatId = catId;
   await updateEditorCatTriggerUI();
+  syncNoteDraftToStorage();
   closeNoteCatModal();
 }
 
@@ -4352,10 +4476,7 @@ async function saveBoxConfigFromPage() {
   showView('view-settings');
 }
 
-async function startApp() {
-  setupHardwareBackButton();
-  await initDB();
-
+async function loadAndApplyAllSettings() {
   const [savedTheme, savedRolling, onboardingFlag, savedLang, savedAdv, savedBoxCfg, savedAccent, savedWpVar, savedBoxHint] = await Promise.all([
     dbGet('settings', 'theme'),
     dbGet('settings', 'rollingTasks'),
@@ -4378,7 +4499,7 @@ async function startApp() {
     if (cfgCheck.ok) {
       activeBoxConfig = cfgCheck.boxes;
     } else {
-      console.warn('[NOX:Startup] Invalid saved boxConfig, falling back to defaults:', cfgCheck.code);
+      console.warn('[NOX:Settings] Invalid saved boxConfig, falling back to defaults:', cfgCheck.code);
       activeBoxConfig = DEFAULT_BOX_CONFIG.map(x => ({ ...x }));
     }
   } else {
@@ -4393,15 +4514,25 @@ async function startApp() {
 
   const initialTheme = savedTheme && savedTheme.value ? normalizeTheme(savedTheme.value) : 'dark';
   selectedOnboardingTheme = initialTheme;
-  if (savedAccent && savedAccent.value) currentAccent = savedAccent.value;
+  currentAccent = (savedAccent && savedAccent.value && ACCENT_PRESETS[savedAccent.value]) ? savedAccent.value : 'purple';
   applyWallpaperVariantUI(savedWpVar && savedWpVar.value === 2 ? 2 : 1);
   applyThemeUI(initialTheme);
+
+  return { initialTheme, onboardingFlag, savedTheme };
+}
+
+async function startApp() {
+  setupHardwareBackButton();
+  await initDB();
+
+  const { initialTheme, onboardingFlag, savedTheme } = await loadAndApplyAllSettings();
 
   const isFirstTime = !(onboardingFlag && onboardingFlag.value === true) && !(savedTheme && savedTheme.value);
   if (isFirstTime) {
     document.getElementById('lang-screen').classList.add('show');
   }
 
+  await recoverNoteDraftIfAny();
   await migrateOrphanedTasks();
   await syncDayAndRolling();
   await Promise.all([
