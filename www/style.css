@@ -1688,7 +1688,7 @@ input[type="text"]:focus, textarea:focus {
   -webkit-touch-callout: default;
 }
 
-/* صفحه آموزش استفاده (Q&A آکاردئونی، خلوت و بدون اضافه‌کاری) */
+/* صفحه آموزش استفاده (Q&A آکاردئونی، بهینه و روان برای گوشی‌های ضعیف) */
 .guide-qa-list {
   display: flex;
   flex-direction: column;
@@ -1700,7 +1700,8 @@ input[type="text"]:focus, textarea:focus {
   border: 1px solid var(--border);
   border-radius: 20px;
   overflow: hidden;
-  transition: border-color 0.24s ease-out, background-color 0.24s ease-out;
+  contain: layout style;
+  transition: border-color 0.36s ease-out;
 }
 
 .guide-qa-item.open {
@@ -1748,7 +1749,7 @@ input[type="text"]:focus, textarea:focus {
   background: var(--text-muted);
   opacity: 0.55;
   flex-shrink: 0;
-  transition: background-color 0.22s ease-out, opacity 0.22s ease-out;
+  transition: background-color 0.34s ease-out, opacity 0.34s ease-out;
 }
 
 .guide-qa-item.open .guide-qa-dot {
@@ -1762,7 +1763,8 @@ input[type="text"]:focus, textarea:focus {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: transform 0.24s var(--ease-fast), color 0.22s ease-out;
+  will-change: transform;
+  transition: transform 0.38s var(--ease-liquid), color 0.34s ease-out;
 }
 
 .guide-qa-item.open .guide-qa-chev {
@@ -1771,29 +1773,27 @@ input[type="text"]:focus, textarea:focus {
 }
 
 .guide-qa-panel {
-  display: grid;
-  grid-template-rows: 0fr;
-  transition: grid-template-rows 0.26s var(--ease-liquid);
-}
-
-.guide-qa-item.open .guide-qa-panel {
-  grid-template-rows: 1fr;
-}
-
-.guide-qa-inner {
+  height: 0;
   overflow: hidden;
+  transition: height 0.4s var(--ease-liquid);
 }
 
 .guide-qa-answer {
-  padding: 0 16px 16px;
+  padding: 12px 0 16px;
+  margin: 0 16px;
   font-size: 0.83rem;
   color: var(--text-muted);
   line-height: 1.85;
   border-top: 1px solid var(--border);
-  padding-top: 12px;
-  margin: 0 16px;
-  padding-left: 0;
-  padding-right: 0;
+  opacity: 0;
+  transform: translate3d(0, -6px, 0);
+  will-change: transform, opacity;
+  transition: opacity 0.36s ease-out, transform 0.4s var(--ease-liquid);
+}
+
+.guide-qa-item.open .guide-qa-answer {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 .guide-qa-answer p {
