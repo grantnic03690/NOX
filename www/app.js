@@ -3980,9 +3980,10 @@ async function renderOverallStatsPageContent() {
   const periodTasks = filterTasksByTimelineSlots(tasks, currentStatsPeriod, slots);
   const totalDone = periodTasks.filter(tsk => tsk.done).length;
   const totalUndone = periodTasks.length - totalDone;
-  const overallPct = periodTasks.length ? Math.round((totalDone / periodTasks.length) * 100) : 0;
-  const pctSign = currentLang === 'fa' ? '٪' : '%';
   const info = getTimelinePeriodInfo(currentStatsPeriod, slots);
+
+  const checkSvg = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+  const crossSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
 
   document.getElementById('stats-overall-period-pill').textContent = info.pill;
   document.getElementById('stats-overall-title').textContent = info.title;
@@ -3991,58 +3992,57 @@ async function renderOverallStatsPageContent() {
     <div class="stats-slot-pills">
       <span class="stats-mini-pill" style="color:var(--accent); border-color:color-mix(in srgb, var(--accent) 40%, transparent);">${t('doneTasksSection')}: ${fmtNum(totalDone)}</span>
       <span class="stats-mini-pill">${t('undoneTasksSection')}: ${fmtNum(totalUndone)}</span>
-      <span class="stats-mini-pill">${fmtNum(overallPct)}${pctSign}</span>
     </div>
   `;
 
-  let bodyHtml = `
-    <div class="stats-detail-switch-card" onclick="toggleStatsOverallDetails()">
-      <span class="stats-modal-toggle-lbl">${t('moreTaskDetails')}</span>
-      <span class="toggle-switch ${statsOverallDetailsOpen ? 'on' : ''}" role="switch" aria-checked="${statsOverallDetailsOpen ? 'true' : 'false'}"></span>
-    </div>
-  `;
+  const activeCategories = categories
+    .map(cat => ({ cat, cTasks: periodTasks.filter(tsk => getTaskCatIds(tsk).includes(cat.id)) }))
+    .filter(entry => entry.cTasks.length > 0);
 
+  let bodyHtml = '';
   if (categories.length === 0) {
-    bodyHtml += `<div class="empty-msg">${t('noCatsForStats')}</div>`;
+    bodyHtml = `<div class="empty-msg">${t('noCatsForStats')}</div>`;
+  } else if (activeCategories.length === 0) {
+    bodyHtml = `<div class="empty-msg">${t('noItemsInSection')}</div>`;
   } else {
-    bodyHtml += categories.map(cat => {
-      const cTasks = periodTasks.filter(tsk => getTaskCatIds(tsk).includes(cat.id));
+    bodyHtml = activeCategories.map(({ cat, cTasks }) => {
       const cDone = cTasks.filter(tsk => tsk.done).length;
-      const cPct = cTasks.length ? Math.round((cDone / cTasks.length) * 100) : 0;
-      const pctSym = currentLang === 'fa' ? '٪' : '%';
-      const summaryStr = cTasks.length
-        ? `${fmtNum(cDone)}/${fmtNum(cTasks.length)} (${fmtNum(cPct)}${pctSym})`
-        : t('noTasksSlot');
+      const cUndone = cTasks.length - cDone;
+      const grouped = summarizeTaskNames(cTasks)
+        .sort((a, b) => b.doneCount - a.doneCount || b.count - a.count);
 
-      let detailsHtml = '';
-      if (statsOverallDetailsOpen) {
-        const grouped = summarizeTaskNames(cTasks)
-          .sort((a, b) => b.doneCount - a.doneCount || b.count - a.count);
-        detailsHtml = `
-          <div style="margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);">
-            ${grouped.length ? grouped.map(g => `
-              <div class="stats-page-task-item">
-                <span class="stats-modal-task-name" style="${g.doneCount === 0 ? 'color:var(--text-muted);' : ''}">${escapeHtml(g.text)}</span>
-                <span class="stats-modal-task-stat" style="color:${g.doneCount > 0 ? cat.color : 'var(--text-muted)'}; display:inline-flex; align-items:center; gap:4px; direction:ltr;">
-                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
-                  <span>${fmtNum(g.doneCount)}</span>
-                </span>
-              </div>
-            `).join('') : `<div class="stats-modal-empty" style="padding: 6px;">${t('noItemsInSection')}</div>`}
+      const headerBadges = `
+        <span class="stats-overall-cat-badges">
+          ${cDone > 0 ? `<span class="stats-count-chip done">${checkSvg}<span>${fmtNum(cDone)}</span></span>` : ''}
+          ${cUndone > 0 ? `<span class="stats-count-chip">${crossSvg}<span>${fmtNum(cUndone)}</span></span>` : ''}
+        </span>
+      `;
+
+      const tasksHtml = grouped.map(g => {
+        const undoneCount = g.count - g.doneCount;
+        return `
+          <div class="stats-overall-task-row">
+            <span class="stats-modal-task-name" style="${g.doneCount === 0 ? 'color:var(--text-muted);' : ''}">${escapeHtml(g.text)}</span>
+            <span class="stats-task-counts">
+              ${g.doneCount > 0 ? `<span class="stats-task-metric done">${checkSvg}<span>${fmtNum(g.doneCount)}</span></span>` : ''}
+              ${undoneCount > 0 ? `<span class="stats-task-metric undone">${crossSvg}<span>${fmtNum(undoneCount)}</span></span>` : ''}
+            </span>
           </div>
         `;
-      }
+      }).join('');
 
       return `
-        <div class="stats-overall-cat-card">
+        <div class="stats-overall-cat-card" style="--cat-accent:${cat.color};">
           <div class="stats-overall-cat-top">
             <span class="stats-overall-cat-name">
               <span class="cat-pill-dot" style="background:${cat.color}; width:10px; height:10px;"></span>
               <span>${escapeHtml(cat.name)}</span>
             </span>
-            <span class="stats-overall-cat-pct" style="color:${cTasks.length ? cat.color : 'var(--text-muted)'}">${escapeHtml(summaryStr)}</span>
+            ${headerBadges}
           </div>
-          ${detailsHtml}
+          <div class="stats-overall-task-list">
+            ${tasksHtml}
+          </div>
         </div>
       `;
     }).join('');
@@ -4094,9 +4094,17 @@ async function renderStatsView() {
     return;
   }
 
+  const activeCategories = categories.filter(cat =>
+    periodTasks.some(tsk => getTaskCatIds(tsk).includes(cat.id))
+  );
+  if (activeCategories.length === 0) {
+    container.innerHTML = `<div class="empty-msg">${t('noItemsInSection')}</div>`;
+    return;
+  }
+
   const selectedIdx = Math.max(0, slots.findIndex(s => s.isCurrent));
 
-  container.innerHTML = categories.map(cat => {
+  container.innerHTML = activeCategories.map(cat => {
     const cTasks = periodTasks.filter(tsk => getTaskCatIds(tsk).includes(cat.id));
     const cDone = cTasks.filter(tsk => tsk.done).length;
     const cPct = cTasks.length ? Math.round((cDone / cTasks.length) * 100) : 0;
