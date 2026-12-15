@@ -84,9 +84,9 @@ const I18N = {
     langTitle: 'زبان برنامه رو انتخاب کن',
     langSub: 'بعداً از بخش تنظیمات هر وقت خواستی عوضش کن.',
     welcomeTitle: 'به NOX خوش اومدی',
-    welcomeSub: 'کمتر شلوغ کن، بیشتر با حواس جمع پیش برو.',
-    welcomeLine: 'به‌جای یک لیست بی‌پایان که کل روز را پر می‌کند، روزت را به سه تکه روشن تقسیم کن.',
-    welcomeMuted: 'کاملاً آفلاین، سبک و بی‌حاشیه — هر چه می‌نویسی و می‌سازی فقط روی دستگاه خودت می‌ماند.',
+    welcomeSub: 'ساده، آفلاین و بدون حاشیه.',
+    welcomeLine: 'روزت رو به بازه‌های مشخص تقسیم کن و فقط روی همین الان تمرکز کن.',
+    welcomeMuted: '',
     themeTitle: 'تم برنامه رو انتخاب کن',
     themeSub: 'بعداً از منوی تنظیمات هر وقت خواستی عوضش کن.',
     themeDark: 'تاریک',
@@ -332,9 +332,9 @@ const I18N = {
     langTitle: 'Choose your language',
     langSub: 'You can switch it anytime later in Settings.',
     welcomeTitle: 'Welcome to NOX',
-    welcomeSub: 'Less clutter, more focus.',
-    welcomeLine: 'Instead of an endless list that swallows your whole day, split your day into three clear blocks.',
-    welcomeMuted: '100% offline, fast, and distraction-free — everything you write stays strictly on your device.',
+    welcomeSub: 'Simple, offline, and distraction-free.',
+    welcomeLine: 'Split your day into clear blocks and focus only on right now.',
+    welcomeMuted: '',
     themeTitle: 'Pick your theme',
     themeSub: 'You can change this anytime from the menu.',
     themeDark: 'Dark',
@@ -1079,7 +1079,12 @@ function applyLanguageUI(lang) {
   wScreen.querySelector('h1').textContent = t('welcomeTitle');
   wScreen.querySelector('.fts-sub').textContent = t('welcomeSub');
   wScreen.querySelector('.fts-editorial-line').textContent = t('welcomeLine');
-  wScreen.querySelector('.fts-editorial-muted').textContent = t('welcomeMuted');
+  const wMuted = wScreen.querySelector('.fts-editorial-muted');
+  if (wMuted) {
+    const mText = t('welcomeMuted');
+    wMuted.textContent = mText;
+    wMuted.style.display = mText ? '' : 'none';
+  }
   wScreen.querySelector('.fts-next-btn').textContent = t('next');
   wScreen.querySelector('.fts-footer').textContent = t('offlineFooter');
 
@@ -1375,8 +1380,13 @@ function goToOnboardingThemeStep() {
 }
 
 async function goToOnboardingAboutStep() {
+  await setLanguage(selectedOnboardingLang);
   await setTheme(selectedOnboardingTheme);
-  transitionOnboardingScreen('theme-screen', 'about-screen', 'forward');
+  await dbPut('settings', { key: 'onboardingDone', value: true });
+  document.getElementById('theme-screen').classList.remove('show', 'exit-back');
+  const aScreen = document.getElementById('about-screen');
+  if (aScreen) aScreen.classList.remove('show', 'exit-back');
+  startSpotlightPhase('boxes');
 }
 
 async function skipOnboardingFlow() {
