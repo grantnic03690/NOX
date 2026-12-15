@@ -1692,13 +1692,55 @@ function handleMenuButtonClick() {
 function resetGuideDemos() {}
 
 function toggleGuideQa(idx) {
-  const items = document.querySelectorAll('#view-guide .guide-qa-item');
+  const items = Array.from(document.querySelectorAll('#view-guide .guide-qa-item'));
+  const toClose = [];
+  let toOpen = null;
+
   items.forEach((el, i) => {
-    const isTarget = i === idx;
-    const willOpen = isTarget && !el.classList.contains('open');
-    el.classList.toggle('open', willOpen);
+    const panel = el.querySelector('.guide-qa-panel');
+    if (!panel) return;
+    const isOpen = el.classList.contains('open');
+    if (i === idx) {
+      if (isOpen) {
+        toClose.push({ el, panel, curH: panel.scrollHeight });
+      } else {
+        toOpen = { el, panel, targetH: panel.scrollHeight };
+      }
+    } else if (isOpen) {
+      toClose.push({ el, panel, curH: panel.scrollHeight });
+    }
+  });
+
+  toClose.forEach(({ el, panel, curH }) => {
+    panel.style.height = `${curH}px`;
+    el.classList.remove('open');
     const btn = el.querySelector('.guide-qa-trigger');
-    if (btn) btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  });
+
+  if (toOpen) {
+    toOpen.panel.style.height = '0px';
+  }
+
+  requestAnimationFrame(() => {
+    toClose.forEach(({ panel }) => {
+      panel.style.height = '0px';
+    });
+    if (toOpen) {
+      const { el, panel, targetH } = toOpen;
+      el.classList.add('open');
+      const btn = el.querySelector('.guide-qa-trigger');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+      panel.style.height = `${targetH}px`;
+      const onEnd = (ev) => {
+        if (ev.propertyName !== 'height') return;
+        panel.removeEventListener('transitionend', onEnd);
+        if (el.classList.contains('open')) {
+          panel.style.height = 'auto';
+        }
+      };
+      panel.addEventListener('transitionend', onEnd);
+    }
   });
 }
 
