@@ -1688,60 +1688,54 @@ function handleMenuButtonClick() {
   toggleDrawer(true);
 }
 
-// ==================== صفحه آموزش و فلسفه NOX (Q&A) ====================
-function resetGuideDemos() {}
+// ==================== صفحه آموزش و فلسفه NOX (Q&A + مودال GPU) ====================
+function resetGuideDemos() {
+  closeGuideQaModal();
+}
 
-function toggleGuideQa(idx) {
-  const items = Array.from(document.querySelectorAll('#view-guide .guide-qa-item'));
-  const toClose = [];
-  let toOpen = null;
-
-  items.forEach((el, i) => {
-    const panel = el.querySelector('.guide-qa-panel');
-    if (!panel) return;
-    const isOpen = el.classList.contains('open');
-    if (i === idx) {
-      if (isOpen) {
-        toClose.push({ el, panel, curH: panel.scrollHeight });
-      } else {
-        toOpen = { el, panel, targetH: panel.scrollHeight };
-      }
-    } else if (isOpen) {
-      toClose.push({ el, panel, curH: panel.scrollHeight });
-    }
+function ensureGuideQaModal() {
+  let overlay = document.getElementById('guide-qa-modal');
+  if (overlay) return overlay;
+  overlay = document.createElement('div');
+  overlay.id = 'guide-qa-modal';
+  overlay.className = 'guide-qa-modal-overlay';
+  overlay.addEventListener('click', (e) => {
+    if (e.target === overlay) closeGuideQaModal();
   });
+  overlay.innerHTML = `
+    <div class="guide-qa-modal-card" role="dialog" aria-modal="true">
+      <div class="guide-qa-modal-head">
+        <div class="guide-qa-modal-title-row">
+          <span class="guide-qa-modal-bar"></span>
+          <h2 class="guide-qa-modal-title" id="guide-qa-modal-title"></h2>
+        </div>
+      </div>
+      <div class="guide-qa-modal-body" id="guide-qa-modal-body"></div>
+      <button type="button" class="guide-qa-modal-close" id="guide-qa-modal-close" onclick="closeGuideQaModal()"></button>
+    </div>
+  `;
+  document.body.appendChild(overlay);
+  return overlay;
+}
 
-  toClose.forEach(({ el, panel, curH }) => {
-    panel.style.height = `${curH}px`;
-    el.classList.remove('open');
-    const btn = el.querySelector('.guide-qa-trigger');
-    if (btn) btn.setAttribute('aria-expanded', 'false');
-  });
-
-  if (toOpen) {
-    toOpen.panel.style.height = '0px';
-  }
-
+function openGuideQaModal(idx) {
+  const qaList = Array.isArray(t('guideQa')) ? t('guideQa') : [];
+  const item = qaList[idx];
+  if (!item) return;
+  const overlay = ensureGuideQaModal();
+  document.getElementById('guide-qa-modal-title').textContent = item.q;
+  const bodyEl = document.getElementById('guide-qa-modal-body');
+  bodyEl.innerHTML = item.a;
+  bodyEl.scrollTop = 0;
+  document.getElementById('guide-qa-modal-close').textContent = t('gotIt');
   requestAnimationFrame(() => {
-    toClose.forEach(({ panel }) => {
-      panel.style.height = '0px';
-    });
-    if (toOpen) {
-      const { el, panel, targetH } = toOpen;
-      el.classList.add('open');
-      const btn = el.querySelector('.guide-qa-trigger');
-      if (btn) btn.setAttribute('aria-expanded', 'true');
-      panel.style.height = `${targetH}px`;
-      const onEnd = (ev) => {
-        if (ev.propertyName !== 'height') return;
-        panel.removeEventListener('transitionend', onEnd);
-        if (el.classList.contains('open')) {
-          panel.style.height = 'auto';
-        }
-      };
-      panel.addEventListener('transitionend', onEnd);
-    }
+    overlay.classList.add('show');
   });
+}
+
+function closeGuideQaModal() {
+  const overlay = document.getElementById('guide-qa-modal');
+  if (overlay) overlay.classList.remove('show');
 }
 
 function renderGuideView() {
@@ -1750,27 +1744,20 @@ function renderGuideView() {
   const wrap = document.querySelector('#view-guide .subpage-wrap');
   if (!wrap) return;
   const qaList = Array.isArray(t('guideQa')) ? t('guideQa') : [];
-  const chevSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>';
+  const chevSvg = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>';
   wrap.innerHTML = `
     <h1 class="page-heading">${escapeHtml(t('menuGuide'))}</h1>
     <p class="page-sub">${escapeHtml(t('guideSub'))}</p>
 
     <div class="guide-qa-list">
       ${qaList.map((item, idx) => `
-        <div class="guide-qa-item">
-          <button type="button" class="guide-qa-trigger" aria-expanded="false" onclick="toggleGuideQa(${idx})">
-            <span class="guide-qa-title-wrap">
-              <span class="guide-qa-dot"></span>
-              <span>${escapeHtml(item.q)}</span>
-            </span>
-            <span class="guide-qa-chev">${chevSvg}</span>
-          </button>
-          <div class="guide-qa-panel">
-            <div class="guide-qa-inner">
-              <div class="guide-qa-answer">${item.a}</div>
-            </div>
-          </div>
-        </div>
+        <button type="button" class="guide-qa-card" onclick="openGuideQaModal(${idx})">
+          <span class="guide-qa-title-wrap">
+            <span class="guide-qa-dot"></span>
+            <span>${escapeHtml(item.q)}</span>
+          </span>
+          <span class="guide-qa-chev">${chevSvg}</span>
+        </button>
       `).join('')}
     </div>
 
@@ -2255,6 +2242,10 @@ async function toggleRollingTasks() {
 function handleBackAction() {
   if (spotlightPhase) {
     endSpotlightTour();
+    return true;
+  }
+  if (document.getElementById('guide-qa-modal') && document.getElementById('guide-qa-modal').classList.contains('show')) {
+    closeGuideQaModal();
     return true;
   }
   if (document.getElementById('first-box-hint-overlay').classList.contains('show')) {
