@@ -246,8 +246,9 @@ const I18N = {
         q: 'فلسفه‌ی NOX چیه و چرا ساخته شد؟',
         a: `<p>بیشتر اپ‌های برنامه‌ریزی یه لیست بی‌پایان از کارهای کلِ هفته می‌ذارن جلوت. اول صبح با ذوق ۲۰ تا کار می‌نویسی، ولی شب که می‌بینی نصفش مونده، فقط شلوغیِ ذهن و حسِ عقب‌موندن می‌مونه.</p>
 <p>NOX روی یه اصلِ ساده ساخته شده: <strong>تو فقط می‌تونی تو همین بازه‌ی الان عمل کنی.</strong> به‌جای لیست‌های کش‌دار، روزت به چند بازه‌ی محدود (باکس) تقسیم می‌شه تا فقط به همین چند ساعتِ جلوت فکر کنی.</p>
+<p>هدف NOX این نیست که همه‌ش مفید باشی یا بهت بگه چطور زندگی کنی؛ چه بخوای پروژه بزنی، چه سه ساعت فیلم ببینی و بخوابی، قضاوتی در کار نیست. فقط می‌خواد <strong>آگاهانه انتخاب کنی</strong>، نه اینکه روزت همین‌طوری بگذره.</p>
 <p>باکس‌های آینده قفلن تا الکی برای بعداً خیال‌پردازی و شلوغ‌کاری نکنی، و هر شب ساعت <strong>۰۲:۰۰ بامداد</strong> روزت ریست می‌شه تا بدهی و عذاب‌وجدان دیروز نیاد تو فردا.</p>
-<p>اینجا نه خبری از اکانت و کلود و تبلیغه، نه استریک و امتیاز و شعارهای انگیزشیِ فیک — فقط یه ابزار ساکت، سبک و آفلاین که از سر راهت کنار می‌ره تا کارِ اصلیت رو انجام بدی.</p>`
+<p>اینجا نه خبری از اکانت و کلود و تبلیغه، نه استریک و امتیاز و شعارهای انگیزشیِ فیک — فقط یه ابزار ساکت، سبک و آفلاین که از سر راهت کنار می‌ره.</p>`
       },
       {
         q: 'باکس‌ها چطور کار می‌کنن؟ (الان، گذشته، آینده)',
@@ -522,8 +523,9 @@ const I18N = {
         q: 'What is the philosophy behind NOX?',
         a: `<p>Most productivity apps hand you an endless checklist of everything you wish you could do all week. By nightfall, half of it is still unchecked—leaving you with mental noise and guilt.</p>
 <p>NOX is built on a simpler truth: <strong>you can only act in the present window.</strong> Instead of sprawling lists, your day is divided into clear time blocks (Boxes) so you only decide what matters in the current few hours.</p>
+<p>NOX isn’t here to judge you or force you to be productive—whether you’re building a project or watching a movie for three hours, it just helps you <strong>choose consciously</strong> instead of letting the day drift by on autopilot.</p>
 <p>Future boxes stay locked to stop over-planning, and every night at <strong>02:00 AM</strong> the day resets cleanly so yesterday’s unfinished clutter never leaks into tomorrow.</p>
-<p>No accounts, no cloud, no streaks, and no motivational hype—just a fast, quiet offline tool that stays out of your way so you can actually do the work.</p>`
+<p>No accounts, no cloud, no streaks, and no motivational hype—just a fast, quiet offline tool that stays out of your way.</p>`
       },
       {
         q: 'How do Boxes work? (Active, Past, Future)',
