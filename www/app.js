@@ -294,7 +294,7 @@ const I18N = {
     tourCatDesc: 'کارهای تکراری و مهمت رو اینجا بچین تا هم تو باکس‌ها سریع انتخابشون کنی، هم آمار عملکردت ثبت شه.',
     tour5Step: '۵ از ۵',
     tour5Title: 'حالا برو به تنظیمات',
-    tour5Desc: 'روی گزینه «تنظیمات» بزن تا دو قابلیت مهمش رو ببینی.',
+    tour5Desc: 'روی گزینه «تنظیمات» بزن تا بخش شخصی‌سازی باکس‌ها رو ببینی.',
     tour5Wait: 'روی «تنظیمات» بزن...',
     tour6Step: 'تنظیمات • رولینگ تسک',
     tour6Title: 'رولینگ تسک چیه؟',
@@ -570,7 +570,7 @@ const I18N = {
     tourCatDesc: 'Keep your recurring and important tasks here to pick them fast in any box and track your performance stats.',
     tour5Step: '5 of 5',
     tour5Title: 'Now Open Settings',
-    tour5Desc: 'Tap "Settings" to see two key options.',
+    tour5Desc: 'Tap "Settings" to see custom boxes.',
     tour5Wait: 'Tap "Settings"...',
     tour6Step: 'Settings • Rolling Tasks',
     tour6Title: 'What are Rolling Tasks?',
@@ -1144,12 +1144,19 @@ function applyLanguageUI(lang) {
   // دکمه‌های سوییچ زبان در تنظیمات و صفحه ورود
   const btnFa = document.getElementById('lang-btn-fa');
   const btnEn = document.getElementById('lang-btn-en');
-  if (btnFa) btnFa.classList.toggle('active', currentLang === 'fa');
+  if (btnFa) {
+    btnFa.textContent = 'پارسی';
+    btnFa.classList.toggle('active', currentLang === 'fa');
+  }
   if (btnEn) btnEn.classList.toggle('active', currentLang === 'en');
 
   const cardFa = document.getElementById('fts-card-fa');
   const cardEn = document.getElementById('fts-card-en');
-  if (cardFa) cardFa.classList.toggle('selected', currentLang === 'fa');
+  if (cardFa) {
+    cardFa.classList.toggle('selected', currentLang === 'fa');
+    const faTitle = cardFa.querySelector('.fts-opt-title');
+    if (faTitle) faTitle.textContent = 'پارسی';
+  }
   if (cardEn) cardEn.classList.toggle('selected', currentLang === 'en');
 
   // صفحه انتخاب زبان (مرحله ۰)
@@ -1423,7 +1430,8 @@ function previewOnboardingLang(lang) {
 
 async function goToOnboardingWelcomeStep() {
   await setLanguage(selectedOnboardingLang);
-  transitionOnboardingScreen('lang-screen', 'welcome-screen', 'forward');
+  syncOnboardingThemeCards(selectedOnboardingTheme);
+  transitionOnboardingScreen('lang-screen', 'theme-screen', 'forward');
 }
 
 function syncOnboardingThemeCards(theme) {
@@ -2558,7 +2566,7 @@ async function openSubPage(page) {
     updateRollingToggleUI();
     showView('view-settings');
     if (wasWaitingForSettings) {
-      startSpotlightPhase('rolling');
+      startSpotlightPhase('advanced');
     }
   }
 }
