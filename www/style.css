@@ -3505,6 +3505,10 @@ input[type="text"]:focus, textarea:focus {
   transition: opacity 0.28s ease-out, visibility 0.28s ease-out;
 }
 
+#confirm-modal {
+  z-index: 150;
+}
+
 .modal-overlay.show {
   opacity: 1;
   visibility: visible;
