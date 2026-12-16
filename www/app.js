@@ -161,6 +161,8 @@ const I18N = {
     unsavedNoteDesc: 'تغییرات این یادداشت هنوز ذخیره نشده. می‌خوای ذخیره‌ش کنی؟',
     discardNoteAction: 'ذخیره نکن',
     toastNoteDeleted: 'حذف شد',
+    copyNoteLabel: 'کپی یادداشت',
+    toastNoteCopied: 'کپی شد',
     deleteCatTitle: 'حذف دسته',
     deleteCatDesc: (name) => `مطمئنی می‌خوای دسته‌بندی «${name}» رو پاک کنی؟`,
     deleteTaskCatDesc: (name) => `مطمئنی می‌خوای دسته‌بندی «${name}» رو پاک کنی؟ با حذف این دسته، سابقه و آمار عملکرد مربوط بهش هم از بخش آمار پاک می‌شه.`,
@@ -441,6 +443,8 @@ const I18N = {
     unsavedNoteDesc: 'You have unsaved changes in this note. Save before leaving?',
     discardNoteAction: 'Discard',
     toastNoteDeleted: 'Deleted',
+    copyNoteLabel: 'Copy note',
+    toastNoteCopied: 'Copied',
     deleteCatTitle: 'Delete Category',
     deleteCatDesc: (name) => `Are you sure you want to delete "${name}"?`,
     deleteTaskCatDesc: (name) => `Are you sure you want to delete "${name}"? Its history and performance stats will also be removed from Stats.`,
@@ -1233,6 +1237,8 @@ function applyLanguageUI(lang) {
   document.querySelector('#view-notes .page-heading').textContent = t('navNotes');
   document.getElementById('notes-search-input').placeholder = t('searchNotesPlaceholder');
   document.getElementById('editor-edit-btn').textContent = t('edit');
+  const copyBtnEl = document.getElementById('editor-copy-btn');
+  if (copyBtnEl) copyBtnEl.setAttribute('aria-label', t('copyNoteLabel'));
   document.getElementById('editor-save-btn').textContent = t('save');
   document.getElementById('editor-note-title').placeholder = t('noteTitlePlaceholder');
   document.getElementById('editor-note-body').placeholder = t('noteBodyPlaceholder');
@@ -3390,14 +3396,100 @@ async function renderNoteReadonlyView(note) {
   }
 }
 
+const NOTE_COPY_ICON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>';
+const NOTE_CHECK_ICON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+let copyBtnFeedbackTimer = null;
+
+function ensureNoteCopyButton() {
+  let btn = document.getElementById('editor-copy-btn');
+  if (btn) return btn;
+  const editBtn = document.getElementById('editor-edit-btn');
+  const parent = editBtn ? editBtn.parentElement : document.querySelector('#view-note-editor .editor-actions-left');
+  if (!parent) return null;
+  btn = document.createElement('button');
+  btn.type = 'button';
+  btn.id = 'editor-copy-btn';
+  btn.className = 'btn-note-copy';
+  btn.setAttribute('aria-label', t('copyNoteLabel'));
+  btn.innerHTML = NOTE_COPY_ICON_SVG;
+  btn.onclick = copyCurrentReadonlyNote;
+  if (editBtn) {
+    parent.insertBefore(btn, editBtn);
+  } else {
+    parent.appendChild(btn);
+  }
+  return btn;
+}
+
+async function copyCurrentReadonlyNote() {
+  if (editingNoteId === null) return;
+  const note = await dbGet('notes', editingNoteId);
+  if (!note) return;
+  const title = (note.title || '').trim();
+  const text = (note.text || '').trim();
+  const payload = [title, text].filter(Boolean).join('\n\n');
+  if (!payload) return;
+
+  let copied = false;
+  if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+    try {
+      await navigator.clipboard.writeText(payload);
+      copied = true;
+    } catch {}
+  }
+  if (!copied) {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = payload;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-9999px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      ta.setSelectionRange(0, ta.value.length);
+      copied = document.execCommand('copy');
+      ta.remove();
+    } catch {}
+  }
+
+  if (copied) {
+    const btn = document.getElementById('editor-copy-btn');
+    if (btn) {
+      btn.classList.add('copied');
+      btn.innerHTML = NOTE_CHECK_ICON_SVG;
+      clearTimeout(copyBtnFeedbackTimer);
+      copyBtnFeedbackTimer = setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.innerHTML = NOTE_COPY_ICON_SVG;
+      }, 1300);
+    }
+    showToast(t('toastNoteCopied'));
+  }
+}
+
 function setNoteEditorMode(isReadOnly) {
   noteEditorReadOnly = isReadOnly;
+  const showReadonlyActions = isReadOnly && editingNoteId !== null;
   const editorView = document.getElementById('view-note-editor');
   if (editorView) editorView.classList.toggle('editing-mode', !isReadOnly);
   document.getElementById('note-readonly-view').style.display = isReadOnly ? 'flex' : 'none';
   document.getElementById('note-edit-view').style.display = isReadOnly ? 'none' : 'flex';
   document.getElementById('editor-edit-btn').style.display = isReadOnly ? 'inline-block' : 'none';
   document.getElementById('editor-save-btn').style.display = isReadOnly ? 'none' : 'inline-block';
+
+  const delBtn = document.getElementById('editor-delete-btn');
+  if (delBtn) delBtn.style.display = showReadonlyActions ? 'flex' : 'none';
+
+  const copyBtn = ensureNoteCopyButton();
+  if (copyBtn) {
+    copyBtn.style.display = showReadonlyActions ? 'flex' : 'none';
+    if (!showReadonlyActions) {
+      clearTimeout(copyBtnFeedbackTimer);
+      copyBtn.classList.remove('copied');
+      copyBtn.innerHTML = NOTE_COPY_ICON_SVG;
+    }
+  }
 }
 
 function ensureNoteCaretAboveKeyboard() {
