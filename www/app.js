@@ -36,29 +36,25 @@ let liftedState = null;
 let guideDemoSwitchOn = false;
 let firstBoxHintSeen = false;
 
-const MIN_SPLASH_MS = 1400;
 const MAX_SPLASH_MS = 2600;
-let videoPlayStartedAt = null;
 let appReady = false;
 let splashHidden = false;
-let splashHideTimer = null;
 
 function forceDismissSplash() {
   if (splashHidden) return;
   splashHidden = true;
-  clearTimeout(splashHideTimer);
   const overlay = document.getElementById('splash-overlay');
   if (!overlay) return;
+  const vid = document.getElementById('splash-video');
   overlay.classList.add('hide');
   setTimeout(() => {
-    const vid = document.getElementById('splash-video');
     if (vid) {
-      vid.pause();
+      try { vid.pause(); } catch {}
       vid.removeAttribute('src');
       vid.load();
     }
     overlay.remove();
-  }, 580);
+  }, 340);
 }
 
 // تایمر اطمینان مطلق: تحت هیچ شرایطی صفحه لودینگ بیشتر از ۲.۶ ثانیه باز نمی‌ماند
@@ -708,39 +704,23 @@ function setupSplashVideo() {
   if (!vid) return;
 
   const onFrameReady = () => {
-    if (!videoPlayStartedAt) {
-      videoPlayStartedAt = Date.now();
-    }
-    vid.classList.add('ready');
-    maybeHideSplash();
+    if (!splashHidden) vid.classList.add('ready');
   };
 
   vid.addEventListener('loadeddata', onFrameReady, { once: true });
   vid.addEventListener('playing', onFrameReady, { once: true });
-  vid.addEventListener('error', () => {
-    if (!videoPlayStartedAt) videoPlayStartedAt = Date.now();
-    maybeHideSplash();
-  }, { once: true });
 
   const playPromise = vid.play();
   if (playPromise && typeof playPromise.catch === 'function') {
-    playPromise.catch(() => {
-      if (!videoPlayStartedAt) videoPlayStartedAt = Date.now();
-      maybeHideSplash();
-    });
+    playPromise.catch(() => {});
   }
 }
 
 function maybeHideSplash() {
   if (!appReady || splashHidden) return;
-  const startTime = videoPlayStartedAt || Date.now();
-  const remaining = MIN_SPLASH_MS - (Date.now() - startTime);
-  if (remaining > 0) {
-    clearTimeout(splashHideTimer);
-    splashHideTimer = setTimeout(maybeHideSplash, remaining);
-    return;
-  }
-  requestAnimationFrame(forceDismissSplash);
+  requestAnimationFrame(() => {
+    requestAnimationFrame(forceDismissSplash);
+  });
 }
 
 setupSplashVideo();
@@ -1427,33 +1407,55 @@ function escapeHtml(text) {
 }
 
 // ==================== ورود اولیه با ترنزیشن روان ====================
-function transitionOnboardingScreen(fromId, toId, direction = 'forward') {
+let onboardingAnimTimer = null;
+
+function dismissOnboardingScreen(el) {
+  if (!el || !el.classList.contains('show')) return;
+  el.classList.remove('fts-entering', 'fts-animating', 'fts-under');
+  el.classList.add('fts-leaving');
+  setTimeout(() => {
+    el.classList.remove('show', 'fts-leaving');
+  }, 320);
+}
+
+function transitionOnboardingScreen(fromId, toId) {
+  clearTimeout(onboardingAnimTimer);
   const fromEl = document.getElementById(fromId);
   const toEl = document.getElementById(toId);
-  if (fromEl) {
-    fromEl.classList.remove('show', 'exit-back');
-    if (direction === 'forward') {
-      fromEl.classList.add('exit-back');
-    }
+  if (fromEl && fromEl.classList.contains('show')) {
+    fromEl.classList.remove('fts-entering', 'fts-animating', 'fts-leaving');
+    fromEl.classList.add('fts-under');
   }
   if (toEl) {
-    toEl.classList.remove('exit-back');
+    toEl.classList.remove('fts-leaving', 'fts-under', 'fts-animating');
+    toEl.classList.add('fts-entering', 'show');
     requestAnimationFrame(() => {
-      toEl.classList.add('show');
+      requestAnimationFrame(() => {
+        toEl.classList.add('fts-animating');
+        toEl.classList.remove('fts-entering');
+        onboardingAnimTimer = setTimeout(() => {
+          toEl.classList.remove('fts-animating');
+          if (fromEl) {
+            fromEl.classList.remove('show', 'fts-under', 'fts-entering', 'fts-animating', 'fts-leaving');
+          }
+        }, 360);
+      });
     });
   }
 }
 
 function previewOnboardingLang(lang) {
-  selectedOnboardingLang = (lang === 'en') ? 'en' : 'fa';
+  const safeLang = (lang === 'en') ? 'en' : 'fa';
+  if (selectedOnboardingLang === safeLang && currentLang === safeLang) return;
+  selectedOnboardingLang = safeLang;
   applyLanguageUI(selectedOnboardingLang);
   renderBadges();
 }
 
-async function goToOnboardingWelcomeStep() {
-  await setLanguage(selectedOnboardingLang);
+function goToOnboardingWelcomeStep() {
   syncOnboardingThemeCards(selectedOnboardingTheme);
-  transitionOnboardingScreen('lang-screen', 'theme-screen', 'forward');
+  transitionOnboardingScreen('lang-screen', 'theme-screen');
+  dbPut('settings', { key: 'language', value: selectedOnboardingLang }).catch(() => {});
 }
 
 function syncOnboardingThemeCards(theme) {
@@ -1462,43 +1464,57 @@ function syncOnboardingThemeCards(theme) {
 }
 
 function previewOnboardingTheme(theme) {
-  selectedOnboardingTheme = normalizeTheme(theme);
+  const safeTheme = normalizeTheme(theme);
+  if (selectedOnboardingTheme === safeTheme) return;
+  selectedOnboardingTheme = safeTheme;
   applyThemeUI(selectedOnboardingTheme);
   syncOnboardingThemeCards(selectedOnboardingTheme);
 }
 
 function goToOnboardingThemeStep() {
   syncOnboardingThemeCards(selectedOnboardingTheme);
-  transitionOnboardingScreen('welcome-screen', 'theme-screen', 'forward');
+  transitionOnboardingScreen('welcome-screen', 'theme-screen');
 }
 
 async function goToOnboardingAboutStep() {
-  await setLanguage(selectedOnboardingLang);
-  await setTheme(selectedOnboardingTheme);
-  await dbPut('settings', { key: 'onboardingDone', value: true });
-  document.getElementById('theme-screen').classList.remove('show', 'exit-back');
+  const safeLang = (selectedOnboardingLang === 'en') ? 'en' : 'fa';
+  const safeTheme = normalizeTheme(selectedOnboardingTheme);
+  if (currentLang !== safeLang) applyLanguageUI(safeLang);
+  if (getStoredThemeSync() !== safeTheme) applyThemeUI(safeTheme);
+
+  await Promise.all([
+    dbPut('settings', { key: 'language', value: safeLang }),
+    dbPut('settings', { key: 'theme', value: safeTheme }),
+    dbPut('settings', { key: 'onboardingDone', value: true })
+  ]);
+
   const aScreen = document.getElementById('about-screen');
-  if (aScreen) aScreen.classList.remove('show', 'exit-back');
+  if (aScreen) aScreen.classList.remove('show', 'fts-under', 'fts-entering', 'fts-animating', 'fts-leaving');
+
   startSpotlightPhase('boxes');
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      dismissOnboardingScreen(document.getElementById('theme-screen'));
+    });
+  });
 }
 
 async function skipOnboardingFlow() {
-  await setLanguage(selectedOnboardingLang);
-  await setTheme(selectedOnboardingTheme);
-  await dbPut('settings', { key: 'onboardingDone', value: true });
-  document.getElementById('lang-screen').classList.remove('show', 'exit-back');
-  document.getElementById('welcome-screen').classList.remove('show', 'exit-back');
-  document.getElementById('theme-screen').classList.remove('show', 'exit-back');
-  document.getElementById('about-screen').classList.remove('show', 'exit-back');
+  const safeLang = (selectedOnboardingLang === 'en') ? 'en' : 'fa';
+  const safeTheme = normalizeTheme(selectedOnboardingTheme);
+  await Promise.all([
+    dbPut('settings', { key: 'language', value: safeLang }),
+    dbPut('settings', { key: 'theme', value: safeTheme }),
+    dbPut('settings', { key: 'onboardingDone', value: true })
+  ]);
+  ['lang-screen', 'welcome-screen', 'theme-screen', 'about-screen'].forEach(id => {
+    dismissOnboardingScreen(document.getElementById(id));
+  });
   endSpotlightTour();
 }
 
 async function finishOnboardingIntoApp() {
-  await setLanguage(selectedOnboardingLang);
-  await setTheme(selectedOnboardingTheme);
-  await dbPut('settings', { key: 'onboardingDone', value: true });
-  document.getElementById('about-screen').classList.remove('show', 'exit-back');
-  startSpotlightPhase('boxes');
+  await goToOnboardingAboutStep();
 }
 
 async function replaySpotlightTourFromGuide() {
@@ -4835,7 +4851,7 @@ async function startApp() {
   if (currentView !== 'view-home') showView('view-home');
   appReady = true;
   maybeHideSplash();
-  preloadSecondaryWallpaperLast(initialTheme);
+  setTimeout(() => preloadSecondaryWallpaperLast(initialTheme), 600);
 }
 
 startApp().catch((err) => {
