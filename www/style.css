@@ -1315,6 +1315,10 @@ input[type="text"]:focus, textarea:focus {
   padding: 10px 20px 24px;
 }
 
+.notes-wrap {
+  padding-top: 26px;
+}
+
 .notes-header-row {
   display: flex;
   align-items: center;
