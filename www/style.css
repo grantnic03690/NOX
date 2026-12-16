@@ -142,7 +142,7 @@ body {
   pointer-events: none;
   transform: translate3d(36px, 0, 0) scale(0.985);
   will-change: transform, opacity;
-  transition: transform 0.36s var(--ease-liquid), opacity 0.28s ease-out, visibility 0.28s ease-out;
+  transition: transform 0.36s var(--ease-liquid), opacity 0.32s ease-out, visibility 0.32s ease-out;
 }
 
 .full-theme-screen.exit-back {
@@ -336,7 +336,7 @@ body {
   visibility: hidden;
   pointer-events: auto;
   will-change: opacity;
-  transition: opacity 0.26s ease-out, visibility 0.26s ease-out;
+  transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
 }
 
 [data-theme="light"] .tour-scrim {
@@ -355,7 +355,7 @@ body {
   opacity: 0;
   visibility: hidden;
   will-change: opacity;
-  transition: opacity 0.3s cubic-bezier(0.33, 1, 0.68, 1), visibility 0.3s cubic-bezier(0.33, 1, 0.68, 1);
+  transition: opacity 0.32s cubic-bezier(0.33, 1, 0.68, 1), visibility 0.32s cubic-bezier(0.33, 1, 0.68, 1);
 }
 
 .spotlight-portal.show {
@@ -428,7 +428,7 @@ body {
   visibility: hidden;
   transform: translate3d(-50%, var(--card-y, 8px), 0);
   will-change: transform, opacity;
-  transition: transform 0.34s cubic-bezier(0.33, 1, 0.68, 1), opacity 0.28s cubic-bezier(0.33, 1, 0.68, 1), visibility 0.28s ease;
+  transition: transform 0.34s cubic-bezier(0.33, 1, 0.68, 1), opacity 0.32s cubic-bezier(0.33, 1, 0.68, 1), visibility 0.32s ease;
 }
 
 .tour-floating-card.show {
@@ -527,19 +527,19 @@ body {
   z-index: 0;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.27s linear;
+  transition: opacity 0.32s linear;
 }
 
 .wallpaper-dark {
   background-image: var(--dark-wallpaper, url('./darkperpbg.png'));
   filter: hue-rotate(var(--wallpaper-hue, 0deg)) saturate(var(--wallpaper-sat, 0.95));
-  transition: opacity 0.27s linear, filter 0.375s ease-out;
+  transition: opacity 0.32s linear, filter 0.375s ease-out;
 }
 
 .wallpaper-light {
   background-image: var(--light-wallpaper, url('./lightwarmbg.png'));
   filter: hue-rotate(var(--wallpaper-hue, 0deg)) saturate(var(--wallpaper-sat, 0.92));
-  transition: opacity 0.27s linear, filter 0.375s ease-out;
+  transition: opacity 0.32s linear, filter 0.375s ease-out;
 }
 
 html:not([data-theme="light"]) .wallpaper-dark {
@@ -720,7 +720,7 @@ body.tour-boxes-mode .hero-title p {
 
 .view.active {
   display: block;
-  animation: viewFade 0.24s var(--ease-liquid) both;
+  animation: viewFade 0.32s var(--ease-liquid) both;
 }
 
 #view-home.active,
@@ -886,7 +886,7 @@ body.tour-boxes-mode .box-card {
   gap: 12px;
   cursor: pointer;
   overflow: hidden;
-  transition: transform 0.15s ease-out, border-color 0.3s ease-out, box-shadow 0.3s ease-out;
+  transition: transform 0.15s ease-out, border-color 0.32s ease-out, box-shadow 0.32s ease-out;
 }
 
 .box-card:active {
@@ -1112,7 +1112,7 @@ input[type="text"]:focus, textarea:focus {
   cursor: pointer;
   flex-shrink: 0;
   color: #ffffff;
-  transition: background-color 0.225s ease-out, border-color 0.225s ease-out;
+  transition: background-color 0.3s ease-out, border-color 0.3s ease-out;
 }
 
 .task-item.done .check-btn {
@@ -1205,7 +1205,7 @@ input[type="text"]:focus, textarea:focus {
   z-index: 32;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease-out, transform 0.22s var(--ease-liquid);
+  transition: opacity 0.28s ease-out, transform 0.32s var(--ease-liquid);
 }
 
 .fab-new-task svg {
@@ -1374,7 +1374,7 @@ input[type="text"]:focus, textarea:focus {
   margin-bottom: 0;
   pointer-events: none;
   transform: translate3d(0, -4px, 0);
-  transition: max-height 0.3s var(--ease-fast), opacity 0.24s ease-out, transform 0.3s var(--ease-fast), margin-bottom 0.3s var(--ease-fast);
+  transition: max-height 0.32s var(--ease-liquid), opacity 0.3s ease-out, transform 0.32s var(--ease-liquid), margin-bottom 0.32s var(--ease-liquid);
 }
 
 .notes-search-wrap.open {
@@ -1555,7 +1555,7 @@ input[type="text"]:focus, textarea:focus {
   opacity: 0;
   pointer-events: none;
   transform: translate3d(0, 10px, 0);
-  transition: opacity 0.2s ease-out, transform 0.22s var(--ease-liquid);
+  transition: opacity 0.28s ease-out, transform 0.32s var(--ease-liquid);
 }
 
 .fab-new-note svg {
@@ -1719,7 +1719,7 @@ input[type="text"]:focus, textarea:focus {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  transition: transform 0.14s var(--ease-fast), border-color 0.2s ease-out, background-color 0.2s ease-out;
+  transition: transform 0.14s var(--ease-fast), border-color 0.3s ease-out, background-color 0.3s ease-out;
 }
 
 [dir="ltr"] .guide-qa-card {
@@ -1776,7 +1776,7 @@ input[type="text"]:focus, textarea:focus {
   visibility: hidden;
   pointer-events: none;
   will-change: opacity;
-  transition: opacity 0.28s ease-out, visibility 0.28s ease-out;
+  transition: opacity 0.32s ease-out, visibility 0.32s ease-out;
 }
 
 .guide-qa-modal-overlay.show {
@@ -2018,12 +2018,12 @@ input[type="text"]:focus, textarea:focus {
 #note-edit-view,
 #new-task-create-form,
 #new-task-cat-picker-form {
-  animation: viewFade 0.2s var(--ease-liquid) both;
+  animation: viewFade 0.3s var(--ease-liquid) both;
 }
 
 #cat-detail-mode {
   padding-bottom: 36px;
-  animation: viewFade 0.22s var(--ease-liquid) both;
+  animation: viewFade 0.32s var(--ease-liquid) both;
 }
 
 .cat-space-hero {
@@ -2079,7 +2079,7 @@ input[type="text"]:focus, textarea:focus {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  animation: viewFade 0.2s var(--ease-liquid) both;
+  animation: viewFade 0.3s var(--ease-liquid) both;
 }
 
 .cat-space-item-right {
@@ -2132,7 +2132,7 @@ input[type="text"]:focus, textarea:focus {
   align-items: center;
   gap: 10px;
   margin-bottom: 16px;
-  transition: border-color 0.24s ease-out;
+  transition: border-color 0.3s ease-out;
 }
 
 .cat-inline-composer:focus-within {
@@ -2220,7 +2220,7 @@ input[type="text"]:focus, textarea:focus {
   justify-content: center;
   cursor: pointer;
   flex-shrink: 0;
-  transition: transform 0.14s var(--ease-fast), color 0.22s ease, background-color 0.22s ease, border-color 0.22s ease;
+  transition: transform 0.14s var(--ease-fast), color 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
 }
 
 .btn-note-copy:active {
@@ -2240,7 +2240,7 @@ input[type="text"]:focus, textarea:focus {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: opacity 0.22s ease, transform 0.22s var(--ease-liquid);
+  transition: opacity 0.3s ease, transform 0.32s var(--ease-liquid);
   will-change: opacity, transform;
 }
 
@@ -2444,7 +2444,7 @@ input[type="text"]:focus, textarea:focus {
   border-top: 1px solid var(--border);
   min-height: 32px;
   border-radius: 12px;
-  transition: background-color 0.21s ease-out, color 0.21s ease-out;
+  transition: background-color 0.3s ease-out, color 0.3s ease-out;
 }
 
 .slot-readout.clickable {
@@ -2474,7 +2474,7 @@ input[type="text"]:focus, textarea:focus {
 
 .flow-summary.clickable {
   cursor: pointer;
-  transition: transform 0.18s ease-out, border-color 0.24s ease-out;
+  transition: transform 0.18s ease-out, border-color 0.3s ease-out;
 }
 
 .flow-summary.clickable:active {
@@ -2806,7 +2806,7 @@ input[type="text"]:focus, textarea:focus {
   max-width: 432px;
   z-index: 30;
   opacity: 1;
-  transition: opacity 0.18s ease-out, transform 0.2s var(--ease-liquid);
+  transition: opacity 0.28s ease-out, transform 0.32s var(--ease-liquid);
 }
 
 .bottom-nav-wrap.nav-hidden {
@@ -2836,7 +2836,7 @@ input[type="text"]:focus, textarea:focus {
   justify-content: center;
   pointer-events: none;
   transform: translateX(0);
-  transition: transform 0.24s var(--ease-liquid);
+  transition: transform 0.32s var(--ease-liquid);
 }
 
 .nav-indicator::after {
@@ -2898,7 +2898,7 @@ input[type="text"]:focus, textarea:focus {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.22s ease-out, visibility 0.22s ease-out;
+  transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
   z-index: 50;
 }
 
@@ -2922,7 +2922,7 @@ input[type="text"]:focus, textarea:focus {
   background: rgba(9, 9, 16, 0.97);
   border-left: 1px solid var(--border);
   transform: translate3d(100%, 0, 0);
-  transition: transform 0.28s var(--ease-liquid);
+  transition: transform 0.32s var(--ease-liquid);
   z-index: 60;
   display: flex;
   flex-direction: column;
@@ -3009,7 +3009,7 @@ input[type="text"]:focus, textarea:focus {
   border: 1px solid var(--border);
   position: relative;
   flex-shrink: 0;
-  transition: background-color 0.225s ease;
+  transition: background-color 0.3s ease;
 }
 
 [data-theme="light"] .toggle-switch {
@@ -3025,7 +3025,7 @@ input[type="text"]:focus, textarea:focus {
   height: 18px;
   border-radius: 50%;
   background: var(--text-muted);
-  transition: transform 0.225s var(--ease-fast);
+  transition: transform 0.3s var(--ease-liquid);
 }
 
 .toggle-switch.on {
@@ -3176,7 +3176,7 @@ input[type="text"]:focus, textarea:focus {
   align-items: flex-start;
   gap: 12px;
   text-align: right;
-  transition: border-color 0.27s ease-out, background-color 0.27s ease-out, transform 0.18s ease-out;
+  transition: border-color 0.32s ease-out, background-color 0.32s ease-out, transform 0.18s ease-out;
 }
 
 [dir="ltr"] .theme-mode-card {
@@ -3218,7 +3218,7 @@ input[type="text"]:focus, textarea:focus {
   align-items: center;
   justify-content: center;
   color: transparent;
-  transition: background-color 0.24s ease-out, border-color 0.24s ease-out, color 0.24s ease-out;
+  transition: background-color 0.3s ease-out, border-color 0.3s ease-out, color 0.3s ease-out;
 }
 
 .theme-mode-card.selected .theme-mode-check {
@@ -3257,7 +3257,7 @@ input[type="text"]:focus, textarea:focus {
   flex-direction: column;
   align-items: center;
   gap: 9px;
-  transition: border-color 0.27s ease-out, background-color 0.27s ease-out, transform 0.18s ease-out;
+  transition: border-color 0.32s ease-out, background-color 0.32s ease-out, transform 0.18s ease-out;
 }
 
 .accent-card-btn:active {
@@ -3274,7 +3274,7 @@ input[type="text"]:focus, textarea:focus {
   height: 26px;
   border-radius: 50%;
   box-shadow: 0 0 0 2px var(--surface-solid);
-  transition: transform 0.24s ease-out, box-shadow 0.24s ease-out;
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
 }
 
 .accent-card-btn.selected .accent-card-dot {
@@ -3308,7 +3308,7 @@ input[type="text"]:focus, textarea:focus {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  transition: border-color 0.27s ease-out, background-color 0.27s ease-out, transform 0.18s ease-out;
+  transition: border-color 0.32s ease-out, background-color 0.32s ease-out, transform 0.18s ease-out;
 }
 
 .bg-variant-btn:active {
@@ -3414,7 +3414,7 @@ input[type="text"]:focus, textarea:focus {
   z-index: 200;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.2s ease-out, transform 0.22s var(--ease-liquid);
+  transition: opacity 0.28s ease-out, transform 0.32s var(--ease-liquid);
 }
 
 .toast.show {
@@ -3435,7 +3435,7 @@ input[type="text"]:focus, textarea:focus {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.24s ease-out, visibility 0.24s ease-out;
+  transition: opacity 0.3s ease-out, visibility 0.3s ease-out;
 }
 
 .first-box-hint-overlay.show {
@@ -3452,7 +3452,7 @@ input[type="text"]:focus, textarea:focus {
   border-radius: 26px;
   padding: 20px 20px 18px;
   transform: translate3d(0, 14px, 0);
-  transition: transform 0.26s var(--ease-liquid);
+  transition: transform 0.32s var(--ease-liquid);
 }
 
 .first-box-hint-overlay.show .first-box-hint-card {
@@ -3498,7 +3498,7 @@ input[type="text"]:focus, textarea:focus {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.2s ease-out, visibility 0.2s ease-out;
+  transition: opacity 0.28s ease-out, visibility 0.28s ease-out;
 }
 
 .modal-overlay.show {
@@ -3520,7 +3520,7 @@ input[type="text"]:focus, textarea:focus {
   max-height: 85vh;
   overflow-y: auto;
   transform: translate3d(0, 10px, 0) scale(0.97);
-  transition: transform 0.22s var(--ease-liquid);
+  transition: transform 0.32s var(--ease-liquid);
 }
 
 .modal-overlay.show .modal-box {
@@ -3751,7 +3751,7 @@ input[type="text"]:focus, textarea:focus {
   font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.24s ease-out, color 0.24s ease-out;
+  transition: background-color 0.3s ease-out, color 0.3s ease-out;
 }
 
 .lang-seg-btn.active {
@@ -3955,7 +3955,7 @@ input[type="text"]:focus, textarea:focus {
   cursor: pointer;
   padding: 0;
   position: relative;
-  transition: transform 0.21s ease-out, box-shadow 0.21s ease-out;
+  transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
 }
 
 .accent-swatch-btn:active {
@@ -3981,11 +3981,11 @@ input[type="text"]:focus, textarea:focus {
   overflow: hidden !important;
   pointer-events: none !important;
   transition:
-    opacity 0.2s ease-out,
-    transform 0.22s var(--ease-liquid),
-    max-height 0.24s var(--ease-liquid),
-    margin 0.24s var(--ease-liquid),
-    padding 0.24s var(--ease-liquid) !important;
+    opacity 0.26s ease-out,
+    transform 0.3s var(--ease-liquid),
+    max-height 0.32s var(--ease-liquid),
+    margin 0.32s var(--ease-liquid),
+    padding 0.32s var(--ease-liquid) !important;
 }
 
 .task-item,
@@ -4054,7 +4054,7 @@ input[type="text"]:focus, textarea:focus {
 }
 
 .mini-bar-fill {
-  transition: height 0.28s var(--ease-liquid);
+  transition: height 0.32s var(--ease-liquid);
 }
 
 /* ==================== Full LTR Mirroring for English ==================== */
