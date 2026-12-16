@@ -93,7 +93,7 @@ body {
   -webkit-touch-callout: none;
 }
 
-/* ویدیو اسپلش - فید ریز تو ورود و خروج، بدون فریم خاکستریِ Play */
+/* ویدیو اسپلش - فید سریع و تمیز به محض آماده شدن برنامه */
 #splash-overlay {
   position: fixed;
   inset: 0;
@@ -102,7 +102,7 @@ body {
   opacity: 1;
   transform: translate3d(0, 0, 0);
   will-change: opacity;
-  transition: opacity 0.57s ease-out;
+  transition: opacity 0.32s ease-out;
 }
 
 #splash-overlay.hide {
@@ -117,14 +117,14 @@ body {
   display: block;
   opacity: 0;
   will-change: opacity;
-  transition: opacity 0.51s ease-out;
+  transition: opacity 0.28s ease-out;
 }
 
 #splash-overlay video.ready {
   opacity: 1;
 }
 
-/* صفحات ورود اولیه مینیمال و خاص با ترنزیشن روانِ نرم و کندتر */
+/* صفحات ورود اولیه - فقط زمان نمایش در DOM رندر و روی GPU انیمیت می‌شوند */
 .full-theme-screen {
   position: fixed;
   inset: 0;
@@ -133,27 +133,37 @@ body {
   background: var(--bg);
   color: var(--text);
   z-index: 9500;
-  display: flex;
+  display: none;
   flex-direction: column;
   justify-content: space-between;
   padding: 40px 24px 32px;
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transform: translate3d(36px, 0, 0) scale(0.985);
-  will-change: transform, opacity;
-  transition: transform 0.36s var(--ease-liquid), opacity 0.32s ease-out, visibility 0.32s ease-out;
-}
-
-.full-theme-screen.exit-back {
-  transform: translate3d(-36px, 0, 0) scale(0.985);
 }
 
 .full-theme-screen.show {
-  opacity: 1;
-  visibility: visible;
-  pointer-events: auto;
-  transform: translate3d(0, 0, 0) scale(1);
+  display: flex;
+}
+
+.full-theme-screen.fts-under {
+  z-index: 9499;
+  pointer-events: none;
+}
+
+.full-theme-screen.fts-entering {
+  opacity: 0;
+  will-change: opacity;
+  transition: none !important;
+}
+
+.full-theme-screen.fts-animating {
+  will-change: opacity;
+  transition: opacity 0.32s ease-out;
+}
+
+.full-theme-screen.fts-leaving {
+  opacity: 0;
+  pointer-events: none;
+  will-change: opacity;
+  transition: opacity 0.3s ease-out;
 }
 
 .fts-top-row {
@@ -724,14 +734,13 @@ body.tour-boxes-mode .hero-title p {
 
 .view.view-entering {
   opacity: 0;
-  transform: translate3d(0, 22px, 0);
-  will-change: transform, opacity;
+  will-change: opacity;
   transition: none !important;
 }
 
 .view.view-animating {
-  will-change: transform, opacity;
-  transition: transform 0.34s var(--ease-liquid), opacity 0.3s ease-out;
+  will-change: opacity;
+  transition: opacity 0.32s ease-out;
 }
 
 #view-home.active,
@@ -742,8 +751,8 @@ body.tour-boxes-mode .hero-title p {
 }
 
 @keyframes viewFade {
-  from { opacity: 0; transform: translate3d(0, 18px, 0); }
-  to { opacity: 1; transform: translate3d(0, 0, 0); }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* اسلات نگه‌دارنده باکس‌ها */
