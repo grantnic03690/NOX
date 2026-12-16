@@ -2194,6 +2194,39 @@ input[type="text"]:focus, textarea:focus {
   flex: 1;
 }
 
+#view-note-editor:not(.editing-mode) #note-readonly-view .note-readonly-title,
+#view-note-editor:not(.editing-mode) #note-readonly-view .note-readonly-body {
+  user-select: text;
+  -webkit-user-select: text;
+  -webkit-touch-callout: default;
+  cursor: text;
+}
+
+.btn-note-copy {
+  background: var(--surface);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.btn-note-copy:active {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.btn-note-copy.copied {
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  background: var(--accent-soft);
+}
+
 .btn-note-edit {
   background: var(--surface);
   color: var(--text);
@@ -3927,6 +3960,7 @@ input[type="text"]:focus, textarea:focus {
 .drawer-subtle-btn,
 .drawer-purge-btn,
 .back-btn,
+.btn-note-copy,
 .btn-note-edit,
 .btn-note-save,
 .btn-small,
@@ -3959,6 +3993,7 @@ input[type="text"]:focus, textarea:focus {
 .drawer-subtle-btn:active,
 .drawer-purge-btn:active,
 .back-btn:active,
+.btn-note-copy:active,
 .btn-note-edit:active,
 .btn-note-save:active,
 .btn-small:active,
