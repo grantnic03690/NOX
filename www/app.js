@@ -3411,7 +3411,7 @@ function ensureNoteCopyButton() {
   btn.id = 'editor-copy-btn';
   btn.className = 'btn-note-copy';
   btn.setAttribute('aria-label', t('copyNoteLabel'));
-  btn.innerHTML = NOTE_COPY_ICON_SVG;
+  btn.innerHTML = `<span class="copy-icon-default">${NOTE_COPY_ICON_SVG}</span><span class="copy-icon-check">${NOTE_CHECK_ICON_SVG}</span>`;
   btn.onclick = copyCurrentReadonlyNote;
   if (editBtn) {
     parent.insertBefore(btn, editBtn);
@@ -3457,11 +3457,9 @@ async function copyCurrentReadonlyNote() {
     const btn = document.getElementById('editor-copy-btn');
     if (btn) {
       btn.classList.add('copied');
-      btn.innerHTML = NOTE_CHECK_ICON_SVG;
       clearTimeout(copyBtnFeedbackTimer);
       copyBtnFeedbackTimer = setTimeout(() => {
         btn.classList.remove('copied');
-        btn.innerHTML = NOTE_COPY_ICON_SVG;
       }, 1300);
     }
     showToast(t('toastNoteCopied'));
@@ -3487,7 +3485,6 @@ function setNoteEditorMode(isReadOnly) {
     if (!showReadonlyActions) {
       clearTimeout(copyBtnFeedbackTimer);
       copyBtn.classList.remove('copied');
-      copyBtn.innerHTML = NOTE_COPY_ICON_SVG;
     }
   }
 }
@@ -3508,18 +3505,26 @@ function ensureNoteCaretAboveKeyboard() {
   }
 }
 
+function autoResizeNoteBody() {
+  const bodyInput = document.getElementById('editor-note-body');
+  if (!bodyInput) return;
+  bodyInput.style.height = 'auto';
+  bodyInput.style.height = `${Math.max(260, bodyInput.scrollHeight)}px`;
+}
+
 function enableNoteEditMode() {
   const savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
   const bodyInput = document.getElementById('editor-note-body');
-  const readonlyBody = document.getElementById('readonly-note-body');
-  const targetHeight = readonlyBody ? Math.max(260, readonlyBody.offsetHeight + 180) : 260;
 
   setNoteEditorMode(false);
-  bodyInput.style.minHeight = `${targetHeight}px`;
+  autoResizeNoteBody();
 
   requestAnimationFrame(() => {
+    autoResizeNoteBody();
     window.scrollTo({ top: savedScrollY, behavior: 'instant' });
     bodyInput.focus({ preventScroll: true });
+    const endPos = bodyInput.value.length;
+    try { bodyInput.setSelectionRange(endPos, endPos); } catch {}
     window.scrollTo({ top: savedScrollY, behavior: 'instant' });
     setTimeout(ensureNoteCaretAboveKeyboard, 120);
     setTimeout(ensureNoteCaretAboveKeyboard, 320);
@@ -3626,7 +3631,10 @@ async function recoverNoteDraftIfAny() {
 }
 
 document.getElementById('editor-note-title').addEventListener('input', syncNoteDraftToStorage);
-document.getElementById('editor-note-body').addEventListener('input', syncNoteDraftToStorage);
+document.getElementById('editor-note-body').addEventListener('input', () => {
+  autoResizeNoteBody();
+  syncNoteDraftToStorage();
+});
 
 async function openNoteEditor(noteId) {
   editingNoteId = noteId;
