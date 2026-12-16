@@ -16,6 +16,7 @@ let toastTimer = null;
 
 let editingNoteId = null;
 let editorNoteCatId = null;
+let pendingNoteCatId = null;
 let noteEditorReadOnly = false;
 let noteEditorInitialState = { title: '', text: '', categoryId: null };
 let pendingCancelAction = null;
@@ -165,6 +166,7 @@ const I18N = {
     toastNoteCopied: 'کپی شد',
     deleteCatTitle: 'حذف دسته',
     deleteCatDesc: (name) => `مطمئنی می‌خوای دسته‌بندی «${name}» رو پاک کنی؟`,
+    deleteNoteCatDesc: (name) => `مطمئنی می‌خوای دسته‌ی «${name}» رو پاک کنی؟ فقط خودِ دسته حذف می‌شه و یادداشت‌های داخلش می‌رن تو «بدون دسته».`,
     deleteTaskCatDesc: (name) => `مطمئنی می‌خوای دسته‌بندی «${name}» رو پاک کنی؟ با حذف این دسته، سابقه و آمار عملکرد مربوط بهش هم از بخش آمار پاک می‌شه.`,
     toastCatDeleted: 'دسته حذف شد',
 
@@ -447,6 +449,7 @@ const I18N = {
     toastNoteCopied: 'Copied',
     deleteCatTitle: 'Delete Category',
     deleteCatDesc: (name) => `Are you sure you want to delete "${name}"?`,
+    deleteNoteCatDesc: (name) => `Delete "${name}"? Only the category is removed—notes inside it will move to "No category".`,
     deleteTaskCatDesc: (name) => `Are you sure you want to delete "${name}"? Its history and performance stats will also be removed from Stats.`,
     toastCatDeleted: 'Category deleted',
 
@@ -1345,7 +1348,12 @@ function applyLanguageUI(lang) {
   document.querySelector('#note-cat-modal p').textContent = t('noteCatSub');
   document.getElementById('new-note-cat-input').placeholder = t('newCatPlaceholder');
   document.querySelector('#note-cat-modal .btn-small').textContent = t('create');
-  document.querySelector('#note-cat-modal .modal-done-btn').textContent = t('close');
+  const noteCatConfirmBtn = document.querySelector('#note-cat-modal .modal-done-btn');
+  if (noteCatConfirmBtn) {
+    noteCatConfirmBtn.textContent = t('confirm');
+    noteCatConfirmBtn.classList.add('btn-modal-confirm');
+    noteCatConfirmBtn.onclick = confirmNoteCatSelection;
+  }
 }
 
 async function setLanguage(lang) {
@@ -2532,7 +2540,7 @@ function showView(viewId) {
   document.getElementById(viewId).classList.add('active');
   const isMain = (viewId === 'view-home' || viewId === 'view-notes');
   updateWallpapersState(viewId);
-  document.getElementById('main-top-bar').style.display = isMain ? 'flex' : 'none';
+  document.getElementById('main-top-bar').style.display = (viewId === 'view-home') ? 'flex' : 'none';
   document.getElementById('bottom-nav-wrap').classList.toggle('nav-hidden', !isMain);
   document.getElementById('fab-new-note').classList.toggle('visible', viewId === 'view-notes');
   const canAddTask = (viewId === 'view-box-detail' && currentBoxId && !getBoxLockState(currentBoxId).locked);
@@ -3747,18 +3755,18 @@ async function renderNoteCatOptions() {
   const listEl = document.getElementById('note-cat-options');
 
   const noneBtn = `
-    <button class="modal-cat-opt ${editorNoteCatId === null ? 'selected' : ''}" onclick="selectNoteCategory(null)">
+    <button class="modal-cat-opt ${pendingNoteCatId === null ? 'selected' : ''}" onclick="selectNoteCategory(null)">
       <span>${t('noCat')}</span>
     </button>
   `;
 
   const catBtns = cats.map(c => `
     <div class="modal-cat-row" data-note-cat-id="${c.id}">
-      <button class="modal-cat-opt ${editorNoteCatId === c.id ? 'selected' : ''}" onclick="selectNoteCategory(${c.id})">
+      <button class="modal-cat-opt ${pendingNoteCatId === c.id ? 'selected' : ''}" onclick="selectNoteCategory(${c.id})">
         <span>${escapeHtml(c.name)}</span>
         <span class="cat-pill-dot" style="background:${c.color}"></span>
       </button>
-      <button class="del-btn" onclick="requestDeleteNoteCategory(${c.id})" aria-label="Delete">
+      <button class="del-btn" onclick="event.stopPropagation(); requestDeleteNoteCategory(${c.id})" aria-label="Delete">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
       </button>
     </div>
@@ -3768,7 +3776,14 @@ async function renderNoteCatOptions() {
 }
 
 async function openNoteCatModal() {
+  pendingNoteCatId = editorNoteCatId;
   document.getElementById('new-note-cat-input').value = '';
+  const confirmBtn = document.querySelector('#note-cat-modal .modal-done-btn');
+  if (confirmBtn) {
+    confirmBtn.textContent = t('confirm');
+    confirmBtn.classList.add('btn-modal-confirm');
+    confirmBtn.onclick = confirmNoteCatSelection;
+  }
   await renderNoteCatOptions();
   document.getElementById('note-cat-modal').classList.add('show');
 }
@@ -3778,7 +3793,12 @@ function closeNoteCatModal() {
 }
 
 async function selectNoteCategory(catId) {
-  editorNoteCatId = catId;
+  pendingNoteCatId = catId;
+  await renderNoteCatOptions();
+}
+
+async function confirmNoteCatSelection() {
+  editorNoteCatId = pendingNoteCatId;
   await updateEditorCatTriggerUI();
   syncNoteDraftToStorage();
   closeNoteCatModal();
@@ -3792,7 +3812,8 @@ async function createAndSelectNoteCategory() {
   const color = getCategoryColor(existing.length);
   const newId = await dbAdd('noteCategories', { name, color, createdAt: Date.now() });
   input.value = '';
-  await selectNoteCategory(newId);
+  pendingNoteCatId = newId;
+  await renderNoteCatOptions();
 }
 
 document.getElementById('new-note-cat-input').addEventListener('keydown', (e) => {
@@ -3804,7 +3825,7 @@ async function requestDeleteNoteCategory(catId) {
   const catName = cat ? (cat.name || '') : '';
   openConfirmModal({
     title: t('deleteCatTitle'),
-    desc: t('deleteCatDesc', catName),
+    desc: t('deleteNoteCatDesc', catName),
     okText: t('yesDelete'),
     cancelText: t('nope'),
     onConfirm: async () => {
@@ -3816,6 +3837,9 @@ async function requestDeleteNoteCategory(catId) {
           n.categoryId = null;
           await dbPut('notes', n);
         }
+      }
+      if (pendingNoteCatId === catId) {
+        pendingNoteCatId = null;
       }
       if (editorNoteCatId === catId) {
         editorNoteCatId = null;
