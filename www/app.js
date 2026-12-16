@@ -323,6 +323,9 @@ const I18N = {
     advDesc: 'تنظیم تعداد و ساعت باکس‌ها',
     toastAdvOn: 'حالت پیشرفته فعال شد',
     toastAdvOff: 'حالت پیشرفته غیرفعال شد',
+    advDisableTitle: 'خاموش کردن حالت پیشرفته',
+    advDisableDesc: 'چیدمان و ساعت باکس‌ها برمی‌گرده به ۳ بازه‌ی پیش‌فرض (۰۹ تا ۱۵، ۱۵ تا ۲۱، ۲۱ تا ۰۰) و تسک‌های باکس‌های اضافی منتقل می‌شن به باکس فعال. مطمئنی؟',
+    advDisableConfirm: 'بله، برگردون',
     boxConfigLbl: 'تنظیم باکس‌ها',
     boxConfigSub: 'تعداد (۱ تا ۶) و بازه غیرهمپوشان هر باکس را مشخص کن.',
     boxCountLbl: 'تعداد باکس‌ها',
@@ -600,6 +603,9 @@ const I18N = {
     advDesc: 'Customize box count and hours',
     toastAdvOn: 'Advanced mode enabled',
     toastAdvOff: 'Advanced mode disabled',
+    advDisableTitle: 'Disable Advanced Mode',
+    advDisableDesc: 'Your boxes and hours will reset to the 3 default windows (09–15, 15–21, 21–00), and tasks from extra boxes will move to the active box. Continue?',
+    advDisableConfirm: 'Yes, reset',
     boxConfigLbl: 'Configure Boxes',
     boxConfigSub: 'Set box count (1–6) and non-overlapping time windows.',
     boxCountLbl: 'Number of Boxes',
@@ -4457,8 +4463,16 @@ function updateAdvancedModeUI() {
   if (cfgBtn) cfgBtn.style.display = advancedModeEnabled ? 'flex' : 'none';
 }
 
-async function toggleAdvancedMode() {
-  advancedModeEnabled = !advancedModeEnabled;
+function isBoxConfigCustom() {
+  if (activeBoxConfig.length !== DEFAULT_BOX_CONFIG.length) return true;
+  return activeBoxConfig.some((b, i) => {
+    const d = DEFAULT_BOX_CONFIG[i];
+    return b.id !== d.id || b.startHour !== d.startHour || b.endHour !== d.endHour;
+  });
+}
+
+async function applyAdvancedModeChange(nextEnabled) {
+  advancedModeEnabled = nextEnabled;
   updateAdvancedModeUI();
   await dbPut('settings', { key: 'advancedMode', value: advancedModeEnabled });
   if (!advancedModeEnabled) {
@@ -4469,6 +4483,22 @@ async function toggleAdvancedMode() {
   showToast(advancedModeEnabled ? t('toastAdvOn') : t('toastAdvOff'));
   renderHomeBoxesDOM();
   renderBadges();
+}
+
+async function toggleAdvancedMode() {
+  if (advancedModeEnabled && isBoxConfigCustom()) {
+    openConfirmModal({
+      title: t('advDisableTitle'),
+      desc: t('advDisableDesc'),
+      okText: t('advDisableConfirm'),
+      cancelText: t('cancel'),
+      onConfirm: async () => {
+        await applyAdvancedModeChange(false);
+      }
+    });
+    return;
+  }
+  await applyAdvancedModeChange(!advancedModeEnabled);
 }
 
 function openBoxConfigPage() {
