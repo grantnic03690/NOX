@@ -2531,13 +2531,29 @@ function updateWallpapersState(viewId) {
   });
 }
 
+let viewAnimTimer = null;
+
 function showView(viewId) {
   if (currentView === 'view-guide' && viewId !== 'view-guide') {
     resetGuideDemos();
   }
   currentView = viewId;
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.getElementById(viewId).classList.add('active');
+  clearTimeout(viewAnimTimer);
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active', 'view-entering', 'view-animating'));
+  const targetView = document.getElementById(viewId);
+  if (targetView) {
+    targetView.classList.add('view-entering', 'active');
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        if (currentView !== viewId) return;
+        targetView.classList.add('view-animating');
+        targetView.classList.remove('view-entering');
+        viewAnimTimer = setTimeout(() => {
+          targetView.classList.remove('view-animating');
+        }, 380);
+      });
+    });
+  }
   const isMain = (viewId === 'view-home' || viewId === 'view-notes');
   updateWallpapersState(viewId);
   document.getElementById('main-top-bar').style.display = (viewId === 'view-home') ? 'flex' : 'none';
