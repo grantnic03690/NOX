@@ -36,13 +36,17 @@ let liftedState = null;
 let guideDemoSwitchOn = false;
 let firstBoxHintSeen = false;
 
+const MIN_SPLASH_MS = 1300;
 const MAX_SPLASH_MS = 2600;
+let videoPlayStartedAt = null;
 let appReady = false;
 let splashHidden = false;
+let splashHideTimer = null;
 
 function forceDismissSplash() {
   if (splashHidden) return;
   splashHidden = true;
+  clearTimeout(splashHideTimer);
   const overlay = document.getElementById('splash-overlay');
   if (!overlay) return;
   const vid = document.getElementById('splash-video');
@@ -704,20 +708,38 @@ function setupSplashVideo() {
   if (!vid) return;
 
   const onFrameReady = () => {
+    if (!videoPlayStartedAt) {
+      videoPlayStartedAt = Date.now();
+    }
     if (!splashHidden) vid.classList.add('ready');
+    maybeHideSplash();
   };
 
   vid.addEventListener('loadeddata', onFrameReady, { once: true });
   vid.addEventListener('playing', onFrameReady, { once: true });
+  vid.addEventListener('error', () => {
+    if (!videoPlayStartedAt) videoPlayStartedAt = Date.now();
+    maybeHideSplash();
+  }, { once: true });
 
   const playPromise = vid.play();
   if (playPromise && typeof playPromise.catch === 'function') {
-    playPromise.catch(() => {});
+    playPromise.catch(() => {
+      if (!videoPlayStartedAt) videoPlayStartedAt = Date.now();
+      maybeHideSplash();
+    });
   }
 }
 
 function maybeHideSplash() {
   if (!appReady || splashHidden) return;
+  const startTime = videoPlayStartedAt || Date.now();
+  const remaining = MIN_SPLASH_MS - (Date.now() - startTime);
+  if (remaining > 0) {
+    clearTimeout(splashHideTimer);
+    splashHideTimer = setTimeout(maybeHideSplash, remaining);
+    return;
+  }
   requestAnimationFrame(() => {
     requestAnimationFrame(forceDismissSplash);
   });
