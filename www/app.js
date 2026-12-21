@@ -2194,8 +2194,18 @@ function requestPurgeAll() {
 }
 
 // ==================== ریست ساعت ۰۲:۰۰ و رولینگ تسک ====================
-async function syncDayAndRolling() {
-  if (!db) return false;
+let syncInFlight = null;
+
+function syncDayAndRolling() {
+  if (!db) return Promise.resolve(false);
+  if (syncInFlight) return syncInFlight;
+  syncInFlight = _runSyncDayAndRolling().finally(() => {
+    syncInFlight = null;
+  });
+  return syncInFlight;
+}
+
+async function _runSyncDayAndRolling() {
   const now = new Date();
   const currentNoxDay = getNoxDayKey(now);
   const tasks = await dbGetAll('tasks');
