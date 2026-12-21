@@ -2273,15 +2273,19 @@ async function _runSyncDayAndRolling() {
 }
 
 async function runPeriodicSync() {
-  updateDeviceDate();
-  updateBoxWindowsUI();
-  const changed = await syncDayAndRolling();
-  if (changed) {
-    renderBadges();
-    if (currentView === 'view-categories') renderCategoriesView();
-  }
-  if (currentView === 'view-box-detail' && currentBoxId) {
-    renderCurrentBoxTasks();
+  try {
+    updateDeviceDate();
+    updateBoxWindowsUI();
+    const changed = await syncDayAndRolling();
+    if (changed) {
+      renderBadges();
+      if (currentView === 'view-categories') renderCategoriesView();
+    }
+    if (currentView === 'view-box-detail' && currentBoxId) {
+      renderCurrentBoxTasks();
+    }
+  } catch (err) {
+    console.error('[NOX:Sync] Periodic sync failed:', err);
   }
 }
 
