@@ -28,6 +28,14 @@ Most productivity apps turn planning into a source of guilt—infinite backlogs,
 - **Calm notes:** Saved notes open in read-only mode so the keyboard stays out of your way while reading, with unsaved-change protection and crash-safe drafts.
 - **Yours to tweak:** 1–6 custom boxes and hours, rolling tasks, long-press to pin tasks to notifications, Dark/Light themes, wallpapers, accents, English/Parsy (with Jalali calendar), and offline JSON backup/restore.
 
+## The 02:00 AM Reset
+
+Every night at **02:00 AM**, NOX automatically resets the day for a fresh start.
+
+- **Why 02:00 AM?** Many people stay up past midnight. Reserving `00:00–02:00` gives you a late-night buffer so your tasks don't vanish mid-session, while still letting you wake up to a clean slate.
+- **What gets cleared:** Quick tasks written directly inside a box (uncategorized) are permanently deleted with no history kept.
+- **What stays:** Categorized tasks are cleared from your daily boxes and archived into **Performance Stats**. Your **Notes**, **Categories**, and **Settings** are never touched.
+
 ## Download
 
 Grab the latest APK from [**Releases**](../../releases) (`Android 9+`).
@@ -61,6 +69,14 @@ Grab the latest APK from [**Releases**](../../releases) (`Android 9+`).
 - **دسته‌بندی و آمارِ اختیاری:** کارهای ثابت و مهمت رو بذار تو **دسته‌بندی‌ها**؛ هم با دو لمس به امروز اضافه می‌شن، هم آمار هفتگی، ماهانه و سالانه‌شون برات ثبت می‌مونه.
 - **یادداشت‌های بی‌مزاحمت:** نوت‌های ذخیره‌شده تو حالت فقط‌خواندنی باز می‌شن تا موقع خوندن کیبورد الکی نپره بالا، و موقع خروج یا بسته‌شدن ناگهانی اپ هم نوشته‌ت نمی‌پره.
 - **دستِ خودته:** تنظیم تعداد (۱ تا ۶) و ساعت باکس‌ها، رولینگ تسک، پین کردن تسک تو نوتیفیکیشن، تم تاریک و روشن، پس‌زمینه، رنگ اصلی، پارسی (با تقویم شمسی) و انگلیسی، و بکاپ/بازیابی آفلاین.
+
+### ریست ساعت ۰۲:۰۰ بامداد
+
+هر شب ساعت **۰۲:۰۰ بامداد**، NOX روزت رو خودکار ریست می‌کنه تا فردا رو تمیز شروع کنی.
+
+- **چرا ساعت ۲ شب؟** چون خیلیا تا بعد از ۱۲ شب بیدارن؛ بازه‌ی `۰۰:۰۰ تا ۰۲:۰۰` حاشیه‌ی امنه تا وسط شب کارات نپره، ولی صبح که بیدار می‌شی باکس‌ها خالی و آماده باشن.
+- **چی پاک می‌شه؟** فقط تسک‌های سریعِ **بدون دسته‌بندی** که مستقیم تو باکس نوشتی کامل حذف می‌شن و هیچ سابقه‌ای ازشون نمی‌مونه.
+- **چی می‌مونه؟** تسک‌های **دسته‌بندی‌شده** از باکس‌های امروز خالی می‌شن ولی آرشیو می‌شن تو **آمار عملکرد**. یادداشت‌ها، دسته‌بندی‌ها و تنظیماتت هم اصلاً دست نمی‌خورن.
 
 ### دانلود
 
