@@ -2768,9 +2768,10 @@ async function renderCurrentBoxTasks() {
         </div>
       `;
     } else if (access.canDelete) {
+      const delStyle = access.isPast ? ' style="color: var(--danger); opacity: 1;"' : '';
       actionsHtml = `
         <div class="task-actions">
-          <button type="button" class="del-btn" style="color: var(--danger); opacity: 1;" onclick="event.stopPropagation(); requestDeleteTask(${task.id})" aria-label="Delete">
+          <button type="button" class="del-btn"${delStyle} onclick="event.stopPropagation(); requestDeleteTask(${task.id})" aria-label="Delete">
             ${delIconSvg}
           </button>
         </div>
