@@ -1749,6 +1749,7 @@ async function endSpotlightTour() {
 
 function handleMenuButtonClick() {
   if (spotlightPhase === 'menu_wait') {
+    restoreLiftedElement();
     toggleDrawer(true);
     setTimeout(() => startSpotlightPhase('cat_space'), 260);
     return;
@@ -3783,7 +3784,7 @@ async function openNoteEditor(noteId) {
     bodyInput.style.minHeight = '260px';
     editorNoteCatId = null;
     noteEditorInitialState = { title: '', text: '', categoryId: null };
-    dateEl.textContent = formatLocalDate(new Date());
+    dateEl.textContent = formatReadableDate(new Date());
     delBtn.style.display = 'none';
     await updateEditorCatTriggerUI();
     setNoteEditorMode(false);
