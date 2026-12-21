@@ -5,6 +5,7 @@ let currentLang = 'fa';
 let currentView = 'view-home';
 let currentBoxId = null;
 let editingTaskId = null;
+let editingTplTask = null;
 let catPickerMode = 'none'; // 'none' | 'categories' | 'tasks'
 let catPickerSelectedCatId = null;
 let rollingTasksEnabled = false;
@@ -2753,8 +2754,9 @@ async function renderCurrentBoxTasks() {
   listEl.innerHTML = tasks.map(task => {
     const cats = getTaskCatIds(task).map(id => catMap[id]).filter(Boolean);
     const delIconSvg = '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>';
+    const canEditThisTask = access.canEdit && getTaskCatIds(task).length === 0;
     let actionsHtml = '';
-    if (access.canEdit && access.canDelete) {
+    if (canEditThisTask && access.canDelete) {
       actionsHtml = `
         <div class="task-actions">
           <button type="button" class="del-btn" onclick="event.stopPropagation(); openEditTaskModal(${task.id})" aria-label="Edit">
@@ -2966,10 +2968,11 @@ document.getElementById('new-task-name-input').addEventListener('keydown', (e) =
 
 async function openEditTaskModal(id) {
   const task = await dbGet('tasks', id);
-  if (!task || (!task.archived && getBoxLockState(task.box).locked)) {
+  if (!task || getTaskCatIds(task).length > 0 || (!task.archived && getBoxLockState(task.box).locked)) {
     renderCurrentBoxTasks();
     return;
   }
+  editingTplTask = null;
   editingTaskId = id;
   const input = document.getElementById('edit-task-name-input');
   input.value = task.text || '';
@@ -2980,27 +2983,77 @@ async function openEditTaskModal(id) {
   }, 100);
 }
 
+async function openEditTemplateTaskModal(catId, itemId) {
+  const cat = await dbGet('categories', catId);
+  const item = (cat && Array.isArray(cat.tasks)) ? cat.tasks.find(x => x.id === itemId) : null;
+  if (!item) return;
+  editingTaskId = null;
+  editingTplTask = { catId, itemId };
+  const input = document.getElementById('edit-task-name-input');
+  input.value = item.text || '';
+  document.getElementById('edit-task-modal').classList.add('show');
+  setTimeout(() => {
+    input.focus();
+    input.setSelectionRange(input.value.length, input.value.length);
+  }, 100);
+}
+
 function closeEditTaskModal() {
   editingTaskId = null;
+  editingTplTask = null;
   document.getElementById('edit-task-modal').classList.remove('show');
 }
 
 async function submitEditTaskModal() {
-  if (editingTaskId === null) return;
-  const task = await dbGet('tasks', editingTaskId);
-  if (!task || (!task.archived && getBoxLockState(task.box).locked)) {
-    closeEditTaskModal();
-    renderCurrentBoxTasks();
-    return;
-  }
   const input = document.getElementById('edit-task-name-input');
   const newText = input.value.trim();
   if (!newText) {
     input.focus();
     return;
   }
+
+  if (editingTplTask !== null) {
+    const { catId, itemId } = editingTplTask;
+    const cat = await dbGet('categories', catId);
+    const item = (cat && Array.isArray(cat.tasks)) ? cat.tasks.find(x => x.id === itemId) : null;
+    if (!item) {
+      closeEditTaskModal();
+      return;
+    }
+    const oldText = (item.text || '').trim();
+    item.text = newText;
+    await dbPut('categories', cat);
+
+    if (oldText && oldText !== newText) {
+      const allTasks = await dbGetAll('tasks');
+      const toUpdate = allTasks.filter(tsk => getTaskCatIds(tsk).includes(catId) && (tsk.text || '').trim() === oldText);
+      for (const tsk of toUpdate) {
+        tsk.text = newText;
+        await dbPut('tasks', tsk);
+      }
+      if (toUpdate.some(tsk => tsk.pinned && !tsk.archived && !tsk.done)) {
+        await syncPinnedNotification();
+      }
+    }
+
+    closeEditTaskModal();
+    renderCategoriesView();
+    showToast(t('toastTaskEdited'));
+    return;
+  }
+
+  if (editingTaskId === null) return;
+  const task = await dbGet('tasks', editingTaskId);
+  if (!task || getTaskCatIds(task).length > 0 || (!task.archived && getBoxLockState(task.box).locked)) {
+    closeEditTaskModal();
+    renderCurrentBoxTasks();
+    return;
+  }
   task.text = newText;
   await dbPut('tasks', task);
+  if (task.pinned && !task.archived && !task.done) {
+    await syncPinnedNotification();
+  }
   closeEditTaskModal();
   renderCurrentBoxTasks();
   showToast(t('toastTaskEdited'));
@@ -3952,9 +4005,14 @@ async function renderCategoriesView() {
               <span class="cat-space-bullet"></span>
               <span class="cat-space-text">${escapeHtml(item.text)}</span>
             </div>
-            <button class="del-btn" onclick="requestDeleteTemplateTask(${activeCat.id}, ${item.id})" aria-label="Delete">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
-            </button>
+            <div class="task-actions">
+              <button type="button" class="del-btn" onclick="openEditTemplateTaskModal(${activeCat.id}, ${item.id})" aria-label="Edit">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"></path><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path></svg>
+              </button>
+              <button type="button" class="del-btn" onclick="requestDeleteTemplateTask(${activeCat.id}, ${item.id})" aria-label="Delete">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+              </button>
+            </div>
           </div>
         `).join('');
       }
