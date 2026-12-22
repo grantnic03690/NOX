@@ -3639,8 +3639,12 @@ function ensureNoteCaretAboveKeyboard() {
 function autoResizeNoteBody() {
   const bodyInput = document.getElementById('editor-note-body');
   if (!bodyInput) return;
+  const savedScrollY = window.scrollY;
   bodyInput.style.height = 'auto';
   bodyInput.style.height = `${Math.max(260, bodyInput.scrollHeight)}px`;
+  if (window.scrollY !== savedScrollY) {
+    window.scrollTo({ top: savedScrollY, behavior: 'instant' });
+  }
 }
 
 function enableNoteEditMode() {
